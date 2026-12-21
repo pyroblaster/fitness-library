@@ -80,6 +80,9 @@ const translations = {
     "allLevels": "Sve razine",
     "allCategories": "Sve kategorije",
     "results": "Rezultati",
+    "previousPage": "Prethodna",
+    "nextPage": "Sljedeća",
+    "pageNumber": "Stranica",
     "language": "Jezik",
     "return": "Natrag na rezultate",
     "submit": "Prikaži rezultate",
@@ -168,6 +171,7 @@ const translations = {
       "note": "Ilustrativni pokret. Boje označavaju mišićne skupine i povezane tetivne površine, a ne izmjerenu aktivaciju ili opterećenje.",
       "loading": "Učitavanje 3D pokreta…",
       "associated": "Tetivne površine",
+      "noTendonSelection": "Nema odabranih površina",
       "tendonNames": {
         "achilles": "Ahilova tetiva",
         "quadriceps": "kvadriceps",
@@ -177,7 +181,8 @@ const translations = {
         "biceps": "biceps",
         "back": "široki leđni mišić",
         "hipFlexors": "slabinsko-bedreni mišić",
-        "forearms": "pregibači ručnog zgloba"
+        "forearms": "pregibači ručnog zgloba",
+        "glutes": "stražnjični mišići"
       },
       "restart": "Ponovi od početka"
     }
@@ -263,6 +268,9 @@ const translations = {
     "allLevels": "All levels",
     "allCategories": "All categories",
     "results": "Results",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "pageNumber": "Page",
     "language": "Language",
     "return": "Back to results",
     "submit": "Show results",
@@ -351,6 +359,7 @@ const translations = {
       "note": "Illustrative motion. Colors identify muscle groups and associated tendon surfaces. They do not measure activation or load.",
       "loading": "Loading 3D movement…",
       "associated": "Tendon surfaces",
+      "noTendonSelection": "No selected surfaces",
       "tendonNames": {
         "achilles": "Achilles tendon",
         "quadriceps": "Quadriceps",
@@ -360,7 +369,8 @@ const translations = {
         "biceps": "Biceps",
         "back": "Latissimus dorsi",
         "hipFlexors": "Iliopsoas",
-        "forearms": "Wrist flexors"
+        "forearms": "Wrist flexors",
+        "glutes": "Gluteal muscles"
       },
       "restart": "Restart"
     }

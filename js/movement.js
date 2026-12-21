@@ -142,16 +142,18 @@ const movement = (()=>{
     const face=(a,b,c,d,normal,type)=>{
       for(const pt of [a,b,c,a,c,d]) out.push(...pt,...normal,type);
     };
-    for(const [p,q,r,type] of parts){
+    for(const [p,q,r,type,rotation] of parts){
       if(!r){
+        const rotate=v=>rotation?rotation.map(row=>row.reduce((sum,n,k)=>sum+n*v[k],0)):v;
         for(let i=0;i<3;i++) for(const s of [-1,1]){
-          const vertex=(a,b)=>p.map((v,k)=>v+q[k]*[s,a,b][(k-i+3)%3]*.5);
-          face(vertex(1,1),vertex(1,-1),vertex(-1,-1),vertex(-1,1),p.map((_,k)=>k===i?s:0),type);
+          const vertex=(a,b)=>rotate(q.map((v,k)=>v*[s,a,b][(k-i+3)%3]*.5)).map((v,k)=>v+p[k]);
+          face(vertex(1,1),vertex(1,-1),vertex(-1,-1),vertex(-1,1),rotate(p.map((_,k)=>k===i?s:0)),type);
         }
       }else{
         const axis=q.map((v,i)=>v-p[i]);
-        const l=Math.hypot(...axis),d=Math.hypot(axis[0],axis[2])||1;
-        const u=[-axis[2]/d,0,axis[0]/d];
+        const l=Math.hypot(...axis),d=Math.hypot(axis[0],axis[2]);
+        if(l<.00001) continue;
+        const u=d>.00001?[-axis[2]/d,0,axis[0]/d]:[1,0,0];
         const v=axis.map((_,i)=> (axis[(i+1)%3]*u[(i+2)%3]-axis[(i+2)%3]*u[(i+1)%3])/l);
         const ring=(pt,j)=>pt.map((x,k)=>x+r*(u[k]*Math.cos(j*Math.PI/10)+v[k]*Math.sin(j*Math.PI/10)));
         for(let j=0;j<20;j++){
@@ -166,10 +168,10 @@ const movement = (()=>{
     gl.drawArrays(gl.TRIANGLES,0,out.length/7);
   }
   // Sample the complete cycle once, so the camera never follows a moving limb.
-  function bounds(id){
+  function bounds(id,variant){
     const points=[];
     for(let step=0;step<12;step++){
-      const {bones:b,props}=motionPose(id,step/12);
+      const {bones:b,props}=motionPose(id,step/12,variant);
       for(const [x,y,z,j,k,w] of samples){
         const at=i=>b[i]*x+b[i+4]*y+b[i+8]*z+b[i+12];
         points.push([0,1,2].map(n=>at(j+n)*(1-w)+at(k+n)*w));
@@ -207,7 +209,7 @@ const movement = (()=>{
     p.camera??=camera(p,w,h);
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const pose=motionPose(p.id,p.phase);
+    const pose=motionPose(p.id,p.phase,p.variant);
     gl.uniformMatrix4fv(uniform('bones[0]'),false,pose.bones);
     gl.uniformMatrix3fv(uniform('rotation'),false,p.camera.rotation);
     gl.uniform4fv(uniform('view'),p.camera.view);
@@ -266,7 +268,7 @@ const movement = (()=>{
       <div class="tissue-key">
         <p><b class="primary">${t('primary')}</b> ${names(regions(e,'primary'))}</p>
         <p><b class="secondary">${t('secondary')}</b> ${names(regions(e,'secondary'))}</p>
-        <p><b class="gold">${label('associated')}</b> ${e.media.animation.tendons.map(id=>label('tendonNames')[id]).join(', ')}</p>
+        <p><b class="gold">${label('associated')}</b> ${e.media.animation.tendons.map(id=>label('tendonNames')[id]).join(', ')||label('noTendonSelection')}</p>
       </div>
       <small>${label('note')} <a href="assets/Z-ANATOMY.md" target="_blank" rel="noopener">Z-Anatomy · CC BY-SA 4.0 ↗</a></small>
     </section>`;
@@ -281,10 +283,11 @@ const movement = (()=>{
       ready??=load().catch(error=>{ready=null;throw error;});
       await ready;
       if(p!==current || !dialog.open) return;
-      p.points=bounds(p.id);
+      p.points=bounds(p.id,p.variant);
       p.loaded=true;
       gl.uniform1iv(uniform('roles[0]'),groups.map(id=>regions(e,'primary').includes(id)?1:regions(e,'secondary').includes(id)?2:0));
-      gl.uniform1i(uniform('grip'),['standing-press','band-row','dumbbell-curl','triceps-kickback',
+      const variantGrip=p.variant&&!['N','A'].includes(p.variant.load)&&!['hip','legcurl','legextension','legraise','bird'].includes(p.variant.pattern);
+      gl.uniform1i(uniform('grip'),variantGrip||['standing-press','band-row','dumbbell-curl','triceps-kickback',
         'hammer-curl','dumbbell-squat','weighted-calf-raise','lying-extension','single-arm-press','band-pull-apart',
         'lateral-raise','front-raise','dumbbell-row','dumbbell-rdl','floor-press','band-pulldown'].includes(e.id));
       gl.uniform1iv(uniform('tendons[0]'),groups.map(id=>cfg.tendons.includes(id)?3:0));

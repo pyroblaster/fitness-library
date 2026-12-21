@@ -29,7 +29,7 @@ function atlasGroup(item){
     triceps:/triceps brachii/i,forearms:/flexor carpi|palmaris longus/i,
     core:/abdominis|abdominal oblique/i,hipFlexors:/iliacus|psoas major/i,
     quadriceps:/vastus|rectus femoris/i,upperBack:/trapezius/i,back:/latissimus dorsi/i,
-    glutes:/gluteus maximus/i,hamstrings:/biceps femoris|semitendinosus|semimembranosus/i,
+    glutes:/gluteus (maximus|medius|minimus)/i,hamstrings:/biceps femoris|semitendinosus|semimembranosus/i,
     calves:/soleus|gastrocnemius/i,achilles:/calcaneal tendon/i};
   return Object.keys(rules).find(key=>rules[key].test(item.name));
 }

@@ -29,6 +29,8 @@ const mobile = matchMedia('(max-width: 760px)');
 let data = [];
 let page = 'home';
 let active = 'home';
+const pageSize = 24;
+let resultPage = 0;
 
 function translate() {
   document.documentElement.lang = language;
@@ -48,7 +50,12 @@ function translate() {
   const muscles = Object.fromEntries(ids.map(id => [id,t('muscles')[id] || id]));
   options('muscle', 'allGroups', {upper:t('upperBody'),lower:t('lowerBody'),full:t('fullBody'),...muscles});
   options('category','allCategories',Object.fromEntries(categories.map(id => [id,t('categoriesMap')[id]])));
-  options('equipment','allEquipment',Object.fromEntries(data.map(e => [e.equipment.en,e.equipment[language]])));
+  const equipment = Object.fromEntries(data.flatMap(e => {
+    const english = e.equipment.en.split(' + ');
+    const localized = e.equipment[language].split(' + ');
+    return english.map((name,i) => [name,localized[i]]);
+  }));
+  options('equipment','allEquipment',equipment);
   options('level','allLevels',Object.fromEntries(data.map(e => [e.difficulty,t('levels')[e.difficulty]])));
   render();
 }
@@ -61,6 +68,8 @@ function options(id, label, entries) {
   if (Object.hasOwn(entries,old)) select.value = old;
 }
 
+const normalizeSearch = value => String(value).toLowerCase().normalize('NFD')
+  .replace(/\p{Diacritic}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 function matches(e) {
   const muscles = [...e.muscles.primary,...e.muscles.secondary];
   const group = $('#muscle').value;
@@ -70,19 +79,28 @@ function matches(e) {
   if (group && !(group === 'full' ? muscles.length >= 4 :
     muscles.some(id => (regions[group] || [group]).includes(id) || regionId(e,id) === group))) return false;
   if ($('#category').value && !e.categories.includes($('#category').value)) return false;
-  if ($('#equipment').value && e.equipment.en !== $('#equipment').value) return false;
+  if ($('#equipment').value && !e.equipment.en.split(' + ').includes($('#equipment').value)) return false;
   if ($('#level').value && e.difficulty !== $('#level').value) return false;
   const terms = [e.name,e.summary,e.description,e.equipment,...Object.values(e.muscles.names)]
     .flatMap(item => Object.values(item));
   terms.push(...muscles,...muscles.map(id => t('muscles')[id]),...e.categories.flatMap(id =>
     [translations.hr.categoriesMap[id],translations.en.categoriesMap[id]]));
-  return terms.join(' ').toLowerCase().includes(query.value.trim().toLowerCase());
+  const search = normalizeSearch(query.value);
+  if (!search) return true;
+  const haystack = normalizeSearch(terms.join(' '));
+  return search.split(' ').every(word => haystack.includes(word));
 }
 
 function results() {
   const list = data.filter(matches);
+  const pages = Math.ceil(list.length/pageSize);
+  resultPage = Math.max(0, Math.min(resultPage, pages-1));
   $('#count').textContent = list.length ? t('results')+' · '+list.length : t('empty');
-  $('#cards').innerHTML = list.map(e => `<button class="card" data-id="${safe(e.id)}">
+  $('#pagination').hidden = pages <= 1;
+  $('#previousPage').disabled = resultPage === 0;
+  $('#nextPage').disabled = resultPage >= pages-1;
+  $('#pageNumber').textContent = t('pageNumber')+' '+(resultPage+1)+' / '+pages;
+  $('#cards').innerHTML = list.slice(resultPage*pageSize,(resultPage+1)*pageSize).map(e => `<button class="card" data-id="${safe(e.id)}">
     <img loading="lazy" src="${safe(e.media.image)}" alt="">
     ${e.media.animation?'<span class="motion-badge" aria-hidden="true">▶ 3D</span>':''}
     <strong>${safe(e.name[language])}</strong>
@@ -132,6 +150,7 @@ function render() {
 }
 
 function clearFilters() {
+  resultPage = 0;
   for (const key of filters) $('#'+key).value = '';
 }
 
@@ -197,13 +216,14 @@ window.onhashchange = () => {
   navigate(location.hash);
   if (!['#about','#banner'].includes(location.hash)) $('h1').focus({preventScroll:true});
 };
-query.oninput = () => { if (page === 'library') results(); };
+query.oninput = () => { resultPage=0; if (page === 'library') results(); };
 $('form').onsubmit = event => {
   event.preventDefault();
   search();
   $('#count').scrollIntoView({block:'nearest'});
 };
 $('.filters').onchange = () => {
+  resultPage = 0;
   if (location.hash !== '#library') {
     active = 'library';
     history.replaceState(null,'','#library');
@@ -218,6 +238,14 @@ $('#cards').onclick = event => {
   const button = event.target.closest('button');
   if (button) details(data.find(e => e.id === button.dataset.id));
 };
+function changePage(delta){
+  resultPage += delta;
+  results();
+  $('#cards').querySelector('.card')?.focus({preventScroll:true});
+  $('#count').scrollIntoView({block:'start'});
+}
+$('#previousPage').onclick = () => changePage(-1);
+$('#nextPage').onclick = () => changePage(1);
 dialog.onclose = () => {if(!dialog.open) movement.stop();};
 dialog.onclick = event => {
   const box = dialog.getBoundingClientRect();

@@ -146,16 +146,16 @@
       "source": 1
     },
     "glutes": {
-      "hr": "Veliki stražnjični mišić",
-      "en": "Gluteus maximus",
-      "latin": "Musculus gluteus maximus",
+      "hr": "Stražnjični mišići",
+      "en": "Gluteal muscles",
+      "latin": "Musculi glutei",
       "location": {
         "hr": "Stražnja strana kuka",
         "en": "Back of hip"
       },
       "action": {
-        "hr": "Ispruža kuk i okreće natkoljenicu prema van.",
-        "en": "Extends the hip and rotates the thigh outward."
+        "hr": "Veliki stražnjični mišić opruža kuk. Srednji i mali stražnjični mišići odmiču natkoljenicu i stabiliziraju zdjelicu.",
+        "en": "Gluteus maximus extends the hip. Gluteus medius and minimus abduct the thigh and help stabilize the pelvis."
       },
       "source": 2
     },

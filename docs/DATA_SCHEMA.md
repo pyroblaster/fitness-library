@@ -29,6 +29,10 @@ After gzip decoding, the little-endian binary starts with a uint32 vertex count.
 
 Each `media.animation` contains the exercise ID, initial camera angle in degrees, loop duration in seconds and a list of associated tendon region IDs. Alternating movements include both sides in a loop. The original exercise muscle lists drive the primary and secondary colors via the region resolver. Add a corresponding pose, localized labels and a rendered poster when adding an animated exercise.
 
+The expanded records have an optional `media.animation.variant` object with `pattern`, `position`, `style`, `load` and `mode`. The joint-space player uses these settings to generate the appropriate movement and equipment. Mode `b` indicates bilateral execution, `s` demonstrates one side and `a` alternates sides. Equipment codes correspond to the explicit choices in `scripts/expand_exercises.py`. Each combination is declared in `scripts/exercise_families.tsv`. Equipment labels that require a support use ` + ` between the equipment and support so each can be filtered individually. Records without the variant object retain their individual motion definitions.
+
+To expand or revise the generated catalogue, edit the family table and run `python scripts/expand_exercises.py` from the repository root. The script preserves individual records and checks unique IDs and names. With Playwright and Edge installed for development, run `python scripts/render_previews.py` to validate joint transforms and render the WebP previews. Use `--missing` only when existing poses and preview files remain valid. Deploy the JSON and its preview assets together. The website itself remains static.
+
 The movement mesh shares the detailed atlas directory's row IDs and uses a 16-byte vertex stride. The first 12 bytes follow the atlas layout. Bytes 12 and 13 are joint indices, byte 14 gives the second joint's normalized weight, and byte 15 is reserved for the runtime region index. The index buffer contains uint32 triangles. Regenerate the movement asset and posters when changing atlas IDs or the rest pose.
 
 ## Target architecture

@@ -18,7 +18,7 @@ Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Browse by muscle gro
 
 ## Exercise demonstrations
 
-The library includes 40 exercises across beginner and intermediate levels. Filter by muscle, equipment, training category or difficulty. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
+The library includes 500 exercises and variations across beginner, intermediate and advanced levels. The original 40 demonstrations are joined by 460 configurations covering different movements, equipment, grips, body positions and unilateral or alternating execution. Filter by muscle, equipment, training category or difficulty. Search accepts multiple words and Croatian text with or without diacritics. Browse results in pages of 24. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
 
 Lime marks primary muscles, blue marks secondary muscles and gold marks selected associated tendon surfaces. Tendon view shows these surfaces through surrounding tissue. Skeleton view hides the muscle and tendon layers. Colors remain constant throughout the repetition and apply to both sides of paired structures. They do not measure activation, tendon load or phase-specific recruitment.
 
@@ -47,6 +47,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 - `js/atlas.js` renders the indexed Z-Anatomy surfaces in `assets/atlas.bin.gz` using `data/atlas.json`.
 - `data/exercises.json` contains bilingual exercise records and muscle names in Croatian, English and Latin.
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
+- `scripts/exercise_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
 
 ## Documentation
 

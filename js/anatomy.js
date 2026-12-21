@@ -140,7 +140,7 @@ function renderMuscle() {
       <button class="linked" data-linked="${m.muscle}">${safe(anatomy.muscles[m.muscle][language])} ${icon('arrow')}</button>
       <small>${id==='achilles' && explore.three ? t('gold') : t('approximate')}</small>` : ''}
     ${explore.tendons ? '' : `<h3>${t('related')} (${related.length})</h3>
-    ${related.map(e => {
+    ${related.slice(0,12).map(e => {
       const role = regions(e,'primary').includes(id) ? 'primary' : 'secondary';
       return `<div class="related"><button data-open="${safe(e.id)}">${safe(e.name[language])}
         <span class="${role}">${t(role+'Role')}</span></button>

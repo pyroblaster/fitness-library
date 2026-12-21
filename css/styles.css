@@ -76,6 +76,10 @@ h2 {font-size:clamp(21px,1.65vw,32px);letter-spacing:-.03em;margin:34px 0 15px}
 .filters {display:flex;gap:12px;flex-wrap:wrap}
 select {padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);flex:1 1 150px;max-width:100%}
 #count {margin:24px 0 12px;color:var(--muted)}
+.pagination {display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0;flex-wrap:wrap}
+.pagination button {padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.pagination button:disabled {opacity:.45;cursor:default}
+.pagination span {color:var(--muted);font-size:14px}
 .card {padding:0 18px 18px;text-align:left;display:flex;flex-direction:column}
 .card img,dialog img {width:calc(100% + 36px);height:150px;object-fit:contain;background:#142a44;margin:0 -18px 16px;filter:grayscale(.8)}
 .card span {color:var(--lime);font-size:13px;margin-top:auto}
