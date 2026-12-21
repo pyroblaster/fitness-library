@@ -15,6 +15,7 @@
   <script defer src="js/atlas.js"></script>
   <script defer src="js/motion-pose.js"></script>
   <script defer src="js/movement.js"></script>
+  <script defer src="js/exercise-menu.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -48,6 +49,19 @@
     </section>
     <section id="groups" hidden></section>
     <section id="library" hidden>
+      <section id="exerciseBrowse" aria-labelledby="browseTitle">
+        <h2 id="browseTitle" data-text="browseExercises"></h2>
+        <div id="browseSections" role="group" data-label="browseExercises"></div>
+        <label class="browse-mobile">
+          <span data-text="browseBodyArea"></span>
+          <select id="sectionSelect"></select>
+        </label>
+        <div id="browseMovements" hidden>
+          <h3 data-text="browseMovements"></h3>
+          <div id="movementLinks" role="group" data-label="browseMovements"></div>
+          <select id="movementSelect" class="browse-mobile" data-label="browseMovements"></select>
+        </div>
+      </section>
       <div class="filters">
         <select id="muscle" data-label="filterGroups"></select>
         <select id="category" data-label="categories"></select>

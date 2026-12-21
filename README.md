@@ -14,7 +14,7 @@ Open [Fitness Library](http://127.0.0.1:8000/) or use VS Code Live Server. Openi
 
 ## Explore the library
 
-Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Browse by muscle group or training category, combine filters and select a result to read instructions, muscle roles, common mistakes and breathing cues. The browser remembers the language when local storage is available.
+Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Expand Exercise Library in the sidebar or choose one of the seven body-area groups in the library. Each group opens movement submenus such as presses, curls, squats and hip hinges. Use the compact dropdown menus on phones. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. The browser remembers the language when local storage is available.
 
 ## Exercise demonstrations
 
@@ -41,6 +41,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 - `index.html` contains the responsive shell and main views.
 - `css/styles.css` defines the theme and responsive layouts.
 - `js/app.js` handles navigation, search, filters and details.
+- `js/exercise-menu.js` defines the exercise groups and movement families used in the submenus.
 - `js/translations.js` holds Croatian and English interface strings.
 - `js/anatomy.js`, `css/anatomy.css` and `data/anatomy.json` define the interactive diagrams, presentation and referenced muscle profiles.
 - `js/body3d.js` renders the bundled `assets/ecorche.glb` model with WebGL 2.

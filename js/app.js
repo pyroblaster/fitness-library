@@ -11,6 +11,7 @@ const icons = {
   isometric:'M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17',
   endurance:'M3 14a9 9 0 1 0 18 0 9 9 0 1 0-18 0M10 1H14M12 5V1M12 14 16 10M19 7 21 5',
   search:'M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15 21 21',
+  chevron:'M6 9 12 15 18 9',
   menu:'M3 5H21M3 12H21M3 19H21',
   arrow:'M3 12H21M14 5 21 12 14 19',
   close:'M5 5 19 19M5 19 19 5'
@@ -29,8 +30,81 @@ const mobile = matchMedia('(max-width: 760px)');
 let data = [];
 let page = 'home';
 let active = 'home';
+let browseSection = '';
+let browseFamily = '';
+let libraryMenuOpen = false;
+let menuCounts = exerciseMenuCounts([]);
 const pageSize = 24;
 let resultPage = 0;
+
+function browseHash(section='',family='') {
+  return '#library' + (section?'/'+section:'') + (family?'/'+family:'');
+}
+
+function browseLink(section='',family='') {
+  const name = family ? t('exerciseFamilies')[family] :
+    section ? t('exerciseSections')[section] : t('allExercises');
+  const count = family ? menuCounts.families[family] :
+    section ? menuCounts.sections[section] : data.length;
+  const selected = section === browseSection && (!family || family === browseFamily);
+  const current = page === 'library' && active === 'library' && selected;
+  return `<a href="${browseHash(section,family)}" data-browse
+    ${current ? 'aria-current="'+(!family && browseFamily?'location':'page')+'"' : ''}>
+    <span>${safe(name)}</span><span class="browse-count">${count}</span></a>`;
+}
+
+function renderNavigation() {
+  $('nav').innerHTML = ['home',...modules].map(id => {
+    const link = `<a href="#${id}" data-module="${id}">${icon(id)}<span>${t(id)}</span></a>`;
+    if (id !== 'library') return link;
+    return `<div class="library-nav">
+      <div class="library-nav-heading">${link}
+        <button id="libraryDisclosure" aria-label="${safe(t('browseExercises'))}"
+          aria-controls="librarySubmenu" aria-expanded="false">${icon('chevron')}</button>
+      </div>
+      <div id="librarySubmenu" class="library-submenu" hidden>
+        ${Object.keys(exerciseSections).filter(section => menuCounts.sections[section])
+          .map(section => browseLink(section)).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function syncNavigation() {
+  all('nav [data-module]').forEach(link => {
+    const selected = link.dataset.module === active;
+    link.classList.toggle('module-active',selected);
+    if (selected && (active!=='library' || !browseSection)) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  const submenu = $('#librarySubmenu');
+  submenu.hidden = !libraryMenuOpen;
+  $('#libraryDisclosure').setAttribute('aria-expanded',libraryMenuOpen);
+  all('#librarySubmenu a').forEach(link => {
+    if (active==='library' && link.hash===browseHash(browseSection))
+      link.setAttribute('aria-current',browseFamily?'location':'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function renderBrowse() {
+  const sections = Object.keys(exerciseSections).filter(id => menuCounts.sections[id]);
+  $('#browseSections').innerHTML = browseLink()+sections.map(section => browseLink(section)).join('');
+  const sectionSelect = $('#sectionSelect');
+  sectionSelect.replaceChildren(new Option(t('allExercises')+' ('+data.length+')',''),
+    ...sections.map(id => new Option(t('exerciseSections')[id]+' ('+menuCounts.sections[id]+')',id)));
+  sectionSelect.value = browseSection;
+  $('#browseMovements').hidden = !browseSection;
+  const families = browseSection ? exerciseSections[browseSection].filter(id => menuCounts.families[id]) : [];
+  $('#movementLinks').innerHTML = !browseSection ? '' :
+    `<a href="${browseHash(browseSection)}" data-browse ${!browseFamily?'aria-current="page"':''}>
+      <span>${t('allMovements')}</span><span class="browse-count">${menuCounts.sections[browseSection]}</span></a>`+
+    families.map(family => browseLink(browseSection,family)).join('');
+  const movementSelect = $('#movementSelect');
+  movementSelect.replaceChildren(new Option(t('allMovements'),''),...families.map(id =>
+    new Option(t('exerciseFamilies')[id]+' ('+menuCounts.families[id]+')',id)));
+  movementSelect.value = browseFamily;
+}
 
 function translate() {
   document.documentElement.lang = language;
@@ -38,8 +112,7 @@ function translate() {
   all('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
   all('button[lang]').forEach(el => el.setAttribute('aria-pressed',el.lang === language));
   query.placeholder = t('search');
-  $('nav').innerHTML = ['home',...modules].map(id =>
-    `<a href="#${id}">${icon(id)}${t(id)}</a>`).join('');
+  renderNavigation();
   $('#modules').innerHTML = modules.map((id,i) =>
     `<a href="#${id}"><span class="art"></span><div><strong>${t(id)}</strong>
       <small>${t(descriptions[i])}</small>${icon('arrow')}</div></a>`).join('');
@@ -71,10 +144,12 @@ function options(id, label, entries) {
 const normalizeSearch = value => String(value).toLowerCase().normalize('NFD')
   .replace(/\p{Diacritic}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 function matches(e) {
+  if (browseSection && exerciseSection(e) !== browseSection) return false;
+  if (browseFamily && exerciseFamily(e) !== browseFamily) return false;
   const muscles = [...e.muscles.primary,...e.muscles.secondary];
   const group = $('#muscle').value;
   const regions = {upper:['chest','shoulders','arms','biceps','triceps','back','upperBack','forearms'],
-    arms:['arms','biceps','triceps'],
+    arms:['arms','biceps','triceps','forearms'],
     lower:['legs','quadriceps','hamstrings','calves','glutes','hipFlexors']};
   if (group && !(group === 'full' ? muscles.length >= 4 :
     muscles.some(id => (regions[group] || [group]).includes(id) || regionId(e,id) === group))) return false;
@@ -140,12 +215,13 @@ function render() {
   $('#groups').hidden = page !== 'groups';
   $('#library').hidden = page !== 'library';
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` : t(page);
-  document.title = t(active)+' | Fitness Library';
-  all('nav a').forEach(link => {
-    if (link.hash === '#'+active) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  if (page === 'library') results();
+  document.title = (browseFamily ? t('exerciseFamilies')[browseFamily]+' · ' :
+    browseSection ? t('exerciseSections')[browseSection]+' · ' : '')+t(active)+' | Fitness Library';
+  syncNavigation();
+  if (page === 'library') {
+    renderBrowse();
+    results();
+  }
   if (page === 'groups' && anatomy) renderAnatomy();
 }
 
@@ -154,24 +230,37 @@ function clearFilters() {
   for (const key of filters) $('#'+key).value = '';
 }
 
-function navigate(hash) {
-  const [path,value] = hash.slice(1).split('/');
+function navigate(hash, preserveFilters=false) {
+  const [path,value,family] = hash.slice(1).split('/');
   const route = path === 'anatomy' ? 'groups' : path;
   if (route === 'about' || route === 'banner') return;
   active = modules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
   page = ['groups','home'].includes(active) ? active : 'library';
-  clearFilters();
-  query.value = '';
+  browseSection = route==='library' && Object.hasOwn(exerciseSections,value) && menuCounts.sections[value] ? value : '';
+  browseFamily = browseSection && exerciseSections[browseSection].includes(family) && menuCounts.families[family] ? family : '';
+  libraryMenuOpen = active === 'library';
+  if (!preserveFilters) {
+    clearFilters();
+    query.value = '';
+  } else resultPage = 0;
   if (['stability','mobility'].includes(active)) $('#category').value = active;
   if (route === 'category' || route === 'muscle') $('#'+route).value = value;
   render();
   window.scrollTo(0,0);
 }
 
+function navigateBrowse(hash) {
+  const preserveFilters = page === 'library';
+  if (location.hash !== hash) history.pushState(null,'',hash);
+  navigate(hash,preserveFilters);
+}
+
 function search() {
   if (page !== 'library') {
     history.pushState(null,'','#library');
     active = page = 'library';
+    browseSection = browseFamily = '';
+    libraryMenuOpen = true;
     clearFilters();
     render();
   } else results();
@@ -196,6 +285,13 @@ $('#menu').onclick = () => menu(true);
 $('#shade').onclick = () => menu(false);
 mobile.onchange = () => menu(false,false);
 $('#find').onclick = () => query.focus();
+$('#sectionSelect').onchange = event => navigateBrowse(browseHash(event.target.value));
+$('#movementSelect').onchange = event => navigateBrowse(browseHash(browseSection,event.target.value));
+$('nav').onclick = event => {
+  if (!event.target.closest('#libraryDisclosure')) return;
+  libraryMenuOpen = !libraryMenuOpen;
+  syncNavigation();
+};
 document.addEventListener('keydown',event => {
   if (dialog.open) return;
   if (event.key === 'Escape' && !$('#shade').hidden) menu(false);
@@ -208,6 +304,19 @@ document.addEventListener('keydown',event => {
 document.addEventListener('click',event => {
   const link = event.target.closest('a');
   if (!link) return;
+  if (link.hasAttribute('data-browse') && !event.ctrlKey && !event.metaKey &&
+      !event.shiftKey && !event.altKey && event.button === 0) {
+    event.preventDefault();
+    const browseContainer = link.closest('#browseSections,#movementLinks');
+    const hash = link.hash;
+    menu(false,false);
+    navigateBrowse(hash);
+    if (browseContainer) {
+      // The menu is recreated after navigation. Restore focus to its active link.
+      browseContainer.querySelector('a[href="'+hash+'"]')?.focus({preventScroll:true});
+    } else $('h1').focus({preventScroll:true});
+    return;
+  }
   menu(false,false);
   if (link.hash === location.hash) navigate(link.hash);
 });
@@ -224,15 +333,21 @@ $('form').onsubmit = event => {
 };
 $('.filters').onchange = () => {
   resultPage = 0;
-  if (location.hash !== '#library') {
+  if (!/^#library(?:\/|$)/.test(location.hash)) {
     active = 'library';
+    libraryMenuOpen = true;
     history.replaceState(null,'','#library');
   }
   render();
 };
 $('#reset').onclick = () => {
-  history.replaceState(null,'','#library');
-  navigate('#library');
+  clearFilters();
+  query.value = '';
+  if (active==='library' && browseSection) render();
+  else {
+    history.replaceState(null,'','#library');
+    navigate('#library');
+  }
 };
 $('#cards').onclick = event => {
   const button = event.target.closest('button');
@@ -269,6 +384,7 @@ loadJSON('anatomy').then(payload => {
 });
 loadJSON('exercises').then(payload => {
   data = payload.exercises;
+  menuCounts = exerciseMenuCounts(data);
   translate();
   navigate(location.hash);
 }).catch(error => {

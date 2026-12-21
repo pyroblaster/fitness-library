@@ -33,6 +33,10 @@ The expanded records have an optional `media.animation.variant` object with `pat
 
 To expand or revise the generated catalogue, edit the family table and run `python scripts/expand_exercises.py` from the repository root. The script preserves individual records and checks unique IDs and names. With Playwright and Edge installed for development, run `python scripts/render_previews.py` to validate joint transforms and render the WebP previews. Use `--missing` only when existing poses and preview files remain valid. Deploy the JSON and its preview assets together. The website itself remains static.
 
+### Browse menus
+
+`js/exercise-menu.js` maps each exercise to one movement family and one browse group. Generated records use their existing pattern and, for hip and mobility movements, the style. Individual records use the original exercise ID map. Unmapped records appear in Other until classified. Maintain these mappings and the bilingual labels in `js/translations.js` when adding movement patterns. This classification drives the menus independently of the primary and secondary muscle filters.
+
 The movement mesh shares the detailed atlas directory's row IDs and uses a 16-byte vertex stride. The first 12 bytes follow the atlas layout. Bytes 12 and 13 are joint indices, byte 14 gives the second joint's normalized weight, and byte 15 is reserved for the runtime region index. The index buffer contains uint32 triangles. Regenerate the movement asset and posters when changing atlas IDs or the rest pose.
 
 ## Target architecture

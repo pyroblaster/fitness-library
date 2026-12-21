@@ -48,6 +48,8 @@ Keep the current library usable throughout.
 
 The initial 40 records include direct arm exercises, dumbbell presses and rows, a band pulldown, unilateral leg work and mobility exercises. The expanded catalogue adds 460 exercise variations with explicit equipment, posture, movement and side configurations. Shared joint-space motions and equipment geometry support these variations, and each has a rendered preview, bilingual technique cues and muscle associations. Difficulty labels are editorial estimates. Search accepts multiple words, equipment filters include combinations with benches and chairs, and the library displays 24 results per page. The anatomy overview lists up to 12 related exercises and links to the full filtered result set.
 
+The exercise library now provides nested sidebar navigation and in-page browsing in seven groups and 37 movement families. Each exercise belongs to one browse family. Menu counts come from the full catalogue, while search and filters narrow the current selection. Deep links use `#library/<group>/<family>`. The phone layout uses compact native dropdowns. The existing anatomy and training-category links remain supported.
+
 - Finalize the data schema.
 - Verify candidate data sources.
 - Develop data import and validation tools.
