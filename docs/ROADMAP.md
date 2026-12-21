@@ -1,0 +1,107 @@
+# Development roadmap
+
+## Phase 1 progress
+
+The responsive shell and Overview are implemented. The first supplied mockup guided the hero, navigation, module cards and category row. The second guided the bilingual library cards and filters. The shortcuts include Anatomy Explorer and stability results. Dedicated joint content remains planned.
+
+The library supports combined group, category, equipment and difficulty filters, bilingual search, keyboard selection and a detail dialog. Language preference persists when local storage is available. Damaged Croatian characters were restored. The schema remains at 0.1.0.
+
+All 30 exercises have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
+
+## Pre-redesign baseline
+
+These observations describe the original source files before the Phase 1 changes. The inspected workspace had no Git metadata.
+
+| Area | Preserve | Gap against the [design system](DESIGN_SYSTEM.md) and [specification](PROJECT_SPEC.md) |
+| --- | --- | --- |
+| Shell | Responsive sidebar, mobile menu, Escape and Ctrl/Cmd+K | The landing view opens the library. Sidebar filters occupy the space intended for module navigation. Compact, status and grid buttons lack handlers. |
+| Styling | Responsive grid and stacked details on smaller screens | Navy, purple, cyan, Manrope and DM Sans differ from the approved charcoal, lime, blue, Space Grotesk and Inter. Some card labels are only 7px. |
+| Library | 15 records, SVGs, category counts, muscle and category filters, search, empty state, keyboard card activation and exercise details | Equipment and difficulty indicators lack filtering behavior. List view, favorites and the expanded search scope remain planned. |
+| Localization | HR default, EN toggle and multilingual muscle search | Language selection resets on reload. Some accessible labels and errors are English only. Check damaged Croatian characters in exercise text. |
+| Architecture | Static loading with relative URLs | One script combines translations, rendering, state and events. Inline muscle names repeat across records. |
+
+## First milestone checklist
+
+Keep the current library usable throughout.
+
+1. Capture desktop, tablet and phone baselines in both languages. Compare the two mockups when supplied. Map existing event handlers to the controls that will replace them.
+2. Introduce the approved CSS tokens, readable type scale, consistent icons, focus styles and reusable navigation, card and section styles. Verify contrast and wrapping.
+3. Separate interface translations from rendering. Include accessible labels and loading errors. Remember the language locally and retain the Croatian default when storage is unavailable.
+4. Build the responsive shell around the existing library. Separate module navigation from filters. Connect search to results, preserve shortcuts and return keyboard focus after closing mobile navigation.
+5. Add Overview with a licensed anatomical hero when available, featured categories and muscle shortcuts using real records. Connect joint, tendon and mobility shortcuts as destinations become available. Omit dead links.
+6. Verify both languages, mobile navigation, search shortcuts, combined filtering, reset, no results, card selection with Enter and Space, detail content and return to results. Check reduced motion, screen reader labels, relative paths under a repository subdirectory and media loading. Report remaining differences before expanding scope.
+
+## Delivery phases
+
+### Phase 1 — Foundation and Visual Identity
+
+- Inspect the existing project.
+- Document current implementation.
+- Establish design tokens.
+- Create reusable UI components.
+- Redesign the application shell.
+- Implement responsive navigation.
+- Implement the Overview dashboard.
+- Establish localization architecture.
+
+### Phase 2 — Exercise Library
+
+The second batch adds 15 movements, including direct arm exercises, dumbbell presses and rows, a band pulldown, unilateral leg work and mobility exercises. The library now contains 23 beginner and 7 intermediate records. Difficulty labels are editorial estimates. New records use the specific biceps and triceps IDs while the arms filter also accepts the earlier broad ID.
+
+- Finalize the data schema.
+- Verify candidate data sources.
+- Develop data import and validation tools.
+- Implement exercise cards.
+- Implement search and filters.
+- Implement individual exercise pages.
+- Implement favorites.
+
+### Phase 3 — Anatomy Explorer
+
+Group overview covers 13 muscle regions and four tendon profiles. Detailed atlas adds a separate searchable Z-Anatomy view with 462 muscle pieces and 237 tendon surfaces. The rotatable WebGL 2 models complement the original SVGs and exercise links. Independent anatomy review, expanded translated profiles, additional source geometry and broader coverage of origins and insertions remain open.
+
+- Research licensed anatomical assets.
+- Implement interactive front and back body maps.
+- Connect muscles to the exercise database.
+- Implement muscle information panels.
+- Add primary and secondary muscle highlighting.
+- Test 3D performance on physical mobile devices and retain the 2D fallback.
+
+### Phase 4 — Joint, Tendon and Mobility Modules
+
+- Establish the classification system.
+- Research reliable educational sources.
+- Create structured joint and tendon content.
+- Integrate mobility exercises.
+- Implement relevant filters and anatomical navigation.
+
+### Phase 5 — Quality Assurance and Deployment
+
+- Test functionality.
+- Test desktop and mobile layouts.
+- Validate accessibility.
+- Validate translations.
+- Audit data and media licenses.
+- Optimize performance.
+- Deploy to GitHub Pages.
+
+### Phase 6 — Future Fitness Management Features
+
+Potential future modules:
+
+- Workout planner.
+- Workout logging.
+- Sets, repetitions and weights.
+- Personal records.
+- Training history.
+- Training volume analytics.
+- Bodyweight tracking.
+- Body measurements.
+- Nutrition tracking.
+- Calorie and macronutrient tracking.
+- Progress charts.
+- Personalized dashboards.
+- User accounts.
+- Cross-device synchronization.
+
+These features are not part of the immediate implementation scope.

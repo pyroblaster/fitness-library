@@ -1,0 +1,55 @@
+# Fitness Library
+
+Fitness Library is a free, non-commercial exercise and anatomy reference. The interface defaults to Croatian and can be switched to English. The README and development documentation are in English.
+
+## Run locally
+
+Serve the project root over HTTP. With Python 3 installed, run
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [Fitness Library](http://127.0.0.1:8000/) or use VS Code Live Server. Opening the HTML file directly can block the JSON request. No build step, backend or user account is required. Keep relative paths intact when publishing to GitHub Pages.
+
+## Explore the library
+
+Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Browse by muscle group or training category, combine filters and select a result to read instructions, muscle roles, common mistakes and breathing cues. The browser remembers the language when local storage is available.
+
+## Exercise demonstrations
+
+The library includes 30 exercises across beginner and intermediate levels. Filter by muscle, equipment, training category or difficulty. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
+
+Lime marks primary muscles, blue marks secondary muscles and gold marks selected associated tendon surfaces. Tendon view shows these surfaces through surrounding tissue. Skeleton view hides the muscle and tendon layers. Colors remain constant throughout the repetition and apply to both sides of paired structures. They do not measure activation, tendon load or phase-specific recruitment.
+
+The movements are illustrative poses on a simplified [Z-Anatomy model](assets/Z-ANATOMY.md). They have not been independently reviewed for clinical or rehabilitation use.
+
+## Anatomy Explorer
+
+Open the first Overview tile or visit `#anatomy`. Drag horizontally to turn the 3D figure and vertically to move it. You can also focus the figure and use the arrow keys. Use the zoom buttons for a closer look. The 2D diagrams remain available when WebGL 2 or the model is unavailable.
+
+In **Group overview**, select a region on the figure or use the dropdown. Muscle profiles link to exercise instructions and previews. The overview's Tendons layer covers the Achilles, quadriceps, distal biceps and distal triceps tendons. Only the Achilles has its own mesh in this overview. The other three highlights show approximate attachment regions. Choose the connected muscle to explore related exercises.
+
+Open **Detailed atlas** for the [Z-Anatomy model](assets/Z-ANATOMY.md). It loads a separate compressed asset of about 20 MB on demand. Search by source name, filter by tissue, region or side, and click a structure to highlight it. Choose **Focus selection** for a close-up, **Isolate** to hide surrounding tissue or **Full body** to restore the figure. Use the arrow keys to rotate and tilt, + and − to zoom and Home to reset the camera.
+
+The directory includes 462 muscle pieces and 237 tendon surfaces. These counts include sides and individual heads. They do not represent unique muscles or tendons. The source labels remain in English and anatomical terminology. Only existing group profiles provide localized explanations and exercise links. Deep selections are drawn over surrounding tissue.
+
+The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://github.com/Charleeh/ecorche) is licensed under [CC BY-SA 4.0](assets/CC-BY-SA-4.0.txt). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. See the [full credits](assets/ECORCHE-ATTRIBUTION.md).
+
+## Project structure
+
+- `index.html` contains the responsive shell and main views.
+- `css/styles.css` defines the theme and responsive layouts.
+- `js/app.js` handles navigation, search, filters and details.
+- `js/translations.js` holds Croatian and English interface strings.
+- `js/anatomy.js`, `css/anatomy.css` and `data/anatomy.json` define the interactive diagrams, presentation and referenced muscle profiles.
+- `js/body3d.js` renders the bundled `assets/ecorche.glb` model with WebGL 2.
+- `js/atlas.js` renders the indexed Z-Anatomy surfaces in `assets/atlas.bin.gz` using `data/atlas.json`.
+- `data/exercises.json` contains bilingual exercise records and muscle names in Croatian, English and Latin.
+- `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
+
+## Documentation
+
+- [Product specification](docs/PROJECT_SPEC.md) and [design system](docs/DESIGN_SYSTEM.md)
+- [Data schema](docs/DATA_SCHEMA.md) and [sources and licensing](docs/DATA_SOURCES.md)
+- [Implementation status and roadmap](docs/ROADMAP.md), [approved decisions](docs/DECISIONS.md) and [coding agent instructions](AGENTS.md)

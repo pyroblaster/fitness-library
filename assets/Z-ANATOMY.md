@@ -1,0 +1,15 @@
+# Detailed atlas credits
+
+The geometry in atlas.bin.gz and the associated data/atlas.json directory are adaptations of [Z-Anatomy, the libre 3D atlas of anatomy](https://www.z-anatomy.com/), by Gauthier Kervyn and contributors, based on BodyParts3D by Kousaku Okubo and the Database Center for Life Science. BodyParts3D © The Database Center for Life Science, [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/).
+
+Source archive [Z-Anatomy.zip](https://github.com/Z-Anatomy/Models-of-human-anatomy/tree/4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97) from Z-Anatomy, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Fitness Library distributes these adapted atlas assets under [CC BY-SA 4.0](CC-BY-SA-4.0.txt). Retain credit and license information, indicate changes and share further adaptations under the same license. No endorsement is implied.
+
+## Changes
+
+For the exercise model in `movement.bin.gz`, the project reduced the atlas mesh within each tissue surface, added joint weights, posed the figure, added equipment and rendered 30 WebP exercise previews with color overlays. These adaptations are also distributed under CC BY-SA 4.0.
+
+Selected muscular and skeletal geometry from the source Blender file. Separated material groups, omitted unrelated tissues, triangulated surfaces, converted axes, recomputed normals, quantized coordinates, compressed geometry and indexed parts by name, side, region and tissue. The viewer applies its own colors, lighting and visibility rules.
+
+The model is an educational illustration. Its tendon material can include sheet-like connective tissue. A selectable surface is not necessarily a distinct anatomical tendon. This is not a complete or clinically validated inventory.

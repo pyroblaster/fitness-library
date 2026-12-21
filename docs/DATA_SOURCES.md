@@ -1,0 +1,95 @@
+# Data sources and licensing
+
+## Verification register
+
+The 3D asset review is recorded below. No external exercise dataset has been verified for import. The existing README and JSON describe local SVGs as original schematic illustrations. Independent rights review and educational content review remain open.
+
+### Detailed atlas
+
+The coding agent checked the [Z-Anatomy repository and license](https://github.com/Z-Anatomy/Models-of-human-anatomy) on 2026-12-21. The source archive at revision `4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97` had SHA-256 `e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736`. Blender was used offline with embedded scripts disabled. The adapted model and index remain separate from exercise data and carry the [source credits and CC BY-SA 4.0 terms](../assets/Z-ANATOMY.md). Preserve these credits in the viewer and distribution. The license permits redistribution and modification with attribution, indication of changes and share-alike licensing. No Blender code or external runtime is required by the site.
+
+The index uses source object names and material assignments. Ambiguous regions, anatomical completeness, translations and individual muscle functions have not received independent review. The group overview's approximate regions are separate from the detailed model.
+
+### Exercise demonstrations
+
+On 2026-12-21 the coding agent adapted the detailed atlas into a reduced joint-weighted mesh and 15 rendered previews under the [same attribution and share-alike terms](../assets/Z-ANATOMY.md). No third-party motion clips were imported. Exercise descriptions guided the movement cycles. The standing press arm label was corrected to triceps to match the record's elbow extension description.
+
+The next 15 exercises use original bilingual descriptions, hand-authored motion cycles and another 15 previews rendered from the same licensed model. General movement references included the [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/), [CUH knee exercises](https://www.cuh.nhs.uk/patient-information/early-knee-exercises/) and [University Hospitals Sussex standing exercises](https://www.uhsussex.nhs.uk/resources/standing-exercises/). No external media or exercise text was imported. These references do not validate the animations.
+
+Tendon overlays show selected material surfaces associated with the listed muscles. They can span more than one attachment. The references below support identification of structures. The movement paths, joint weights, timing and exercise-specific selections have not undergone biomechanical or independent clinical review.
+
+### Écorché 3D model
+
+On 2026-12-21 the coding agent checked the [upstream model and usage notes](https://github.com/Charleeh/ecorche), [attribution](../assets/ECORCHE-ATTRIBUTION.md) and [CC BY-SA 4.0 license](../assets/CC-BY-SA-4.0.txt). The bundled `assets/ecorche.glb` is the unmodified quantized model from main, SHA-256 `9744D3DFFCED835961104447D23A781AD469588289CE322D84D000E0D498326C`.
+
+Écorché is based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Preserve the credits and license links in the viewer, README and distribution. Redistribution and adaptation are permitted with attribution. Identify changes and share adapted models under CC BY-SA 4.0. The viewer adds temporary colors and selection overlays. No upstream viewer code was imported.
+
+The model represents one adult male. The calcaneal tendon has dedicated meshes. Quadriceps, distal biceps and distal triceps highlights are approximate surface regions of muscle meshes. All 2D tendon paths are schematic. Neither representation is clinically validated.
+
+For the bilingual attachment summaries the coding agent consulted AAOS OrthoInfo on 2026-12-21 for [Achilles](https://orthoinfo.aaos.org/en/diseases--conditions/achilles-tendon-rupture-tear/), [quadriceps](https://orthoinfo.aaos.org/en/diseases--conditions/quadriceps-tendon-tear/), [distal biceps](https://orthoinfo.aaos.org/en/diseases--conditions/biceps-tendon-tear-at-the-elbow/) and [distal triceps](https://orthoinfo.aaos.org/en/diseases--conditions/triceps-tendon-tear-at-the-elbow/). No article text or artwork was imported. Independent review of translations and placements is pending.
+
+## Overview illustrations
+
+`assets/overview.png` and `assets/modules.png` were generated with OpenAI ImageGen for this project during Phase 1. They serve as decorative artwork only. They have no anatomical or technique review. No external dataset was imported.
+
+## Anatomy Explorer
+
+The front and back SVG paths in `js/anatomy.js` are original schematic drawings for this project. They are approximate and have not undergone independent anatomical review. Exercise associations reflect the existing sample classifications. They are not measurements of muscle activation.
+
+On 2026-12-21 the coding agent consulted OpenStax Anatomy & Physiology via the University of Hawaiʻi for the original bilingual summaries of [abdominal muscles](https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology/chapter/axial-muscles-of-the-abdominal-wall-and-thorax/), [upper limb and shoulder muscles](https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology/chapter/muscles-of-the-pectoral-girdle-and-upper-limbs/) and [lower limb and pelvic muscles](https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology/chapter/appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs/). Each profile links to its chapter. No textbook artwork, tables or passages were imported. Clinical and translation review remain open.
+
+## Candidates
+
+Potential exercise and anatomy data sources identified during research:
+
+### wger
+
+https://wger.de/
+
+https://github.com/wger-project/wger
+
+Potential primary source for structured exercise information.
+
+### RepDB
+
+https://github.com/RepDB/exercise-dataset
+
+Potential source for exercise data and illustrations.
+
+### Open Exercise Illustrations
+
+https://github.com/hitmanrepo/open-exercise-illustrations
+
+Potential source for exercise illustrations.
+
+### OpenExerciseBase
+
+https://www.openexercisebase.at/documentation
+
+Potential reference for exercise information and professionally reviewed content.
+
+These are candidate sources, not automatically approved dependencies.
+
+Before importing content:
+
+- Verify that the source exists and is maintained.
+- Verify the current license.
+- Verify whether redistribution is permitted.
+- Verify whether modification and translation are permitted.
+- Check individual image and media licenses.
+- Identify attribution requirements.
+- Identify share-alike requirements.
+- Check compatibility between different licenses.
+- Document the verification process.
+
+The application is non-commercial, but this does not remove copyright or attribution obligations.
+
+Do not scrape or redistribute proprietary exercise photographs, videos or illustrations without permission.
+
+Maintain source provenance for imported content.
+
+## How to record a review
+
+Add one entry per source version and separate entries for assets with different terms. Record the source URL, author, version, affected record or asset IDs, verification date, reviewer and evidence links. Include the license name and version, permitted uses, translation and modification rights, required credit text and placement, share-alike obligations and compatibility findings. Record the outcome and unresolved questions. Keep uncertain items out of imports.
+
+Track factual review separately from permission to publish. Link claims to reliable references and record review status and date. Identify unreviewed content clearly. Never use generated illustrations to verify anatomy or present general exercises as personal rehabilitation plans.

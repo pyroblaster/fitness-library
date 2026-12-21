@@ -1,0 +1,371 @@
+# Fitness Library product specification
+
+Version 1.0 · Approved product direction
+
+These requirements describe the target experience. See the [roadmap](ROADMAP.md) for the implementation baseline and [decisions](DECISIONS.md) for change procedures.
+
+## 1. Project Vision
+
+Fitness Library is a public, non-commercial fitness and anatomy web application designed to become a comprehensive educational platform for exercise, human anatomy, strength training, mobility, joint stability and tendon conditioning.
+
+The long-term vision is to create a personal encyclopedia of the human body, physical training and movement, eventually expanding into a complete fitness management application.
+
+The application should combine the visual quality of a premium commercial fitness platform with the educational depth of a sports science and anatomy resource.
+
+Core principles:
+
+- Educational value.
+- Anatomical accuracy.
+- Evidence-informed content.
+- High visual quality.
+- Intuitive navigation.
+- Free public access.
+- No advertising or monetization currently planned.
+- Long-term scalability.
+- Respect for intellectual property and content licenses.
+
+## 2. Target Users
+
+The application is initially intended for the project owner and friends but will be publicly accessible.
+
+Potential users include:
+
+- Gym enthusiasts.
+- Strength training athletes.
+- Beginners learning exercise techniques.
+- People interested in human anatomy.
+- People interested in mobility, joint stability and injury prevention.
+- Experienced athletes looking to expand their knowledge.
+
+The application should be accessible to beginners without oversimplifying information for experienced users.
+
+## 3. Core Features
+
+### 3.1 Overview Dashboard
+
+The home page should provide a visually engaging overview of the platform.
+
+Include:
+
+- Global search.
+- Navigation to the main application modules.
+- Anatomical hero imagery.
+- Featured exercise categories.
+- Quick access to muscle groups.
+- Quick access to joint and tendon health.
+- Quick access to mobility exercises.
+
+Avoid fictional statistics, unnecessary marketing content and decorative elements that do not provide functional value.
+
+### 3.2 Anatomy Explorer
+
+The interactive anatomy explorer should become one of the application's signature features.
+
+Requirements:
+
+- Anatomically accurate human body visualization.
+- Front and back views.
+- Interactive muscle selection.
+- Hover highlighting.
+- Selected muscle highlighting.
+- Zoom functionality.
+- Muscle information panel.
+- Croatian, English and Latin anatomical names.
+- Related exercise recommendations.
+- Primary and secondary muscle visualization.
+- Support for future 3D anatomy integration.
+
+Primary muscles should be highlighted in electric lime green and secondary muscles in blue.
+
+When a user selects a muscle, the application should display information about that muscle and relevant exercises.
+
+Muscle information should eventually include:
+
+- Anatomical name.
+- Location.
+- Primary functions.
+- Origin.
+- Insertion.
+- Related muscles.
+- Relevant exercises.
+
+Use anatomically accurate, appropriately licensed assets. Do not treat AI-generated anatomical illustrations as verified medical references.
+
+### 3.3 Exercise Library
+
+Build a comprehensive and expandable exercise database.
+
+There is no predefined maximum number of exercises. The goal is to create the largest practical database while maintaining quality, accuracy and avoiding duplicates.
+
+Exercise organization should include:
+
+- Chest.
+- Back.
+- Shoulders.
+- Biceps.
+- Triceps.
+- Forearms.
+- Quadriceps.
+- Hamstrings.
+- Glutes.
+- Calves.
+- Adductors.
+- Abductors.
+- Core.
+- Other individual muscles where applicable.
+
+Exercise filters:
+
+- Muscle group.
+- Individual muscle.
+- Primary and secondary muscle involvement.
+- Equipment.
+- Difficulty.
+- Exercise type.
+- Movement pattern.
+- Training objective.
+- Unilateral or bilateral movement.
+- Bodyweight or external resistance.
+
+Support both grid and list views.
+
+Include search, sorting, filter combinations and a clear filter reset option.
+
+### 3.4 Individual Exercise Pages
+
+Each exercise should eventually contain:
+
+- Croatian name.
+- English name.
+- Alternative names.
+- Exercise photographs, illustrations, animations or videos where available.
+- Primary muscles.
+- Secondary muscles.
+- Required equipment.
+- Difficulty level.
+- Movement pattern.
+- Exercise classification.
+- Starting position.
+- Step-by-step execution instructions.
+- Breathing instructions.
+- Common mistakes.
+- Technique recommendations.
+- Suggested training parameters depending on training objectives.
+- Exercise variations.
+- Alternative exercises.
+- Relevant safety considerations.
+- Source references.
+- Content and media licensing information.
+
+Support multiple visual assets for each exercise.
+
+Do not fabricate missing information or display unavailable media as functional content.
+
+### 3.5 Joint & Tendon Health
+
+Create a dedicated module covering joint stability, tendon conditioning and supporting musculature.
+
+Anatomical regions:
+
+- Neck.
+- Shoulder.
+- Elbow.
+- Wrist.
+- Spine.
+- Hip.
+- Knee.
+- Ankle.
+- Foot.
+
+Exercise classifications:
+
+- Strengthening.
+- Isometric loading.
+- Eccentric loading.
+- Controlled progressive loading.
+- Joint stability.
+- Proprioception.
+- Mobility.
+- Balance and motor control.
+
+Clearly distinguish between muscles, tendons, ligaments and joints.
+
+Do not imply that ligaments can be isolated and trained in the same manner as skeletal muscles.
+
+Do not present general exercises as individualized rehabilitation prescriptions.
+
+Medical and rehabilitation-related claims must be supported by reliable sources and clearly distinguish reviewed information from unverified content.
+
+### 3.6 Mobility
+
+Create a dedicated mobility module.
+
+Users should be able to browse exercises by:
+
+- Joint.
+- Body region.
+- Movement restriction.
+- Target muscle.
+- Active mobility.
+- Passive mobility.
+- Dynamic stretching.
+- Static stretching.
+
+Mobility exercises should also be accessible through the main exercise library.
+
+### 3.7 Favorites
+
+Allow users to save exercises to a favorites collection.
+
+For the initial version, favorites can be stored locally in the browser using localStorage.
+
+The architecture should support future synchronization across devices when user accounts are introduced.
+
+### 3.8 Global Search
+
+The global search should eventually support:
+
+- Croatian exercise names.
+- English exercise names.
+- Alternative exercise names.
+- Muscle names.
+- Latin anatomical terminology.
+- Equipment.
+- Joint names.
+- Exercise classifications.
+
+## 4. Exercise Classification System
+
+Exercises should support multiple classifications rather than being restricted to a single category.
+
+Main classifications:
+
+- Strength.
+- Hypertrophy.
+- Mobility.
+- Stability.
+- Isometric.
+- Proprioception.
+- Endurance.
+- Rehabilitation-related exercises, where appropriately sourced and reviewed.
+
+Exercise classifications should not imply guaranteed physiological outcomes.
+
+## 5. User Experience
+
+The primary objective is to simplify finding, understanding and selecting appropriate exercises.
+
+A user should be able to:
+
+1. Select a muscle on the anatomy explorer.
+2. Immediately see relevant exercises.
+3. Filter exercises based on available equipment and objectives.
+4. Open an exercise and understand how to perform it.
+5. Understand which muscles are involved.
+6. Discover related exercises and alternatives.
+7. Save useful exercises for future reference.
+
+Navigation should remain consistent throughout the application.
+
+Avoid:
+
+- Unnecessary clicks.
+- Overcrowded layouts.
+- Excessive scrolling.
+- Duplicate information.
+- Unnecessary animations.
+- Non-functional interface elements.
+- Placeholder statistics presented as real data.
+
+The application must work well on desktop computers, tablets and mobile devices.
+
+## 6. Design preferences
+
+Follow the [design system](DESIGN_SYSTEM.md) for the approved palette, typography, navigation, component behavior and reference imagery.
+
+## 7. Languages and Localization
+
+The application must support two complete interface languages:
+
+- Croatian (HR).
+- English (EN).
+
+Croatian should be the default language.
+
+Users should be able to switch languages at any time.
+
+Requirements:
+
+- Translatable navigation.
+- Translatable interface elements.
+- Translatable exercise descriptions.
+- Translatable instructions.
+- Translatable anatomical descriptions.
+- Croatian and English exercise names.
+- Latin anatomical names where appropriate.
+
+Store translations separately from application logic.
+
+Remember the selected language using localStorage.
+
+Avoid hardcoding interface text directly into reusable components.
+
+## 8. Data sources and licensing
+
+Follow the [source register](DATA_SOURCES.md) for candidate sources, verification, licensing and attribution before importing any content.
+
+## 9. Technical Requirements
+
+Current agreed technical stack:
+
+- HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- JSON data files.
+- SVG for interactive anatomy where appropriate.
+- localStorage for local user preferences.
+- Git.
+- GitHub.
+- GitHub Pages.
+
+Initial version:
+
+- No backend.
+- No database server.
+- No authentication.
+- No paid API dependencies.
+- No mandatory external services.
+
+The application must remain compatible with static hosting on GitHub Pages.
+
+Use relative asset paths and ensure compatibility with repository-based GitHub Pages URLs.
+
+Keep the architecture modular and maintainable.
+
+If a different framework or architecture would provide substantial benefits, explain the trade-offs before introducing it.
+
+Do not migrate the entire application to a new stack without approval.
+
+## 10. Data architecture
+
+The [data schema](DATA_SCHEMA.md) describes the current JSON format, target relationships and validation requirements.
+
+## 11. Performance and Accessibility
+
+The application should remain responsive as the exercise database grows.
+
+Consider:
+
+- Lazy loading images.
+- Optimized image formats.
+- Pagination or progressive loading.
+- Efficient search and filtering.
+- Caching where appropriate.
+- Accessible keyboard navigation.
+- Screen reader compatibility.
+- Visible focus states.
+- Sufficient color contrast.
+- Reduced motion preferences.
+- Accessible alternatives to interactive anatomy controls.
+
+Avoid loading the entire media library when opening the home page.

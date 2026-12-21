@@ -1,0 +1,54 @@
+# Approved decisions
+
+These decisions come from [product specification v1.0](PROJECT_SPEC.md). Track implementation separately in the [roadmap](ROADMAP.md).
+
+| Area | Decision | Reason |
+| --- | --- | --- |
+| Purpose | Keep the educational library free, public and non-commercial, with no advertising planned. | Make training and anatomy information broadly accessible. |
+| First milestone | Prioritize the responsive shell and Overview. Preserve working library features. | Improve discovery without disrupting exercise lookup. |
+| Design | Follow the [athletic and sports science visual direction](DESIGN_SYSTEM.md). | Keep navigation and anatomical cues consistent. |
+| Delivery | Use HTML5, CSS3, vanilla JS, JSON, SVG, Git, GitHub and GitHub Pages with relative paths. No initial backend, database server, authentication, paid APIs or mandatory external services. | Support static deployment under a repository URL. |
+| Preferences | Default to Croatian, support English and include Latin anatomical terms. Use localStorage for language and initial favorites. | Support bilingual use without accounts. |
+| Data | Use stable IDs, shared entities and multiple classifications. | Support filtering and reuse across modules as the collection grows. |
+| Content | Verify provenance, rights and evidence separately. | Permission to reuse an asset does not establish anatomical accuracy. |
+| Future scope | Defer fitness management, accounts and synchronization. | Keep delivery focused on the educational library. |
+
+## Development workflow
+
+ChatGPT is used for:
+
+- Product planning.
+- Feature specifications.
+- Design concepts.
+- Research.
+- Data architecture discussions.
+- Reviewing implementation proposals.
+
+Codex is used for:
+
+- Inspecting the actual codebase.
+- Implementing features.
+- Editing project files.
+- Testing.
+- Debugging.
+- Refactoring.
+- Git and GitHub workflows.
+
+Development should proceed incrementally.
+
+Before major architectural changes:
+
+1. Inspect the existing implementation.
+2. Explain the proposed changes.
+3. Identify risks and dependencies.
+4. Obtain approval.
+5. Implement and test.
+6. Summarize the changes.
+
+Do not implement the entire roadmap at once.
+
+Do not introduce unnecessary dependencies.
+
+Do not remove working functionality during visual redesigns.
+
+Present the assessment and plan before a major redesign. Record subsequent approved changes here with the date, rationale, scope and any superseded decision. Update the relevant specifications, roadmap, README and [agent guidance](../AGENTS.md) together.

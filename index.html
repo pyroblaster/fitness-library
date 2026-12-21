@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Fitness Library</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/anatomy.css">
+  <link rel="stylesheet" href="css/movement.css">
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/anatomy.js"></script>
+  <script defer src="js/body3d.js"></script>
+  <script defer src="js/atlas.js"></script>
+  <script defer src="js/motion-pose.js"></script>
+  <script defer src="js/movement.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <aside id="rail">
+    <a class="brand" href="#home"><i></i><span>FITNESS<br><b>LIBRARY</b></span></a>
+    <nav></nav>
+    <a href="#about" class="about" data-text="about"></a>
+  </aside>
+  <button id="shade" hidden tabindex="-1" data-label="close"></button>
+  <main>
+    <header>
+      <button id="menu" aria-controls="rail" aria-expanded="false" data-label="menu" data-icon="menu"></button>
+      <a class="mobileBrand" href="#home"><i></i>Fitness Library</a>
+      <button id="find" data-icon="search" data-label="search"></button>
+      <div role="group" data-label="language"><button lang="hr">HR</button><button lang="en">EN</button></div>
+    </header>
+    <section id="banner">
+      <h1 tabindex="-1"></h1>
+      <p data-text="intro"></p>
+      <form role="search">
+        <span data-icon="search"></span>
+        <input type="search" data-label="search" id="query" autocomplete="off">
+        <button data-icon="arrow" data-label="submit"></button>
+      </form>
+    </section>
+    <p id="error" role="alert" hidden data-text="error"></p>
+    <section id="overview">
+      <div id="modules"></div>
+      <h2 data-text="categories"></h2>
+      <div id="categories"></div>
+    </section>
+    <section id="groups" hidden></section>
+    <section id="library" hidden>
+      <div class="filters">
+        <select id="muscle" data-label="filterGroups"></select>
+        <select id="category" data-label="categories"></select>
+        <select id="equipment" data-label="equipment"></select>
+        <select id="level" data-label="level"></select>
+        <button id="reset" data-text="reset"></button>
+      </div>
+      <p id="count" role="status"></p>
+      <div id="cards"></div>
+    </section>
+    <footer id="about">
+      <div><strong data-text="about"></strong><p data-text="aboutLead"></p></div>
+      <a href="#banner" data-text="backTop"></a>
+    </footer>
+  </main>
+  <dialog aria-labelledby="exerciseTitle"></dialog>
+</body>
+</html>

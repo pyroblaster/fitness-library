@@ -1,0 +1,253 @@
+{
+  "sources": [
+    "https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology/chapter/axial-muscles-of-the-abdominal-wall-and-thorax/",
+    "https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology/chapter/muscles-of-the-pectoral-girdle-and-upper-limbs/",
+    "https://pressbooks-dev.oer.hawaii.edu/anatomyandphysiology/chapter/appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs/"
+  ],
+  "muscles": {
+    "chest": {
+      "hr": "Veliki prsni mišić",
+      "en": "Pectoralis major",
+      "latin": "Musculus pectoralis major",
+      "location": {
+        "hr": "Prsa",
+        "en": "Chest"
+      },
+      "action": {
+        "hr": "Privodi nadlakticu prema trupu i okreće je prema unutra.",
+        "en": "Brings the upper arm toward the body and rotates it inward."
+      },
+      "source": 1
+    },
+    "shoulders": {
+      "hr": "Deltoidni mišić",
+      "en": "Deltoid",
+      "latin": "Musculus deltoideus",
+      "location": {
+        "hr": "Rame",
+        "en": "Shoulder"
+      },
+      "action": {
+        "hr": "Srednja vlakna podižu nadlakticu u stranu.",
+        "en": "The middle fibers lift the upper arm out to the side."
+      },
+      "source": 1
+    },
+    "biceps": {
+      "hr": "Dvoglavi nadlaktični mišić",
+      "en": "Biceps",
+      "latin": "Musculus biceps brachii",
+      "location": {
+        "hr": "Prednja strana nadlaktice",
+        "en": "Front of upper arm"
+      },
+      "action": {
+        "hr": "Savija lakat i okreće podlakticu tako da dlan gleda prema gore.",
+        "en": "Bends the elbow and turns the forearm palm up."
+      },
+      "source": 1
+    },
+    "triceps": {
+      "hr": "Troglavi nadlaktični mišić",
+      "en": "Triceps",
+      "latin": "Musculus triceps brachii",
+      "location": {
+        "hr": "Stražnja strana nadlaktice",
+        "en": "Back of upper arm"
+      },
+      "action": {
+        "hr": "Ispruža lakat.",
+        "en": "Straightens the elbow."
+      },
+      "source": 1
+    },
+    "forearms": {
+      "hr": "Pregibači ručnog zgloba",
+      "en": "Wrist flexors",
+      "latin": "Musculi flexores carpi",
+      "location": {
+        "hr": "Prednja strana podlaktice",
+        "en": "Front of forearm"
+      },
+      "action": {
+        "hr": "Savijaju šaku prema unutarnjoj strani podlaktice.",
+        "en": "Bend the wrist toward the palm side of the forearm."
+      },
+      "source": 1
+    },
+    "core": {
+      "hr": "Trbušni mišići",
+      "en": "Abdominal muscles",
+      "latin": "Musculi abdominis",
+      "location": {
+        "hr": "Trbušna stijenka",
+        "en": "Abdominal wall"
+      },
+      "action": {
+        "hr": "Pomažu stabilizirati trup. Pojedini mišići savijaju ili okreću trup.",
+        "en": "Help stabilize the trunk. Individual muscles bend or rotate the torso."
+      },
+      "source": 0
+    },
+    "hipFlexors": {
+      "hr": "Slabinsko-bedreni mišić",
+      "en": "Iliopsoas",
+      "latin": "Musculus iliopsoas",
+      "location": {
+        "hr": "Duboko na prednjoj strani kuka",
+        "en": "Deep at the front of the hip"
+      },
+      "action": {
+        "hr": "Savija kuk i približava natkoljenicu trupu.",
+        "en": "Flexes the hip to bring the thigh toward the torso."
+      },
+      "source": 2
+    },
+    "quadriceps": {
+      "hr": "Četveroglavi bedreni mišić",
+      "en": "Quadriceps",
+      "latin": "Musculus quadriceps femoris",
+      "location": {
+        "hr": "Prednja strana natkoljenice",
+        "en": "Front of thigh"
+      },
+      "action": {
+        "hr": "Ispruža koljeno.",
+        "en": "Straightens the knee."
+      },
+      "source": 2
+    },
+    "upperBack": {
+      "hr": "Trapezni mišić",
+      "en": "Trapezius",
+      "latin": "Musculus trapezius",
+      "location": {
+        "hr": "Vrat i gornji dio leđa",
+        "en": "Neck and upper back"
+      },
+      "action": {
+        "hr": "Različita vlakna podižu, spuštaju ili približavaju lopatice kralježnici.",
+        "en": "Different fibers raise, lower or draw the shoulder blades toward the spine."
+      },
+      "source": 1
+    },
+    "back": {
+      "hr": "Široki leđni mišić",
+      "en": "Latissimus dorsi",
+      "latin": "Musculus latissimus dorsi",
+      "location": {
+        "hr": "Bočne strane leđa",
+        "en": "Sides of back"
+      },
+      "action": {
+        "hr": "Povlači nadlakticu unatrag i prema trupu.",
+        "en": "Draws the upper arm back and toward the torso."
+      },
+      "source": 1
+    },
+    "glutes": {
+      "hr": "Veliki stražnjični mišić",
+      "en": "Gluteus maximus",
+      "latin": "Musculus gluteus maximus",
+      "location": {
+        "hr": "Stražnja strana kuka",
+        "en": "Back of hip"
+      },
+      "action": {
+        "hr": "Ispruža kuk i okreće natkoljenicu prema van.",
+        "en": "Extends the hip and rotates the thigh outward."
+      },
+      "source": 2
+    },
+    "hamstrings": {
+      "hr": "Mišići stražnje strane natkoljenice",
+      "en": "Hamstrings",
+      "latin": "Musculi ischiocrurales",
+      "location": {
+        "hr": "Stražnja strana natkoljenice",
+        "en": "Back of thigh"
+      },
+      "action": {
+        "hr": "Savijaju koljeno. Većina sudjeluje i u ispružanju kuka.",
+        "en": "Bend the knee. Most also help extend the hip."
+      },
+      "source": 2
+    },
+    "calves": {
+      "hr": "Troglavi mišić potkoljenice",
+      "en": "Triceps surae",
+      "latin": "Musculus triceps surae",
+      "location": {
+        "hr": "Stražnja strana potkoljenice",
+        "en": "Back of lower leg"
+      },
+      "action": {
+        "hr": "Usmjerava stopalo prema dolje i podiže petu pri stajanju.",
+        "en": "Points the foot downward and raises the heel when standing."
+      },
+      "source": 2
+    }
+  },
+  "tendons": {
+    "achilles": {
+      "hr": "Ahilova tetiva",
+      "en": "Achilles tendon",
+      "latin": "Tendo calcaneus",
+      "location": {
+        "hr": "Stražnja strana gležnja",
+        "en": "Back of ankle"
+      },
+      "action": {
+        "hr": "Povezuje mišiće lista s petnom kosti i prenosi silu pri podizanju pete.",
+        "en": "Connects the calf muscles to the heel bone and transfers force as the heel rises."
+      },
+      "muscle": "calves",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/achilles-tendon-rupture-tear/"
+    },
+    "quadTendon": {
+      "hr": "Tetiva četveroglavog bedrenog mišića",
+      "en": "Quadriceps tendon",
+      "latin": "Tendo musculi quadricipitis femoris",
+      "location": {
+        "hr": "Iznad patele",
+        "en": "Above the kneecap"
+      },
+      "action": {
+        "hr": "Spaja četveroglavi bedreni mišić s patelom i prenosi silu pri ispružanju koljena.",
+        "en": "Connects the quadriceps to the kneecap and transfers force as the knee straightens."
+      },
+      "muscle": "quadriceps",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/quadriceps-tendon-tear/"
+    },
+    "distalBiceps": {
+      "hr": "Distalna tetiva bicepsa",
+      "en": "Distal biceps tendon",
+      "latin": "Tendo musculi bicipitis brachii",
+      "location": {
+        "hr": "Prednja strana lakta",
+        "en": "Front of elbow"
+      },
+      "action": {
+        "hr": "Spaja biceps s palčanom kosti i prenosi silu pri savijanju lakta i okretanju dlana prema gore.",
+        "en": "Connects the biceps to the radius and transmits force when bending the elbow and turning the palm up."
+      },
+      "muscle": "biceps",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/biceps-tendon-tear-at-the-elbow/"
+    },
+    "distalTriceps": {
+      "hr": "Distalna tetiva tricepsa",
+      "en": "Distal triceps tendon",
+      "latin": "Tendo musculi tricipitis brachii",
+      "location": {
+        "hr": "Stražnja strana lakta",
+        "en": "Back of elbow"
+      },
+      "action": {
+        "hr": "Spaja triceps s olekranonom lakatne kosti i prenosi silu pri ispružanju lakta.",
+        "en": "Connects the triceps to the olecranon of the ulna and transmits force as the elbow straightens."
+      },
+      "muscle": "triceps",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/triceps-tendon-tear-at-the-elbow/"
+    }
+  }
+}

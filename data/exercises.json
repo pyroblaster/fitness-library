@@ -1,0 +1,3247 @@
+{
+  "schemaVersion": "0.1.0",
+  "notice": "Demonstration records only. Content is educational and is not a medical or rehabilitation protocol.",
+  "exercises": [
+    {
+      "id": "demo-push-up",
+      "status": "sample",
+      "name": {
+        "hr": "Sklek",
+        "en": "Push-up"
+      },
+      "summary": {
+        "hr": "Osnovni potisak vlastitom težinom uz stabilan položaj trupa.",
+        "en": "A foundational bodyweight press with a stable trunk position."
+      },
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "shoulders",
+          "arms",
+          "core"
+        ],
+        "names": {
+          "chest": {
+            "en": "Pectoralis major",
+            "hr": "Veliki prsni mišić",
+            "latin": "Musculus pectoralis major"
+          },
+          "shoulders": {
+            "en": "Anterior deltoid",
+            "hr": "Prednji dio deltoidnog mišića",
+            "latin": "Musculus deltoideus, pars clavicularis"
+          },
+          "arms": {
+            "en": "Triceps brachii",
+            "hr": "Troglavi nadlaktični mišić",
+            "latin": "Musculus triceps brachii"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy",
+        "endurance"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Postavi dlanove malo šire od ramena i opruži noge.",
+          "Spusti prsa kontrolirano prema podu uz stabilan trup.",
+          "Odgurni pod i vrati se u početni položaj."
+        ],
+        "en": [
+          "Place your hands slightly wider than your shoulders and extend your legs.",
+          "Lower your chest toward the floor with a controlled, stable trunk.",
+          "Press the floor away and return to the start position."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Propadanje kukova.",
+          "Nekontrolirano spuštanje."
+        ],
+        "en": [
+          "Letting the hips sag.",
+          "Dropping down without control."
+        ]
+      },
+      "breathing": {
+        "hr": "Udah pri spuštanju; izdah pri odgurivanju.",
+        "en": "Inhale while lowering; exhale while pressing away."
+      },
+      "media": {
+        "image": "assets/exercises/demo-push-up.webp",
+        "animation": {
+          "id": "demo-push-up",
+          "angle": 65,
+          "duration": 4,
+          "tendons": [
+            "triceps",
+            "shoulders"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "chest",
+          "shoulders",
+          "arms",
+          "core"
+        ],
+        "views": [
+          "front"
+        ]
+      },
+      "description": {
+        "hr": "Potisak vlastitim tijelom dok se trup i noge kreću kao cjelina. Prsa su glavni cilj pokreta; prednji dio ramena i triceps pomažu u potisku, dok trup stabilizira položaj.",
+        "en": "A bodyweight press in which the trunk and legs move as one unit. The chest is a main target; the front shoulders and triceps assist the press while the trunk stabilizes the position."
+      },
+      "muscleActivation": {
+        "hr": "Prsa stvaraju glavni potisak. Prednji dio ramena i triceps pomažu opružanju ruku; trbušni mišići stabiliziraju trup.",
+        "en": "The chest produces the main pressing action. The front shoulders and triceps assist arm extension; the abdominal muscles help stabilize the trunk."
+      }
+    },
+    {
+      "id": "demo-bodyweight-squat",
+      "status": "sample",
+      "name": {
+        "hr": "Čučanj s vlastitom težinom",
+        "en": "Bodyweight squat"
+      },
+      "summary": {
+        "hr": "Osnovni obrazac čučnja s kontroliranim spuštanjem i ustajanjem.",
+        "en": "A foundational squat pattern with a controlled descent and return."
+      },
+      "muscles": {
+        "primary": [
+          "legs"
+        ],
+        "secondary": [
+          "glutes",
+          "core"
+        ],
+        "names": {
+          "legs": {
+            "en": "Quadriceps femoris",
+            "hr": "Četveroglavi bedreni mišić",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "mobility",
+        "endurance"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Stani sa stopalima približno u širini ramena.",
+          "Savij kukove i koljena te se spuštaj u ugodnom opsegu.",
+          "Odgurni se cijelim stopalom i vrati u stajanje."
+        ],
+        "en": [
+          "Stand with your feet about shoulder-width apart.",
+          "Bend your hips and knees, lowering through a comfortable range.",
+          "Press through the whole foot and return to standing."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Podizanje peta s poda.",
+          "Žurba kroz opseg pokreta."
+        ],
+        "en": [
+          "Lifting the heels off the floor.",
+          "Rushing through the range of motion."
+        ]
+      },
+      "breathing": {
+        "hr": "Udah pri spuštanju; izdah pri ustajanju.",
+        "en": "Inhale while lowering; exhale while standing up."
+      },
+      "media": {
+        "image": "assets/exercises/demo-bodyweight-squat.webp",
+        "animation": {
+          "id": "demo-bodyweight-squat",
+          "angle": 53,
+          "duration": 4,
+          "tendons": [
+            "quadriceps",
+            "achilles"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "legs",
+          "glutes",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "čučanj savija i opruža kukove i koljena kroz kontroliran opseg. Prednja strana natkoljenice doprinosi opružanju koljena, a stražnjica opružanju kuka; trup održava stabilan stav.",
+        "en": "A squat bends and extends the hips and knees through a controlled range. The front thigh contributes to knee extension and the glutes to hip extension; the trunk helps maintain a steady stance."
+      },
+      "muscleActivation": {
+        "hr": "četveroglavi bedreni mišić sudjeluje u opružanju koljena; veliki stražnjični mišić sudjeluje u opružanju kuka. Trup pomaže održati položaj.",
+        "en": "The quadriceps contribute to knee extension; the gluteus maximus contributes to hip extension. The trunk helps maintain position."
+      }
+    },
+    {
+      "id": "demo-glute-bridge",
+      "status": "sample",
+      "name": {
+        "hr": "Most za stražnjicu",
+        "en": "Glute bridge"
+      },
+      "summary": {
+        "hr": "Podizanje kukova iz ležećeg položaja uz miran, kontroliran pokret.",
+        "en": "A controlled hip lift performed from a lying position."
+      },
+      "muscles": {
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "legs",
+          "core"
+        ],
+        "names": {
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "legs": {
+            "en": "Hamstrings",
+            "hr": "Mišići stražnje strane natkoljenice",
+            "latin": "Musculi ischiocrurales"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Podloga (opcionalno)",
+        "en": "Mat (optional)"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability",
+        "isometric"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Lezi na leđa, savij koljena i osloni stopala na pod.",
+          "Podigni kukove dok trup i bedra ne budu približno poravnati.",
+          "Zastani kratko, zatim kontrolirano spusti kukove."
+        ],
+        "en": [
+          "Lie on your back, bend your knees and place your feet on the floor.",
+          "Lift your hips until your trunk and thighs are roughly aligned.",
+          "Pause briefly, then lower your hips with control."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Pretjerano izvijanje donjeg dijela leđa.",
+          "Oslanjanje samo na prste."
+        ],
+        "en": [
+          "Overarching the lower back.",
+          "Pushing only through the toes."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri podizanju; udah pri spuštanju.",
+        "en": "Exhale while lifting; inhale while lowering."
+      },
+      "media": {
+        "image": "assets/exercises/demo-glute-bridge.webp",
+        "animation": {
+          "id": "demo-glute-bridge",
+          "angle": -105,
+          "duration": 4,
+          "tendons": [
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "glutes",
+          "legs",
+          "core"
+        ],
+        "views": [
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Podizanje kukova iz ležećeg položaja uz stopala oslonjena na pod. Stražnjica doprinosi opružanju kuka, a stražnja strana natkoljenice i trup pomažu održati kontrolu.",
+        "en": "A hip lift from a lying position with the feet on the floor. The glutes contribute to hip extension while the back of the thighs and trunk help maintain control."
+      },
+      "muscleActivation": {
+        "hr": "Veliki stražnjični mišić doprinosi opružanju kuka. Stražnja strana natkoljenice pomaže u pokretu, a trbušni mišići stabiliziraju trup.",
+        "en": "The gluteus maximus contributes to hip extension. The hamstrings assist the movement and the abdominal muscles stabilize the trunk."
+      }
+    },
+    {
+      "id": "split-squat",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Split squat",
+        "en": "Iskoračni čučanj"
+      },
+      "summary": {
+        "hr": "Kontrolirano savijanje koljena i kuka u raskoračnom stavu.",
+        "en": "A controlled knee and hip bend in a split stance."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps",
+          "glutes"
+        ],
+        "secondary": [
+          "hamstrings",
+          "calves",
+          "core"
+        ],
+        "names": {
+          "quadriceps": {
+            "en": "Quadriceps femoris",
+            "hr": "četveroglavi bedreni mišić",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "hamstrings": {
+            "en": "Hamstrings",
+            "hr": "Mišići stražnje strane natkoljenice",
+            "latin": "Musculi ischiocrurales"
+          },
+          "calves": {
+            "en": "Triceps surae",
+            "hr": "Troglavi mišić potkoljenice",
+            "latin": "Musculus triceps surae"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Stani u raskoračni stav, stopala usmjerena naprijed.",
+          "Savij oba koljena i spuštaj se u udobnom opsegu.",
+          "Odgurni se prednjim stopalom i vrati se gore."
+        ],
+        "en": [
+          "Take a split stance with your feet pointing forward.",
+          "Bend both knees and lower through a comfortable range.",
+          "Press through the front foot and rise back up."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Preuzak stav koji otežava ravnotežu.",
+          "Spuštanje bez kontrole."
+        ],
+        "en": [
+          "Using a stance so narrow that balance is difficult.",
+          "Lowering without control."
+        ]
+      },
+      "breathing": {
+        "hr": "Udah pri spuštanju; izdah pri povratku.",
+        "en": "Inhale while lowering; exhale while rising."
+      },
+      "media": {
+        "image": "assets/exercises/split-squat.webp",
+        "animation": {
+          "id": "split-squat",
+          "angle": 65,
+          "duration": 4,
+          "tendons": [
+            "quadriceps",
+            "achilles",
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "glutes",
+          "hamstrings",
+          "calves",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "knee",
+        "classification": "strength",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "čučanj u raskoračnom stavu s opterećenjem raspodijeljenim između nogu. Prednja noga sudjeluje u opružanju koljena i kuka; stražnja noga pomaže ravnoteži i kontroli.",
+        "en": "A squat in a split stance with load shared between the legs. The front leg contributes to knee and hip extension; the rear leg assists balance and control."
+      },
+      "muscleActivation": {
+        "hr": "Kvadriceps prednje noge doprinosi opružanju koljena, a stražnjica opružanju kuka. Listovi, stražnja strana natkoljenice i trup pomažu stabilnosti.",
+        "en": "The front-leg quadriceps contribute to knee extension and the glutes to hip extension. Calves, hamstrings and trunk assist stability."
+      }
+    },
+    {
+      "id": "hip-hinge",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Pregib u kuku",
+        "en": "Hip hinge"
+      },
+      "summary": {
+        "hr": "Vježba obrasca pregiba u kuku uz miran položaj kralježnice.",
+        "en": "A hip-hinge pattern drill with a steady spinal position."
+      },
+      "muscles": {
+        "primary": [
+          "hamstrings",
+          "glutes"
+        ],
+        "secondary": [
+          "core",
+          "back"
+        ],
+        "names": {
+          "hamstrings": {
+            "en": "Hamstrings",
+            "hr": "Mišići stražnje strane natkoljenice",
+            "latin": "Musculi ischiocrurales"
+          },
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          },
+          "back": {
+            "en": "Latissimus dorsi",
+            "hr": "široki leđni mišić",
+            "latin": "Musculus latissimus dorsi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "mobility"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Stani uspravno s blago savijenim koljenima.",
+          "Guraj kukove unatrag dok se trup naginje naprijed.",
+          "Vrati kukove naprijed i uspravi se bez trzaja."
+        ],
+        "en": [
+          "Stand tall with your knees slightly bent.",
+          "Send your hips back as your torso inclines forward.",
+          "Bring your hips forward and stand without jerking."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Pretvaranje pokreta u duboki čučanj.",
+          "Zaokruživanje leđa pri spuštanju."
+        ],
+        "en": [
+          "Turning the movement into a deep squat.",
+          "Rounding the back while lowering."
+        ]
+      },
+      "breathing": {
+        "hr": "Udah pri pregibu; izdah pri uspravljanju.",
+        "en": "Inhale into the hinge; exhale as you stand."
+      },
+      "media": {
+        "image": "assets/exercises/hip-hinge.webp",
+        "animation": {
+          "id": "hip-hinge",
+          "angle": -123,
+          "duration": 4,
+          "tendons": [
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hamstrings",
+          "glutes",
+          "core",
+          "back"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "hip",
+        "classification": "mobility",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "Vježba obrasca u kojem se kukovi pomiču unatrag dok se trup naginje naprijed. Stražnjica i stražnja strana natkoljenice sudjeluju u opružanju kuka; leđa i trup pomažu održati položaj.",
+        "en": "A movement pattern in which the hips travel back as the torso inclines forward. The glutes and hamstrings contribute to hip extension; the back and trunk help maintain position."
+      },
+      "muscleActivation": {
+        "hr": "Stražnjica i stražnja strana natkoljenice sudjeluju u opružanju kuka. Leđni i trbušni mišići pomažu održati stabilan položaj trupa.",
+        "en": "The glutes and hamstrings contribute to hip extension. Back and abdominal muscles help maintain a steady trunk position."
+      }
+    },
+    {
+      "id": "calf-raise",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Podizanje na prste",
+        "en": "Calf raise"
+      },
+      "summary": {
+        "hr": "Podizanje i spuštanje peta uz oslonac po potrebi.",
+        "en": "Raising and lowering the heels, using support if needed."
+      },
+      "muscles": {
+        "primary": [
+          "calves"
+        ],
+        "secondary": [
+          "core"
+        ],
+        "names": {
+          "calves": {
+            "en": "Triceps surae",
+            "hr": "Troglavi mišić potkoljenice",
+            "latin": "Musculus triceps surae"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Zid ili stabilan oslonac po potrebi",
+        "en": "Wall or stable support if needed"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "endurance"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Stani uspravno i lagano se pridržavaj ako treba.",
+          "Podigni pete i zastani kratko.",
+          "Spusti pete polako do početnog položaja."
+        ],
+        "en": [
+          "Stand tall and lightly hold support if needed.",
+          "Raise your heels and pause briefly.",
+          "Lower your heels slowly to the start."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Odbijanje i korištenje zaleta.",
+          "Prebrzo spuštanje peta."
+        ],
+        "en": [
+          "Bouncing or using momentum.",
+          "Dropping the heels too quickly."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri podizanju; udah pri spuštanju.",
+        "en": "Exhale while rising; inhale while lowering."
+      },
+      "media": {
+        "image": "assets/exercises/calf-raise.webp",
+        "animation": {
+          "id": "calf-raise",
+          "angle": 155,
+          "duration": 3,
+          "tendons": [
+            "achilles"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "calves",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "ankle",
+        "classification": "strength",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "Podizanje i spuštanje peta u stajanju. Mišići potkoljenice podižu petu; trup doprinosi uspravnom i uravnoteženom stavu.",
+        "en": "Raising and lowering the heels while standing. The calf muscles lift the heel; the trunk contributes to an upright, balanced stance."
+      },
+      "muscleActivation": {
+        "hr": "Listovi sudjeluju u plantarnom pregibu gležnja, odnosno podizanju pete. Trup pomaže održati ravnotežu.",
+        "en": "The calf muscles contribute to ankle plantar flexion, lifting the heel. The trunk helps maintain balance."
+      }
+    },
+    {
+      "id": "band-row",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Veslanje elastičnom trakom",
+        "en": "Resistance-band row"
+      },
+      "summary": {
+        "hr": "Povlačenje trake prema trupu uz kontrolu lopatica.",
+        "en": "Pulling a band toward the torso while controlling the shoulder blades."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "upperBack"
+        ],
+        "secondary": [
+          "arms",
+          "core"
+        ],
+        "names": {
+          "back": {
+            "en": "Latissimus dorsi",
+            "hr": "široki leđni mišić",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "upperBack": {
+            "en": "Trapezius",
+            "hr": "Trapezni mišić",
+            "latin": "Musculus trapezius"
+          },
+          "arms": {
+            "en": "Biceps brachii",
+            "hr": "Dvoglavi nadlaktični mišić",
+            "latin": "Musculus biceps brachii"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Elastična traka",
+        "en": "Resistance band"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Učvrsti traku ispred sebe i uhvati krajeve.",
+          "Povuci laktove uz tijelo prema natrag.",
+          "Vrati ruke naprijed kontroliranim pokretom."
+        ],
+        "en": [
+          "Secure the band in front and hold its ends.",
+          "Draw your elbows back close to your sides.",
+          "Return your arms forward with control."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Podizanje ramena prema ušima.",
+          "Zabacivanje trupa radi zaleta."
+        ],
+        "en": [
+          "Shrugging the shoulders toward the ears.",
+          "Leaning back to create momentum."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri povlačenju; udah pri vraćanju.",
+        "en": "Exhale while pulling; inhale while returning."
+      },
+      "media": {
+        "image": "assets/exercises/band-row.webp",
+        "animation": {
+          "id": "band-row",
+          "angle": 124,
+          "duration": 4,
+          "tendons": [
+            "biceps",
+            "back"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "upperBack",
+          "arms",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Povlačenje elastične trake prema trupu uz kontroliran povratak. Leđni mišići doprinose povlačenju nadlaktice; mišići oko lopatica, ruke i trup pomažu u kontroli.",
+        "en": "Pulling a resistance band toward the torso with a controlled return. Back muscles contribute to pulling the upper arm; muscles around the shoulder blades, arms and trunk help control the movement."
+      },
+      "muscleActivation": {
+        "hr": "široki leđni i trapezni mišić doprinose povlačenju i kontroli lopatica. Biceps pomaže savijanju lakta, a trup održava stabilan stav.",
+        "en": "The latissimus dorsi and trapezius contribute to pulling and shoulder-blade control. The biceps assist elbow flexion and the trunk maintains a steady stance."
+      }
+    },
+    {
+      "id": "standing-press",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Potisak iznad glave",
+        "en": "Standing overhead press"
+      },
+      "summary": {
+        "hr": "Potisak laganog tereta iznad glave iz stabilnog stajanja.",
+        "en": "Pressing a light load overhead from a steady standing position."
+      },
+      "muscles": {
+        "primary": [
+          "shoulders"
+        ],
+        "secondary": [
+          "arms",
+          "core"
+        ],
+        "names": {
+          "shoulders": {
+            "en": "Deltoid",
+            "hr": "Deltoidni mišić",
+            "latin": "Musculus deltoideus"
+          },
+          "arms": {
+            "en": "Triceps brachii",
+            "hr": "Troglavi nadlaktični mišić",
+            "latin": "Musculus triceps brachii"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Drži lagani teret uz ramena i stani stabilno.",
+          "Potisni teret iznad glave bez naginjanja trupa.",
+          "Spusti ga kontrolirano do ramena."
+        ],
+        "en": [
+          "Hold a light load by your shoulders and stand steadily.",
+          "Press overhead without leaning your trunk.",
+          "Lower it with control back to your shoulders."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Pretjerano izvijanje donjeg dijela leđa.",
+          "Korištenje težine koja narušava kontrolu."
+        ],
+        "en": [
+          "Overarching the lower back.",
+          "Using a load that compromises control."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri potisku; udah pri spuštanju.",
+        "en": "Exhale while pressing; inhale while lowering."
+      },
+      "media": {
+        "image": "assets/exercises/standing-press.webp",
+        "animation": {
+          "id": "standing-press",
+          "angle": 22,
+          "duration": 4,
+          "tendons": [
+            "shoulders",
+            "triceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "shoulders",
+          "arms",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Potisak tereta iz visine ramena iznad glave. Deltoidni mišić doprinosi podizanju nadlaktice, triceps opružanju lakta; trup pomaže spriječiti neželjeno naginjanje.",
+        "en": "Pressing a load from shoulder height overhead. The deltoid contributes to raising the upper arm and the triceps to elbow extension; the trunk helps resist unwanted leaning."
+      },
+      "muscleActivation": {
+        "hr": "Deltoidni mišić doprinosi podizanju nadlaktice, a triceps opružanju lakta. Trbušni mišići pomažu stabilizirati trup.",
+        "en": "The deltoid contributes to raising the upper arm and the triceps to elbow extension. The abdominal muscles help stabilize the trunk."
+      }
+    },
+    {
+      "id": "dead-bug",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Mrtvi kukac",
+        "en": "Dead bug"
+      },
+      "summary": {
+        "hr": "Naizmjenično pomicanje suprotne ruke i noge uz miran trup.",
+        "en": "Alternating opposite arm and leg movement while keeping the trunk steady."
+      },
+      "muscles": {
+        "primary": [
+          "core"
+        ],
+        "secondary": [
+          "hipFlexors"
+        ],
+        "names": {
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          },
+          "hipFlexors": {
+            "en": "Iliopsoas",
+            "hr": "Slabinsko-bedreni mišić",
+            "latin": "Musculus iliopsoas"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Podloga",
+        "en": "Mat"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Lezi na leđa, podigni ruke i savijena koljena.",
+          "Polako ispruži suprotnu ruku i nogu.",
+          "Vrati ih i ponovi drugom stranom, bez forsiranja opsega."
+        ],
+        "en": [
+          "Lie on your back with arms raised and knees bent.",
+          "Slowly extend the opposite arm and leg.",
+          "Return and repeat on the other side without forcing range."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Gubitak mirnog položaja trupa.",
+          "Prebrzo pomicanje udova."
+        ],
+        "en": [
+          "Losing a steady trunk position.",
+          "Moving the limbs too quickly."
+        ]
+      },
+      "breathing": {
+        "hr": "Mirno diši; izdah tijekom ispružanja.",
+        "en": "Breathe steadily; exhale during the extension."
+      },
+      "media": {
+        "image": "assets/exercises/dead-bug.webp",
+        "animation": {
+          "id": "dead-bug",
+          "angle": 58,
+          "duration": 7,
+          "tendons": [
+            "hipFlexors"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "core",
+          "hipFlexors"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Naizmjenično opružanje suprotne ruke i noge iz ležećeg položaja. Trbušni mišići rade na održavanju mirnog trupa dok se udovi kreću.",
+        "en": "Alternating opposite arm and leg extensions from a lying position. The abdominal muscles work to keep the trunk steady as the limbs move."
+      },
+      "muscleActivation": {
+        "hr": "Trbušni mišići pomažu kontrolirati položaj trupa. Pregibači kuka sudjeluju u kontroli položaja noge tijekom izmjene.",
+        "en": "The abdominal muscles help control trunk position. The hip flexors contribute to controlling the leg position during alternating movement."
+      }
+    },
+    {
+      "id": "side-plank",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Bočni plank",
+        "en": "Side plank"
+      },
+      "summary": {
+        "hr": "Zadržavanje bočnog oslonca u prilagođenom ili punom položaju.",
+        "en": "Holding a side-support position in a modified or full version."
+      },
+      "muscles": {
+        "primary": [
+          "core"
+        ],
+        "secondary": [
+          "shoulders",
+          "glutes"
+        ],
+        "names": {
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          },
+          "shoulders": {
+            "en": "Deltoid",
+            "hr": "Deltoidni mišić",
+            "latin": "Musculus deltoideus"
+          },
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Podloga",
+        "en": "Mat"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "isometric"
+      ],
+      "type": "isometric",
+      "instructions": {
+        "hr": [
+          "Osloni se na podlakticu, koljena savijena ili noge opružene.",
+          "Podigni kukove tako da tijelo ostane poravnato.",
+          "Zadrži položaj kratko i spusti se kontrolirano."
+        ],
+        "en": [
+          "Support yourself on a forearm, with bent knees or straight legs.",
+          "Lift your hips so your body stays aligned.",
+          "Hold briefly and lower with control."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Rotiranje trupa prema podu.",
+          "Zadržavanje daha."
+        ],
+        "en": [
+          "Rotating the torso toward the floor.",
+          "Holding your breath."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši mirno i kontinuirano tijekom zadržavanja.",
+        "en": "Breathe calmly and continuously during the hold."
+      },
+      "media": {
+        "image": "assets/exercises/side-plank.webp",
+        "animation": {
+          "id": "side-plank",
+          "angle": 23,
+          "duration": 5,
+          "tendons": [
+            "shoulders"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "core",
+          "shoulders",
+          "glutes"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Bočni oslonac koji se može izvoditi sa savijenim koljenima ili opruženim nogama. Trup održava bočni položaj; rame i kukovi pomažu održati poravnanje.",
+        "en": "A side-support hold that can be performed with bent knees or straight legs. The trunk maintains the side position; the shoulder and hips help maintain alignment."
+      },
+      "muscleActivation": {
+        "hr": "Bočni i drugi trbušni mišići rade izometrijski na održavanju trupa. Rame i stražnjica pomažu održati stabilan položaj.",
+        "en": "The obliques and other abdominal muscles work isometrically to hold the trunk. The shoulder and glutes help maintain a stable position."
+      }
+    },
+    {
+      "id": "bird-dog",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Ptičji pas",
+        "en": "Bird dog"
+      },
+      "summary": {
+        "hr": "Naizmjenično opružanje ruke i suprotne noge iz četveronožnog položaja.",
+        "en": "Alternating opposite arm and leg reach from a hands-and-knees position."
+      },
+      "muscles": {
+        "primary": [
+          "core"
+        ],
+        "secondary": [
+          "glutes",
+          "shoulders"
+        ],
+        "names": {
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          },
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "shoulders": {
+            "en": "Deltoid",
+            "hr": "Deltoidni mišić",
+            "latin": "Musculus deltoideus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Podloga",
+        "en": "Mat"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "mobility"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Postavi se na dlanove i koljena, leđa u udobnom neutralnom položaju.",
+          "Ispruži jednu ruku i suprotnu nogu bez rotacije trupa.",
+          "Vrati ih i ponovi na drugoj strani."
+        ],
+        "en": [
+          "Start on hands and knees with your back in a comfortable neutral position.",
+          "Reach one arm and the opposite leg without rotating your trunk.",
+          "Return and repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Preveliko izvijanje leđa.",
+          "Podizanje noge više nego što se može kontrolirati."
+        ],
+        "en": [
+          "Overarching the back.",
+          "Lifting the leg higher than you can control."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri opružanju; udah pri povratku.",
+        "en": "Exhale while reaching; inhale while returning."
+      },
+      "media": {
+        "image": "assets/exercises/bird-dog.webp",
+        "animation": {
+          "id": "bird-dog",
+          "angle": 68,
+          "duration": 7,
+          "tendons": [
+            "shoulders"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "core",
+          "glutes",
+          "shoulders"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Dijagonalno opružanje ruke i noge iz četveronožnog položaja. Trup kontrolira rotaciju, a stražnjica i rame sudjeluju u pomicanju udova.",
+        "en": "A diagonal arm and leg reach from a hands-and-knees position. The trunk controls rotation while the glutes and shoulder contribute to moving the limbs."
+      },
+      "muscleActivation": {
+        "hr": "Trbušni mišići pomažu kontrolirati rotaciju trupa. Stražnjica sudjeluje u opružanju kuka, a rame podupire ruku.",
+        "en": "The abdominal muscles help control trunk rotation. The glutes contribute to hip extension and the shoulder supports the arm."
+      }
+    },
+    {
+      "id": "wall-sit",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Statički čučanj uz zid",
+        "en": "Wall sit"
+      },
+      "summary": {
+        "hr": "Zadržavanje udobnog položaja čučnja uz oslonac leđa o zid.",
+        "en": "Holding a comfortable squat position with the back supported by a wall."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps"
+        ],
+        "secondary": [
+          "glutes",
+          "core"
+        ],
+        "names": {
+          "quadriceps": {
+            "en": "Quadriceps femoris",
+            "hr": "četveroglavi bedreni mišić",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Zid",
+        "en": "Wall"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "isometric",
+        "endurance"
+      ],
+      "type": "isometric",
+      "instructions": {
+        "hr": [
+          "Nasloni leđa na zid i postavi stopala ispred sebe.",
+          "Klizni dolje do udobne dubine čučnja.",
+          "Zadrži kratko, zatim se vrati gore uz oslonac."
+        ],
+        "en": [
+          "Lean your back against a wall and place your feet in front.",
+          "Slide down to a comfortable squat depth.",
+          "Hold briefly, then return upward with support."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Spuštanje u neugodan ili bolan opseg.",
+          "Zadržavanje daha."
+        ],
+        "en": [
+          "Lowering into an uncomfortable or painful range.",
+          "Holding your breath."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši mirno i kontinuirano tijekom zadržavanja.",
+        "en": "Breathe calmly and continuously during the hold."
+      },
+      "media": {
+        "image": "assets/exercises/wall-sit.webp",
+        "animation": {
+          "id": "wall-sit",
+          "angle": 54,
+          "duration": 6,
+          "tendons": [
+            "quadriceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "glutes",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "knee",
+        "classification": "isometric",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "Zadržavanje položaja čučnja s leđima oslonjenima o zid. Mišići prednje strane natkoljenice stvaraju napetost za održavanje savijenih koljena; stražnjica i trup doprinose stabilnosti.",
+        "en": "Holding a squat position with the back supported by a wall. The front thigh muscles create tension to maintain bent knees; the glutes and trunk contribute to stability."
+      },
+      "muscleActivation": {
+        "hr": "Kvadriceps održava napetost oko koljena u zadržanom položaju. Stražnjica i trup pomažu stabilnosti; opterećenje se razlikuje ovisno o dubini.",
+        "en": "The quadriceps maintain tension around the knee in the held position. The glutes and trunk assist stability; loading varies with depth."
+      }
+    },
+    {
+      "id": "single-leg-balance",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Ravnoteža na jednoj nozi",
+        "en": "Single-leg balance"
+      },
+      "summary": {
+        "hr": "Kratko održavanje ravnoteže uz obližnji oslonac po potrebi.",
+        "en": "Briefly maintaining balance, with nearby support if needed."
+      },
+      "muscles": {
+        "primary": [
+          "glutes",
+          "calves"
+        ],
+        "secondary": [
+          "core"
+        ],
+        "names": {
+          "glutes": {
+            "en": "Gluteus maximus",
+            "hr": "Veliki stražnjični mišić",
+            "latin": "Musculus gluteus maximus"
+          },
+          "calves": {
+            "en": "Triceps surae",
+            "hr": "Troglavi mišić potkoljenice",
+            "latin": "Musculus triceps surae"
+          },
+          "core": {
+            "en": "Abdominal muscles",
+            "hr": "Trbušni mišići",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Stabilan oslonac po potrebi",
+        "en": "Stable support if needed"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability"
+      ],
+      "type": "isometric",
+      "instructions": {
+        "hr": [
+          "Stani blizu zida ili stabilne površine.",
+          "Prenesi težinu na jednu nogu i podigni drugu tek koliko ti odgovara.",
+          "Zadrži ravnotežu kratko, pa promijeni stranu."
+        ],
+        "en": [
+          "Stand near a wall or stable surface.",
+          "Shift weight onto one foot and lift the other only as comfortable.",
+          "Hold balance briefly, then switch sides."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Vježbanje predaleko od oslonca kad je potreban.",
+          "Forsiranje trajanja uz gubitak kontrole."
+        ],
+        "en": [
+          "Practising too far from support when it is needed.",
+          "Forcing duration after control is lost."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši normalno i opusti ramena.",
+        "en": "Breathe normally and keep your shoulders relaxed."
+      },
+      "media": {
+        "image": "assets/exercises/single-leg-balance.webp",
+        "animation": {
+          "id": "single-leg-balance",
+          "angle": 126,
+          "duration": 7,
+          "tendons": [
+            "achilles"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "glutes",
+          "calves",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "ankle",
+        "classification": "proprioception",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "Kratko održavanje stava na jednoj nozi uz obližnji oslonac po potrebi. Mišići stopala i gležnja stalno prilagođavaju napetost, dok kuk i trup pomažu održati ravnotežu.",
+        "en": "Briefly maintaining a one-leg stance, using nearby support if needed. Foot and ankle muscles continually adjust tension while the hip and trunk help maintain balance."
+      },
+      "muscleActivation": {
+        "hr": "Mišići potkoljenice i stopala prilagođavaju položaj gležnja. Stražnjica i trup sudjeluju u kontroli ravnoteže.",
+        "en": "Lower-leg and foot muscles adjust ankle position. The glutes and trunk contribute to balance control."
+      }
+    },
+    {
+      "id": "ankle-rock",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Kruženje koljenom iznad stopala",
+        "en": "Knee-to-wall ankle rock"
+      },
+      "summary": {
+        "hr": "Nježno pomicanje koljena prema naprijed uz petu na podu.",
+        "en": "A gentle forward knee movement while keeping the heel on the floor."
+      },
+      "muscles": {
+        "primary": [
+          "calves"
+        ],
+        "secondary": [
+          "quadriceps"
+        ],
+        "names": {
+          "calves": {
+            "en": "Triceps surae",
+            "hr": "Troglavi mišić potkoljenice",
+            "latin": "Musculus triceps surae"
+          },
+          "quadriceps": {
+            "en": "Quadriceps femoris",
+            "hr": "četveroglavi bedreni mišić",
+            "latin": "Musculus quadriceps femoris"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Zid ili oslonac",
+        "en": "Wall or support"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "mobility"
+      ],
+      "type": "mobility",
+      "instructions": {
+        "hr": [
+          "Stani okrenut prema zidu u raskoračnom stavu.",
+          "Pomakni prednje koljeno prema zidu, a petu drži na podu.",
+          "Vrati se i ponovi u udobnom opsegu."
+        ],
+        "en": [
+          "Stand facing a wall in a split stance.",
+          "Move the front knee toward the wall while keeping the heel down.",
+          "Return and repeat through a comfortable range."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Podizanje pete s poda.",
+          "Forsiranje opsega uz neugodu."
+        ],
+        "en": [
+          "Lifting the heel off the floor.",
+          "Forcing range into discomfort."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši mirno; izdiši nježno pri pomicanju koljena.",
+        "en": "Breathe steadily; exhale gently as the knee moves."
+      },
+      "media": {
+        "image": "assets/exercises/ankle-rock.webp",
+        "animation": {
+          "id": "ankle-rock",
+          "angle": -104,
+          "duration": 4,
+          "tendons": [
+            "achilles",
+            "quadriceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "calves",
+          "quadriceps"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "ankle",
+        "classification": "mobility",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "Nježno pomicanje koljena prema naprijed dok peta ostaje oslonjena. Pokret prolazi kroz gležanj; mišići potkoljenice sudjeluju u kontroli spuštanja i povratka.",
+        "en": "A gentle forward knee movement while the heel stays grounded. Motion occurs at the ankle; lower-leg muscles contribute to controlling the movement and return."
+      },
+      "muscleActivation": {
+        "hr": "Mišići potkoljenice kontroliraju pokret oko gležnja; kvadriceps sudjeluje u opružanju koljena pri povratku. Opseg ostaje ugodan i kontroliran.",
+        "en": "Lower-leg muscles control movement at the ankle; the quadriceps contribute to knee extension on return. Keep the range comfortable and controlled."
+      }
+    },
+    {
+      "id": "wrist-flexion",
+      "status": "reviewed-sample",
+      "name": {
+        "hr": "Pregib ručnog zgloba",
+        "en": "Wrist flexion"
+      },
+      "summary": {
+        "hr": "Kontrolirano savijanje ručnog zgloba s vrlo laganim teretom.",
+        "en": "Controlled wrist bending with a very light load."
+      },
+      "muscles": {
+        "primary": [
+          "forearms"
+        ],
+        "secondary": [
+          "arms"
+        ],
+        "names": {
+          "forearms": {
+            "en": "Wrist flexors",
+            "hr": "Pregibači ručnog zgloba",
+            "latin": "Musculi flexores carpi"
+          },
+          "arms": {
+            "en": "Biceps brachii",
+            "hr": "Dvoglavi nadlaktični mišić",
+            "latin": "Musculus biceps brachii"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Vrlo lagana bučica (opcionalno)",
+        "en": "Very light dumbbell (optional)"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Sjedni i podupri podlakticu, dlan okrenut prema gore.",
+          "Polako savij ručni zglob kroz udoban opseg.",
+          "Vrati šaku u početni položaj bez zamaha."
+        ],
+        "en": [
+          "Sit and support your forearm with the palm facing up.",
+          "Slowly bend the wrist through a comfortable range.",
+          "Return your hand to the start without swinging."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Korištenje preteškog tereta.",
+          "Pomicanje cijele podlaktice."
+        ],
+        "en": [
+          "Using a load that is too heavy.",
+          "Moving the whole forearm."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši normalno; izdah pri savijanju.",
+        "en": "Breathe normally; exhale as you flex."
+      },
+      "media": {
+        "image": "assets/exercises/wrist-flexion.webp",
+        "animation": {
+          "id": "wrist-flexion",
+          "angle": 48,
+          "duration": 3,
+          "tendons": [
+            "forearms"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "forearms",
+          "arms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "jointTendonFocus": {
+        "area": "wrist",
+        "classification": "strength",
+        "note": "Opći edukativni primjer; nije medicinska procjena ni rehabilitacijski protokol."
+      },
+      "description": {
+        "hr": "Savijanje ručnog zgloba uz poduprtu podlakticu i vrlo lagan teret ako se koristi. Pregibači ručnog zgloba izvode pokret; nadlaktica i rame pomažu zadržati miran položaj.",
+        "en": "Wrist bending with the forearm supported and a very light load if used. The wrist flexors perform the movement; the upper arm and shoulder help keep the position steady."
+      },
+      "muscleActivation": {
+        "hr": "Pregibači ručnog zgloba izvode pregib. Mišići nadlaktice i ramena pomažu zadržati podlakticu mirnom.",
+        "en": "The wrist flexors perform the flexion. Upper-arm and shoulder muscles help keep the forearm still."
+      }
+    },
+    {
+      "id": "dumbbell-curl",
+      "status": "sample",
+      "name": {
+        "hr": "Biceps pregib bučicama",
+        "en": "Dumbbell biceps curl"
+      },
+      "summary": {
+        "hr": "Savijanje lakata u stojećem položaju.",
+        "en": "Standing elbow flexion with palms facing forward."
+      },
+      "muscles": {
+        "primary": [
+          "biceps"
+        ],
+        "secondary": [
+          "forearms"
+        ],
+        "names": {
+          "biceps": {
+            "hr": "Dvoglavi nadlaktični mišić",
+            "en": "Biceps",
+            "latin": "Musculus biceps brachii"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Stani uspravno s bučicama uz bokove i dlanovima prema naprijed.",
+          "Zadrži nadlaktice uz trup dok podižeš bučice prema ramenima.",
+          "Polako ispruži laktove bez zamaha."
+        ],
+        "en": [
+          "Stand tall with a dumbbell at each side and palms forward.",
+          "Keep your upper arms near your ribs as you curl the weights toward your shoulders.",
+          "Lower the weights until the elbows are comfortably extended."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Zamah trupom.",
+          "Pomicanje laktova naprijed."
+        ],
+        "en": [
+          "Rocking the torso.",
+          "Letting the elbows drift forward."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri podizanju, udah pri spuštanju.",
+        "en": "Exhale on the curl and inhale on the way down."
+      },
+      "media": {
+        "image": "assets/exercises/dumbbell-curl.webp",
+        "animation": {
+          "id": "dumbbell-curl",
+          "angle": 42,
+          "duration": 4,
+          "tendons": [
+            "biceps",
+            "forearms"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "biceps",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Okreni dlanove naprijed i pomiči samo podlaktice. Odaberi teret koji možeš spustiti jednako mirno kao što ga podižeš.",
+        "en": "Keep the palms forward and move at the elbows. Choose a weight you can lower as smoothly as you lift it."
+      },
+      "muscleActivation": {
+        "hr": "Biceps savija lakat, a mišići podlaktice stabiliziraju ručni zglob.",
+        "en": "The biceps bends the elbow while the forearm muscles steady the wrist."
+      }
+    },
+    {
+      "id": "triceps-kickback",
+      "status": "sample",
+      "name": {
+        "hr": "Opružanje podlaktica u pretklonu",
+        "en": "Dumbbell triceps kickback"
+      },
+      "summary": {
+        "hr": "Opružanje lakata s nadlakticama uz trup.",
+        "en": "Elbow extension with the upper arms held alongside the torso."
+      },
+      "muscles": {
+        "primary": [
+          "triceps"
+        ],
+        "secondary": [
+          "shoulders",
+          "core"
+        ],
+        "names": {
+          "triceps": {
+            "hr": "Troglavi nadlaktični mišić",
+            "en": "Triceps",
+            "latin": "Musculus triceps brachii"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Lagano savij koljena i nagni se iz kukova s bučicama u rukama.",
+          "Podigni laktove uz rebra i ispruži podlaktice unatrag.",
+          "Vrati bučice ispod laktova bez spuštanja nadlaktica."
+        ],
+        "en": [
+          "Soften your knees and hinge forward with a dumbbell in each hand.",
+          "Hold your elbows by your ribs and straighten your arms behind you.",
+          "Bend your elbows to bring the weights back beneath them without lowering the upper arms."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Njihanje bučica.",
+          "Podizanje ramena prema ušima."
+        ],
+        "en": [
+          "Swinging the weights.",
+          "Shrugging the shoulders."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri opružanju, udah pri povratku.",
+        "en": "Exhale as you straighten your arms and inhale as you return."
+      },
+      "media": {
+        "image": "assets/exercises/triceps-kickback.webp",
+        "animation": {
+          "id": "triceps-kickback",
+          "angle": 112,
+          "duration": 4,
+          "tendons": [
+            "triceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "triceps",
+          "shoulders",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "U pretklonu zadrži nadlaktice uz rebra. Cilj je pomaknuti bučice iza kukova bez zamaha ramenima.",
+        "en": "Hold your upper arms beside your ribs in a forward hinge. Move the weights behind your hips without swinging the shoulders."
+      },
+      "muscleActivation": {
+        "hr": "Triceps ispruža lakat. Ramena i trbušni mišići pomažu održati položaj.",
+        "en": "The triceps straightens the elbow. The shoulders and abdominals help maintain the hinge."
+      }
+    },
+    {
+      "id": "lateral-raise",
+      "status": "sample",
+      "name": {
+        "hr": "Odručenje bučicama",
+        "en": "Dumbbell lateral raise"
+      },
+      "summary": {
+        "hr": "Podizanje ruku u stranu do visine ramena.",
+        "en": "A controlled side raise to shoulder height."
+      },
+      "muscles": {
+        "primary": [
+          "shoulders"
+        ],
+        "secondary": [
+          "upperBack",
+          "core"
+        ],
+        "names": {
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "upperBack": {
+            "hr": "Trapezni mišić",
+            "en": "Trapezius",
+            "latin": "Musculus trapezius"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Drži lagane bučice uz bokove i malo savij laktove.",
+          "Podigni ruke u stranu do ugodne visine, najviše do ramena.",
+          "Spusti bučice istim putem bez ubrzavanja."
+        ],
+        "en": [
+          "Hold light dumbbells at your sides with slightly bent elbows.",
+          "Lift the arms out to the sides as far as comfortable, up to shoulder level.",
+          "Lower along the same path at a steady speed."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Zamah nogama.",
+          "Pretjerano podizanje ramena."
+        ],
+        "en": [
+          "Using leg drive.",
+          "Exaggerated shrugging."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri odručenju, udah pri spuštanju.",
+        "en": "Exhale on the lift and inhale on the descent."
+      },
+      "media": {
+        "image": "assets/exercises/lateral-raise.webp",
+        "animation": {
+          "id": "lateral-raise",
+          "angle": 12,
+          "duration": 4,
+          "tendons": [
+            "shoulders"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "shoulders",
+          "upperBack",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Podiži obje bučice u stranu jednakom brzinom. Zadrži isti blagi pregib lakta tijekom cijelog ponavljanja.",
+        "en": "Lift both weights out to the sides at the same pace. Maintain a soft, steady elbow bend throughout each repetition."
+      },
+      "muscleActivation": {
+        "hr": "Deltoidni mišić podiže nadlakticu. Trapezni mišić sudjeluje u kretanju lopatice.",
+        "en": "The deltoid raises the upper arm. The trapezius helps rotate the shoulder blade."
+      }
+    },
+    {
+      "id": "front-raise",
+      "status": "sample",
+      "name": {
+        "hr": "Predručenje bučicama",
+        "en": "Dumbbell front raise"
+      },
+      "summary": {
+        "hr": "Podizanje bučica ispred tijela bez naginjanja trupa.",
+        "en": "A forward shoulder raise with the torso upright."
+      },
+      "muscles": {
+        "primary": [
+          "shoulders"
+        ],
+        "secondary": [
+          "core",
+          "upperBack"
+        ],
+        "names": {
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "upperBack": {
+            "hr": "Trapezni mišić",
+            "en": "Trapezius",
+            "latin": "Musculus trapezius"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Drži bučice ispred bedara s dlanovima prema tijelu.",
+          "Podigni obje ruke ispred sebe do ugodne visine ramena.",
+          "Zadrži blago savijene laktove dok spuštaš bučice."
+        ],
+        "en": [
+          "Start with the weights in front of your thighs, palms facing you.",
+          "Raise both arms forward to a comfortable height up to shoulder level.",
+          "Keep a slight elbow bend as you lower the weights."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Naginjanje unatrag.",
+          "Naglo spuštanje."
+        ],
+        "en": [
+          "Leaning backward.",
+          "Dropping the weights quickly."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah prema gore, udah prema dolje.",
+        "en": "Breathe out as the arms rise and in as they lower."
+      },
+      "media": {
+        "image": "assets/exercises/front-raise.webp",
+        "animation": {
+          "id": "front-raise",
+          "angle": 66,
+          "duration": 4,
+          "tendons": [
+            "shoulders"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "shoulders",
+          "core",
+          "upperBack"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Vodi bučice ispred sebe u širokom luku. Zaustavi pokret prije nego što se trup počne naginjati unatrag.",
+        "en": "Sweep the weights forward in an arc. Stop before your torso starts to lean back."
+      },
+      "muscleActivation": {
+        "hr": "Prednji dio deltoidnog mišića podiže ruku naprijed. Trbuh pomaže održati miran trup.",
+        "en": "The front deltoid lifts the arm forward. The abdominals help keep the torso still."
+      }
+    },
+    {
+      "id": "dumbbell-row",
+      "status": "sample",
+      "name": {
+        "hr": "Veslanje bučicama u pretklonu",
+        "en": "Bent-over dumbbell row"
+      },
+      "summary": {
+        "hr": "Povlačenje bučica prema donjim rebrima u pretklonu.",
+        "en": "A two-arm row toward the lower ribs from a hip hinge."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "upperBack"
+        ],
+        "secondary": [
+          "biceps",
+          "core"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "upperBack": {
+            "hr": "Trapezni mišić",
+            "en": "Trapezius",
+            "latin": "Musculus trapezius"
+          },
+          "biceps": {
+            "hr": "Dvoglavi nadlaktični mišić",
+            "en": "Biceps",
+            "latin": "Musculus biceps brachii"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Savij kukove i lagano koljena. Pusti bučice da vise ispod ramena.",
+          "Povuci laktove unatrag uz trup dok se bučice približavaju rebrima.",
+          "Polako ispruži ruke i zadrži isti nagib trupa."
+        ],
+        "en": [
+          "Hinge at the hips with soft knees and let the dumbbells hang below the shoulders.",
+          "Draw the elbows back close to your sides until the weights approach the ribs.",
+          "Extend your arms slowly without changing the torso angle."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Uspravljanje pri povlačenju.",
+          "Trzaj ramenima."
+        ],
+        "en": [
+          "Standing up during the pull.",
+          "Jerking the shoulders."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri povlačenju, udah pri spuštanju.",
+        "en": "Exhale as you row and inhale as you lower."
+      },
+      "media": {
+        "image": "assets/exercises/dumbbell-row.webp",
+        "animation": {
+          "id": "dumbbell-row",
+          "angle": 132,
+          "duration": 4,
+          "tendons": [
+            "back",
+            "biceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "upperBack",
+          "biceps",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Iz stabilnog pretklona povlači bučice uz tijelo. Na vrhu pokreta kratko zastani bez mijenjanja nagiba leđa.",
+        "en": "From a steady hinge, pull both dumbbells close to your sides. Pause at the top without changing your back angle."
+      },
+      "muscleActivation": {
+        "hr": "Široki leđni mišić povlači nadlakticu unatrag. Trapezni mišić kontrolira lopatice, a biceps savija lakat.",
+        "en": "The lats draw the upper arms back. The trapezius controls the shoulder blades and the biceps bend the elbows."
+      }
+    },
+    {
+      "id": "floor-press",
+      "status": "sample",
+      "name": {
+        "hr": "Potisak bučicama s poda",
+        "en": "Dumbbell floor press"
+      },
+      "summary": {
+        "hr": "Vodoravni potisak u ležećem položaju s ograničenim spuštanjem.",
+        "en": "A supine press with the floor limiting the lowering phase."
+      },
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "triceps",
+          "shoulders"
+        ],
+        "names": {
+          "chest": {
+            "hr": "Veliki prsni mišić",
+            "en": "Pectoralis major",
+            "latin": "Musculus pectoralis major"
+          },
+          "triceps": {
+            "hr": "Troglavi nadlaktični mišić",
+            "en": "Triceps",
+            "latin": "Musculus triceps brachii"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Lezi na leđa, savij koljena i postavi stopala na pod. Drži lagane bučice iznad laktova.",
+          "Potisni bučice prema gore iznad prsa održavajući ručne zglobove ravnima.",
+          "Spuštaj sve dok nadlaktice nježno ne dotaknu pod."
+        ],
+        "en": [
+          "Lie on your back with knees bent and feet planted. Hold light dumbbells above your elbows.",
+          "Press the weights above your chest while keeping your wrists straight.",
+          "Lower until the upper arms gently touch the floor."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Udaranje laktovima o pod.",
+          "Savijanje ručnih zglobova unatrag."
+        ],
+        "en": [
+          "Bouncing the elbows off the floor.",
+          "Bending the wrists backward."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri potisku, udah pri spuštanju.",
+        "en": "Exhale on the press and inhale on the descent."
+      },
+      "media": {
+        "image": "assets/exercises/floor-press.webp",
+        "animation": {
+          "id": "floor-press",
+          "angle": 47,
+          "duration": 4,
+          "tendons": [
+            "triceps",
+            "shoulders"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "chest",
+          "triceps",
+          "shoulders"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Pod ograničava dubinu ovog potiska za prsa. U donjem položaju zadrži podlaktice približno okomito na pod.",
+        "en": "The floor limits the depth of this chest press. Keep the forearms roughly vertical at the bottom."
+      },
+      "muscleActivation": {
+        "hr": "Prsni mišići i prednji dio ramena pomiču nadlaktice, a triceps ispruža lakat.",
+        "en": "The chest and front shoulders move the upper arms while the triceps extend the elbows."
+      }
+    },
+    {
+      "id": "band-pulldown",
+      "status": "sample",
+      "name": {
+        "hr": "Povlačenje elastične trake odozgo",
+        "en": "Resistance band lat pulldown"
+      },
+      "summary": {
+        "hr": "Okomito povlačenje trake s visokog sidrišta.",
+        "en": "A vertical pull against a band anchored overhead."
+      },
+      "muscles": {
+        "primary": [
+          "back"
+        ],
+        "secondary": [
+          "biceps",
+          "upperBack",
+          "core"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "biceps": {
+            "hr": "Dvoglavi nadlaktični mišić",
+            "en": "Biceps",
+            "latin": "Musculus biceps brachii"
+          },
+          "upperBack": {
+            "hr": "Trapezni mišić",
+            "en": "Trapezius",
+            "latin": "Musculus trapezius"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Elastična traka",
+        "en": "Resistance band"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "endurance"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri traku i visoko sidrište. Primi krajeve iznad glave i zategni traku.",
+          "Vuci laktove dolje prema rebrima bez naginjanja unatrag.",
+          "Polako podigni ruke i zadrži kontrolu nad trakom."
+        ],
+        "en": [
+          "Check the band and secure high anchor. Grasp the ends overhead with light tension.",
+          "Pull the elbows down toward the ribs without leaning back.",
+          "Let your arms rise slowly while controlling the band."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Otpuštanje zategnute trake.",
+          "Izvijanje donjeg dijela leđa."
+        ],
+        "en": [
+          "Releasing a tensioned band.",
+          "Arching the lower back."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri povlačenju, udah pri povratku.",
+        "en": "Exhale as you pull and inhale as you return."
+      },
+      "media": {
+        "image": "assets/exercises/band-pulldown.webp",
+        "animation": {
+          "id": "band-pulldown",
+          "angle": 156,
+          "duration": 4,
+          "tendons": [
+            "back",
+            "biceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "biceps",
+          "upperBack",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Koristi čvrsto sidrište iznad glave. Vodi laktove prema bokovima i kontroliraj povratak trake.",
+        "en": "Use a secure overhead anchor. Draw your elbows toward your sides and control the band as it pulls your arms back up."
+      },
+      "muscleActivation": {
+        "hr": "Široki leđni mišić privodi nadlakticu trupu. Biceps pomaže pri savijanju lakta.",
+        "en": "The lats draw the upper arms toward the body. The biceps assist elbow flexion."
+      }
+    },
+    {
+      "id": "reverse-lunge",
+      "status": "sample",
+      "name": {
+        "hr": "Iskorak unatrag",
+        "en": "Reverse lunge"
+      },
+      "summary": {
+        "hr": "Korak unatrag i povratak u stojeći položaj.",
+        "en": "A backward step followed by a return to standing."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps",
+          "glutes"
+        ],
+        "secondary": [
+          "hamstrings",
+          "calves",
+          "core"
+        ],
+        "names": {
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "glutes": {
+            "hr": "Veliki stražnjični mišić",
+            "en": "Gluteus maximus",
+            "latin": "Musculus gluteus maximus"
+          },
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          },
+          "calves": {
+            "hr": "Troglavi mišić potkoljenice",
+            "en": "Triceps surae",
+            "latin": "Musculus triceps surae"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Stani uspravno sa stopalima u širini kukova.",
+          "Zakorači unatrag i savij oba koljena dok prednje stopalo ostaje na podu.",
+          "Odgurni se prednjim stopalom i vrati se u početni položaj. Ponovi drugom nogom."
+        ],
+        "en": [
+          "Stand tall with your feet hip-width apart.",
+          "Step back and bend both knees, keeping the front foot planted.",
+          "Drive through the front foot to stand. Repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Križanje stopala.",
+          "Odizanje prednje pete."
+        ],
+        "en": [
+          "Crossing the feet.",
+          "Lifting the front heel."
+        ]
+      },
+      "breathing": {
+        "hr": "Udah pri spuštanju, izdah pri ustajanju.",
+        "en": "Inhale as you lower and exhale as you stand."
+      },
+      "media": {
+        "image": "assets/exercises/reverse-lunge.webp",
+        "animation": {
+          "id": "reverse-lunge",
+          "angle": 64,
+          "duration": 5,
+          "tendons": [
+            "quadriceps",
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "glutes",
+          "hamstrings",
+          "calves",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Prednje stopalo ostaje na mjestu dok drugom nogom zakoračuješ unatrag. Održavaj razmak između stopala radi ravnoteže.",
+        "en": "Keep the front foot in place as the other foot steps behind you. Leave some space between the feet for balance."
+      },
+      "muscleActivation": {
+        "hr": "Kvadriceps i stražnjični mišići prednje noge ispružaju koljeno i kuk pri povratku.",
+        "en": "The front quadriceps and glutes straighten the knee and hip on the return."
+      }
+    },
+    {
+      "id": "dumbbell-rdl",
+      "status": "sample",
+      "name": {
+        "hr": "Rumunjsko mrtvo dizanje bučicama",
+        "en": "Dumbbell Romanian deadlift"
+      },
+      "summary": {
+        "hr": "Pregib u kukovima s bučicama uz noge.",
+        "en": "A loaded hip hinge with the weights close to the legs."
+      },
+      "muscles": {
+        "primary": [
+          "hamstrings",
+          "glutes"
+        ],
+        "secondary": [
+          "core",
+          "back"
+        ],
+        "names": {
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          },
+          "glutes": {
+            "hr": "Veliki stražnjični mišić",
+            "en": "Gluteus maximus",
+            "latin": "Musculus gluteus maximus"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bučice ili lagani teret",
+        "en": "Dumbbells or light load"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "hypertrophy"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Stani uspravno s bučicama ispred bedara i blago savijenim koljenima.",
+          "Guraj kukove unatrag i spuštaj bučice uz noge dok možeš održavati stabilan trup.",
+          "Ispruži kukove i završi uspravno."
+        ],
+        "en": [
+          "Stand with the weights in front of your thighs and a slight bend in your knees.",
+          "Send your hips back and lower the weights along your legs only as far as you can keep the trunk steady.",
+          "Extend your hips to finish upright."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Udaljavanje utega od nogu.",
+          "Pretvaranje pregiba u čučanj."
+        ],
+        "en": [
+          "Letting the weights drift forward.",
+          "Turning the hinge into a squat."
+        ]
+      },
+      "breathing": {
+        "hr": "Udah pri spuštanju, izdah pri ispružanju kukova.",
+        "en": "Inhale on the descent and exhale as you extend the hips."
+      },
+      "media": {
+        "image": "assets/exercises/dumbbell-rdl.webp",
+        "animation": {
+          "id": "dumbbell-rdl",
+          "angle": 113,
+          "duration": 5,
+          "tendons": [
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hamstrings",
+          "glutes",
+          "core",
+          "back"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Drži bučice blizu nogu i započni pokret kukovima. Dubinu prilagodi kontroli trupa, bez potrebe za dodirom poda.",
+        "en": "Lead with the hips and keep the weights close to the legs. Let trunk control determine your depth without trying to reach the floor."
+      },
+      "muscleActivation": {
+        "hr": "Mišići stražnje strane natkoljenice i stražnjice kontroliraju spuštanje i ispružaju kukove.",
+        "en": "The hamstrings and glutes control the descent and extend the hips."
+      }
+    },
+    {
+      "id": "single-leg-bridge",
+      "status": "sample",
+      "name": {
+        "hr": "Jednonožni most",
+        "en": "Single-leg glute bridge"
+      },
+      "summary": {
+        "hr": "Podizanje kukova s osloncem na jedno stopalo.",
+        "en": "A bridge supported by one foot."
+      },
+      "muscles": {
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "hamstrings",
+          "core"
+        ],
+        "names": {
+          "glutes": {
+            "hr": "Veliki stražnjični mišić",
+            "en": "Gluteus maximus",
+            "latin": "Musculus gluteus maximus"
+          },
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Podloga",
+        "en": "Mat"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "stability",
+        "isometric"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Lezi na leđa i postavi jedno stopalo na pod. Drugu nogu ispruži ukoso prema gore.",
+          "Pritisni pod stopalom i podigni kukove. Kratko zadrži zdjelicu ravnom.",
+          "Spusti kukove bez okretanja i promijeni stranu nakon serije."
+        ],
+        "en": [
+          "Lie on your back with one foot planted. Extend the other leg diagonally upward.",
+          "Press through the foot to lift the hips. Pause with the pelvis level.",
+          "Lower without twisting and switch sides after the set."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Propadanje jedne strane zdjelice.",
+          "Izvijanje leđa."
+        ],
+        "en": [
+          "Letting one hip drop.",
+          "Arching the back."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri podizanju, udah pri spuštanju.",
+        "en": "Exhale as you lift and inhale as you lower."
+      },
+      "media": {
+        "image": "assets/exercises/single-leg-bridge.webp",
+        "animation": {
+          "id": "single-leg-bridge",
+          "angle": -111,
+          "duration": 5,
+          "tendons": [
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Podigni zdjelicu oslanjajući se na jedno stopalo i gornji dio leđa. Prati ostaju li oba kuka na istoj visini.",
+        "en": "Lift the pelvis from one planted foot and the upper back. Check that the two sides of the pelvis stay level."
+      },
+      "muscleActivation": {
+        "hr": "Stražnjični mišići i mišići stražnje strane natkoljenice oslonjene noge ispružaju kuk. Trup ograničava rotaciju.",
+        "en": "The glutes and hamstrings on the planted side extend the hip. The trunk resists rotation."
+      }
+    },
+    {
+      "id": "standing-leg-curl",
+      "status": "sample",
+      "name": {
+        "hr": "Stojeći pregib potkoljenice",
+        "en": "Standing hamstring curl"
+      },
+      "summary": {
+        "hr": "Savijanje koljena u stojećem položaju.",
+        "en": "A standing knee bend with the thigh held still."
+      },
+      "muscles": {
+        "primary": [
+          "hamstrings"
+        ],
+        "secondary": [
+          "glutes",
+          "calves"
+        ],
+        "names": {
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          },
+          "glutes": {
+            "hr": "Veliki stražnjični mišić",
+            "en": "Gluteus maximus",
+            "latin": "Musculus gluteus maximus"
+          },
+          "calves": {
+            "hr": "Troglavi mišić potkoljenice",
+            "en": "Triceps surae",
+            "latin": "Musculus triceps surae"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Stabilan oslonac po potrebi",
+        "en": "Stable support if needed"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "mobility"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Stani uz čvrst oslonac i prenesi težinu na jednu nogu.",
+          "Približi drugu petu stražnjici bez pomicanja natkoljenice naprijed.",
+          "Polako spusti stopalo. Ponovi na drugoj strani."
+        ],
+        "en": [
+          "Stand near a stable support and shift your weight to one foot.",
+          "Bring the other heel toward your seat without moving the thigh forward.",
+          "Lower the foot slowly. Repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Pomicanje kuka naprijed.",
+          "Zamah potkoljenicom."
+        ],
+        "en": [
+          "Pushing the hip forward.",
+          "Swinging the lower leg."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri savijanju, udah pri spuštanju.",
+        "en": "Exhale on the curl and inhale as the foot lowers."
+      },
+      "media": {
+        "image": "assets/exercises/standing-leg-curl.webp",
+        "animation": {
+          "id": "standing-leg-curl",
+          "angle": 112,
+          "duration": 4,
+          "tendons": [
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hamstrings",
+          "glutes",
+          "calves"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Približi petu stražnjici i zadrži koljena jedno uz drugo. Po potrebi se lagano pridržavaj.",
+        "en": "Bring the heel toward your seat while keeping the knees alongside each other. Use light hand support if needed."
+      },
+      "muscleActivation": {
+        "hr": "Mišići stražnje strane natkoljenice savijaju koljeno, a mišići oslonjene noge pomažu održati ravnotežu.",
+        "en": "The hamstrings bend the knee while the standing leg helps maintain balance."
+      }
+    },
+    {
+      "id": "seated-extension",
+      "status": "sample",
+      "name": {
+        "hr": "Sjedeće opružanje koljena",
+        "en": "Seated knee extension"
+      },
+      "summary": {
+        "hr": "Ispružanje jedne potkoljenice iz sjedećeg položaja.",
+        "en": "Straighten one knee while seated on a stable chair."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps"
+        ],
+        "secondary": [
+          "hipFlexors"
+        ],
+        "names": {
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Stabilna stolica",
+        "en": "Stable chair"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "mobility"
+      ],
+      "type": "isolation",
+      "instructions": {
+        "hr": [
+          "Sjedni na čvrstu stolicu s oba stopala na podu.",
+          "Ispruži jedno koljeno do ugodnog položaja dok natkoljenica ostaje na sjedalu.",
+          "Polako vrati stopalo na pod i ponovi drugom nogom."
+        ],
+        "en": [
+          "Sit on a firm chair with both feet on the floor.",
+          "Straighten one knee through a comfortable range while keeping the thigh supported.",
+          "Return the foot to the floor slowly and repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Podizanje bedra sa sjedala.",
+          "Naglo opružanje."
+        ],
+        "en": [
+          "Lifting the thigh off the seat.",
+          "Kicking out abruptly."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri opružanju, udah pri povratku.",
+        "en": "Exhale as the knee straightens and inhale on the return."
+      },
+      "media": {
+        "image": "assets/exercises/seated-extension.webp",
+        "animation": {
+          "id": "seated-extension",
+          "angle": 65,
+          "duration": 4,
+          "tendons": [
+            "quadriceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "hipFlexors"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Sjedalo podupire bedro dok ispružaš koljeno. Kontroliraj povratak potkoljenice do poda.",
+        "en": "The chair supports the thigh as you straighten the knee. Control the lower leg all the way back down."
+      },
+      "muscleActivation": {
+        "hr": "Kvadriceps ispruža koljeno i kontrolira spuštanje potkoljenice.",
+        "en": "The quadriceps straightens the knee and controls the lowering phase."
+      }
+    },
+    {
+      "id": "plank-reach",
+      "status": "sample",
+      "name": {
+        "hr": "Visoki plank s predručenjem",
+        "en": "High plank with alternating reach"
+      },
+      "summary": {
+        "hr": "Naizmjenično podizanje ruke iz visokog planka.",
+        "en": "Alternate forward reaches from a high plank."
+      },
+      "muscles": {
+        "primary": [
+          "core"
+        ],
+        "secondary": [
+          "shoulders",
+          "glutes",
+          "triceps"
+        ],
+        "names": {
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "glutes": {
+            "hr": "Veliki stražnjični mišić",
+            "en": "Gluteus maximus",
+            "latin": "Musculus gluteus maximus"
+          },
+          "triceps": {
+            "hr": "Troglavi nadlaktični mišić",
+            "en": "Triceps",
+            "latin": "Musculus triceps brachii"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "stability",
+        "endurance"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Postavi dlanove ispod ramena i razmakni stopala za stabilan oslonac.",
+          "Ispruži jednu ruku naprijed dok zdjelica ostaje što mirnija.",
+          "Vrati dlan na pod i ponovi drugom rukom."
+        ],
+        "en": [
+          "Place your hands beneath the shoulders and widen the feet for a steady base.",
+          "Reach one arm forward while keeping the pelvis as still as possible.",
+          "Plant the hand again and repeat with the other arm."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Okretanje zdjelice.",
+          "Propadanje između ramena."
+        ],
+        "en": [
+          "Twisting the pelvis.",
+          "Sinking between the shoulders."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri pružanju ruke, udah pri povratku.",
+        "en": "Exhale on each reach and inhale on the return."
+      },
+      "media": {
+        "image": "assets/exercises/plank-reach.webp",
+        "animation": {
+          "id": "plank-reach",
+          "angle": 58,
+          "duration": 7,
+          "tendons": [
+            "shoulders",
+            "triceps"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "core",
+          "shoulders",
+          "glutes",
+          "triceps"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Iz visokog planka nakratko prebaci težinu na jedan dlan i oba stopala. Skrati doseg ako se kukovi okreću.",
+        "en": "Shift briefly onto one palm and both feet from a high plank. Shorten the reach if your hips start to turn."
+      },
+      "muscleActivation": {
+        "hr": "Trbušni mišići ograničavaju rotaciju. Rame i triceps oslonjene ruke održavaju položaj.",
+        "en": "The abdominals resist rotation. The supporting shoulder and triceps help maintain the position."
+      }
+    },
+    {
+      "id": "standing-march",
+      "status": "sample",
+      "name": {
+        "hr": "Marširanje u mjestu",
+        "en": "Standing march"
+      },
+      "summary": {
+        "hr": "Naizmjenično podizanje koljena uz suprotnu ruku.",
+        "en": "Alternating knee lifts with an opposite arm swing."
+      },
+      "muscles": {
+        "primary": [
+          "hipFlexors"
+        ],
+        "secondary": [
+          "core",
+          "calves",
+          "glutes"
+        ],
+        "names": {
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "calves": {
+            "hr": "Troglavi mišić potkoljenice",
+            "en": "Triceps surae",
+            "latin": "Musculus triceps surae"
+          },
+          "glutes": {
+            "hr": "Veliki stražnjični mišić",
+            "en": "Gluteus maximus",
+            "latin": "Musculus gluteus maximus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Bez opreme",
+        "en": "Bodyweight"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "mobility",
+        "stability",
+        "endurance"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Stani uspravno i lagano savij laktove.",
+          "Podigni jedno koljeno do ugodne visine i pomakni suprotnu ruku naprijed.",
+          "Tiho spusti stopalo i nastavi drugom stranom."
+        ],
+        "en": [
+          "Stand upright with the elbows comfortably bent.",
+          "Raise one knee to a comfortable height as the opposite arm swings forward.",
+          "Set the foot down softly and switch sides."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Naginjanje unatrag.",
+          "Teško spuštanje stopala."
+        ],
+        "en": [
+          "Leaning backward.",
+          "Stamping the feet."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno u ritmu koraka.",
+        "en": "Breathe steadily with the rhythm of the steps."
+      },
+      "media": {
+        "image": "assets/exercises/standing-march.webp",
+        "animation": {
+          "id": "standing-march",
+          "angle": 54,
+          "duration": 5,
+          "tendons": [
+            "hipFlexors",
+            "achilles"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hipFlexors",
+          "core",
+          "calves",
+          "glutes"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Marširaj na mjestu ujednačenim ritmom. Visinu podizanja koljena prilagodi ravnoteži.",
+        "en": "March in place at a steady tempo. Choose a knee height that lets you stay balanced."
+      },
+      "muscleActivation": {
+        "hr": "Pregibači kuka podižu natkoljenicu. Mišići trupa i oslonjene noge održavaju ravnotežu.",
+        "en": "The hip flexors lift the thigh. The trunk and standing leg help maintain balance."
+      }
+    },
+    {
+      "id": "heel-slide",
+      "status": "sample",
+      "name": {
+        "hr": "Klizanje petom u ležećem položaju",
+        "en": "Supine heel slide"
+      },
+      "summary": {
+        "hr": "Savijanje i opružanje koljena uz klizanje pete po podlozi.",
+        "en": "Bend and straighten the knee with the heel sliding along the surface."
+      },
+      "muscles": {
+        "primary": [
+          "hamstrings"
+        ],
+        "secondary": [
+          "hipFlexors",
+          "core"
+        ],
+        "names": {
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          },
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Podloga",
+        "en": "Mat"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "mobility"
+      ],
+      "type": "mobility",
+      "instructions": {
+        "hr": [
+          "Lezi na leđa s ispruženim nogama i opuštenim rukama.",
+          "Povuci jednu petu prema sebi po podlozi do ugodnog pregiba koljena.",
+          "Klizanjem ispruži nogu i ponovi na drugoj strani."
+        ],
+        "en": [
+          "Lie on your back with legs extended and arms relaxed.",
+          "Slide one heel toward you as far as the knee bends comfortably.",
+          "Slide the heel away to straighten the leg and repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Odizanje pete.",
+          "Zakretanje koljena u stranu."
+        ],
+        "en": [
+          "Lifting the heel.",
+          "Letting the knee roll outward."
+        ]
+      },
+      "breathing": {
+        "hr": "Izdah pri povlačenju pete, udah pri povratku.",
+        "en": "Exhale as the heel slides in and inhale as it moves away."
+      },
+      "media": {
+        "image": "assets/exercises/heel-slide.webp",
+        "animation": {
+          "id": "heel-slide",
+          "angle": 69,
+          "duration": 5,
+          "tendons": [
+            "hamstrings"
+          ]
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hamstrings",
+          "hipFlexors",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Na podlozi po kojoj peta lako klizi naizmjenično savijaj i ispružaj jednu nogu. Druga noga ostaje mirna.",
+        "en": "Use a surface that allows the heel to glide. Bend and straighten one leg while keeping the other still."
+      },
+      "muscleActivation": {
+        "hr": "Mišići stražnje strane natkoljenice savijaju koljeno, a pregibači kuka pomažu podignuti bedro.",
+        "en": "The hamstrings flex the knee and the hip flexors help raise the thigh."
+      }
+    }
+  ]
+}

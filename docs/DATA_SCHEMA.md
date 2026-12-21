@@ -1,0 +1,85 @@
+# Exercise and anatomy data
+
+## Current format
+
+`data/exercises.json` contains `schemaVersion` (0.1.0), `notice` and an `exercises` array. The current renderer reads this array directly. Preserve the format until readers and data can be migrated together.
+
+| Fields | Current representation |
+| --- | --- |
+| `id`, `status`, `difficulty`, `type`, `categories` | Identifier and metadata, with multiple category IDs |
+| `name`, `summary`, `description`, `muscleActivation`, `equipment`, `breathing` | Text keyed by `hr` and `en` |
+| `instructions`, `commonMistakes` | Lists keyed by language |
+| `muscles.primary`, `muscles.secondary` | ID lists with inline `muscles.names` entries for HR, EN and Latin |
+| `anatomy` | Muscle IDs and body views |
+| `media` | WebP preview path, animation settings and license text |
+
+## Anatomy profiles
+
+`data/anatomy.json` maps stable region IDs to HR, EN and Latin names, localized location and action fields, and a zero-based index into the reference URL list. The diagram and related results use these same IDs. The existing `arms` and `legs` exercise IDs can represent multiple muscles. The explorer resolves those by each record's Latin name while retaining broad filters. Replace this compatibility step with specific IDs during migration.
+
+The `tendons` dictionary uses bilingual names, location and action fields, a Latin label, a direct reference URL and a `muscle` ID. Exercise relationships belong to the muscle. The 3D renderer maps named meshes to profiles and identifies approximate regions by model height. Check names, coordinate units, vertex layout, masks and picking whenever replacing the bundled GLB.
+
+### Detailed atlas asset pair
+
+Deploy `data/atlas.json` and `assets/atlas.bin.gz` together. The stable lookup key in this revision is the combination of source name, side and tendon flag. A one-based row index identifies geometry in the renderer only. The center array holds XYZ and maximum extent in metres. Start and count are index offsets and lengths. Standalone distinguishes a tendon-only source object from a material patch on a mixed mesh.
+
+After gzip decoding, the little-endian binary starts with a uint32 vertex count. Each 12-byte vertex stores XYZ as three int16 values in 0.1 mm units, three normalized int8 normals, a tissue byte (0 skeleton, 1 muscle, 2 tendon) and a uint16 row ID (0 for background skeleton). Remaining bytes are uint32 triangle indices. Verify each range against the ID and tissue of every referenced vertex before replacing either file.
+
+## Exercise motion
+
+Each `media.animation` contains the exercise ID, initial camera angle in degrees, loop duration in seconds and a list of associated tendon region IDs. Alternating movements include both sides in a loop. The original exercise muscle lists drive the primary and secondary colors via the region resolver. Add a corresponding pose, localized labels and a rendered poster when adding an animated exercise.
+
+The movement mesh shares the detailed atlas directory's row IDs and uses a 16-byte vertex stride. The first 12 bytes follow the atlas layout. Bytes 12 and 13 are joint indices, byte 14 gives the second joint's normalized weight, and byte 15 is reserved for the runtime region index. The index buffer contains uint32 triangles. Regenerate the movement asset and posters when changing atlas IDs or the rest pose.
+
+## Target architecture
+
+Use stable and unique identifiers for exercises, muscles, equipment, joints and classifications.
+
+Separate the data layer from presentation and application logic.
+
+The exercise schema should support:
+
+- Unique ID.
+- Slug.
+- Localized names.
+- Alternative names.
+- Localized descriptions.
+- Primary muscle IDs.
+- Secondary muscle IDs.
+- Joint IDs.
+- Equipment IDs.
+- Difficulty.
+- Movement pattern.
+- Exercise classifications.
+- Localized execution instructions.
+- Localized breathing instructions.
+- Localized common mistakes.
+- Training parameters.
+- Exercise variations.
+- Alternative exercise IDs.
+- Media assets.
+- Data source.
+- License.
+- Attribution.
+- Review status.
+- Last verification date.
+
+Use relationships between entities rather than duplicating muscle and equipment information across every exercise.
+
+Plan for:
+
+- Data validation.
+- Duplicate detection.
+- Import scripts.
+- Translation workflows.
+- Source tracking.
+- Missing data handling.
+- Efficient filtering of large exercise collections.
+
+## Relationships and validation
+
+- Keep IDs independent of translated names. Reference shared muscle, equipment, joint and classification records by ID. Store HR/EN names and Latin anatomical terms on the corresponding entities.
+- Connect front and back map regions to muscle IDs. Allow location, function, origin, insertion and related muscle references. Use the same relationships for map selection and exercise filtering.
+- Support localized starting position, technique and safety notes, training objectives, laterality and resistance type. Represent multiple media items with individual paths, types, accessible descriptions and rights records.
+- Before migration, check unique IDs and slugs, potential duplicates across aliases, unresolved references, overlapping primary and secondary IDs, missing translations and damaged characters. Verify local paths and [source records](DATA_SOURCES.md). Flag gaps for review and omit absent content from display.
+- Preserve exercise IDs used for favorites. Check filters, details and search against the migrated dataset before retiring the previous format.
