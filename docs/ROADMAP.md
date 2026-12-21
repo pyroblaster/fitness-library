@@ -6,7 +6,7 @@ The responsive shell and Overview are implemented. The first supplied mockup gui
 
 The library supports combined group, category, equipment and difficulty filters, bilingual search, keyboard selection and a detail dialog. Language preference persists when local storage is available. Damaged Croatian characters were restored. The schema remains at 0.1.0.
 
-All 30 exercises have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
+All 40 exercises have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
 
 ## Pre-redesign baseline
 
@@ -46,7 +46,7 @@ Keep the current library usable throughout.
 
 ### Phase 2 — Exercise Library
 
-The second batch adds 15 movements, including direct arm exercises, dumbbell presses and rows, a band pulldown, unilateral leg work and mobility exercises. The library now contains 23 beginner and 7 intermediate records. Difficulty labels are editorial estimates. New records use the specific biceps and triceps IDs while the arms filter also accepts the earlier broad ID.
+The second batch adds 15 movements, including direct arm exercises, dumbbell presses and rows, a band pulldown, unilateral leg work and mobility exercises. A third batch adds ten more movements. The library now contains 29 beginner and 11 intermediate records. Difficulty labels are editorial estimates. New records use the specific biceps and triceps IDs while the arms filter also accepts the earlier broad ID.
 
 - Finalize the data schema.
 - Verify candidate data sources.

@@ -93,3 +93,5 @@ Maintain source provenance for imported content.
 Add one entry per source version and separate entries for assets with different terms. Record the source URL, author, version, affected record or asset IDs, verification date, reviewer and evidence links. Include the license name and version, permitted uses, translation and modification rights, required credit text and placement, share-alike obligations and compatibility findings. Record the outcome and unresolved questions. Keep uncertain items out of imports.
 
 Track factual review separately from permission to publish. Link claims to reliable references and record review status and date. Identify unreviewed content clearly. Never use generated illustrations to verify anatomy or present general exercises as personal rehabilitation plans.
+
+The third batch adds ten original bilingual demonstrations with previews rendered from the same CC BY-SA 4.0 model.

@@ -285,6 +285,7 @@ const movement = (()=>{
       p.loaded=true;
       gl.uniform1iv(uniform('roles[0]'),groups.map(id=>regions(e,'primary').includes(id)?1:regions(e,'secondary').includes(id)?2:0));
       gl.uniform1i(uniform('grip'),['standing-press','band-row','dumbbell-curl','triceps-kickback',
+        'hammer-curl','dumbbell-squat','weighted-calf-raise','lying-extension','single-arm-press','band-pull-apart',
         'lateral-raise','front-raise','dumbbell-row','dumbbell-rdl','floor-press','band-pulldown'].includes(e.id));
       gl.uniform1iv(uniform('tendons[0]'),groups.map(id=>cfg.tendons.includes(id)?3:0));
       canvas.setAttribute('aria-label',e.name[language]+' · '+label('drag'));

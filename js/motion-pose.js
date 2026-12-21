@@ -44,6 +44,8 @@ const motionPose=(()=>{
         hip=[0,.748,-.21];lean=58;pelvis=48;break;
       case 'dumbbell-rdl':
         hip=[0,.83-.124*t,-.055-.208*t];lean=63*t;pelvis=55*t;break;
+      case 'flutter-kicks':
+      case 'lying-extension':
       case 'floor-press':
       case 'heel-slide':
         hip=[0,.128,0];lean=pelvis=-90;break;
@@ -53,16 +55,20 @@ const motionPose=(()=>{
         hip=[-.09*alt*w,.84,0];break;
       case 'standing-leg-curl':
         hip=[-.085*t,.84,0];break;
+      case 'standing-hip-extension':hip=[-.07*t,.84,0];lean=8;pelvis=5;break;
+      case 'seated-calf-raise':
       case 'seated-extension':
         hip=[0,.49,0];box([0,.202,.042],[.46,.404,.37]);break;
       case 'plank-reach':
         hip=[-.055*alt*w,.389,-.05];lean=pelvis=72;break;
+      case 'dumbbell-squat':
       case 'demo-bodyweight-squat':
         hip=[0,.844-.362*t,-.214*t];lean=34*t;pelvis=26*t;feet=.166;break;
       case 'hip-hinge':
         hip=[0,.826-.112*t,-.065-.205*t];lean=64*t;pelvis=54*t;break;
       case 'wall-sit':
         hip=[0,.735-.281*h,0];box([0,.79,-.172],[.7,1.58,.045]);break;
+      case 'weighted-calf-raise':
       case 'calf-raise':hip=[0,.85+.078*t,.048*t];break;
       case 'single-leg-balance':hip=[-.093*alt*w,.844,0];break;
       case 'split-squat':hip=[0,.767-.33*t,-.012+.048*t];lean=9;pelvis=6;break;
@@ -72,6 +78,7 @@ const motionPose=(()=>{
         lean=-90-28*h;pelvis=lean;
         hip=[0,.132+.247*h,.53*(cos(rad(28*h))-1)];head=xRot(-90);break;
       case 'dead-bug':hip=[0,.126,0];lean=pelvis=-90;break;
+      case 'close-grip-push-up':
       case 'demo-push-up':{
         lean=pelvis=72+15*t;
         hip=[0,.148+.78*cos(rad(lean)),-.8+.78*sin(rad(lean))];break;
@@ -104,6 +111,37 @@ const motionPose=(()=>{
         for(const d of [-1,1]) stick(at(d*.071),at(d*.112),.054);
       };
       switch(id){
+        case 'hammer-curl':
+          armsForward(4,9+122*t);
+          elbow[0]=wrist[0]=s*.245;
+          hand=product(hand,yRot(-s*90));dumbbell(apply(hand,[1,0,0]));break;
+        case 'dumbbell-squat':
+          pole=[s*.31,0,1];foot=yRot(s*13);
+          armsForward(0);elbow[0]=wrist[0]=s*.31;
+          hand=yRot(-s*90);dumbbell([0,0,1]);break;
+        case 'seated-calf-raise':
+          knee=link(root,90+9*t,.416);foot=xRot(30*t);
+          ankle=add([s*.09,.01,.55],apply(foot,[0,.067,-.143]));
+          armsForward(23,65);break;
+        case 'flutter-kicks':{
+          const a=106+11*s*sin(4*PI*phase);
+          knee=link(root,a,.416);ankle=link(knee,a-3,.356);
+          armsForward(75,88);hand=product(xRot(-90),yRot(180));break;
+        }
+        case 'lying-extension':
+          ankle=[s*.123,.077,.535];armsForward(188,260-72*t);
+          elbow[0]=wrist[0]=s*.21;dumbbell();break;
+        case 'standing-hip-extension':
+          if(s>0){knee=link(root,-27*t,.416);ankle=link(knee,-31*t,.356);foot=xRot(27*t);}
+          armsForward(48,70);break;
+        case 'band-pull-apart':{
+          const a=rad(8+73*t),out=[s*sin(a),0,cos(a)];
+          elbow=add(shoulder,mul(out,.279));wrist=add(elbow,mul(out,.255));
+          hand=product(yRot(s*(8+73*t)),xRot(-90));
+          const end=add(wrist,mul(out,.07));
+          if(s===1)stick(end,[-end[0],end[1],end[2]],.009,5);
+          break;
+        }
         case 'dumbbell-curl':
           armsForward(4,9+122*t);
           elbow[0]=wrist[0]=s*.235;
@@ -198,7 +236,12 @@ const motionPose=(()=>{
           if(s>0) ankle[2]=.269;
           else {ankle=[s*.105,.138,-.23];foot=xRot(46);}
           wrist=[s*.196,1.235,.49];hand=product(xRot(180),yRot(180));break;
+        case 'weighted-calf-raise':
         case 'calf-raise':
+          if(id==='weighted-calf-raise'){
+            armsForward(0);elbow[0]=wrist[0]=s*.265;
+            hand=yRot(-s*90);dumbbell([0,0,1]);
+          }
           foot=xRot(36*t);
           ankle=add([s*feet,.01,.143],apply(foot,[0,.067,-.143]));break;
         case 'single-leg-balance':
@@ -213,9 +256,12 @@ const motionPose=(()=>{
           foot=xRot(0);
           armsForward(180+(s===-alt?77*w:0));break;
         }
+        case 'close-grip-push-up':
         case 'demo-push-up':
           ankle=[s*.09,.148,-.8];foot=xRot(68);
-          wrist=[s*.246,.041,.5];elbowPole=[s*.65,.05,-1];hand=product(xRot(-90),yRot(180));break;
+          const narrow=id==='close-grip-push-up';
+          wrist=[s*(narrow?.14:.246),.041,.5];elbowPole=[s*(narrow?.18:.65),.05,-1];
+          hand=product(xRot(-90),yRot(180));break;
         case 'bird-dog':{
           const reach=s===alt?w:0;
           knee=link(root,-90*reach,.416);
@@ -238,7 +284,9 @@ const motionPose=(()=>{
           wrist=[s*.19,1.226-.112*t,.489-.392*t];
           elbowPole=[s*.23,-1,-.85];
           stick(add(wrist,[0,0,.074]),[0,1.19,1.015],.009,5);hand=xRot(-90);break;
+        case 'single-arm-press':
         case 'standing-press':{
+          if(id==='single-arm-press'&&s<0)break;
           const a=63+112*t;
           elbow=add(shoulder,[s*.279*sin(rad(a)),-.279*cos(rad(a)),.045*(1-t)]);
           wrist=add(elbow,[-s*.044*(1-t),.25,.012]);
@@ -265,7 +313,7 @@ const motionPose=(()=>{
         const a=12+75*t;
         set(arm,zRot(s*(a-9)),S,shoulder);
         set(arm+1,zRot(s*(a-10)),E,elbow);
-      }else if(id==='standing-press'){
+      }else if(id==='standing-press'||(id==='single-arm-press'&&s>0)){
         const r=zRot(s*(63+112*t-9));
         set(arm,r,S,shoulder);set(arm+1,zRot(s*(180-9*t)),E,elbow);
       }else{

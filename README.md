@@ -18,7 +18,7 @@ Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Browse by muscle gro
 
 ## Exercise demonstrations
 
-The library includes 30 exercises across beginner and intermediate levels. Filter by muscle, equipment, training category or difficulty. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
+The library includes 40 exercises across beginner and intermediate levels. Filter by muscle, equipment, training category or difficulty. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
 
 Lime marks primary muscles, blue marks secondary muscles and gold marks selected associated tendon surfaces. Tendon view shows these surfaces through surrounding tissue. Skeleton view hides the muscle and tendon layers. Colors remain constant throughout the repetition and apply to both sides of paired structures. They do not measure activation, tendon load or phase-specific recruitment.
 
