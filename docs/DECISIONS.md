@@ -68,3 +68,5 @@ On 2026-12-22, the project owner requested additional gym-machine exercises, sep
 ## Sport-specific exercise collections
 
 On 2026-12-22, the project owner requested a separate Sports menu, starting with Pole Dance. Sports use collections over the existing exercise catalogue, with optional sport and movement-group membership. Pole technique entries have a dedicated pose pattern; gym conditioning records retain their existing IDs and movement classifications. The Sports disclosure menu and routes use the same accessible browsing and filters as the library. All exercise records remain available to the Workout Planner and anatomy links.
+
+The project owner requested one Machine equipment filter in the library and planner. The specific machine names remain in the exercise data, searchable text and detail views.

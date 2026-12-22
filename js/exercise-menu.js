@@ -119,3 +119,11 @@ function sportMenuCounts(exercises){
   }
   return {sections,families,total};
 }
+
+// Keep the full equipment names in exercise details and search, while
+// presenting all resistance machines as one equipment filter.
+function equipmentFilterEntries(exercise,language){
+  const localized=exercise.equipment[language].split(' + ');
+  return exercise.equipment.en.split(' + ').map((name,index)=>
+    /\bmachine\b/i.test(name)?['Machine',translations[language].machineEquipment]:[name,localized[index]||name]);
+}

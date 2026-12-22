@@ -98,7 +98,7 @@ const planner=(()=>{
   }
   function fillPickerFilters(){
     const muscle=Object.fromEntries([...new Set(catalogue.flatMap(muscleIds))].sort().map(id=>[id,t('muscles')[id]||id]));
-    const equipment=Object.fromEntries(catalogue.flatMap(e=>e.equipment.en.split(' + ').map((name,i)=>[name,e.equipment[language].split(' + ')[i]||name])));
+    const equipment=Object.fromEntries(catalogue.flatMap(e=>equipmentFilterEntries(e,language)));
     options('plannerMuscle','allGroups',muscle);
     options('plannerEquipment','allEquipment',equipment);
     $('#plannerMuscle').value=pickerMuscle;
@@ -109,7 +109,7 @@ const planner=(()=>{
     const words=normalizeSearch(pickerQuery).split(' ').filter(Boolean);
     const matches=catalogue.filter(e=>{
       if(pickerMuscle&&!muscleIds(e).includes(pickerMuscle))return false;
-      if(pickerEquipment&&!e.equipment.en.split(' + ').includes(pickerEquipment))return false;
+      if(pickerEquipment&&!equipmentFilterEntries(e,language).some(([key])=>key===pickerEquipment))return false;
       const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
       return words.every(word=>text.includes(word));
     });

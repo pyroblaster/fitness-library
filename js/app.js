@@ -134,11 +134,7 @@ function translate() {
   const muscles = Object.fromEntries(ids.map(id => [id,t('muscles')[id] || id]));
   options('muscle', 'allGroups', {upper:t('upperBody'),lower:t('lowerBody'),full:t('fullBody'),...muscles});
   options('category','allCategories',Object.fromEntries(categories.map(id => [id,t('categoriesMap')[id]])));
-  const equipment = Object.fromEntries(data.flatMap(e => {
-    const english = e.equipment.en.split(' + ');
-    const localized = e.equipment[language].split(' + ');
-    return english.map((name,i) => [name,localized[i]]);
-  }));
+  const equipment=Object.fromEntries(data.flatMap(e=>equipmentFilterEntries(e,language)));
   options('equipment','allEquipment',equipment);
   options('level','allLevels',Object.fromEntries(data.map(e => [e.difficulty,t('levels')[e.difficulty]])));
   render();
@@ -169,7 +165,7 @@ function matches(e) {
   if (group && !(group === 'full' ? muscles.length >= 4 :
     muscles.some(id => (regions[group] || [group]).includes(id) || regionId(e,id) === group))) return false;
   if ($('#category').value && !e.categories.includes($('#category').value)) return false;
-  if ($('#equipment').value && !e.equipment.en.split(' + ').includes($('#equipment').value)) return false;
+  if ($('#equipment').value && !equipmentFilterEntries(e,language).some(([key])=>key===$('#equipment').value)) return false;
   if ($('#level').value && e.difficulty !== $('#level').value) return false;
   const terms = [e.name,e.summary,e.description,e.equipment,...Object.values(e.muscles.names)]
     .flatMap(item => Object.values(item));
