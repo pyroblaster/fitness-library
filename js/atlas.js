@@ -30,7 +30,9 @@ function atlasGroup(item){
     core:/abdominis|abdominal oblique/i,hipFlexors:/iliacus|psoas major/i,
     quadriceps:/vastus|rectus femoris/i,upperBack:/trapezius/i,back:/latissimus dorsi/i,
     glutes:/gluteus (maximus|medius|minimus)/i,hamstrings:/biceps femoris|semitendinosus|semimembranosus/i,
-    calves:/soleus|gastrocnemius/i,achilles:/calcaneal tendon/i};
+    calves:/soleus|gastrocnemius/i,achilles:/calcaneal tendon/i,
+    adductors:/adductor (longus|brevis|magnus|minimus)|gracilis|pectineus/i,
+    tibialis:/tibialis anterior/i,serratus:/serratus anterior/i,wristExtensors:/extensor carpi/i};
   return Object.keys(rules).find(key=>rules[key].test(item.name));
 }
 function atlasList(){

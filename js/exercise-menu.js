@@ -6,9 +6,10 @@ const exerciseSections = {
   shoulders: ['press','raise','upright','rotation'],
   arms: ['curl','extension','kickback','wrist'],
   lower: ['squat','lunge','hinge','stepup','bridge','legextension','legcurl',
-    'calf','hipExtension','hipAbduction','hipFlexion'],
-  core: ['crunch','legraise','plankhold','bird','sidebend'],
-  mobility: ['balance','jointMobility','spineMobility','shoulderMobility'],
+    'calf','toeRaise','hipExtension','hipAbduction','hipAdduction','hipFlexion'],
+  core: ['crunch','legraise','plankhold','bird','sidebend','hollow','pallof'],
+  mobility: ['balance','jointMobility','spineMobility','shoulderMobility','wristMobility'],
+  conditioning: ['carry','cardioSteps','cardioJumps','cardioUpper'],
   other: ['other']
 };
 
@@ -40,14 +41,23 @@ function exerciseFamily(exercise) {
   const variant = exercise.media?.animation?.variant;
   if (!variant) return originalExerciseFamilies[exercise.id] || 'other';
   if (variant.pattern === 'hip') {
-    const hips = {extension:'hipExtension',abduction:'hipAbduction',flexion:'hipFlexion'};
+    const hips = {extension:'hipExtension',abduction:'hipAbduction',adduction:'hipAdduction',flexion:'hipFlexion'};
     return hips[variant.style] || 'other';
   }
   if (variant.pattern === 'mobility') {
-    if (['catcow','thoracic'].includes(variant.style)) return 'spineMobility';
-    if (['armcircle','shoulderroll'].includes(variant.style)) return 'shoulderMobility';
+    if (['catcow','thoracic','trunkRoll','openBook','childPose','rockback'].includes(variant.style)) return 'spineMobility';
+    if (['armcircle','shoulderroll','chestOpen','crossBody','wallSlide','overheadReach'].includes(variant.style)) return 'shoulderMobility';
+    if (variant.style.startsWith('wrist')) return 'wristMobility';
     return 'jointMobility';
   }
+  if(variant.pattern==='aerobic'){
+    if(['jack','sealJack','pogo','rope','squatJump'].includes(variant.style)) return 'cardioJumps';
+    if(['boxing','squatPress','squatReach'].includes(variant.style)) return 'cardioUpper';
+    return 'cardioSteps';
+  }
+  if(variant.pattern==='wallhold') return 'squat';
+  if(variant.pattern==='deadbug') return 'bird';
+  if(['sideplank','bear'].includes(variant.pattern)) return 'plankhold';
   return Object.hasOwn(familySections,variant.pattern) ? variant.pattern : 'other';
 }
 

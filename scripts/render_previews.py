@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--channel", default="msedge", help="Playwright browser channel")
 parser.add_argument("--missing", action="store_true", help="Skip previews that exist")
-parser.add_argument("--match", default="", help="Only render exercise IDs containing this text")
+parser.add_argument("--match", action="append", default=[], help="Only render IDs containing one of these strings (repeatable)")
 args = parser.parse_args()
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -35,7 +35,8 @@ server = http.server.ThreadingHTTPServer(
 )
 threading.Thread(target=server.serve_forever, daemon=True).start()
 records = json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))["exercises"]
-variants = [e for e in records if "variant" in e["media"]["animation"] and args.match in e["id"]]
+variants = [e for e in records if "variant" in e["media"]["animation"]
+            and (not args.match or any(part in e["id"] for part in args.match))]
 
 CAPTURE = """([phase,dual])=>{
   const range=document.querySelector('#phase'),source=document.querySelector('#movement');
@@ -85,7 +86,13 @@ try:
             page.evaluate("(id)=>details(data.find(e=>e.id===id))", exercise["id"])
             page.wait_for_selector("#movement", timeout=20000)
             phase = .25 if config["mode"] == "a" or config["style"] in ("hipcircle", "armcircle", "shoulderroll") else .5
+            if config["style"] in ("ankleCircle", "wristCircle", "hipRotation", "legSwingFront", "legSwingSide"):
+                phase = .125 if config["mode"] == "a" else .25
+            if config.get("timing") == "rhythm" and (config["pattern"] == "carry" or config["style"] == "pogo"):
+                phase = .25
             dual = config["position"] in ("stand", "seat", "step", "kneel", "hinge") and config["pattern"] not in ("fly", "pullup", "pushup")
+            if config.get("timing") == "hold" and (config["pattern"] in ("carry", "plankhold") or config["style"] == "tandem"):
+                dual = False
             encoded = page.evaluate(CAPTURE, [phase, dual])
             path.write_bytes(base64.b64decode(encoded))
             page.evaluate("dialog.close()")

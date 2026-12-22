@@ -6,7 +6,7 @@ The responsive shell and Overview are implemented. The first supplied mockup gui
 
 The library supports combined group, category, equipment and difficulty filters, bilingual search, keyboard selection and a detail dialog. Language preference persists when local storage is available. Damaged Croatian characters were restored. The schema remains at 0.1.0.
 
-All 500 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
+All 836 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
 
 ## Pre-redesign baseline
 
@@ -48,7 +48,9 @@ Keep the current library usable throughout.
 
 The initial 40 records include direct arm exercises, dumbbell presses and rows, a band pulldown, unilateral leg work and mobility exercises. The expanded catalogue adds 460 exercise variations with explicit equipment, posture, movement and side configurations. Shared joint-space motions and equipment geometry support these variations, and each has a rendered preview, bilingual technique cues and muscle associations. Difficulty labels are editorial estimates. Search accepts multiple words, equipment filters include combinations with benches and chairs, and the library displays 24 results per page. The anatomy overview lists up to 12 related exercises and links to the full filtered result set.
 
-The exercise library now provides nested sidebar navigation and in-page browsing in seven groups and 37 movement families. Each exercise belongs to one browse family. Menu counts come from the full catalogue, while search and filters narrow the current selection. Deep links use `#library/<group>/<family>`. The phone layout uses compact native dropdowns. The existing anatomy and training-category links remain supported.
+The exercise library provides nested sidebar navigation and in-page browsing in eight groups and 46 movement families. Each exercise belongs to one browse family. Menu counts come from the full catalogue, while search and filters narrow the current selection. Deep links use `#library/<group>/<family>`. The phone layout uses compact native dropdowns. The existing anatomy and training-category links remain supported.
+
+The conditioning expansion adds 336 records covering static holds, controlled mobility, balance, anti-rotation, core control, carries and rhythmic drills. The category totals are 85 mobility, 167 stability, 80 endurance and 180 isometric, with overlapping classifications. Direct sidebar routes expose all four categories. The interface uses the requested burgundy and red palette.
 
 - Finalize the data schema.
 - Verify candidate data sources.
@@ -60,7 +62,7 @@ The exercise library now provides nested sidebar navigation and in-page browsing
 
 ### Phase 3 — Anatomy Explorer
 
-Group overview covers 13 muscle regions and four tendon profiles. Detailed atlas adds a separate searchable Z-Anatomy view with 462 muscle pieces and 237 tendon surfaces. The rotatable WebGL 2 models complement the original SVGs and exercise links. Independent anatomy review, expanded translated profiles, additional source geometry and broader coverage of origins and insertions remain open.
+Group overview covers 17 muscle regions and four tendon profiles, including the added adductors, tibialis anterior, serratus anterior and wrist extensors. Detailed atlas adds a separate searchable Z-Anatomy view with 462 muscle pieces and 237 tendon surfaces. The rotatable WebGL 2 models complement the original SVGs and exercise links. Independent anatomy review, expanded translated profiles, additional source geometry and broader coverage of origins and insertions remain open.
 
 - Research licensed anatomical assets.
 - Implement interactive front and back body maps.

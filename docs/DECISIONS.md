@@ -13,6 +13,8 @@ These decisions come from [product specification v1.0](PROJECT_SPEC.md). Track i
 | Content | Verify provenance, rights and evidence separately. | Permission to reuse an asset does not establish anatomical accuracy. |
 | Future scope | Defer fitness management, accounts and synchronization. | Keep delivery focused on the educational library. |
 
+On 2026-12-22, the project owner requested a burgundy, maroon and red interface palette and a substantial expansion of mobility, stability, endurance and isometric exercises. The UI accent is updated in the design system. The established lime, blue and gold anatomical highlight meanings remain in use so muscles and tendons can be distinguished from interface controls.
+
 ## Development workflow
 
 ChatGPT is used for:

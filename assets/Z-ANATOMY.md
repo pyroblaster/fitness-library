@@ -8,7 +8,7 @@ Fitness Library distributes these adapted atlas assets under [CC BY-SA 4.0](CC-B
 
 ## Changes
 
-For the exercise model in `movement.bin.gz`, the project reduced the atlas mesh within each tissue surface, added joint weights, posed the figure, added equipment and rendered 500 WebP exercise previews with color overlays. These adaptations are also distributed under CC BY-SA 4.0.
+For the exercise model in `movement.bin.gz`, the project reduced the atlas mesh within each tissue surface, added joint weights, posed the figure, added equipment and rendered 836 WebP exercise previews with color overlays. These adaptations are also distributed under CC BY-SA 4.0.
 
 Selected muscular and skeletal geometry from the source Blender file. Separated material groups, omitted unrelated tissues, triangulated surfaces, converted axes, recomputed normals, quantized coordinates, compressed geometry and indexed parts by name, side, region and tissue. The viewer applies its own colors, lighting and visibility rules.
 

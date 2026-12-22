@@ -24,6 +24,8 @@ const t = key => translations[language][key];
 const query = $('#query');
 const dialog = $('dialog');
 const modules = ['groups','library','stability','mobility'];
+const trainingModules = ['stability','mobility','endurance','isometric'];
+const navModules = ['groups','library',...trainingModules];
 const descriptions = ['groupInfo','libraryInfo','stableInfo','mobileInfo'];
 const filters = ['muscle','category','equipment','level'];
 const mobile = matchMedia('(max-width: 760px)');
@@ -54,7 +56,7 @@ function browseLink(section='',family='') {
 }
 
 function renderNavigation() {
-  $('nav').innerHTML = ['home',...modules].map(id => {
+  $('nav').innerHTML = ['home',...navModules].map(id => {
     const link = `<a href="#${id}" data-module="${id}">${icon(id)}<span>${t(id)}</span></a>`;
     if (id !== 'library') return link;
     return `<div class="library-nav">
@@ -148,9 +150,9 @@ function matches(e) {
   if (browseFamily && exerciseFamily(e) !== browseFamily) return false;
   const muscles = [...e.muscles.primary,...e.muscles.secondary];
   const group = $('#muscle').value;
-  const regions = {upper:['chest','shoulders','arms','biceps','triceps','back','upperBack','forearms'],
-    arms:['arms','biceps','triceps','forearms'],
-    lower:['legs','quadriceps','hamstrings','calves','glutes','hipFlexors']};
+  const regions = {upper:['chest','shoulders','arms','biceps','triceps','back','upperBack','forearms','serratus','wristExtensors'],
+    arms:['arms','biceps','triceps','forearms','wristExtensors'],
+    lower:['legs','quadriceps','hamstrings','calves','glutes','hipFlexors','adductors','tibialis']};
   if (group && !(group === 'full' ? muscles.length >= 4 :
     muscles.some(id => (regions[group] || [group]).includes(id) || regionId(e,id) === group))) return false;
   if ($('#category').value && !e.categories.includes($('#category').value)) return false;
@@ -214,7 +216,8 @@ function render() {
   $('#overview').hidden = !home;
   $('#groups').hidden = page !== 'groups';
   $('#library').hidden = page !== 'library';
-  $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` : t(page);
+  $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
+    trainingModules.includes(active) ? t('trainingTitles')[active] : t(page);
   document.title = (browseFamily ? t('exerciseFamilies')[browseFamily]+' · ' :
     browseSection ? t('exerciseSections')[browseSection]+' · ' : '')+t(active)+' | Fitness Library';
   syncNavigation();
@@ -234,7 +237,7 @@ function navigate(hash, preserveFilters=false) {
   const [path,value,family] = hash.slice(1).split('/');
   const route = path === 'anatomy' ? 'groups' : path;
   if (route === 'about' || route === 'banner') return;
-  active = modules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
+  active = navModules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
   page = ['groups','home'].includes(active) ? active : 'library';
   browseSection = route==='library' && Object.hasOwn(exerciseSections,value) && menuCounts.sections[value] ? value : '';
   browseFamily = browseSection && exerciseSections[browseSection].includes(family) && menuCounts.families[family] ? family : '';
@@ -243,7 +246,7 @@ function navigate(hash, preserveFilters=false) {
     clearFilters();
     query.value = '';
   } else resultPage = 0;
-  if (['stability','mobility'].includes(active)) $('#category').value = active;
+  if (trainingModules.includes(active)) $('#category').value = active;
   if (route === 'category' || route === 'muscle') $('#'+route).value = value;
   render();
   window.scrollTo(0,0);

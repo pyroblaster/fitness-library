@@ -24,6 +24,7 @@ equipment = {
     "A": ("Utezi za gležnjeve", "Ankle weights", "Učvrsti lagane utege oko gležnjeva.", "Secure light ankle weights around your ankles."),
     "P": ("Ploča s utezima", "Weight plate", "Drži ploču sigurnim hvatom.", "Hold the weight plate with a secure grip."),
     "T": ("Vratilo", "Pull-up bar", "Uhvatiti vratilo objema rukama.", "Grasp the pull-up bar with both hands."),
+    "J": ("Uže za preskakanje", "Jump rope", "Pripremi uže odgovarajuće duljine i slobodan prostor.", "Choose a rope of suitable length and clear space."),
 }
 positions = {
     "stand": ("u stajanju", "standing", "", ""),
@@ -38,8 +39,10 @@ positions = {
     "side": ("na boku", "side-lying", "", ""),
     "kneel": ("klečeći", "kneeling", "", ""),
     "plank": ("u izdržaju", "plank", "", ""),
-    "wall": ("uz zid", "wall", "", ""),
+    "wall": ("uz zid", "wall", "Zid", "Wall"),
     "step": ("na povišenju", "on a step", "Stabilno povišenje", "Stable step"),
+    "floorseat": ("sjedeći na podu", "floor-seated", "", ""),
+    "halfkneel": ("u polukleku", "half-kneeling", "", ""),
 }
 mode_names = {
     "b": ("", ""),
@@ -50,7 +53,7 @@ load_names = {
     "D": ("bučice", "dumbbell"), "K": ("girje", "kettlebell"),
     "B": ("šipka", "barbell"), "R": ("traka", "band"), "C": ("sajla", "cable"),
     "N": ("vlastita težina", "bodyweight"), "A": ("utezi za gležnjeve", "ankle weight"),
-    "P": ("ploča", "plate"), "T": ("vratilo", "pull-up bar"),
+    "P": ("ploča", "plate"), "T": ("vratilo", "pull-up bar"), "J": ("uže", "jump-rope"),
 }
 existing = {
     ("curl", "stand", "supinated", "D", "b"),
@@ -91,13 +94,17 @@ def bilingual_list(hr, en):
     return localized(hr, en)
 
 def catalogue():
-    with (ROOT / "scripts/exercise_families.tsv").open(encoding="utf-8", newline="") as file:
-        return list(csv.DictReader(file, delimiter="\t"))
+    families = []
+    for filename in ("exercise_families.tsv", "conditioning_families.tsv"):
+        with (ROOT / "scripts" / filename).open(encoding="utf-8", newline="") as file:
+            families.extend(csv.DictReader(file, delimiter="\t"))
+    return families
 
 def make_record(f, load, mode):
     pattern, position, style = (f[k] for k in ("pattern", "position", "style"))
     key = (pattern, position, style, load, mode)
-    if key in existing:
+    timing = f.get("timing", "")
+    if key in existing and not timing:
         return None
     eid = "-".join((f["id"], load.lower(), mode))
     hr_load, en_load = load_names[load]
@@ -113,7 +120,13 @@ def make_record(f, load, mode):
     if support_hr:
         eq_hr = support_hr if load == "N" else f"{eq_hr} + {support_hr}"
         eq_en = support_en if load == "N" else f"{eq_en} + {support_en}"
-    if mode == "s":
+    if timing == "hold":
+        finish_hr = "Zadrži položaj uz ravnomjerno disanje pa se kontrolirano vrati."
+        finish_en = "Hold the position while breathing steadily, then return under control."
+        if mode == "s":
+            finish_hr += " Ponovi drugom stranom."
+            finish_en += " Repeat on the other side."
+    elif mode == "s":
         finish_hr = "Izvedi seriju drugom stranom."
         finish_en = "Repeat the set on the other side."
     elif mode == "a":
@@ -124,8 +137,9 @@ def make_record(f, load, mode):
         finish_en = "Return under control to the starting position."
     primary = f["primary"].split()
     secondary = f["secondary"].split()
-    stabilizing = f["category"] in ("stability", "isometric")
-    mobility = f["category"] == "mobility"
+    categories = f["category"].split()
+    stabilizing = "stability" in categories or "isometric" in categories
+    mobility = "mobility" in categories
     if mode in ("s", "a") and position in ("stand", "plank") and "core" not in primary + secondary:
         secondary.append("core")
     ids = primary + secondary
@@ -139,11 +153,18 @@ def make_record(f, load, mode):
         f"Main target groups: {en_role}." + (f" Assistance and stabilization: {en_secondary}." if secondary else ""),
     )
     summary = localized(f["move_hr"], f["move_en"])
-    category = f["category"]
-    categories = [category] + (["hypertrophy"] if category == "strength" else [])
+    if categories == ["strength"]:
+        categories.append("hypertrophy")
     difficulty = f["level"]
     if load == "B" and difficulty == "beginner":
         difficulty = "intermediate"
+    variant = {"pattern": pattern, "position": position, "style": style,
+               "load": load, "mode": mode}
+    if timing:
+        variant["timing"] = timing
+    if f.get("range"):
+        variant["range"] = float(f["range"])
+    duration = float(f["duration"]) if f.get("duration") else 6 if mode == "a" else 4
     return {
         "id": eid, "status": "sample", "name": name, "summary": summary,
         "muscles": {"primary": primary, "secondary": secondary, "names": names},
@@ -158,16 +179,15 @@ def make_record(f, load, mode):
             [f["mistake_en"], "Losing control on the return."],
         ),
         "breathing": localized(
-            "Diši ravnomjerno bez zadržavanja daha." if mobility or stabilizing else "Izdah pri naporu, udah pri kontroliranom povratku.",
-            "Breathe steadily without holding your breath." if mobility or stabilizing else "Exhale during the effort and inhale on the controlled return.",
+            "Diši ravnomjerno bez zadržavanja daha." if mobility or stabilizing or timing=="rhythm" else "Izdah pri naporu, udah pri kontroliranom povratku.",
+            "Breathe steadily without holding your breath." if mobility or stabilizing or timing=="rhythm" else "Exhale during the effort and inhale on the controlled return.",
         ),
         "media": {
             "image": f"assets/exercises/{eid}.webp",
             "animation": {
-                "id": eid, "angle": int(f["angle"]), "duration": 6 if mode == "a" else 4,
+                "id": eid, "angle": int(f["angle"]), "duration": duration,
                 "tendons": f["tendons"].split(),
-                "variant": {"pattern": pattern, "position": position, "style": style,
-                            "load": load, "mode": mode},
+                "variant": variant,
             },
             "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md.",
         },

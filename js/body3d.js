@@ -5,8 +5,11 @@ const body3D = (() => {
     triceps:/triceps brachii/, forearms:/flexor carpi|palmaris longus/,
     core:/abdominis|external oblique|internal oblique/, hipFlexors:/iliacus|psoas major/,
     quadriceps:/vastus|rectus femoris/, upperBack:/trapezius/, back:/latissimus dorsi/,
-    glutes:/gluteus maximus/, hamstrings:/biceps femoris|semitendinosus|semimembranosus/,
-    calves:/soleus|gastrocnemius/, achilles:/calcaneal tendon/
+    glutes:/gluteus (maximus|medius|minimus)/, hamstrings:/biceps femoris|semitendinosus|semimembranosus/,
+    calves:/soleus|gastrocnemius/, achilles:/calcaneal tendon/,
+    adductors:/adductor (longus|brevis|magnus|minimus)|gracilis|pectineus/,
+    tibialis:/tibialis anterior/, serratus:/serratus anterior/,
+    wristExtensors:/extensor carpi/
   };
   const names = ['',...Object.keys(matchers),'quadTendon','distalBiceps','distalTriceps'];
   const canvas = document.createElement('canvas');
@@ -40,22 +43,22 @@ const body3D = (() => {
     in vec3 n,color;
     in float height;
     flat in int part;
-    uniform int state[18];
+    uniform int state[${names.length}];
     uniform bool picking, tendons;
     out vec4 pixel;
     void main(){
       int id=part;
       // Surface proxies, not independent meshes. Heights in model metres.
       if(tendons){
-        if(part==8 && height>.478 && height<.540) id=15;
-        if(part==3 && height<1.17) id=16;
-        if(part==4 && height<1.18) id=17;
+        if(part==8 && height>.478 && height<.540) id=${names.indexOf('quadTendon')};
+        if(part==3 && height<1.17) id=${names.indexOf('distalBiceps')};
+        if(part==4 && height<1.18) id=${names.indexOf('distalTriceps')};
       }
       if(picking){pixel=vec4(float(id)/255.,0.,0.,1.);return;}
       vec3 N=normalize(n);
       vec3 base=sqrt(color);
       if(tendons) base=mix(base,vec3(dot(base,vec3(.3,.55,.15))),.78)*.8;
-      if(tendons && id>=14) base=vec3(.46,.77,.91);
+      if(tendons && (id==14 || id>=${names.indexOf('quadTendon')})) base=vec3(.46,.77,.91);
       if(state[id]==1) base=vec3(.69,.97,.18);
       if(state[id]==2) base=vec3(.16,.71,1.);
       if(state[id]==3) base=vec3(1.,.81,.22);
@@ -161,9 +164,9 @@ const body3D = (() => {
     face(front[id]?'front':'rear');
     if(explore.zoom>1){
       center=({achilles:.19,quadTendon:.51,distalBiceps:1.13,distalTriceps:1.13,
-        calves:.29,quadriceps:.68,hamstrings:.68,glutes:.88,hipFlexors:.92,
+        calves:.29,quadriceps:.68,hamstrings:.68,glutes:.88,hipFlexors:.92,adductors:.70,tibialis:.30,
         chest:1.32,core:1.08,upperBack:1.35,back:1.2,shoulders:1.38,
-        biceps:1.25,triceps:1.25,forearms:1.02})[id] || .86;
+        biceps:1.25,triceps:1.25,forearms:1.02,wristExtensors:1.02,serratus:1.23})[id] || .86;
       // Center the nearer limb when a narrow screen cannot fit both sides.
       const limb=({distalBiceps:.22,distalTriceps:.22,biceps:.20,triceps:.20,
         forearms:.25,shoulders:.18,achilles:.07,quadTendon:.08})[id];

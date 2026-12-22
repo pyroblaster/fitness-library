@@ -14,13 +14,13 @@ Open [Fitness Library](http://127.0.0.1:8000/) or use VS Code Live Server. Openi
 
 ## Explore the library
 
-Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Expand Exercise Library in the sidebar or choose one of the seven body-area groups in the library. Each group opens movement submenus such as presses, curls, squats and hip hinges. Use the compact dropdown menus on phones. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. The browser remembers the language when local storage is available.
+Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Expand Exercise Library in the sidebar or choose one of the eight browse groups in the library. Each group opens movement submenus such as presses, curls, squats, mobility, balance and conditioning drills. Direct sidebar links lead to Mobility, Stability, Endurance and Isometric exercises. Use the compact dropdown menus on phones. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. The browser remembers the language when local storage is available.
 
 ## Exercise demonstrations
 
-The library includes 500 exercises and variations across beginner, intermediate and advanced levels. The original 40 demonstrations are joined by 460 configurations covering different movements, equipment, grips, body positions and unilateral or alternating execution. Filter by muscle, equipment, training category or difficulty. Search accepts multiple words and Croatian text with or without diacritics. Browse results in pages of 24. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
+The library includes 836 exercises and variations across beginner, intermediate and advanced levels. The latest 336 additions expand mobility, stability, endurance and isometric work. The catalogue has 85 mobility, 167 stability, 80 endurance and 180 isometric records. Categories can overlap. Filter by muscle, equipment, training category or difficulty. Search accepts multiple words and Croatian text with or without diacritics. Browse results in pages of 24. Each card shows a rendered preview. Open one to play, pause, scrub, slow down or rotate the exercise. Isometric demonstrations show held positions and rhythmic exercises use shorter loops. Playback duration illustrates the movement and does not prescribe a training interval. The player starts paused when reduced motion is enabled. If WebGL 2 or the model is unavailable, the preview and instructions remain visible.
 
-Lime marks primary muscles, blue marks secondary muscles and gold marks selected associated tendon surfaces. Tendon view shows these surfaces through surrounding tissue. Skeleton view hides the muscle and tendon layers. Colors remain constant throughout the repetition and apply to both sides of paired structures. They do not measure activation, tendon load or phase-specific recruitment.
+The interface uses a burgundy and red accent palette. Inside anatomical demonstrations, lime marks primary target muscles, blue marks secondary muscles and gold marks selected associated tendon surfaces. For stretches the primary highlight identifies the target tissue. Tendon view shows these surfaces through surrounding tissue. Skeleton view hides the muscle and tendon layers. Colors remain constant throughout the repetition and apply to both sides of paired structures. They do not measure activation, tendon load or phase-specific recruitment.
 
 The movements are illustrative poses on a simplified [Z-Anatomy model](assets/Z-ANATOMY.md). They have not been independently reviewed for clinical or rehabilitation use.
 
@@ -48,7 +48,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 - `js/atlas.js` renders the indexed Z-Anatomy surfaces in `assets/atlas.bin.gz` using `data/atlas.json`.
 - `data/exercises.json` contains bilingual exercise records and muscle names in Croatian, English and Latin.
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
-- `scripts/exercise_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
+- `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
 
 ## Documentation
 

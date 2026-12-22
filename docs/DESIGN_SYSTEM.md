@@ -11,7 +11,12 @@ The application should feel like a professional sports science platform with a p
 - Main background: #0B0D10
 - Secondary background: #12161C
 - Card background: #191E25
-- Primary accent: #B6F23B
+- Primary interface accent: #F06472 for readable text, links and icons.
+- Burgundy action fill: #8D2446 with light text, #AD3456 on hover.
+- Selected surface: #351D29 with #A34C67 border.
+- Primary anatomical highlight: #B6F23B.
+
+The decorative Overview hero and anatomy shortcut use a red-toned CSS treatment to match the interface. Educational model highlights retain their established tissue colors.
 - Secondary accent: #38BDF8
 - Primary text: #F5F5F5
 - Secondary text: #94A3B8
@@ -68,8 +73,8 @@ Mobile navigation should adapt appropriately to smaller screens.
 
 ## Category Colors
 
-- Strength: Lime green.
-- Hypertrophy: Lime green.
+- Strength: Burgundy/red.
+- Hypertrophy: Burgundy/red.
 - Mobility: Blue.
 - Stability: Orange.
 - Isometric: Purple.

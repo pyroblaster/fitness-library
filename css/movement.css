@@ -7,12 +7,12 @@
 .screen span {position:absolute;inset:auto 0 0;background:#0b0d10ee;padding:10px;font-size:13px;text-align:center}
 .track,.layers {display:flex;align-items:center;gap:7px;margin:10px 12px;font-size:13px}
 .track button,.track select,.layers button {min-height:36px;border-radius:7px;padding:6px 10px;background:var(--card);font-weight:600;flex:none}
-.track input {accent-color:var(--lime);flex:1;cursor:pointer}
+.track input {accent-color:var(--accent);flex:1;cursor:pointer}
 .track input:focus-visible {outline:2px solid var(--blue)!important}
 .layers {flex-wrap:wrap}
 .layers button {flex:1 1 auto}
-#play,.layers button[aria-pressed=true] {color:var(--bg);background:var(--lime)}
-.layers button[data-mode-index="2"][aria-pressed=true] {background:#ffc658}
+#play,.layers button[aria-pressed=true] {color:var(--text);background:var(--accent-fill)}
+.layers button[data-mode-index="2"][aria-pressed=true] {background:#ffc658;color:var(--bg)}
 .tissue-key {border-top:1px solid var(--line);padding:10px 14px}
 .tissue-key p {font-size:13px;margin:3px 0}
 .tissue-key b {margin-right:5px}

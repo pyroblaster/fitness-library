@@ -17,7 +17,7 @@ const translations = {
     "exerciseSections": {
       "chest": "Prsa", "back": "Leđa", "shoulders": "Ramena",
       "arms": "Ruke", "lower": "Noge i stražnjica", "core": "Trup",
-      "mobility": "Mobilnost i ravnoteža", "other": "Ostalo"
+      "mobility": "Mobilnost i ravnoteža", "conditioning": "Kondicija", "other": "Ostalo"
     },
     "exerciseFamilies": {
       "chestpress": "Potisci za prsa", "pushup": "Sklekovi", "fly": "Letenje za prsa",
@@ -32,12 +32,17 @@ const translations = {
       "hinge": "Pregibi kuka i mrtva dizanja", "stepup": "Penjanje na povišenje",
       "bridge": "Mostovi i potisci kukovima", "legextension": "Opružanje koljena",
       "legcurl": "Pregibi koljena", "calf": "Podizanje peta",
-      "hipExtension": "Opružanje kuka", "hipAbduction": "Odmicanje noge",
+      "toeRaise": "Podizanje prednjeg dijela stopala",
+      "hipExtension": "Opružanje kuka", "hipAbduction": "Odmicanje noge", "hipAdduction": "Primicanje noge",
       "hipFlexion": "Pregib kuka", "crunch": "Trbušni pregibi",
       "legraise": "Podizanje nogu", "plankhold": "Izdržaji i privlačenja koljena",
       "bird": "Dead bug i bird dog", "sidebend": "Bočni pregibi trupa",
+      "hollow": "Šuplji izdržaji", "pallof": "Antirotacijski potisci",
       "balance": "Ravnoteža i hodanje u mjestu", "jointMobility": "Mobilnost kukova i nogu",
       "spineMobility": "Mobilnost kralježnice", "shoulderMobility": "Mobilnost ramena",
+      "wristMobility": "Mobilnost zapešća", "carry": "Nošenja i držanja tereta",
+      "cardioSteps": "Ritmični koraci i udarci nogama", "cardioJumps": "Skokovi i uže",
+      "cardioUpper": "Udarci rukama i čučnjevi s dohvatom",
       "other": "Ostali pokreti"
     },
     "search": "Pretraži vježbe, mišiće ili opremu",
@@ -72,6 +77,10 @@ const translations = {
       "quadriceps": "Prednja strana natkoljenice",
       "hamstrings": "Stražnja strana natkoljenice",
       "calves": "Listovi",
+      "adductors": "Primicači natkoljenice",
+      "tibialis": "Prednja strana potkoljenice",
+      "serratus": "Prednji nazubljeni mišić",
+      "wristExtensors": "Opružači ručnog zgloba",
       "upperBack": "Gornji dio leđa",
       "hipFlexors": "Pregibači kuka",
       "forearms": "Podlaktice",
@@ -96,6 +105,12 @@ const translations = {
     "groups": "Anatomija tijela",
     "stability": "Stabilnost",
     "mobility": "Mobilnost",
+    "endurance": "Izdržljivost",
+    "isometric": "Izometrija",
+    "trainingTitles": {
+      "stability": "Vježbe stabilnosti", "mobility": "Vježbe mobilnosti",
+      "endurance": "Vježbe izdržljivosti", "isometric": "Izometričke vježbe"
+    },
     "title": "Istraži ljudsko tijelo",
     "accent": "i pokret",
     "intro": "Pronađi vježbe prema mišićima, opremi i ciljevima treninga.",
@@ -200,6 +215,7 @@ const translations = {
       "drag": "Povuci za okretanje prikaza.",
       "fallback": "Statični prikaz. Animacija zahtijeva WebGL 2 i učitan model.",
       "note": "Ilustrativni pokret. Boje označavaju mišićne skupine i povezane tetivne površine, a ne izmjerenu aktivaciju ili opterećenje.",
+      "holdNote": "Prikazan je položaj zadržavanja. Trajanje petlje služi samo prikazu.",
       "loading": "Učitavanje 3D pokreta…",
       "associated": "Tetivne površine",
       "noTendonSelection": "Nema odabranih površina",
@@ -213,7 +229,9 @@ const translations = {
         "back": "široki leđni mišić",
         "hipFlexors": "slabinsko-bedreni mišić",
         "forearms": "pregibači ručnog zgloba",
-        "glutes": "stražnjični mišići"
+        "glutes": "stražnjični mišići",
+        "adductors": "primicači natkoljenice", "tibialis": "prednji goljenični mišić",
+        "wristExtensors": "opružači ručnog zgloba"
       },
       "restart": "Ponovi od početka"
     }
@@ -236,7 +254,7 @@ const translations = {
     "exerciseSections": {
       "chest": "Chest", "back": "Back", "shoulders": "Shoulders",
       "arms": "Arms", "lower": "Legs & glutes", "core": "Core",
-      "mobility": "Mobility & balance", "other": "Other"
+      "mobility": "Mobility & balance", "conditioning": "Conditioning", "other": "Other"
     },
     "exerciseFamilies": {
       "chestpress": "Chest presses", "pushup": "Push-ups", "fly": "Chest flyes",
@@ -249,13 +267,17 @@ const translations = {
       "lunge": "Lunges & split squats", "hinge": "Hip hinges & deadlifts",
       "stepup": "Step-ups", "bridge": "Bridges & hip thrusts",
       "legextension": "Knee extensions", "legcurl": "Hamstring curls",
-      "calf": "Calf raises", "hipExtension": "Hip extensions",
-      "hipAbduction": "Hip abductions", "hipFlexion": "Hip flexion",
+      "calf": "Calf raises", "toeRaise": "Toe raises", "hipExtension": "Hip extensions",
+      "hipAbduction": "Hip abductions", "hipAdduction": "Hip adductions", "hipFlexion": "Hip flexion",
       "crunch": "Crunches", "legraise": "Leg raises & kicks",
       "plankhold": "Planks & climbers", "bird": "Dead bugs & bird dogs",
-      "sidebend": "Side bends", "balance": "Balance & marching",
+      "sidebend": "Side bends", "hollow": "Hollow holds", "pallof": "Anti-rotation presses",
+      "balance": "Balance & marching",
       "jointMobility": "Hip & leg mobility", "spineMobility": "Spine mobility",
-      "shoulderMobility": "Shoulder mobility", "other": "Other movements"
+      "shoulderMobility": "Shoulder mobility", "wristMobility": "Wrist mobility",
+      "carry": "Carries & loaded holds", "cardioSteps": "Rhythmic steps & kicks",
+      "cardioJumps": "Jumps & jump rope", "cardioUpper": "Punches & squat reaches",
+      "other": "Other movements"
     },
     "search": "Search exercises, muscles or equipment",
     "empty": "No exercises match these filters.",
@@ -289,6 +311,10 @@ const translations = {
       "quadriceps": "Quadriceps",
       "hamstrings": "Hamstrings",
       "calves": "Calves",
+      "adductors": "Hip adductors",
+      "tibialis": "Front of lower leg",
+      "serratus": "Serratus anterior",
+      "wristExtensors": "Wrist extensors",
       "upperBack": "Upper back",
       "hipFlexors": "Hip flexors",
       "forearms": "Forearms",
@@ -313,6 +339,12 @@ const translations = {
     "groups": "Anatomy Explorer",
     "stability": "Stability",
     "mobility": "Mobility",
+    "endurance": "Endurance",
+    "isometric": "Isometric",
+    "trainingTitles": {
+      "stability": "Stability exercises", "mobility": "Mobility exercises",
+      "endurance": "Endurance exercises", "isometric": "Isometric exercises"
+    },
     "title": "Explore the human body",
     "accent": "and movement",
     "intro": "Find exercises by muscle, equipment and training goal.",
@@ -417,6 +449,7 @@ const translations = {
       "drag": "Drag to rotate the view.",
       "fallback": "Static preview. Animation requires WebGL 2 and a loaded model.",
       "note": "Illustrative motion. Colors identify muscle groups and associated tendon surfaces. They do not measure activation or load.",
+      "holdNote": "The demonstration illustrates the held position. Loop duration is for display.",
       "loading": "Loading 3D movement…",
       "associated": "Tendon surfaces",
       "noTendonSelection": "No selected surfaces",
@@ -430,7 +463,9 @@ const translations = {
         "back": "Latissimus dorsi",
         "hipFlexors": "Iliopsoas",
         "forearms": "Wrist flexors",
-        "glutes": "Gluteal muscles"
+        "glutes": "Gluteal muscles",
+        "adductors": "Hip adductors", "tibialis": "Tibialis anterior",
+        "wristExtensors": "Wrist extensors"
       },
       "restart": "Restart"
     }

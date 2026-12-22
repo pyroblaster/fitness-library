@@ -186,6 +186,56 @@
         "en": "Points the foot downward and raises the heel when standing."
       },
       "source": 2
+    },
+    "adductors": {
+      "hr": "Primicači natkoljenice",
+      "en": "Hip adductors",
+      "latin": "Musculi adductores femoris",
+      "location": {
+        "hr": "Unutarnja strana natkoljenice",
+        "en": "Inner thigh"
+      },
+      "action": {
+        "hr": "Približavaju natkoljenicu sredini tijela i sudjeluju u kontroli kuka.",
+        "en": "Draw the thigh toward the body's midline and assist hip control."
+      },
+      "source": 2
+    },
+    "tibialis": {
+      "hr": "Prednji goljenični mišić",
+      "en": "Tibialis anterior",
+      "latin": "Musculus tibialis anterior",
+      "location": {
+        "hr": "Prednja strana potkoljenice",
+        "en": "Front of lower leg"
+      },
+      "action": {
+        "hr": "Podiže prednji dio stopala prema potkoljenici i okreće stopalo prema unutra.",
+        "en": "Draws the forefoot toward the shin and helps turn the sole inward."
+      },
+      "source": 2
+    },
+    "serratus": {
+      "hr": "Prednji nazubljeni mišić",
+      "en": "Serratus anterior",
+      "latin": "Musculus serratus anterior",
+      "location": {"hr": "Bočna strana prsnog koša", "en": "Side of the rib cage"},
+      "action": {
+        "hr": "Pomiče lopaticu prema naprijed uz prsni koš i sudjeluje u njezinoj rotaciji prema gore.",
+        "en": "Moves the shoulder blade forward along the rib cage and helps rotate it upward."
+      },
+      "source": 1
+    },
+    "wristExtensors": {
+      "hr": "Opružači ručnog zgloba",
+      "en": "Wrist extensors",
+      "latin": "Musculi extensores carpi",
+      "location": {"hr": "Stražnja strana podlaktice", "en": "Back of the forearm"},
+      "action": {
+        "hr": "Opružaju ručni zglob i pomažu stabilizirati šaku pri hvatu.",
+        "en": "Extend the wrist and help steady the hand during gripping."
+      },
+      "source": 1
     }
   },
   "tendons": {

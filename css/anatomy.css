@@ -5,7 +5,7 @@
 #smaller {margin-left:auto}
 #larger,#smaller {font-size:20px;padding:5px 12px}
 .tools button:disabled {color:var(--muted);opacity:.55;cursor:default}
-.tools [aria-pressed=true],.related button[aria-pressed=true] {background:var(--lime);color:#0b0d10}
+.tools [aria-pressed=true],.related button[aria-pressed=true] {background:var(--accent-fill);color:var(--text)}
 .viewport {overflow:auto;background:radial-gradient(ellipse,#19232d,#090f14);border-radius:12px;max-height:clamp(390px,63vh,660px)}
 #figures {display:flex;justify-content:center;align-items:center;width:calc(100% * var(--zoom,1));padding:12px 0}
 #figures figure {margin:0;min-width:0;flex:1;text-align:center}
@@ -16,12 +16,13 @@
 figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 #legend {margin-top:16px;color:var(--text)}
 #legend strong {margin-bottom:6px}
-.primary,.libraryLink {color:var(--lime)}
+.primary {color:var(--anatomy-primary)}
+.libraryLink {color:var(--accent)}
 .secondary {color:var(--blue)}
 .atlas small {margin-bottom:0}
 #region {width:100%;margin:7px 0 18px;background:var(--card)}
 #profile h2 {margin:3px 0;font-size:26px}
-#profile small {margin:0;color:var(--lime)}
+#profile small {margin:0;color:var(--accent)}
 #profile em {font-size:14px;color:var(--muted)}
 #profile h3 {margin:20px 0 6px;font-size:17px}
 #profile p {color:#dae1e8}
@@ -45,9 +46,9 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
   .tools {flex-wrap:wrap}
 }
 .modes [data-mode="3"] {margin-left:auto}
-.tools [data-layer="tendon"][aria-pressed=true] {background:#ffc658}
+.tools [data-layer="tendon"][aria-pressed=true] {background:#ffc658;color:#0b0d10}
 .gold {color:#ffd47a}
-.linked {color:var(--lime);padding:10px 0}
+.linked {color:var(--accent);padding:10px 0}
 #stage {position:relative;background:radial-gradient(ellipse,#24303b,#080d11);border-radius:12px}
 #body3d {display:block;width:100%;height:clamp(390px,58vh,680px);touch-action:none;cursor:grab}
 #body3d:active {cursor:grabbing}
@@ -58,7 +59,7 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 .atlas-tabs button {flex:1}
 .atlas-actions,.directory .tools {flex-wrap:wrap}
 .atlas-actions button,.directory .tools button {flex:1 1 auto}
-.directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658}
+.directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658;color:#0b0d10}
 #atlasStage {position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse,#24303b,#080d11);min-height:180px}
 #atlasTag {position:absolute;top:10px;left:10px;max-width:38%;pointer-events:none;padding:7px 10px;background:#080d11dd;border:1px solid #ffffff24;border-radius:9px;font-size:13px;overflow-wrap:anywhere}
 #atlasTag span {display:block;font-size:11px;font-weight:600;margin-bottom:3px}
@@ -86,6 +87,6 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 #atlasList button {display:flex;align-items:center;width:100%;text-align:left;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:12px;font-size:14px;outline-offset:-3px}
 #atlasList button small {margin:0;flex:none;font-size:12px}
 #atlasList button:hover {background:#1b232a}
-#atlasList button[aria-pressed=true] {background:#253322;box-shadow:inset 3px 0 var(--lime);color:var(--lime)}
+#atlasList button[aria-pressed=true] {background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent);color:var(--accent)}
 #atlasList button.tissue-gold[aria-pressed=true] {background:#392e1b;box-shadow:inset 3px 0 #ffc658;color:#ffd47a}
 .directory small:last-child {margin-bottom:0}
