@@ -52,6 +52,8 @@ The exercise library provides nested sidebar navigation and in-page browsing in 
 
 The conditioning expansion adds 336 records covering static holds, controlled mobility, balance, anti-rotation, core control, carries and rhythmic drills. The category totals are 85 mobility, 167 stability, 80 endurance and 180 isometric, with overlapping classifications. Direct sidebar routes expose all four categories. The interface uses the requested burgundy and red palette.
 
+The animation correction introduces free-weight clearance constraints, a rigid two-handed barbell path, corrected chest-supported bench geometry and coordinated elbow frames for rows, push-ups and plank variations. The affected previews are regenerated from the corrected poses. Additional visual and anatomical validation remains open for other complex equipment and body contacts.
+
 - Finalize the data schema.
 - Verify candidate data sources.
 - Develop data import and validation tools.

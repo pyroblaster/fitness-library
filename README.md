@@ -24,6 +24,8 @@ The interface uses a burgundy and red accent palette. Inside anatomical demonstr
 
 The movements are illustrative poses on a simplified [Z-Anatomy model](assets/Z-ANATOMY.md). They have not been independently reviewed for clinical or rehabilitation use.
 
+Generated free-weight movements use clearance volumes fitted to the anatomy mesh and equipment dimensions. A barbell has one shared shaft and two synchronized hand grips. Dumbbells, kettlebells and plates use clearance checks against the torso, head, legs, support equipment and the other free weight. Elbow bending keeps the upper and lower arm frames coordinated, and supported push-ups use reachable hand positions. These are geometric animation constraints; mesh deformation and complex contact still require visual review.
+
 ## Breathing exercises
 
 Open **Breathing** from the sidebar or the Overview shortcut. The module has 25 additional bilingual drills for foundations, pacing and relaxation, posture and mobility, and core coordination. Select an exercise and start the optional phase guide to see inhalation, exhalation and body-position motion in two synchronized 3D viewers. Adjust the demonstration speed, scrub the cycle, rotate the respiratory cutaway, or switch among lungs, diaphragm, ribs, core and pelvic close-up. The box-breathing drill offers optional short pauses that can be skipped. Timings are illustrative and can be adapted to a comfortable rhythm.
@@ -61,6 +63,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 - `data/exercises.json` contains bilingual exercise records and muscle names in Croatian, English and Latin.
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
 - `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
+- `scripts/check_motion_clearance.py` checks sampled anatomy vertices against solid weights and chest-support benches, verifies shared barbell grips and arm lengths, and verifies the decline push-up support position. The optional `--all-weights` flag includes the generated free-weight catalogue.
 - `data/breathing.json`, `js/breathing.js`, `js/breathing-anatomy.js` and `css/breathing.css` provide the respiratory learning module. `scripts/build_breathing_anatomy.py` and `scripts/render_breathing_previews.py` generate its model and images.
 - `data/pain.json`, `js/pain.js` and `css/pain.css` provide the pain-area reference and research-linked exercise examples. The map uses front and back views in `assets/pain/`.
 

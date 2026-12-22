@@ -5,6 +5,7 @@ const motionPose=(()=>{
   const mul=(a,s)=>a.map(v=>v*s),unit=a=>mul(a,1/(hypot(...a)||1));
   const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
   const dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
+  const length=v=>hypot(...v);
   const xRot=d=>{const c=cos(rad(d)),s=sin(rad(d));return [[1,0,0],[0,c,-s],[0,s,c]];};
   const yRot=d=>{const c=cos(rad(d)),s=sin(rad(d));return [[c,0,s],[0,1,0],[-s,0,c]];};
   const zRot=d=>{const c=cos(rad(d)),s=sin(rad(d));return [[c,-s,0],[s,c,0],[0,0,1]];};
@@ -18,12 +19,138 @@ const motionPose=(()=>{
   function joint(root,end,a,b,pole){
     const v=sub(end,root),d=Math.min(a+b-.0001,Math.max(Math.abs(a-b)+.0001,hypot(...v)));
     const dir=unit(v),u=(a*a-b*b+d*d)/(2*d);
-    const bend=unit(sub(pole,mul(dir,dot(pole,dir))));
+    let bend=sub(pole,mul(dir,dot(pole,dir)));
+    if(length(bend)<.00001){
+      const reference=Math.abs(dir[0])<.9?[1,0,0]:[0,0,1];
+      bend=sub(reference,mul(dir,dot(reference,dir)));
+    }
+    bend=unit(bend);
     return add(root,add(mul(dir,u),mul(bend,Math.sqrt(Math.max(0,a*a-u*u)))));
   }
   const link=(p,angle,l)=>add(p,apply(xRot(-angle),[0,-l,0]));
   const ease=f=>.5-.5*cos(2*PI*f);
   const hold=f=>Math.min(1,ease(f)*1.85);
+  // The atlas uses metre coordinates. These overlapping volumes approximate
+  // its solid torso, pelvis, head and legs in their respective bone frames.
+  // Their dimensions were taken from the bundled movement mesh. They are
+  // clearance proxies for the props, not a medical or rigid-body simulation.
+  const bodyVolumes=[
+    [0,[0,1.075,.012],[.139,.154,.115]],
+    [0,[0,1.25,-.004],[.166,.164,.133]],
+    [0,[0,1.385,-.028],[.229,.077,.089]],
+    [0,[0,1.46,0],[.058,.064,.073]],
+    [1,[0,.915,-.018],[.157,.143,.115]],
+    [2,[0,1.598,-.002],[.083,.113,.103]],
+    ...[1,-1].flatMap(s=>{
+      const leg=s===1?6:12;
+      return [
+        [leg,[s*.083,.663,-.025],[.079,.229,.090]],
+        [leg+1,[s*.08,.275,-.045],[.066,.207,.066]],
+        [leg+2,[s*.098,.045,.021],[.050,.042,.116]]
+      ];
+    })
+  ];
+  function transformPoint(matrix,p){
+    return [0,1,2].map(i=>matrix[i]*p[0]+matrix[i+4]*p[1]+matrix[i+8]*p[2]+matrix[i+12]);
+  }
+  function volumesFor(bones,props){
+    return [
+      ...bodyVolumes.map(([index,center,radii])=>{
+        const m=bones[index];
+        return {center:transformPoint(m,center),radii,rotation:[[m[0],m[1],m[2]],[m[4],m[5],m[6]],[m[8],m[9],m[10]]]};
+      }),
+      ...props.filter(part=>part[2]===0).map(([center,size,,,rotation=I])=>
+        ({center,radii:mul(size,.5),rotation:transpose(rotation),box:true}))
+    ];
+  }
+  function penetration(point,radius,volumes){
+    let depth=0;
+    for(const volume of volumes){
+      const p=apply(volume.rotation,sub(point,volume.center));
+      const expanded=volume.radii.map(v=>v+radius);
+      if(volume.box){
+        const gaps=expanded.map((v,i)=>v-Math.abs(p[i]));
+        depth=Math.max(depth,Math.min(...gaps));
+      }else{
+        const distance=hypot(...p.map((v,i)=>v/expanded[i]));
+        depth=Math.max(depth,(1-distance)*Math.min(...expanded));
+      }
+    }
+    return depth;
+  }
+  function weightDepth(center,axis,type,volumes){
+    // Sample the shaft and plates separately, including the space occupied
+    // by their diameter. A plate can rest on the floor; it cannot sink in.
+    let depth=0;
+    const sample=(offset,radius)=>{
+      const p=add(center,mul(axis,offset));
+      depth=Math.max(depth,penetration(p,radius+.009,volumes),radius-p[1]);
+    };
+    if(type==='B'){
+      for(let i=-6;i<=6;i++)sample(i*.09,.016);
+      for(const s of [-1,1])sample(s*.595,.145);
+    }else if(type==='P'){
+      // The plate is a thin disc, so sample its face and circumference
+      // instead of treating its entire radius as its thickness.
+      const u=unit(cross(axis,Math.abs(axis[0])<.9?[1,0,0]:[0,1,0]));
+      const v=cross(axis,u);
+      for(const a of [-.028,0,.028]){
+        for(const radius of [0,.072,.142]){
+          for(let j=0;j<(radius?12:1);j++){
+            const angle=2*PI*j/12;
+            const p=add(add(center,mul(axis,a)),add(mul(u,radius*cos(angle)),mul(v,radius*sin(angle))));
+            depth=Math.max(depth,penetration(p,.008,volumes),.008-p[1]);
+          }
+        }
+      }
+    }else if(type==='K'){
+      sample(0,.018);
+      for(const y of [-.107,-.076,-.045]){
+        const bell=add(center,[0,y,0]);
+        depth=Math.max(depth,penetration(bell,.083,volumes),.071-bell[1]);
+      }
+    }else{
+      sample(0,.014);
+      for(const s of [-1,1])sample(s*.092,.054);
+    }
+    return depth;
+  }
+  function clearWeight(center,axis,type,volumes,directions,reachable){
+    // Resolve in the intended movement directions, keeping the load and
+    // its grasp together. Prefer the shortest reachable clear position.
+    const score=p=>weightDepth(p,axis,type,volumes)+reachable(p);
+    let best=center,bestScore=score(center);
+    if(bestScore<.001)return best;
+    for(let distance=.015;distance<=.225;distance+=.015){
+      for(const direction of directions){
+        const candidate=add(center,mul(unit(direction),distance));
+        const value=score(candidate);
+        if(value<bestScore){best=candidate;bestScore=value;}
+        if(value<.001){
+          let lo=Math.max(0,distance-.015),hi=distance;
+          for(let step=0;step<5;step++){
+            const mid=(lo+hi)/2;
+            const point=add(center,mul(unit(direction),mid));
+            if(score(point)<.001)hi=mid;else lo=mid;
+          }
+          return add(center,mul(unit(direction),hi));
+        }
+      }
+    }
+    return best;
+  }
+  // Rotate both arm segments about the same elbow bending plane. This keeps
+  // the humeral and forearm frames coherent as the elbow opens and closes.
+  function elbowFrames(S,E,W,shoulder,elbow,wrist,pole){
+    const restUpper=sub(E,S),restLower=sub(W,E),upper=sub(elbow,shoulder),lower=sub(wrist,elbow);
+    const restNormal=unit(cross(restUpper,restLower));
+    let normal=cross(upper,lower);
+    if(length(normal)<.00001)normal=cross(pole,upper);
+    if(length(normal)<.00001)normal=[1,0,0];
+    normal=unit(normal);
+    return [product(frame(upper,normal),transpose(frame(restUpper,restNormal))),
+      product(frame(lower,normal),transpose(frame(restLower,restNormal)))];
+  }
   function pose(id,phase,variant){
     if(variant) return variantPose(variant,phase);
     const t=ease(phase),h=hold(phase),alt=phase<.5?1:-1,w=ease(2*phase);
@@ -340,7 +467,7 @@ const motionPose=(()=>{
     const active=s=>mode==='b'||s===side;
     const amount=s=>active(s)?t:0;
     const equipped=s=>mode!=='s'||s===side;
-    const props=[],bones=[],hands=[];
+    const props=[],bones=[],hands=[],armParts=[],freeWeights=[];
     const stick=(a,b,r,type=3)=>props.push([a,b,r,type]);
     const box=(p,size,r=I)=>props.push([p,size,0,4,r]);
     const set=(i,r,from,to)=>{
@@ -360,7 +487,7 @@ const motionPose=(()=>{
       if(type==='K'){
         stick(at(-.055),at(.055),.014);
         sphere(add(center,[0,-.076,0]),.071);
-        for(const d of [-1,1]) stick(at(d*.05),add(center,[d*.045,-.061,0]),.014);
+        for(const d of [-1,1]) stick(at(d*.05),add(at(d*.045),[0,-.061,0]),.014);
       }else if(type==='B'){
         stick(at(-.7),at(.7),.015);
         for(const d of [-1,1]) stick(at(d*.55),at(d*.64),.145);
@@ -417,7 +544,14 @@ const motionPose=(()=>{
       }else bench([0,.38,-.16],[.38,.075,1.05]);
     }else if(position==='chestbench'){
       hip=[0,.63,-.13];lean=pelvis=58;
-      bench([0,.73,.11],[.36,.74,.075],xRot(58));
+      // The top face belongs against the anterior chest, rather than
+      // intersecting the torso along its centreline.
+      const rotation=xRot(58);
+      const pad=add(hip,apply(rotation,[0,.405,.186]));
+      box(pad,[.30,.40,.075],rotation);
+      const support=add(pad,apply(rotation,[0,0,.045]));
+      box([0,support[1]/2,support[2]],[.085,support[1],.10]);
+      box([0,.035,support[2]],[.37,.07,.22]);
     }else if(position==='prone'){
       hip=[0,.14,0];lean=pelvis=90;
     }else if(position==='side'){
@@ -496,7 +630,9 @@ const motionPose=(()=>{
         const length=knees?.43:.78,base=decline?.398:knees?.07:.148;
         const z=decline?-.78:knees?-.48:-.8;
         if(incline){lean=pelvis=55+(pattern==='pushup'?14*t:0);box([0,.18,.53],[.58,.36,.48]);}
-        if(decline){lean=pelvis=pattern==='pushup'?98+13*t:84;box([0,.125,-.83],[.58,.25,.43]);}
+        if(decline){lean=pelvis=pattern==='pushup'?84+13*t:84;box([0,.125,-.83],[.58,.25,.43]);}
+        if(pattern==='pushup'&&style==='wide')lean=pelvis=74+13*t;
+        if(style==='longLever')lean=pelvis=74;
         if(style==='forearm'||style==='kneeForearm') lean=pelvis=87;
         if(style==='scapPush') lean=pelvis=72+t;
         hip=[0,base+length*cos(rad(lean)),z+length*sin(rad(lean))];break;
@@ -615,7 +751,12 @@ const motionPose=(()=>{
         elbow=add(shoulder,mul(unit(direction),.279));
         wrist=add(elbow,mul(unit(bend),.255));
       };
-      const reach=(p,bend=elbowPole)=>{wrist=p;elbow=joint(shoulder,wrist,.279,.255,bend);};
+      const reach=(p,bend=elbowPole)=>{
+        const delta=sub(p,shoulder);
+        wrist=add(shoulder,mul(unit(delta),Math.min(.532,length(delta))));
+        elbowPole=bend;
+        elbow=joint(shoulder,wrist,.279,.255,bend);
+      };
       const thigh=(a,b=a)=>{
         knee=link(root,a,.416);ankle=link(knee,b,.356);foot=xRot(-b);
       };
@@ -690,10 +831,10 @@ const motionPose=(()=>{
         }
         case 'row':
           if(position==='hinge'||position==='chestbench'){
-            if(style==='wide'){
-              const a=rad(5+64*x);
-              armVector([s*sin(a),-cos(a),-.25*x],[0,-1,.16*x]);
-            }else arms(3-81*x,8-8*x);
+            const wide=style==='wide';
+            const start=add(shoulder,[s*.105,-.485,.035]);
+            const end=local([s*(wide?.41:.275),wide?1.25:1.13,.155]);
+            reach(add(mul(start,1-x),mul(end,x)),[s*(wide?.9:.28),-.15,-1]);
           }else{
             const start=add(shoulder,[s*.025,-.13,.48]);
             const end=add(shoulder,[s*(style==='wide'?.27:.025),-.18,.06]);
@@ -1286,11 +1427,19 @@ const motionPose=(()=>{
       hand??=frame(sub(wrist,elbow),Math.abs(unit(sub(wrist,elbow))[0])>.9?[0,0,1]:[1,0,0]);
       knee??=joint(root,ankle,.416,.356,pole);
       elbow??=joint(shoulder,wrist,.279,.255,elbowPole);
-      segment(arm,S,E,shoulder,elbow);segment(arm+1,E,W,elbow,wrist);set(arm+2,hand,W,wrist);
+      if(['row','pushup','plankhold'].includes(pattern)){
+        const [upper,lower]=elbowFrames(S,E,W,shoulder,elbow,wrist,elbowPole);
+        set(arm,upper,S,shoulder);set(arm+1,lower,E,elbow);
+      }else{
+        segment(arm,S,E,shoulder,elbow);segment(arm+1,E,W,elbow,wrist);
+      }
+      set(arm+2,hand,W,wrist);
       segment(leg,H,K,root,knee);segment(leg+1,K,A,knee,ankle);set(leg+2,foot,A,ankle);
       const grip=add(wrist,apply(hand,[0,-.068,.030]));
       const cuff=add(ankle,mul(unit(sub(knee,ankle)),.07));
       hands.push(grip);
+      const part={arm,s,S,E,W,shoulder,elbow,wrist,hand,elbowPole};
+      armParts.push(part);
       if(load==='A'){
         stick(cuff,add(cuff,mul(unit(sub(knee,ankle)),.075)),.062);
       }else if(load==='R'||load==='C'){
@@ -1312,17 +1461,140 @@ const motionPose=(()=>{
         }
       }else if((load==='D'||load==='K')&&holdLoad&&!legLoad&&pattern!=='bridge'){
         if(!(['squat','carry'].includes(pattern)&&style==='goblet')){
-          const center=pattern==='calf'&&seat?[s*.11,.55,.31]:grip;
-          weight(center,unit(apply(hand,[1,0,0])),load);
+          const center=pattern==='calf'&&seat?[s*.12,.615,.32]:
+            pattern==='hinge'&&style==='sumo'&&load==='K'?add(grip,[0,.025,.06]):grip;
+          freeWeights.push({center,axis:unit(apply(hand,[1,0,0])),part});
         }
       }
     }
-    if(load==='B'||load==='P'||((load==='D'||load==='K')&&((['squat','carry'].includes(pattern)&&style==='goblet')||pattern==='bridge'))){
-      let center=mul(add(hands[0],hands[1]),.5);
-      if(pattern==='bridge') center=add(hip,[0,.14,.02]);
-      if(pattern==='calf'&&seat) center=[0,.55,.32];
-      if(pattern==='squat'&&load==='B'&&style!=='front') center=local([0,1.41,-.09]);
-      weight(center,load==='P'?[0,0,1]:[1,0,0],load);
+    const gripOffset=[0,-.068,.030];
+    function grasp(part,center,hand,pole){
+      const wrist=sub(center,apply(hand,gripOffset));
+      const elbow=joint(part.shoulder,wrist,.279,.255,pole);
+      const [upper,lower]=elbowFrames(part.S,part.E,part.W,part.shoulder,elbow,wrist,pole);
+      set(part.arm,upper,part.S,part.shoulder);
+      set(part.arm+1,lower,part.E,elbow);
+      set(part.arm+2,hand,part.W,wrist);
+      return wrist;
+    }
+    if(load==='B'){
+      const rack=['squat','lunge','calf'].includes(pattern)&&!seat;
+      const frontRack=pattern==='squat'&&style==='front';
+      const anterior=apply(torso,[0,0,1]);
+      const shoulderY=armParts[0].shoulder[1],shoulderZ=armParts[0].shoulder[2];
+      let center=mul(add(hands[0],hands[1]),.5),width=.235;
+      let hand=yRot(180),direction=[0,0,1],pole=s=>[s*.40,-.2,-1];
+      if(rack){
+        center=local([0,1.402,frontRack?.162:-.155]);
+        width=frontRack?.27:.335;
+        hand=product(torso,frontRack?xRot(180):zRot(180));
+        direction=mul(anterior,frontRack?1:-1);
+        pole=s=>[s*.75,-1,frontRack?1:-.7];
+      }else if(pattern==='row'){
+        const wide=style==='wide';
+        const start=[0,shoulderY-.535,shoulderZ+.075];
+        const end=local([0,wide?1.25:1.105,.171]);
+        center=add(mul(start,1-t),mul(end,t));
+        width=wide?.32:.227;hand=yRot(180);direction=anterior;
+        pole=s=>[s*(wide?1:.25),-.10,-1];
+      }else if(pattern==='hinge'||pattern==='shrug'){
+        center=[0,shoulderY-.54+(pattern==='shrug'?.055*t:0),Math.max(.17,shoulderZ+.07)];
+        width=style==='sumo'?.20:.225;
+      }else if(pattern==='press'){
+        center=[0,shoulderY+.095+.49*t,.195-.07*t];
+        width=.30;hand=zRot(180);pole=s=>[s*.9,-.9,.05];
+      }else if(pattern==='chestpress'){
+        center=local([0,1.30,.195+.385*t]);width=.295;
+        hand=frame(anterior,[1,0,0]);direction=anterior;pole=s=>[s*.8,-.25,-.2];
+      }else if(pattern==='extension'){
+        center=local([0,1.58-.11*t,.235+.32*t]);width=.19;
+        hand=frame(anterior,[1,0,0]);direction=anterior;pole=s=>[s*.12,-.1,-1];
+      }else if(pattern==='curl'){
+        const elbow=link([0,shoulderY,shoulderZ],4,.279);
+        hand=product(xRot(-9-122*t),style==='reverse'?yRot(180):I);
+        center=add(link(elbow,9+122*t,.255),apply(hand,gripOffset));
+        center[2]=Math.max(center[2],.155);
+        pole=s=>[s*.10,-1,-.2];
+      }else if(pattern==='upright'){
+        center=[0,shoulderY-.51+.36*t,.18];
+        width=.23;pole=s=>[s*.95,.25,-.15];
+      }else if(pattern==='wrist'){
+        center=[0,hip[1]+.205+.045*t,.465];width=.23;
+        hand=style==='flexion'?xRot(-72-55*t):product(xRot(-98+55*t),yRot(180));
+        direction=[0,1,0];pole=s=>[s*.15,-1,0];
+      }else if(pattern==='bridge'){
+        center=local([0,.875,.15],hips);width=.245;
+        hand=frame([0,0,1]);direction=apply(hips,[0,0,1]);pole=s=>[s*.5,-.4,.15];
+      }
+      const axis=[1,0,0],volumes=volumesFor(bones,props);
+      const offset=apply(hand,gripOffset);
+      const reachCost=p=>Math.max(0,...armParts.map(part=>
+        (length(sub(sub(add(p,[part.s*width,0,0]),offset),part.shoulder))-.532)*4));
+      // Keep a single continuous shaft: both hands solve to points on its axis.
+      // Project the starting target into the common reachable sagittal plane.
+      const shoulder=mul(add(armParts[0].shoulder,armParts[1].shoulder),.5);
+      const yz=sub(sub(center,offset),shoulder);yz[0]=0;
+      const reachableLength=Math.sqrt(Math.max(.01,.531**2-(width-.173)**2));
+      if(length(yz)>reachableLength)center=add(add(shoulder,mul(unit(yz),reachableLength)),offset);
+      center[0]=0;
+      center=clearWeight(center,axis,load,volumes,
+        [direction,add(direction,[0,.55,0]),[0,1,0],[0,0,1],add(direction,[0,-.5,0])],reachCost);
+      for(const part of armParts)grasp(part,add(center,[part.s*width,0,0]),hand,pole(part.s));
+      weight(center,axis,load);
+    }else if(load==='P'||((load==='D'||load==='K')&&((['squat','carry'].includes(pattern)&&style==='goblet')||pattern==='bridge'))){
+      const anterior=apply(torso,[0,0,1]),pelvisFront=apply(hips,[0,0,1]);
+      let center=mul(add(hands[0],hands[1]),.5),axis=[1,0,0],direction=anterior;
+      let width=load==='P'?.116:.065,gripHeight=0;
+      if(pattern==='bridge'){
+        center=local([0,.875,load==='K'?.28:load==='P'?.17:.19],hips);
+        direction=pelvisFront;axis=load==='P'?pelvisFront:[1,0,0];
+      }else if(pattern==='calf'&&seat){
+        center=[0,.635+.045*t,.32];axis=[0,1,0];direction=[0,1,0];
+      }else if(load==='P'){
+        axis=anterior;
+        if(pattern==='raise'){
+          const a=rad(8+78*t);
+          center=add(mul(add(armParts[0].shoulder,armParts[1].shoulder),.5),
+            [0,-.49*cos(a),.18+.36*sin(a)]);
+        }else center=local([0,pattern==='crunch'?1.25:1.20,.20]);
+      }else{
+        // Goblet grip: the dumbbell is upright; the kettlebell hangs
+        // from its shared handle in front of the upper chest.
+        center=local([0,load==='D'?1.17:1.25,.25]);
+        if(load==='D'){axis=[0,1,0];gripHeight=.082;}
+      }
+      const gripPoints=armParts.map(part=>{
+        const target=add(center,[part.s*width,gripHeight,0]);
+        const dir=unit(sub(target,part.shoulder));
+        const hand=frame(dir,Math.abs(dir[0])>.9?[0,0,1]:[1,0,0]);
+        return {part,hand,offset:apply(hand,gripOffset),relative:[part.s*width,gripHeight,0]};
+      });
+      const reachCost=p=>Math.max(0,...gripPoints.map(({part,offset,relative})=>
+        (length(sub(sub(add(p,relative),offset),part.shoulder))-.532)*4));
+      center=clearWeight(center,axis,load,volumesFor(bones,props),
+        [direction,add(direction,[0,1,0]),[0,1,0],[0,0,1]],reachCost);
+      for(const {part,hand,relative} of gripPoints)grasp(part,add(center,relative),hand,[part.s*.75,-1,-.15]);
+      weight(center,axis,load);
+    }
+    if(freeWeights.length){
+      const volumes=volumesFor(bones,props);
+      for(const {center,axis,part} of freeWeights){
+        const offset=apply(part.hand,gripOffset);
+        const reachable=p=>Math.max(0,(length(sub(sub(p,offset),part.shoulder))-.532)*4);
+        const outward=[part.s,0,0],forward=apply(torso,[0,0,1]);
+        const reachVector=sub(sub(center,offset),part.shoulder);
+        const start=length(reachVector)>.532?add(add(part.shoulder,mul(unit(reachVector),.531)),offset):center;
+        const fitted=clearWeight(start,axis,load,volumes,
+          [outward,add(outward,forward),forward,add(outward,[0,1,0]),add(forward,[0,1,0]),[0,1,0]],reachable);
+        const armAxis=unit(sub(part.wrist,part.shoulder));
+        const bend=sub(sub(part.elbow,part.shoulder),mul(armAxis,dot(sub(part.elbow,part.shoulder),armAxis)));
+        grasp(part,fitted,part.hand,length(bend)>.008?bend:part.elbowPole);
+        weight(fitted,axis,load);
+        // The second weight must clear the first one as well.
+        if(load==='D'){
+          for(const d of [-1,1])volumes.push({center:add(fitted,mul(axis,d*.092)),radii:[.054,.054,.054],rotation:I});
+        }else volumes.push({center:add(fitted,[0,-.076,0]),radii:[.071,.071,.071],rotation:I});
+      }
     }
     if(pattern==='aerobic'&&style==='rope'){
       const a=phase*2*PI;
