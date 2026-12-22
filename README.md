@@ -42,6 +42,12 @@ The directory includes 462 muscle pieces and 237 tendon surfaces. These counts i
 
 The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://github.com/Charleeh/ecorche) is licensed under [CC BY-SA 4.0](assets/CC-BY-SA-4.0.txt). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. See the [full credits](assets/ECORCHE-ATTRIBUTION.md).
 
+## Pain map
+
+Open **Pain map** from the sidebar, Overview or search results. The front and back anatomical views cover 16 approximate body regions and 20 pain presentations, including neck and back pain, tendon-related pain, osteoarthritis, muscle strains, ankle instability and plantar heel pain. Select a region or search for a condition; some regions offer multiple presentations. Each entry describes common symptoms, affected structures and function, relevant exercise approaches, research findings and evidence limitations. It includes local assessment reminders and links to the original papers, guidelines and clinical resources. The 40 exercise examples include 25 distinct existing animated exercise records and four written movement examples.
+
+The map describes educational examples, not individual diagnoses or guaranteed cures. It identifies symptoms requiring assessment and includes entries such as unexplained chest pain and suspected sciatica where a generic exercise list is inappropriate. The cited studies apply to their specific populations and programs. The original bilingual summaries and exercise associations need independent clinical and translation review.
+
 ## Project structure
 
 - `index.html` contains the responsive shell and main views.
@@ -56,6 +62,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
 - `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
 - `data/breathing.json`, `js/breathing.js`, `js/breathing-anatomy.js` and `css/breathing.css` provide the respiratory learning module. `scripts/build_breathing_anatomy.py` and `scripts/render_breathing_previews.py` generate its model and images.
+- `data/pain.json`, `js/pain.js` and `css/pain.css` provide the pain-area reference and research-linked exercise examples. The map uses front and back views in `assets/pain/`.
 
 ## Documentation
 

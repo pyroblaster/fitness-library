@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/anatomy.css">
   <link rel="stylesheet" href="css/movement.css">
   <link rel="stylesheet" href="css/breathing.css">
+  <link rel="stylesheet" href="css/pain.css">
   <script defer src="js/translations.js"></script>
   <script defer src="js/anatomy.js"></script>
   <script defer src="js/body3d.js"></script>
@@ -18,6 +19,7 @@
   <script defer src="js/movement.js"></script>
   <script defer src="js/breathing-anatomy.js"></script>
   <script defer src="js/breathing.js"></script>
+  <script defer src="js/pain.js"></script>
   <script defer src="js/exercise-menu.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -52,11 +54,17 @@
         <div><strong id="breathShortcutTitle"></strong><p id="breathShortcutInfo"></p></div>
         <span data-icon="arrow"></span>
       </a>
+      <a id="painShortcut" class="pain-shortcut" href="#pain">
+        <img src="assets/pain/rear.webp" alt="">
+        <div><strong data-text="pain"></strong><p id="painShortcutInfo"></p></div>
+        <span data-icon="arrow"></span>
+      </a>
       <h2 data-text="categories"></h2>
       <div id="categories"></div>
     </section>
     <section id="groups" hidden></section>
     <section id="breathingPage" hidden></section>
+    <section id="painPage" hidden></section>
     <section id="library" hidden>
       <section id="exerciseBrowse" aria-labelledby="browseTitle">
         <h2 id="browseTitle" data-text="browseExercises"></h2>
@@ -80,6 +88,7 @@
       </div>
       <p id="count" role="status"></p>
       <section id="breathingMatches" hidden></section>
+      <section id="painMatches" hidden></section>
       <div id="cards"></div>
       <div id="pagination" class="pagination" hidden>
         <button id="previousPage" data-text="previousPage"></button>

@@ -238,6 +238,10 @@ The global search should eventually support:
 
 The project owner requested a dedicated bilingual breathing module with guided breathing exercises, animated respiratory anatomy and body-position demonstrations. Explain inhalation, exhalation, the diaphragm, lungs and rib cage, abdominal pressure, trunk and pelvic-floor coordination, the role of hip positions, and the distinction between breathing practice and direct muscle or tendon loading. Compare breathing approaches and provide sources, comfortable pacing controls and accessible alternatives to 3D rendering. Keep educational practice separate from individualized treatment and identify illustrative motion and evidence limitations.
 
+### 3.10 Pain-area map
+
+Provide a bilingual, interactive front and back body map with a keyboard-accessible region list and searchable pain presentations. Describe the type and location of symptoms, affected anatomical structures and activities, the potential role of exercise and the research supporting the approach. Link appropriate examples to existing animated exercise records, and provide cited written examples where the library has no relevant demonstration. Distinguish clinical guidelines, systematic reviews, trials and other kinds of evidence. Include limitations and relevant medical-assessment reminders, and avoid inferring a diagnosis or promising a cure from a selected region. For presentations requiring assessment before exercise selection, explain why a generic exercise list is inappropriate.
+
 ## 4. Exercise Classification System
 
 Exercises should support multiple classifications rather than being restricted to a single category.

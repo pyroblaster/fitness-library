@@ -45,6 +45,12 @@ The movement mesh shares the detailed atlas directory's row IDs and uses a 16-by
 
 The respiratory cutaway is `assets/breathing-anatomy.bin.gz` with `data/breathing-anatomy.json`. Its binary starts with a little-endian uint32 vertex count, followed by 12-byte vertices (three int16 coordinates in 0.1 mm units, three normalized int8 normals, a tissue byte and a uint16 group), and uint32 triangle indices. The manifest contains index ranges and source airway centerline paths used for illustrative airflow particles. Use the verified original Z-Anatomy source and existing atlas files to regenerate the cutaway with `python scripts/build_breathing_anatomy.py --blend path/to/source.blend` (development Blender Python and NumPy required). Run `python scripts/render_breathing_previews.py` with Playwright and Edge to render the position images and home shortcut. The site has no runtime Python requirement.
 
+## Pain-area map
+
+`data/pain.json` contains a source dictionary, `regions` and `topics` arrays. Region IDs map to bilingual names and approximate marker percentages (`x`, `y`) on a `front` or `rear` image. Topic IDs are stable deep links at `#pain/<topic-id>`; several topics may reference the same region. Every topic has a bilingual name, pattern, impact, approach, evidence, limits and alert, a presentation-kind key localized in `painUi`, and an array of source IDs. Source records include original publication titles, evidence type and direct URLs. The research date represents desk research; it is separate from clinical review.
+
+Exercise examples reference an existing `data/exercises.json` exercise ID and bilingual explanation of its relevance, or provide an original bilingual name, instructions, rationale and source ID for a written example. Evidence summaries refer to the relevant studied interventions and populations. The sample movements illustrate components of those approaches; they are not validated copies of trial protocols. An empty example array represents a presentation for which assessment should precede exercise selection. Validate every region and topic ID, translated field, source reference, image path and exercise reference when editing or expanding the module.
+
 ## Target architecture
 
 Use stable and unique identifiers for exercises, muscles, equipment, joints and classifications.

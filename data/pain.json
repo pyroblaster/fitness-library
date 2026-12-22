@@ -1,0 +1,1477 @@
+{
+  "schemaVersion": "1.0",
+  "researchedOn": "2026-12-22",
+  "sources": {
+    "neck": {
+      "title": "Gross et al. — Exercises for mechanical neck disorders (2015)",
+      "type": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25629215/"
+    },
+    "neckGuide": {
+      "title": "Blanpied et al. — Neck Pain: Revision 2017",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28666405/"
+    },
+    "neckPractice": {
+      "title": "NHS — Flexibility exercises",
+      "type": "practice",
+      "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
+    },
+    "shoulder": {
+      "title": "Desmeules et al. — Rotator Cuff Tendinopathy Clinical Practice Guideline (2025)",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40165544/"
+    },
+    "elbow": {
+      "title": "Lucado et al. — Lateral Elbow Pain and Muscle Function Impairments (2022)",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36453071/"
+    },
+    "hand": {
+      "title": "Exercise-Based Rehabilitation in Hand Osteoarthritis (2024)",
+      "type": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38506711/"
+    },
+    "handPractice": {
+      "title": "University Hospitals Sussex — Hand osteoarthritis range of movement exercises",
+      "type": "practice",
+      "url": "https://www.uhsussex.nhs.uk/resources/range-of-movement-exercises-if-you-have-osteoarthritis-of-the-hand/"
+    },
+    "thoracic": {
+      "title": "Spinal manipulation added to exercise for thoracic spinal pain (2023)",
+      "type": "trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10159735/"
+    },
+    "back": {
+      "title": "Hayden et al. — Exercise therapy for chronic low back pain (2021)",
+      "type": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34580864/"
+    },
+    "sciatica": {
+      "title": "How effective are physiotherapy interventions in treating people with sciatica? (2023)",
+      "type": "review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9925551/"
+    },
+    "hip": {
+      "title": "Cochrane — Exercise for hip osteoarthritis (2026 update)",
+      "type": "review",
+      "url": "https://www.cochrane.org/evidence/CD007912_exercise-effective-therapy-hip-osteoarthritis"
+    },
+    "gluteal": {
+      "title": "Mellor et al. — Education plus exercise for gluteal tendinopathy (2018)",
+      "type": "trial",
+      "url": "https://www.bmj.com/content/361/bmj.k1662"
+    },
+    "groin": {
+      "title": "Hölmich et al. — Active physical training for adductor-related groin pain (1999)",
+      "type": "trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9989713/"
+    },
+    "hamstring": {
+      "title": "Hamstring Strain Injury in Athletes: Clinical Practice Guidelines (2022)",
+      "type": "guideline",
+      "url": "https://ifspt.org/wp-content/uploads/2025/05/Hamstring-Strain.pdf"
+    },
+    "knee": {
+      "title": "Cochrane — Exercise for knee osteoarthritis (2024)",
+      "type": "review",
+      "url": "https://www.cochrane.org/evidence/CD004376_exercise-effective-therapy-treat-knee-osteoarthritis"
+    },
+    "patella": {
+      "title": "Neal et al. — Best practice guide for patellofemoral pain (2024)",
+      "type": "review",
+      "url": "https://bjsm.bmj.com/content/58/24/1486"
+    },
+    "patellar": {
+      "title": "Breda et al. — Progressive tendon-loading exercise for patellar tendinopathy (2021)",
+      "type": "trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33219115/"
+    },
+    "ankle": {
+      "title": "Lateral Ankle Ligament Sprains: Revision 2021",
+      "type": "guideline",
+      "url": "https://www.orthopt.org/uploads/content_files/files/jospt.2021.0302.pdf"
+    },
+    "achilles": {
+      "title": "Midportion Achilles Tendinopathy: Revision 2024",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39611662/"
+    },
+    "heel": {
+      "title": "Koc et al. — Heel Pain: Plantar Fasciitis, Revision 2023",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38037331/"
+    },
+    "heelPractice": {
+      "title": "NHS — Plantar fasciitis",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/plantar-fasciitis/"
+    },
+    "shin": {
+      "title": "Winters et al. — Treatment of medial tibial stress syndrome (2013)",
+      "type": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23979968/"
+    },
+    "shinPractice": {
+      "title": "NHS — Shin splints",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/shin-splints/"
+    },
+    "calf": {
+      "title": "Green et al. — Calf strain management: interviews with 20 sports clinicians (2022)",
+      "type": "qualitative",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35032233/"
+    },
+    "pain": {
+      "title": "IASP — Pain terminology",
+      "type": "practice",
+      "url": "https://www.iasp-pain.org/resources/terminology/"
+    },
+    "urgentBack": {
+      "title": "NHS — Back pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/back-pain/"
+    },
+    "urgentJoint": {
+      "title": "NHS — Joint pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/joint-pain/"
+    },
+    "urgentChest": {
+      "title": "NHS — Chest pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/chest-pain/"
+    },
+    "urgentClot": {
+      "title": "NHS — Deep vein thrombosis",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"
+    },
+    "urgentHeel": {
+      "title": "NHS — Heel pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/foot-pain/heel-pain/"
+    },
+    "urgentNeck": {
+      "title": "Frimley Health NHS — Acute neck pain",
+      "type": "practice",
+      "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/acute-neck-pain"
+    },
+    "urgentShoulder": {
+      "title": "NHS — Shoulder pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/shoulder-pain/"
+    },
+    "urgentElbow": {
+      "title": "Mersey Care NHS — Elbow pain",
+      "type": "practice",
+      "url": "https://www.merseycare.nhs.uk/elbow-pain"
+    },
+    "urgentHand": {
+      "title": "NHS — Pain in the palm of the hand",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/hand-pain/pain-in-the-palm-of-the-hand/"
+    },
+    "urgentHip": {
+      "title": "NHS — Broken hip",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/broken-hip/"
+    },
+    "urgentGroin": {
+      "title": "NHS — Hernia",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/hernia/"
+    },
+    "urgentTesticle": {
+      "title": "NHS — Testicle pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/testicle-pain/"
+    },
+    "urgentHamstring": {
+      "title": "NHS — Hamstring injury",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/hamstring-injury/"
+    },
+    "urgentKnee": {
+      "title": "NHS — Knee pain",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/knee-pain/"
+    },
+    "urgentBone": {
+      "title": "AAOS OrthoInfo — Stress fractures",
+      "type": "practice",
+      "url": "https://www.orthoinfo.org/diseases--conditions/sports-injuries/stress-fractures/"
+    },
+    "plantarPractice": {
+      "title": "Sherwood Forest Hospitals NHS — Heel pain and exercise guidance",
+      "type": "practice",
+      "url": "https://www.sfh-tr.nhs.uk/patients-and-visiting/patient-information-leaflets/musculoskeletal-msk/heel-pain-plantar-fasciitis/"
+    }
+  },
+  "regions": [
+    {
+      "id": "neck",
+      "name": {
+        "en": "Neck",
+        "hr": "Vrat"
+      },
+      "side": "front",
+      "x": 50,
+      "y": 16
+    },
+    {
+      "id": "shoulder",
+      "name": {
+        "en": "Shoulder",
+        "hr": "Rame"
+      },
+      "side": "front",
+      "x": 33,
+      "y": 22
+    },
+    {
+      "id": "elbow",
+      "name": {
+        "en": "Elbow",
+        "hr": "Lakat"
+      },
+      "side": "front",
+      "x": 72,
+      "y": 35
+    },
+    {
+      "id": "hand",
+      "name": {
+        "en": "Hand & wrist",
+        "hr": "Šaka i ručni zglob"
+      },
+      "side": "front",
+      "x": 24,
+      "y": 51
+    },
+    {
+      "id": "thoracic",
+      "name": {
+        "en": "Upper back",
+        "hr": "Gornji dio leđa"
+      },
+      "side": "rear",
+      "x": 50,
+      "y": 24
+    },
+    {
+      "id": "back",
+      "name": {
+        "en": "Lower back",
+        "hr": "Donji dio leđa"
+      },
+      "side": "rear",
+      "x": 50,
+      "y": 38
+    },
+    {
+      "id": "hip",
+      "name": {
+        "en": "Hip & groin",
+        "hr": "Kuk i prepone"
+      },
+      "side": "front",
+      "x": 44,
+      "y": 47
+    },
+    {
+      "id": "gluteal",
+      "name": {
+        "en": "Outer hip",
+        "hr": "Vanjski dio kuka"
+      },
+      "side": "rear",
+      "x": 36,
+      "y": 44
+    },
+    {
+      "id": "hamstring",
+      "name": {
+        "en": "Back of thigh",
+        "hr": "Stražnja strana natkoljenice"
+      },
+      "side": "rear",
+      "x": 43,
+      "y": 59
+    },
+    {
+      "id": "knee",
+      "name": {
+        "en": "Knee",
+        "hr": "Koljeno"
+      },
+      "side": "front",
+      "x": 57,
+      "y": 72
+    },
+    {
+      "id": "shin",
+      "name": {
+        "en": "Shin",
+        "hr": "Potkoljenica sprijeda"
+      },
+      "side": "front",
+      "x": 42,
+      "y": 82
+    },
+    {
+      "id": "calf",
+      "name": {
+        "en": "Calf",
+        "hr": "List"
+      },
+      "side": "rear",
+      "x": 58,
+      "y": 82
+    },
+    {
+      "id": "ankle",
+      "name": {
+        "en": "Ankle",
+        "hr": "Gležanj"
+      },
+      "side": "front",
+      "x": 41,
+      "y": 92
+    },
+    {
+      "id": "achilles",
+      "name": {
+        "en": "Achilles tendon",
+        "hr": "Ahilova tetiva"
+      },
+      "side": "rear",
+      "x": 42,
+      "y": 92
+    },
+    {
+      "id": "heel",
+      "name": {
+        "en": "Heel & sole",
+        "hr": "Peta i taban"
+      },
+      "side": "front",
+      "x": 59,
+      "y": 96
+    },
+    {
+      "id": "chest",
+      "name": {
+        "en": "Chest",
+        "hr": "Prsni koš"
+      },
+      "side": "front",
+      "x": 50,
+      "y": 25
+    }
+  ],
+  "topics": [
+    {
+      "id": "neck-mechanical",
+      "region": "neck",
+      "name": {
+        "en": "Persistent mechanical neck pain",
+        "hr": "Dugotrajna mehanička bol u vratu"
+      },
+      "kind": "movement",
+      "pattern": {
+        "en": "Aching or stiffness around the neck and shoulders, often noticeable with sustained positions or turning the head.",
+        "hr": "Tupa bol ili ukočenost vrata i ramena, često pri duljem zadržavanju položaja ili okretanju glave."
+      },
+      "impact": {
+        "en": "Cervical muscles, shoulder-girdle muscles and neck mobility can affect driving, desk work and sleep.",
+        "hr": "Vratni mišići, mišići ramenog obruča i pokretljivost vrata mogu utjecati na vožnju, rad za stolom i san."
+      },
+      "approach": {
+        "en": "Gradual neck movement and upper-body strength/endurance work can improve movement tolerance and capacity.",
+        "hr": "Postupno gibanje vrata i jačanje te izdržljivost gornjeg dijela tijela mogu poboljšati toleranciju pokreta."
+      },
+      "evidence": {
+        "en": "A Cochrane review found moderate-certainty support for combined neck, shoulder and upper-back strengthening in chronic neck pain.",
+        "hr": "Cochraneov pregled nalazi umjereno pouzdane dokaze za kombinirano jačanje vrata, ramena i gornjeg dijela leđa kod kronične boli u vratu."
+      },
+      "limits": {
+        "en": "Results for chronic pain do not establish benefit from the same programme after a recent injury.",
+        "hr": "Rezultati za kroničnu bol ne potvrđuju učinak istog programa nakon svježe ozljede."
+      },
+      "alert": {
+        "en": "Seek assessment after trauma or with new arm weakness, numbness, dizziness or severe headache.",
+        "hr": "Potraži pregled nakon ozljede ili kod nove slabosti ruke, utrnulosti, vrtoglavice ili jake glavobolje."
+      },
+      "sources": [
+        "neck",
+        "neckGuide",
+        "neckPractice",
+        "urgentNeck"
+      ],
+      "exercises": [
+        {
+          "name": {
+            "en": "Comfortable neck rotation",
+            "hr": "Ugodna rotacija vrata"
+          },
+          "how": {
+            "en": "Sit upright and slowly look toward one shoulder, return to centre and repeat on the other side within a comfortable range.",
+            "hr": "Sjedni uspravno, polako pogledaj prema jednom ramenu, vrati se u sredinu i ponovi na drugu stranu u ugodnom rasponu."
+          },
+          "why": {
+            "en": "Practises cervical range of motion without added resistance.",
+            "hr": "Vježba pokretljivost vrata bez dodatnog otpora."
+          },
+          "source": "neckPractice"
+        },
+        {
+          "exercise": "row-close-seat-r-b",
+          "why": {
+            "en": "Trains scapular and upper-back strength to support sustained arm use.",
+            "hr": "Jača mišiće lopatica i gornjeg dijela leđa za dulji rad rukama."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rotator-cuff",
+      "region": "shoulder",
+      "name": {
+        "en": "Rotator cuff-related shoulder pain",
+        "hr": "Bol ramena povezana s rotatornom manšetom"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Pain around the front or outer shoulder during reaching, lifting or lying on the affected side.",
+        "hr": "Bol prednje ili vanjske strane ramena pri posezanju, podizanju ili ležanju na bolnoj strani."
+      },
+      "impact": {
+        "en": "Rotator cuff muscles and tendons help rotate and control the upper arm in the shoulder joint.",
+        "hr": "Mišići i tetive rotatorne manšete pomažu rotirati i kontrolirati nadlakticu u ramenom zglobu."
+      },
+      "approach": {
+        "en": "A gradually progressed active programme can improve shoulder capacity, coordination and function.",
+        "hr": "Postupno napredovanje aktivnog programa može poboljšati sposobnost opterećenja, koordinaciju i funkciju ramena."
+      },
+      "evidence": {
+        "en": "The 2025 guideline recommends active rehabilitation with motor-control and/or resistance exercises as initial care for adults with rotator cuff tendinopathy.",
+        "hr": "Smjernice iz 2025. preporučuju aktivnu rehabilitaciju s motoričkom kontrolom i/ili vježbama otpora kao početni postupak kod tendinopatije rotatorne manšete u odraslih."
+      },
+      "limits": {
+        "en": "Specific exercise selection and resistance depend on irritability and examination; structural healing is not established by pain relief.",
+        "hr": "Izbor vježbi i otpora ovisi o osjetljivosti i pregledu; ublažavanje boli ne dokazuje strukturno cijeljenje."
+      },
+      "alert": {
+        "en": "Sudden inability to lift the arm after injury, deformity or a hot swollen joint requires prompt assessment.",
+        "hr": "Nagli gubitak mogućnosti podizanja ruke nakon ozljede, deformacija ili vruć otečen zglob zahtijevaju brz pregled."
+      },
+      "sources": [
+        "shoulder",
+        "urgentJoint",
+        "urgentShoulder"
+      ],
+      "exercises": [
+        {
+          "exercise": "external-rotation-stand-r-s",
+          "why": {
+            "en": "Loads external rotator muscles including infraspinatus and teres minor.",
+            "hr": "Opterećuje vanjske rotatore, uključujući infraspinatus i teres minor."
+          }
+        },
+        {
+          "exercise": "row-close-seat-r-b",
+          "why": {
+            "en": "Builds scapular and pulling-muscle capacity for arm tasks.",
+            "hr": "Jača mišiće lopatice i povlačenja za aktivnosti rukom."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lateral-elbow",
+      "region": "elbow",
+      "name": {
+        "en": "Lateral elbow tendinopathy (tennis elbow)",
+        "hr": "Lateralna tendinopatija lakta (teniski lakat)"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Localised aching at the outside of the elbow, often aggravated by gripping or extending the wrist against resistance.",
+        "hr": "Lokalizirana tupa bol s vanjske strane lakta, često pri stisku ili opružanju ručnog zgloba protiv otpora."
+      },
+      "impact": {
+        "en": "The common wrist-extensor tendon and forearm muscles contribute to grip and handling objects.",
+        "hr": "Zajednička tetiva opružača ručnog zgloba i mišići podlaktice sudjeluju u hvatu i rukovanju predmetima."
+      },
+      "approach": {
+        "en": "Progressively resisted wrist extension develops forearm force capacity and tolerance of gripping loads.",
+        "hr": "Postupan otpor pri opružanju ručnog zgloba razvija snagu podlaktice i toleranciju opterećenja hvata."
+      },
+      "evidence": {
+        "en": "The 2022 guideline supports resisted wrist-extensor training in subacute and persistent lateral elbow tendinopathy.",
+        "hr": "Smjernice iz 2022. podupiru jačanje opružača ručnog zgloba kod subakutne i dugotrajne lateralne tendinopatije lakta."
+      },
+      "limits": {
+        "en": "The optimal loading schedule varies; pain may also arise from nerves, neck or joint disease.",
+        "hr": "Optimalan raspored opterećenja varira; bol može potjecati i od živaca, vrata ili bolesti zgloba."
+      },
+      "alert": {
+        "en": "Seek care for traumatic swelling, progressive weakness or tingling into the hand.",
+        "hr": "Potraži pregled kod otekline nakon ozljede, progresivne slabosti ili trnaca u šaci."
+      },
+      "sources": [
+        "elbow",
+        "urgentElbow"
+      ],
+      "exercises": [
+        {
+          "exercise": "wrist-extension-seat-n-b",
+          "why": {
+            "en": "Practises unloaded wrist extension before adding resistance.",
+            "hr": "Vježba opružanje ručnog zgloba bez dodatnog otpora."
+          }
+        },
+        {
+          "exercise": "wrist-extension-seat-d-s",
+          "why": {
+            "en": "Allows adjustable strengthening of the wrist extensors.",
+            "hr": "Omogućuje prilagodljivo jačanje opružača ručnog zgloba."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-oa",
+      "region": "hand",
+      "name": {
+        "en": "Hand osteoarthritis",
+        "hr": "Osteoartritis šake"
+      },
+      "kind": "joint",
+      "pattern": {
+        "en": "Pain and stiffness in finger joints or at the base of the thumb, especially with gripping or pinching.",
+        "hr": "Bol i ukočenost zglobova prstiju ili baze palca, osobito pri hvatu i štipanju."
+      },
+      "impact": {
+        "en": "Finger and thumb joints, muscles and tendons influence dexterity, grasping and opening containers.",
+        "hr": "Zglobovi, mišići i tetive prstiju i palca utječu na spretnost, hvat i otvaranje posuda."
+      },
+      "approach": {
+        "en": "Gentle hand mobility and tailored strengthening can support everyday hand use.",
+        "hr": "Blaga mobilnost šake i prilagođeno jačanje mogu olakšati svakodnevnu uporabu šake."
+      },
+      "evidence": {
+        "en": "A 2024 review of 14 trials found short-term improvements in stiffness and possible improvements in pain, function and grip strength.",
+        "hr": "Pregled iz 2024. s 14 ispitivanja utvrdio je kratkoročna poboljšanja ukočenosti te moguće poboljšanje boli, funkcije i snage hvata."
+      },
+      "limits": {
+        "en": "Most pain and function evidence was low-certainty; sustained benefit was uncertain.",
+        "hr": "Većina dokaza za bol i funkciju bila je niske pouzdanosti; dugoročan učinak je neizvjestan."
+      },
+      "alert": {
+        "en": "New numbness, sudden loss of grip, marked swelling or a hot joint needs assessment.",
+        "hr": "Nova utrnulost, nagli gubitak hvata, jaka oteklina ili vruć zglob zahtijevaju pregled."
+      },
+      "sources": [
+        "hand",
+        "handPractice",
+        "urgentJoint",
+        "urgentHand"
+      ],
+      "exercises": [
+        {
+          "name": {
+            "en": "Gentle fist and open hand",
+            "hr": "Blago zatvaranje i otvaranje šake"
+          },
+          "how": {
+            "en": "Slowly curl your fingers into a comfortable fist, then extend them without forcing the joints.",
+            "hr": "Polako savij prste u ugodnu šaku, zatim ih ispruži bez forsiranja zglobova."
+          },
+          "why": {
+            "en": "Maintains finger movement and tendon excursion.",
+            "hr": "Održava pokretljivost prstiju i klizanje tetiva."
+          },
+          "source": "handPractice"
+        },
+        {
+          "name": {
+            "en": "Thumb opposition",
+            "hr": "Opozicija palca"
+          },
+          "how": {
+            "en": "Gently touch the thumb to each fingertip in turn.",
+            "hr": "Nježno dodirni palcem vrh svakog prsta redom."
+          },
+          "why": {
+            "en": "Practises thumb movement needed for daily dexterity.",
+            "hr": "Vježba pokret palca potreban za svakodnevnu spretnost."
+          },
+          "source": "handPractice"
+        }
+      ]
+    },
+    {
+      "id": "thoracic-pain",
+      "region": "thoracic",
+      "name": {
+        "en": "Movement-related upper-back pain",
+        "hr": "Bol gornjeg dijela leđa pri pokretu"
+      },
+      "kind": "movement",
+      "pattern": {
+        "en": "Aching or stiffness between the shoulder blades or around the thoracic spine, noticed with turning or prolonged positions.",
+        "hr": "Tupa bol ili ukočenost među lopaticama ili oko prsne kralježnice, pri okretanju ili dugotrajnom položaju."
+      },
+      "impact": {
+        "en": "Thoracic spine, rib joints and shoulder-girdle muscles contribute to trunk rotation and reaching.",
+        "hr": "Prsna kralježnica, rebrani zglobovi i mišići ramenog obruča sudjeluju u rotaciji trupa i posezanju."
+      },
+      "approach": {
+        "en": "Gentle thoracic movement and strengthening may support movement tolerance and upper-body function after assessment.",
+        "hr": "Blago gibanje i jačanje prsnog dijela mogu poboljšati toleranciju pokreta i funkciju gornjeg dijela tijela nakon pregleda."
+      },
+      "evidence": {
+        "en": "A 2023 trial compared thoracic strengthening with the same exercises plus manipulation; both groups improved.",
+        "hr": "Ispitivanje iz 2023. usporedilo je jačanje prsnog dijela s istim vježbama uz manipulaciju; obje skupine su se poboljšale."
+      },
+      "limits": {
+        "en": "Without a no-exercise control, that trial cannot establish the isolated effect of exercise. Evidence for this region is limited.",
+        "hr": "Bez kontrolne skupine bez vježbanja ispitivanje ne može utvrditi samostalan učinak vježbe. Dokazi za ovo područje su ograničeni."
+      },
+      "alert": {
+        "en": "Unexplained severe upper-back pain, chest pressure, breathing difficulty or fever needs medical assessment.",
+        "hr": "Neobjašnjiva jaka bol gornjeg dijela leđa, pritisak u prsima, teško disanje ili vrućica zahtijevaju liječnički pregled."
+      },
+      "sources": [
+        "thoracic",
+        "urgentBack",
+        "urgentChest"
+      ],
+      "exercises": [
+        {
+          "exercise": "thoracic-rotation-seat-n-a",
+          "why": {
+            "en": "Practises controlled trunk rotation in a supported position.",
+            "hr": "Vježba kontroliranu rotaciju trupa u poduprtom položaju."
+          }
+        },
+        {
+          "exercise": "row-close-seat-r-b",
+          "why": {
+            "en": "Develops endurance and strength for shoulder-girdle tasks.",
+            "hr": "Razvija izdržljivost i snagu ramenog obruča."
+          }
+        }
+      ]
+    },
+    {
+      "id": "low-back",
+      "region": "back",
+      "name": {
+        "en": "Chronic nonspecific low-back pain",
+        "hr": "Kronična nespecifična križobolja"
+      },
+      "kind": "movement",
+      "pattern": {
+        "en": "Pain or stiffness across the lower back lasting at least 12 weeks; patterns vary with sitting, bending, standing and lifting.",
+        "hr": "Bol ili ukočenost u križima dulje od 12 tjedana; obrasci se razlikuju pri sjedenju, pregibanju, stajanju i dizanju."
+      },
+      "impact": {
+        "en": "Trunk and hip muscles, joints and pain processing can contribute to difficulty with daily tasks.",
+        "hr": "Mišići trupa i kuka, zglobovi i obrada boli mogu pridonijeti teškoćama u svakodnevnim aktivnostima."
+      },
+      "approach": {
+        "en": "Progressive movement, strengthening and aerobic activity can improve functional capacity, confidence and pain tolerance.",
+        "hr": "Postupno gibanje, jačanje i aerobna aktivnost mogu poboljšati funkcionalnu sposobnost, sigurnost u pokretu i toleranciju boli."
+      },
+      "evidence": {
+        "en": "A 2021 Cochrane review found that exercise probably improves pain compared with no treatment, usual care or placebo; average functional gains were smaller.",
+        "hr": "Cochraneov pregled iz 2021. pokazuje da vježbanje vjerojatno smanjuje bol u odnosu na izostanak liječenja, uobičajenu skrb ili placebo; prosječna funkcionalna poboljšanja bila su manja."
+      },
+      "limits": {
+        "en": "No single core exercise is proven to fix a particular spinal structure or suit everyone.",
+        "hr": "Nijedna pojedinačna vježba trupa nije dokazano rješenje za određenu strukturu kralježnice ili za sve osobe."
+      },
+      "alert": {
+        "en": "New bladder or bowel dysfunction, genital/saddle numbness or symptoms in both legs can be emergencies.",
+        "hr": "Novi poremećaji mokrenja ili stolice, utrnulost genitalnog područja/sjedala ili simptomi u obje noge mogu biti hitni."
+      },
+      "sources": [
+        "back",
+        "urgentBack"
+      ],
+      "exercises": [
+        {
+          "exercise": "bird-dog",
+          "why": {
+            "en": "Practises trunk control during arm and leg movement.",
+            "hr": "Vježba kontrolu trupa tijekom gibanja ruke i noge."
+          }
+        },
+        {
+          "exercise": "demo-glute-bridge",
+          "why": {
+            "en": "Builds hip extension capacity with the trunk supported.",
+            "hr": "Razvija snagu opružanja kuka uz oslonac trupa."
+          }
+        },
+        {
+          "exercise": "cat-cow-quad-n-b",
+          "why": {
+            "en": "Provides a controlled range of spinal movement.",
+            "hr": "Omogućuje kontrolirani raspon gibanja kralježnice."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sciatica",
+      "region": "back",
+      "name": {
+        "en": "Radiating leg pain / suspected sciatica",
+        "hr": "Bol koja se širi u nogu / sumnja na išijas"
+      },
+      "kind": "nerve",
+      "pattern": {
+        "en": "Burning, shooting or electric-like pain spreading from the back or buttock into the leg; tingling or numbness may coexist.",
+        "hr": "Žareća, probadajuća ili elektrizirajuća bol iz križa ili stražnjice u nogu; mogu se javiti trnci ili utrnulost."
+      },
+      "impact": {
+        "en": "Irritation of spinal nerve roots can affect leg sensation, strength and walking.",
+        "hr": "Nadražaj korjenova spinalnih živaca može utjecati na osjet, snagu noge i hod."
+      },
+      "approach": {
+        "en": "Assessment can guide tolerable activity and an individual exercise approach based on neurological findings.",
+        "hr": "Pregled može usmjeriti podnošljivu aktivnost i individualne vježbe prema neurološkom nalazu."
+      },
+      "evidence": {
+        "en": "A 2023 systematic review found substantial variation and limited certainty about physiotherapy effects for clinically diagnosed sciatica.",
+        "hr": "Sustavni pregled iz 2023. utvrdio je veliku raznolikost i ograničenu pouzdanost učinka fizioterapije kod klinički dijagnosticiranog išijasa."
+      },
+      "limits": {
+        "en": "Exercises are selected after evaluation; forceful stretching or a universal nerve-glide routine may aggravate symptoms.",
+        "hr": "Vježbe se biraju nakon pregleda; forsirano istezanje ili univerzalna rutina mobilizacije živca mogu pogoršati simptome."
+      },
+      "alert": {
+        "en": "Emergency assessment for new bladder/bowel changes, saddle numbness or bilateral leg symptoms; urgent assessment for progressive weakness.",
+        "hr": "Hitni pregled kod novih smetnji mokrenja/stolice, utrnulosti područja sjedala ili obostranih simptoma; brz pregled kod progresivne slabosti."
+      },
+      "sources": [
+        "sciatica",
+        "urgentBack"
+      ],
+      "exercises": []
+    },
+    {
+      "id": "hip-oa",
+      "region": "hip",
+      "name": {
+        "en": "Hip osteoarthritis",
+        "hr": "Osteoartritis kuka"
+      },
+      "kind": "joint",
+      "pattern": {
+        "en": "Groin, front-of-hip or thigh aching and stiffness, commonly noticeable with walking or standing from a chair.",
+        "hr": "Tupa bol i ukočenost u preponama, prednjem dijelu kuka ili natkoljenici, često pri hodu ili ustajanju sa stolice."
+      },
+      "impact": {
+        "en": "Hip joint changes and surrounding muscle capacity can limit stride, stairs and transfers.",
+        "hr": "Promjene u zglobu kuka i sposobnost okolnih mišića mogu ograničiti korak, stepenice i ustajanje."
+      },
+      "approach": {
+        "en": "Adapted mobility and strengthening support hip movement, leg strength and daily function.",
+        "hr": "Prilagođena mobilnost i jačanje podupiru gibanje kuka, snagu nogu i svakodnevnu funkciju."
+      },
+      "evidence": {
+        "en": "The updated Cochrane review reports small average improvements in pain and function from land-based exercise.",
+        "hr": "Ažurirani Cochraneov pregled navodi mala prosječna poboljšanja boli i funkcije uz vježbanje na kopnu."
+      },
+      "limits": {
+        "en": "The average benefit may fall below thresholds of meaningful change; exercise does not regenerate worn cartilage.",
+        "hr": "Prosječan učinak može biti ispod praga klinički važne promjene; vježbanje ne obnavlja istrošenu hrskavicu."
+      },
+      "alert": {
+        "en": "An inability to bear weight, acute severe groin pain after a fall or a hot joint needs urgent care.",
+        "hr": "Nemogućnost oslonca, akutna jaka bol u preponama nakon pada ili vruć zglob zahtijevaju hitan pregled."
+      },
+      "sources": [
+        "hip",
+        "urgentJoint",
+        "urgentHip"
+      ],
+      "exercises": [
+        {
+          "exercise": "squat-box-stand-n-b",
+          "why": {
+            "en": "Practises controlled sitting and rising; a higher seat may reduce demand.",
+            "hr": "Vježba kontrolirano sjedanje i ustajanje; viša stolica može smanjiti zahtjev."
+          }
+        },
+        {
+          "exercise": "hip-rotation-supine-n-b",
+          "why": {
+            "en": "Practises comfortable unloaded hip rotation.",
+            "hr": "Vježba ugodnu rotaciju kuka bez dodatnog opterećenja."
+          }
+        },
+        {
+          "exercise": "demo-glute-bridge",
+          "why": {
+            "en": "Strengthens hip extensors used during standing and walking.",
+            "hr": "Jača opružače kuka koji sudjeluju pri stajanju i hodu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "adductor-groin",
+      "region": "hip",
+      "name": {
+        "en": "Persistent adductor-related groin pain",
+        "hr": "Dugotrajna bol prepona povezana s aduktorima"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Inner-thigh or groin pain provoked by running, direction changes or squeezing the legs together.",
+        "hr": "Bol unutarnje strane natkoljenice ili prepona pri trčanju, promjeni smjera ili stiskanju nogu."
+      },
+      "impact": {
+        "en": "Hip adductors attach around the pelvis and control side-to-side movement.",
+        "hr": "Aduktori kuka polaze u području zdjelice i kontroliraju bočne pokrete."
+      },
+      "approach": {
+        "en": "Progressive adductor and trunk training can build capacity for pelvic and hip control during sport.",
+        "hr": "Postupno jačanje aduktora i trupa može razviti kontrolu zdjelice i kuka tijekom sporta."
+      },
+      "evidence": {
+        "en": "A 1999 randomized trial in 68 athletes with long-standing adductor-related groin pain found greater pain-free return to sport with active training than passive therapy.",
+        "hr": "Randomizirano ispitivanje iz 1999. u 68 sportaša s dugotrajnom boli prepona povezanoj s aduktorima utvrdilo je češći povratak sportu bez boli uz aktivni trening nego uz pasivnu terapiju."
+      },
+      "limits": {
+        "en": "This trial studied a supervised multi-exercise programme in athletes; other causes of groin pain require different care.",
+        "hr": "Ispitivanje je proučavalo nadzirani program više vježbi u sportaša; drugi uzroci boli prepona zahtijevaju drukčiju skrb."
+      },
+      "alert": {
+        "en": "New severe groin pain or a painful bulge needs urgent assessment. Sudden severe testicular pain requires emergency care.",
+        "hr": "Nova jaka bol u preponama ili bolno izbočenje zahtijeva hitan pregled. Nagla jaka bol testisa zahtijeva hitnu medicinsku pomoć."
+      },
+      "sources": [
+        "groin",
+        "urgentGroin",
+        "urgentTesticle"
+      ],
+      "exercises": [
+        {
+          "exercise": "hip-adduction-hold-side-n-s",
+          "why": {
+            "en": "Introduces controlled adductor muscle tension at a tolerable lever length.",
+            "hr": "Uvodi kontroliranu napetost aduktora uz podnošljivu duljinu poluge."
+          }
+        },
+        {
+          "exercise": "hip-adduction-hold-stand-r-s",
+          "why": {
+            "en": "Allows later adjustable adductor loading when suitable.",
+            "hr": "Omogućuje kasnije prilagodljivo opterećenje aduktora kad je prikladno."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gluteal-tendon",
+      "region": "gluteal",
+      "name": {
+        "en": "Gluteal tendinopathy / lateral hip pain",
+        "hr": "Glutealna tendinopatija / bočna bol kuka"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Tenderness or aching at the outer hip, often worse during side-lying, stairs or prolonged single-leg loading.",
+        "hr": "Osjetljivost ili bol s vanjske strane kuka, često izraženija pri ležanju na boku, stepenicama ili duljem osloncu na jednu nogu."
+      },
+      "impact": {
+        "en": "Gluteus medius and minimus tendons attach at the outer femur and contribute to pelvic control in gait.",
+        "hr": "Tetive gluteusa mediusa i minimusa hvataju se za vanjsku stranu bedrene kosti i sudjeluju u kontroli zdjelice pri hodu."
+      },
+      "approach": {
+        "en": "Targeted abductor strengthening and education about reducing provocative compression can improve tolerance of activity.",
+        "hr": "Ciljano jačanje abduktora i edukacija o smanjenju provocirajuće kompresije mogu poboljšati toleranciju aktivnosti."
+      },
+      "evidence": {
+        "en": "The 204-participant LEAP trial found education plus exercise improved global recovery at 8 and 52 weeks compared with wait-and-see.",
+        "hr": "LEAP ispitivanje s 204 sudionika utvrdilo je bolje ukupno poboljšanje nakon 8 i 52 tjedna uz edukaciju i vježbe nego uz čekanje."
+      },
+      "limits": {
+        "en": "The study used a physiotherapist-led programme; avoid painful hip compression and do not assume any abductor drill reproduces its results.",
+        "hr": "Ispitivanje je koristilo program pod vodstvom fizioterapeuta; izbjegavaj bolnu kompresiju kuka i ne pretpostavljaj da svaka vježba abduktora daje iste rezultate."
+      },
+      "alert": {
+        "en": "Severe pain after a fall or inability to bear weight requires urgent care.",
+        "hr": "Jaka bol nakon pada ili nemogućnost oslonca zahtijeva hitan pregled."
+      },
+      "sources": [
+        "gluteal",
+        "urgentJoint",
+        "urgentHip"
+      ],
+      "exercises": [
+        {
+          "exercise": "hip-abduction-hold-stand-n-s",
+          "why": {
+            "en": "Practises abductor tension while avoiding lying on the painful side; use hand support.",
+            "hr": "Vježba napetost abduktora bez ležanja na bolnoj strani; koristi oslonac rukom."
+          }
+        },
+        {
+          "exercise": "hip-abduction-stand-r-s",
+          "why": {
+            "en": "Adds adjustable resistance for abductor capacity when tolerated.",
+            "hr": "Dodaje prilagodljiv otpor za abduktore kada se podnosi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hamstring-strain",
+      "region": "hamstring",
+      "name": {
+        "en": "Hamstring strain rehabilitation",
+        "hr": "Rehabilitacija istegnuća stražnje lože"
+      },
+      "kind": "muscle",
+      "pattern": {
+        "en": "Sudden pain in the back of the thigh during sprinting or a forceful lengthening movement, sometimes with bruising.",
+        "hr": "Nagla bol stražnje strane natkoljenice pri sprintu ili snažnom izduživanju, katkad uz modricu."
+      },
+      "impact": {
+        "en": "Hamstrings bend the knee and extend the hip; injury can impair gait, sprinting and force production.",
+        "hr": "Mišići stražnje lože savijaju koljeno i opružaju kuk; ozljeda može otežati hod, sprint i stvaranje sile."
+      },
+      "approach": {
+        "en": "Following injury assessment, graded strengthening, including eccentric work and sport-specific progression, helps restore capacity.",
+        "hr": "Nakon pregleda ozljede postupno jačanje, uključujući ekscentričan rad i sportski specifično napredovanje, pomaže obnoviti sposobnost."
+      },
+      "evidence": {
+        "en": "The 2022 clinical guideline supports progressive eccentric training as part of multimodal rehabilitation for athletes.",
+        "hr": "Kliničke smjernice iz 2022. podupiru postupni ekscentrični trening kao dio višekomponentne rehabilitacije sportaša."
+      },
+      "limits": {
+        "en": "Timing and load must reflect severity, pain tolerance and recovery milestones. Illustrations are examples for supervised progression.",
+        "hr": "Vrijeme i opterećenje moraju odgovarati težini ozljede, toleranciji boli i fazi oporavka. Prikazi su primjeri za nadzirano napredovanje."
+      },
+      "alert": {
+        "en": "A pop with marked weakness, large bruising or inability to walk needs prompt assessment for a severe tear.",
+        "hr": "Pucanj uz izraženu slabost, veliku modricu ili nemogućnost hoda zahtijeva brz pregled zbog moguće teške rupture."
+      },
+      "sources": [
+        "hamstring",
+        "urgentHamstring"
+      ],
+      "exercises": [
+        {
+          "exercise": "standing-leg-curl",
+          "why": {
+            "en": "Practises controlled knee flexion when cleared for active movement.",
+            "hr": "Vježba kontrolirano savijanje koljena nakon odobrenja aktivnog gibanja."
+          }
+        },
+        {
+          "exercise": "bridge-hold-supine-n-b",
+          "why": {
+            "en": "Introduces supported hip extension tension under clinician guidance.",
+            "hr": "Uvodi napetost opružača kuka uz oslonac i vodstvo stručnjaka."
+          }
+        }
+      ]
+    },
+    {
+      "id": "knee-oa",
+      "region": "knee",
+      "name": {
+        "en": "Knee osteoarthritis",
+        "hr": "Osteoartritis koljena"
+      },
+      "kind": "joint",
+      "pattern": {
+        "en": "Joint aching, stiffness and reduced movement, often noticed with stairs, walking or after rest.",
+        "hr": "Bol u zglobu, ukočenost i smanjen pokret, često pri stepenicama, hodu ili nakon odmora."
+      },
+      "impact": {
+        "en": "Knee joint structures and thigh-muscle capacity affect standing, walking and balance.",
+        "hr": "Strukture koljena i sposobnost mišića natkoljenice utječu na stajanje, hod i ravnotežu."
+      },
+      "approach": {
+        "en": "Tailored strength and aerobic exercises increase the capacity for daily weight-bearing activities.",
+        "hr": "Prilagođene vježbe snage i aerobne aktivnosti povećavaju sposobnost za svakodnevne aktivnosti s osloncem."
+      },
+      "evidence": {
+        "en": "The 2024 Cochrane review supports exercise for improvements in pain and function, with uncertainty about clinically important average benefits.",
+        "hr": "Cochraneov pregled iz 2024. podupire vježbanje radi poboljšanja boli i funkcije, uz nesigurnost o klinički važnom prosječnom učinku."
+      },
+      "limits": {
+        "en": "Benefits depend on the comparison group and programme; exercise does not reverse joint degeneration.",
+        "hr": "Koristi ovise o usporednoj skupini i programu; vježbanje ne poništava degeneraciju zgloba."
+      },
+      "alert": {
+        "en": "A hot swollen knee with fever, acute inability to bear weight or deformity needs urgent care.",
+        "hr": "Vruće otečeno koljeno uz vrućicu, nagla nemogućnost oslonca ili deformacija zahtijevaju hitan pregled."
+      },
+      "sources": [
+        "knee",
+        "urgentJoint",
+        "urgentKnee"
+      ],
+      "exercises": [
+        {
+          "exercise": "knee-extension-hold-seat-n-s",
+          "why": {
+            "en": "Builds quadriceps tension in a supported seated position.",
+            "hr": "Razvija napetost kvadricepsa u poduprtom sjedećem položaju."
+          }
+        },
+        {
+          "exercise": "squat-box-stand-n-b",
+          "why": {
+            "en": "Practises functional transfers with adjustable depth.",
+            "hr": "Vježba funkcionalno ustajanje uz prilagodljivu dubinu."
+          }
+        },
+        {
+          "exercise": "standing-march",
+          "why": {
+            "en": "Practises alternating weight transfer with support as needed.",
+            "hr": "Vježba naizmjeničan prijenos težine uz oslonac po potrebi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "patellofemoral",
+      "region": "knee",
+      "name": {
+        "en": "Patellofemoral pain",
+        "hr": "Patelofemoralna bol"
+      },
+      "kind": "joint",
+      "pattern": {
+        "en": "Diffuse pain around or behind the kneecap, commonly during stairs, squats, running or prolonged sitting.",
+        "hr": "Raspršena bol oko ili iza patele, često pri stepenicama, čučnju, trčanju ili duljem sjedenju."
+      },
+      "impact": {
+        "en": "Patellofemoral joint and the muscles of the hip and knee contribute to tolerance of bent-knee loading.",
+        "hr": "Patelofemoralni zglob i mišići kuka i koljena sudjeluju u toleranciji opterećenja savijenog koljena."
+      },
+      "approach": {
+        "en": "Tailored knee-focused and, when indicated, hip-focused exercises support gradual return to loaded movement.",
+        "hr": "Prilagođene vježbe za koljeno i, kada je indicirano, kuk podupiru postupni povratak opterećenim pokretima."
+      },
+      "evidence": {
+        "en": "The 2024 best-practice guide recommends education and knee-targeted exercise, with hip-targeted exercise according to presentation.",
+        "hr": "Smjernice najbolje prakse iz 2024. preporučuju edukaciju i vježbe usmjerene na koljeno te prema kliničkoj slici vježbe za kuk."
+      },
+      "limits": {
+        "en": "Hip strengthening is not evidence that a kneecap was misaligned or that realignment caused improvement.",
+        "hr": "Jačanje kuka nije dokaz da je patela bila neporavnata ili da je poravnanje uzrokovalo poboljšanje."
+      },
+      "alert": {
+        "en": "Sudden knee swelling, locking after an injury or repeated giving way requires assessment.",
+        "hr": "Nagla oteklina koljena, blokada nakon ozljede ili ponavljano propadanje koljena zahtijevaju pregled."
+      },
+      "sources": [
+        "patella",
+        "urgentKnee"
+      ],
+      "exercises": [
+        {
+          "exercise": "squat-box-stand-n-b",
+          "why": {
+            "en": "Trains knee and hip extension; choose a tolerable depth.",
+            "hr": "Trenira opružanje koljena i kuka; odaberi podnošljivu dubinu."
+          }
+        },
+        {
+          "exercise": "hip-abduction-stand-n-s",
+          "why": {
+            "en": "Practises hip abductor control as a complementary exercise.",
+            "hr": "Vježba kontrolu abduktora kuka kao dopunsku vježbu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "patellar-tendon",
+      "region": "knee",
+      "name": {
+        "en": "Patellar tendinopathy (jumper’s knee)",
+        "hr": "Patelarna tendinopatija (skakačko koljeno)"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Localised pain just below the kneecap linked to jumping, landing or forceful knee extension.",
+        "hr": "Lokalizirana bol neposredno ispod patele povezana sa skokovima, doskocima ili snažnim opružanjem koljena."
+      },
+      "impact": {
+        "en": "The patellar tendon transfers quadriceps force to the tibia and supports jumping and deceleration.",
+        "hr": "Patelarna tetiva prenosi silu kvadricepsa na tibiju i podupire skakanje i usporavanje."
+      },
+      "approach": {
+        "en": "Staged tendon loading can develop knee-extensor capacity, progressing from controlled loading toward sport demands.",
+        "hr": "Postupno opterećenje tetive može razviti sposobnost opružača koljena, od kontroliranog opterećenja prema sportskim zahtjevima."
+      },
+      "evidence": {
+        "en": "A 2021 randomized trial found greater improvement on the VISA-P pain/function scale at 24 weeks with progressive loading than with eccentric-only training.",
+        "hr": "Randomizirano ispitivanje iz 2021. utvrdilo je bolje rezultate na VISA-P ljestvici boli/funkcije nakon 24 tjedna uz postupno opterećenje nego uz samo ekscentrični trening."
+      },
+      "limits": {
+        "en": "The study involved diagnosed tendinopathy and a staged programme; static holds do not guarantee immediate pain relief.",
+        "hr": "Ispitivanje se odnosilo na dijagnosticiranu tendinopatiju i fazni program; statička zadržavanja ne jamče trenutačno ublažavanje boli."
+      },
+      "alert": {
+        "en": "A sudden pop or inability to actively straighten the knee needs urgent assessment.",
+        "hr": "Nagli pucanj ili nemogućnost aktivnog opružanja koljena zahtijeva hitan pregled."
+      },
+      "sources": [
+        "patellar",
+        "urgentKnee"
+      ],
+      "exercises": [
+        {
+          "exercise": "knee-extension-hold-seat-n-s",
+          "why": {
+            "en": "An example of controlled isometric knee-extensor loading; load must be tailored.",
+            "hr": "Primjer kontroliranog izometrijskog opterećenja opružača koljena; otpor se prilagođava."
+          }
+        },
+        {
+          "exercise": "squat-box-stand-n-b",
+          "why": {
+            "en": "An example of controlled isotonic loading at a tolerable depth.",
+            "hr": "Primjer kontroliranog izotoničnog opterećenja pri podnošljivoj dubini."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shin-splints",
+      "region": "shin",
+      "name": {
+        "en": "Medial tibial stress syndrome (shin splints)",
+        "hr": "Medijalni tibijalni stresni sindrom"
+      },
+      "kind": "movement",
+      "pattern": {
+        "en": "Exercise-related tenderness along the inner shin, commonly after increased running or jumping volume.",
+        "hr": "Osjetljivost uz unutarnji rub potkoljenice povezana s aktivnošću, često nakon povećanja trčanja ili skakanja."
+      },
+      "impact": {
+        "en": "The tibia and surrounding tissues experience repeated impact loads during running.",
+        "hr": "Tibija i okolna tkiva izloženi su ponavljanim udarnim opterećenjima tijekom trčanja."
+      },
+      "approach": {
+        "en": "Reduce provocative impact and rebuild activity gradually after assessment; calf capacity can be part of later conditioning.",
+        "hr": "Smanji provocirajuća udarna opterećenja i postupno obnovi aktivnost nakon pregleda; snaga lista može biti dio kasnije kondicije."
+      },
+      "evidence": {
+        "en": "A systematic review found insufficient high-quality evidence for any specific MTSS treatment.",
+        "hr": "Sustavni pregled utvrdio je nedostatak kvalitetnih dokaza za pojedini postupak liječenja MTSS-a."
+      },
+      "limits": {
+        "en": "Calf exercises are conditioning examples, not proven cures; a focal bone stress injury needs different care.",
+        "hr": "Vježbe lista primjeri su kondicije bez dokazanog učinka liječenja; lokalizirana stresna ozljeda kosti zahtijeva drukčiju skrb."
+      },
+      "alert": {
+        "en": "Focal bone tenderness, severe pain, pain at rest or inability to bear weight warrants assessment for bone injury.",
+        "hr": "Lokalizirana osjetljivost kosti, jaka bol, bol u mirovanju ili nemogućnost oslonca zahtijevaju pregled zbog moguće ozljede kosti."
+      },
+      "sources": [
+        "shin",
+        "shinPractice",
+        "urgentBone"
+      ],
+      "exercises": [
+        {
+          "exercise": "seated-calf-raise",
+          "why": {
+            "en": "Later-stage calf conditioning once impact-related symptoms are assessed.",
+            "hr": "Kondicijsko jačanje lista u kasnijoj fazi nakon pregleda simptoma izazvanih udarcima."
+          }
+        }
+      ]
+    },
+    {
+      "id": "calf-strain",
+      "region": "calf",
+      "name": {
+        "en": "Calf muscle strain rehabilitation",
+        "hr": "Rehabilitacija istegnuća lista"
+      },
+      "kind": "muscle",
+      "pattern": {
+        "en": "Sudden local calf pain during push-off or acceleration, sometimes with tenderness and bruising.",
+        "hr": "Nagla lokalna bol lista pri odrazu ili ubrzanju, katkad uz osjetljivost i modricu."
+      },
+      "impact": {
+        "en": "Gastrocnemius and soleus contribute to ankle plantarflexion, walking and running.",
+        "hr": "Gastrocnemius i soleus sudjeluju u plantarnoj fleksiji gležnja, hodu i trčanju."
+      },
+      "approach": {
+        "en": "After assessment, gradual calf strengthening and later dynamic loading can restore force and endurance for sport.",
+        "hr": "Nakon pregleda postupno jačanje lista i kasnije dinamičko opterećenje mogu obnoviti silu i izdržljivost za sport."
+      },
+      "evidence": {
+        "en": "A 2022 qualitative study of 20 sports clinicians described staged calf-strength and return-to-running progression.",
+        "hr": "Kvalitativno istraživanje iz 2022. s 20 sportskih kliničara opisalo je fazno jačanje lista i povratak trčanju."
+      },
+      "limits": {
+        "en": "Expert practice evidence is limited and cannot establish comparative effectiveness or a standard timetable.",
+        "hr": "Dokazi iz stručne prakse ograničeni su i ne mogu dokazati usporednu učinkovitost ili jedinstven vremenski raspored."
+      },
+      "alert": {
+        "en": "Unexplained one-sided calf swelling, warmth or pain may be a blood clot: seek urgent care. With chest pain or breathlessness, seek emergency care.",
+        "hr": "Neobjašnjiva jednostrana oteklina, toplina ili bol lista može biti krvni ugrušak: potraži hitan pregled. Uz bol u prsima ili zadušenost odmah potraži hitnu pomoć."
+      },
+      "sources": [
+        "calf",
+        "urgentClot"
+      ],
+      "exercises": [
+        {
+          "exercise": "seated-calf-raise",
+          "why": {
+            "en": "Trains plantarflexor capacity in a bent-knee position after clearance.",
+            "hr": "Trenira plantarne fleksore u položaju savijenog koljena nakon odobrenja."
+          }
+        },
+        {
+          "exercise": "calf-raise",
+          "why": {
+            "en": "Trains controlled standing push-off as recovery permits.",
+            "hr": "Trenira kontrolirani odraz u stajanju kada oporavak to dopušta."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ankle-sprain",
+      "region": "ankle",
+      "name": {
+        "en": "Lateral ankle sprain / residual instability",
+        "hr": "Lateralno uganuće gležnja / zaostala nestabilnost"
+      },
+      "kind": "ligament",
+      "pattern": {
+        "en": "Outside ankle pain and swelling after an inversion injury; later, a sense of giving way on uneven ground.",
+        "hr": "Bol i oteklina vanjske strane gležnja nakon izvrnuća; kasnije osjećaj propadanja na neravnom terenu."
+      },
+      "impact": {
+        "en": "Lateral ankle ligaments support joint stability; muscles and sensorimotor control aid balance.",
+        "hr": "Lateralni ligamenti gležnja podupiru stabilnost zgloba; mišići i senzomotorička kontrola pomažu ravnoteži."
+      },
+      "approach": {
+        "en": "Once severity and fracture risk are assessed, progressive motion, loading and balance training can improve function and reduce repeat sprains.",
+        "hr": "Nakon procjene težine ozljede i rizika prijeloma postupno gibanje, opterećenje i ravnoteža mogu poboljšati funkciju i smanjiti ponovna uganuća."
+      },
+      "evidence": {
+        "en": "The 2021 clinical guideline supports structured therapeutic exercise and proprioceptive/balance training after lateral ankle sprain.",
+        "hr": "Kliničke smjernice iz 2021. podupiru strukturirane terapijske vježbe i trening propriocepcije/ravnoteže nakon lateralnog uganuća gležnja."
+      },
+      "limits": {
+        "en": "The starting stage depends on injury severity; support or bracing may be needed.",
+        "hr": "Početna faza ovisi o težini ozljede; može biti potreban oslonac ili ortoza."
+      },
+      "alert": {
+        "en": "Inability to bear weight after injury, deformity or severe swelling needs assessment before loading.",
+        "hr": "Nemogućnost oslonca nakon ozljede, deformacija ili jaka oteklina zahtijevaju pregled prije opterećenja."
+      },
+      "sources": [
+        "ankle",
+        "urgentJoint"
+      ],
+      "exercises": [
+        {
+          "exercise": "ankle-circle-seat-n-s",
+          "why": {
+            "en": "Practises gentle active ankle range of motion when cleared.",
+            "hr": "Vježba blagi aktivni raspon gležnja nakon odobrenja."
+          }
+        },
+        {
+          "exercise": "single-leg-balance",
+          "why": {
+            "en": "Practises postural control after weight-bearing is comfortable and safe.",
+            "hr": "Vježba posturalnu kontrolu kada je oslonac ugodan i siguran."
+          }
+        },
+        {
+          "exercise": "ankle-rock",
+          "why": {
+            "en": "Practises dorsiflexion later in recovery if appropriate.",
+            "hr": "Vježba dorzifleksiju kasnije tijekom oporavka ako je prikladno."
+          }
+        }
+      ]
+    },
+    {
+      "id": "achilles-midportion",
+      "region": "achilles",
+      "name": {
+        "en": "Midportion Achilles tendinopathy",
+        "hr": "Tendinopatija srednjeg dijela Ahilove tetive"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Load-related pain and morning stiffness in the Achilles tendon above its heel attachment.",
+        "hr": "Bol povezana s opterećenjem i jutarnja ukočenost Ahilove tetive iznad hvatišta na peti."
+      },
+      "impact": {
+        "en": "The Achilles tendon transmits calf muscle force to the heel for push-off, stairs and running.",
+        "hr": "Ahilova tetiva prenosi silu mišića lista na petu za odraz, stepenice i trčanje."
+      },
+      "approach": {
+        "en": "Progressively loaded calf raises develop muscle-tendon capacity and functional tolerance.",
+        "hr": "Postupno opterećena podizanja na prste razvijaju sposobnost mišićno-tetivne jedinice i funkcionalnu toleranciju."
+      },
+      "evidence": {
+        "en": "The 2024 guideline recommends tendon loading as first-line care for midportion tendinopathy when tendon structure is suitable for loading.",
+        "hr": "Smjernice iz 2024. preporučuju opterećenje tetive kao prvi postupak kod tendinopatije srednjeg dijela kada je struktura tetive prikladna za opterećenje."
+      },
+      "limits": {
+        "en": "Insertional pain at the heel attachment may require different range and loading; avoid assuming the same step-based protocol applies.",
+        "hr": "Bol na hvatištu za petu može zahtijevati drukčiji raspon i opterećenje; ne pretpostavljaj da vrijedi isti protokol na stepenici."
+      },
+      "alert": {
+        "en": "A sudden snap, sudden weakness or inability to push off requires urgent assessment for rupture.",
+        "hr": "Nagli pucanj, nagla slabost ili nemogućnost odraza zahtijevaju hitan pregled zbog moguće rupture."
+      },
+      "sources": [
+        "achilles",
+        "urgentHeel"
+      ],
+      "exercises": [
+        {
+          "exercise": "calf-raise",
+          "why": {
+            "en": "Trains calf-to-Achilles force transfer on level ground with controllable load.",
+            "hr": "Trenira prijenos sile lista na Ahilovu tetivu na ravnom uz kontrolirano opterećenje."
+          }
+        },
+        {
+          "exercise": "seated-calf-raise",
+          "why": {
+            "en": "Practises plantarflexion with the knee bent; resistance can be adapted.",
+            "hr": "Vježba plantarnu fleksiju sa savijenim koljenom; otpor se prilagođava."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plantar-heel",
+      "region": "heel",
+      "name": {
+        "en": "Plantar heel pain / plantar fasciopathy",
+        "hr": "Plantarna bol pete / plantarna fasciopatija"
+      },
+      "kind": "fascia",
+      "pattern": {
+        "en": "Pain under the heel or along the arch, especially during the first steps after sleep or rest.",
+        "hr": "Bol ispod pete ili duž svoda, osobito pri prvim koracima nakon sna ili odmora."
+      },
+      "impact": {
+        "en": "The plantar fascia is a connective-tissue band supporting the foot arch; calf and foot muscles contribute to walking loads.",
+        "hr": "Plantarna fascija je vezivna traka koja podupire svod stopala; mišići lista i stopala sudjeluju u opterećenju pri hodu."
+      },
+      "approach": {
+        "en": "Plantar-fascia and calf stretching plus tailored foot/ankle strengthening can improve tolerance of walking and standing.",
+        "hr": "Istezanje plantarne fascije i lista uz prilagođeno jačanje stopala i gležnja može poboljšati toleranciju hoda i stajanja."
+      },
+      "evidence": {
+        "en": "The 2023 heel pain guideline supports plantar-fascia-specific and calf stretching and resistance exercise for foot and ankle muscles.",
+        "hr": "Smjernice za bol pete iz 2023. podupiru ciljano istezanje plantarne fascije i lista te vježbe otpora za mišiće stopala i gležnja."
+      },
+      "limits": {
+        "en": "The approach is for plantar heel pain; fractures, rupture, nerve symptoms and other heel conditions need different assessment.",
+        "hr": "Pristup je za plantarnu bol pete; prijelom, ruptura, živčani simptomi i drugi uzroci zahtijevaju drukčiju procjenu."
+      },
+      "alert": {
+        "en": "Sudden heel pain after injury, inability to walk or new numbness requires assessment.",
+        "hr": "Nagla bol u peti nakon ozljede, nemogućnost hoda ili nova utrnulost zahtijeva pregled."
+      },
+      "sources": [
+        "heel",
+        "heelPractice",
+        "urgentHeel",
+        "plantarPractice"
+      ],
+      "exercises": [
+        {
+          "name": {
+            "en": "Plantar fascia stretch",
+            "hr": "Istezanje plantarne fascije"
+          },
+          "how": {
+            "en": "Sit with the foot supported on the other leg and gently draw the toes back until a comfortable stretch is felt in the sole.",
+            "hr": "Sjedni s potkoljenicom oslonjenom na drugu nogu i lagano povuci prste unatrag do ugodnog istezanja tabana."
+          },
+          "why": {
+            "en": "Targets mobility and tolerance of the plantar connective tissue.",
+            "hr": "Cilja pokretljivost i toleranciju plantarnog vezivnog tkiva."
+          },
+          "source": "plantarPractice"
+        },
+        {
+          "exercise": "calf-stretch-wall-n-s",
+          "why": {
+            "en": "Practises calf flexibility with the knee extended.",
+            "hr": "Vježba fleksibilnost lista uz opruženo koljeno."
+          }
+        },
+        {
+          "exercise": "calf-raise",
+          "why": {
+            "en": "Builds controlled foot and ankle loading capacity as tolerated.",
+            "hr": "Razvija sposobnost kontroliranog opterećenja stopala i gležnja prema toleranciji."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chest-pain",
+      "region": "chest",
+      "name": {
+        "en": "Chest pain: assessment first",
+        "hr": "Bol u prsima: prvo pregled"
+      },
+      "kind": "assessment",
+      "pattern": {
+        "en": "Pain or pressure in the chest may arise from the chest wall, heart, lungs or other causes.",
+        "hr": "Bol ili pritisak u prsima može potjecati iz prsnog zida, srca, pluća ili drugih uzroka."
+      },
+      "impact": {
+        "en": "Chest symptoms can affect breathing and activity and may indicate a medical emergency.",
+        "hr": "Simptomi u prsima mogu utjecati na disanje i aktivnost te mogu označavati hitno medicinsko stanje."
+      },
+      "approach": {
+        "en": "Seek an assessment before selecting chest or breathing exercises for unexplained pain.",
+        "hr": "Potraži pregled prije odabira vježbi prsnog koša ili disanja za neobjašnjivu bol."
+      },
+      "evidence": {
+        "en": "NHS chest pain guidance describes symptoms needing emergency evaluation.",
+        "hr": "Smjernice NHS-a za bol u prsima opisuju simptome koji zahtijevaju hitnu procjenu."
+      },
+      "limits": {
+        "en": "A pain location cannot distinguish a muscle strain from serious heart or lung conditions.",
+        "hr": "Mjesto boli ne može razlikovati istegnuće mišića od ozbiljnih srčanih ili plućnih stanja."
+      },
+      "alert": {
+        "en": "Seek emergency care for sudden persistent pressure/pain, especially with spreading pain, sweating, nausea or breathlessness.",
+        "hr": "Odmah potraži hitnu pomoć kod naglog trajnog pritiska/boli, osobito uz širenje boli, znojenje, mučninu ili zadušenost."
+      },
+      "sources": [
+        "urgentChest"
+      ],
+      "exercises": []
+    }
+  ]
+}

@@ -43,3 +43,5 @@ The model in `model/` differs from the sources in these ways. [`tools/`](tools/R
 - Code (`index.html`, `tools/`): **MIT**, full text in [LICENSES/MIT.txt](LICENSES/MIT.txt).
 
 There is no warranty for either. This is not a medical device and must not be used for diagnosis or treatment.
+
+The Fitness Library renders two neutral front and rear images in `assets/pain/` from this bundled Écorché model using its existing WebGL renderer. These WebP images are distributed under [CC BY-SA 4.0](CC-BY-SA-4.0.txt). The separate interactive map markers indicate approximate body areas for educational navigation.
