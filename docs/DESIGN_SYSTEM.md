@@ -56,7 +56,7 @@ Avoid:
 
 ## Navigation
 
-The sticky header places the existing wordmark on the left, the Anatomy, Exercises, Guides and Workout Planner disclosure buttons centrally, and global search, HR/EN and theme toggles on the right. Mega menus contain real destinations, grouped by function. The planner menu has Create Workout, Import Workout and Share Workout actions. Escape restores the trigger, Arrow Down enters a menu, and clicking outside closes it. At smaller widths the menu is expandable. The exercise library retains contextual group and movement navigation alongside results on desktop and compact dropdowns on phones.
+The sticky header places the existing wordmark on the left, the Anatomy, Exercises, Sports, Guides and Workout Planner disclosure buttons centrally, and global search, HR/EN and theme toggles on the right. Mega menus contain real destinations, grouped by function. The planner menu has Create Workout, Import Workout and Share Workout actions. Escape restores the trigger, Arrow Down enters a menu, and clicking outside closes it. At smaller widths the menu is expandable. The exercise library retains contextual group and movement navigation alongside results on desktop and compact dropdowns on phones.
 
 The workout planner uses a searchable, filterable exercise picker on the left and a draft workspace on the right. At tablet and phone sizes the workspace is first, with an explicit button to expand the picker. Actual exercise images serve as focusable preview buttons, separate from Add actions. Desktop hover previews are nonmodal and delayed. Click, tap or keyboard activation opens the shared player with close and playback controls. Maintain input focus and scroll position when dismissing a preview. Show empty fields and metrics without invented workouts or training values.
 
@@ -104,3 +104,5 @@ Do not simply embed the mockup images as website backgrounds. Implement actual r
 - Exercise cards should make the exercise name, target muscles, difficulty and equipment easy to scan. Show selection and keyboard focus distinctly. Preserve a clear route back to results from details.
 - Pair lime primary and blue secondary muscle highlights with labeled lists. Provide a keyboard-accessible muscle selector equivalent to the body map. Keep hover temporary and selection persistent until changed.
 - Check contrast and focus visibility on every surface. Respect reduced motion, including programmatic scrolling. Test desktop, tablet and phone layouts in HR and EN.
+
+The Sports menu lists available disciplines. A sport opens a collection with the familiar library filters and sport-specific movement groups. Display dedicated sport techniques before related conditioning exercises; use the existing cards, transparent previews and localized labels.

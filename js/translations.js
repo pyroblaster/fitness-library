@@ -15,12 +15,14 @@ const translations = {
     "allExercises": "Sve vježbe",
     "allMovements": "Svi pokreti",
     "exerciseSections": {
+      "pole": "Plesna šipka",
       "machines": "Sprave", "flexibility": "Aktivna fleksibilnost", "stretching": "Istezanje",
       "chest": "Prsa", "back": "Leđa", "shoulders": "Ramena",
       "arms": "Ruke", "lower": "Noge i stražnjica", "core": "Trup",
       "mobility": "Mobilnost i ravnoteža", "conditioning": "Kondicija", "other": "Ostalo"
     },
     "exerciseFamilies": {
+      "poleBasics": "Osnove i hvatovi", "poleSpins": "Okreti uz šipku", "poleClimbs": "Penjanja i izdržaji", "poleConditioning": "Kondicijske vježbe uz šipku", "poleFlexibility": "Istezanje uz šipku",
       "machinePush": "Potisci na spravama", "machinePull": "Povlačenja na spravama", "machineLegs": "Noge i kukovi na spravama", "machineCore": "Trup na spravama", "activeHip": "Aktivni kukovi i noge", "activeUpper": "Aktivna ramena i ruke", "activeSpine": "Aktivna kralježnica i vrat", "activeAnkle": "Aktivni gležnjevi", "stretchHip": "Istezanje kukova i nogu", "stretchUpper": "Istezanje ruku i ramena", "stretchSpine": "Istezanje vrata i trupa", "stretchAnkle": "Istezanje gležnjeva i stopala",
       "chestpress": "Potisci za prsa", "pushup": "Sklekovi", "fly": "Letenje za prsa",
       "row": "Veslanja", "pulldown": "Povlačenja odozgo", "pullup": "Zgibovi",
@@ -59,10 +61,16 @@ const translations = {
     "breathing": "Disanje",
     "respirationTitle": "Vježbe disanja",
     "planner": "Planer treninga",
+    "sports": "Sportovi",
+    "allSports": "Svi sportovi",
+    "sportNames": {"poledance": "Pole dance"},
+    "sportGroups": {"basics": "Osnove i hvatovi", "spins": "Okreti", "climbs": "Penjanja i izdržaji", "conditioning": "Kondicijske vježbe", "flexibility": "Fleksibilnost i istezanje"},
+    "sportIntro": {"all": "Vježbe i tehnike po sportovima, povezane s anatomijom i planerom treninga.", "poledance": "Osnovni hvatovi, okreti, priprema penjanja, kondicijske vježbe i fleksibilnost. Pokrete bez oslonca stopala uvježbavaj nisko uz strunjaču i nadzor trenera."},
     "mainNavigation": "Glavna navigacija",
     "globalSearch": "Pretraži",
     "themeToggle": "Promijeni temu",
     "navigationUi": {
+      "sports": "Sportovi",
       "anatomy": "Anatomija",
       "exercises": "Vježbe",
       "guides": "Vodiči",
@@ -432,12 +440,14 @@ const translations = {
     "allExercises": "All exercises",
     "allMovements": "All movements",
     "exerciseSections": {
+      "pole": "Pole work",
       "machines": "Gym machines", "flexibility": "Active flexibility", "stretching": "Stretching",
       "chest": "Chest", "back": "Back", "shoulders": "Shoulders",
       "arms": "Arms", "lower": "Legs & glutes", "core": "Core",
       "mobility": "Mobility & balance", "conditioning": "Conditioning", "other": "Other"
     },
     "exerciseFamilies": {
+      "poleBasics": "Fundamentals & grips", "poleSpins": "Pole spins", "poleClimbs": "Climbs & holds", "poleConditioning": "Pole conditioning", "poleFlexibility": "Pole stretches",
       "machinePush": "Machine pushing", "machinePull": "Machine pulling", "machineLegs": "Machine legs & hips", "machineCore": "Machine core", "activeHip": "Active hips & legs", "activeUpper": "Active shoulders & arms", "activeSpine": "Active spine & neck", "activeAnkle": "Active ankles", "stretchHip": "Hip & leg stretches", "stretchUpper": "Upper body stretches", "stretchSpine": "Neck & spine stretches", "stretchAnkle": "Ankle & foot stretches",
       "chestpress": "Chest presses", "pushup": "Push-ups", "fly": "Chest flyes",
       "row": "Rows", "pulldown": "Pulldowns", "pullup": "Pull-ups & chin-ups",
@@ -473,10 +483,16 @@ const translations = {
     "breathing": "Breathing",
     "respirationTitle": "Breathing exercises",
     "planner": "Workout Planner",
+    "sports": "Sports",
+    "allSports": "All sports",
+    "sportNames": {"poledance": "Pole Dance"},
+    "sportGroups": {"basics": "Fundamentals & grips", "spins": "Spins", "climbs": "Climbs & holds", "conditioning": "Conditioning", "flexibility": "Flexibility & stretching"},
+    "sportIntro": {"all": "Sport-specific exercises and techniques linked to anatomy and the Workout Planner.", "poledance": "Fundamental grips, spins, climbing preparation, conditioning and flexibility. Practise off-floor skills low to the ground with a crash mat and instructor supervision."},
     "mainNavigation": "Main navigation",
     "globalSearch": "Search",
     "themeToggle": "Switch theme",
     "navigationUi": {
+      "sports": "Sports",
       "anatomy": "Anatomy",
       "exercises": "Exercises",
       "guides": "Guides",

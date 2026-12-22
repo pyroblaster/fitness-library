@@ -343,10 +343,39 @@ try:
         page.locator(".pain-exercise").first.click()
         page.wait_for_selector("#exerciseDialog canvas")
         page.keyboard.press("Escape")
+        # Sport collections preserve the library filters, routes and planner IDs.
+        page.click('[data-nav-menu="sports"]')
+        page.click('#mega-sports a[href="#sports/poledance"]')
+        page.wait_for_function("active==='sports'&&browseSection==='poledance'")
+        assert page.inner_text("h1")=="Pole Dance"
+        pole_count=page.evaluate("data.filter(e=>e.sports?.some(s=>s.sport==='poledance')).length")
+        assert page.inner_text("#count").endswith(str(pole_count))
+        assert page.locator("#cards .card").first.get_attribute("data-id").startswith("pole-")
+        page.click('#movementLinks a[href="#sports/poledance/spins"]')
+        page.select_option("#equipment","Dance pole")
+        assert page.inner_text("#count").endswith("2")
+        assert page.evaluate("location.hash")=="#sports/poledance/spins"
+        page.click("#reset")
+        assert page.evaluate("location.hash")=="#sports/poledance/spins"
+        page.go_back()
+        page.wait_for_function("browseFamily===''")
+        page.fill("#query","chair spin")
+        page.click('[data-id="pole-chair-spin-l-s"]')
+        page.wait_for_selector("#exerciseDialog canvas")
+        assert page.locator('dialog a[href="https://polepedia.com/moves/chair-spin/"]').count()==1
+        page.keyboard.press("Escape")
+        page.goto(base+"#planner")
+        page.fill("#plannerPickerQuery","poledance")
+        assert page.inner_text("#plannerPickerCount").endswith(str(pole_count))
+        page.select_option("#plannerEquipment","Dance pole")
+        page.fill("#plannerPickerQuery","chair spin")
+        page.click('[data-add-id="pole-chair-spin-l-s"]')
+        assert stored(page)["ex"][-1]["i"]=="pole-chair-spin-l-s"
+        print("Sports navigation, pole filters, Back, animated detail and planner integration passed.")
         for theme in ("dark","light"):
             set_theme(page,theme)
             for path,selector in [("home","#overview"),("library","#cards"),("groups/muscles","#region"),
-                                  ("breathing","#respiratoryCanvas"),("pain","#painTitle"),("planner","#plannerWorkspace")]:
+                                  ("breathing","#respiratoryCanvas"),("pain","#painTitle"),("sports/poledance","#cards"),("planner","#plannerWorkspace")]:
                 page.goto(base+"#"+path)
                 page.wait_for_selector(selector)
                 for width in (1440,768,390):

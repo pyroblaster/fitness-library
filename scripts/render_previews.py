@@ -39,18 +39,18 @@ records = json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))
 variants = [e for e in records if (not args.match or any(part in e["id"] for part in args.match))
             and (not args.original or "variant" not in e["media"]["animation"])]
 
-CAPTURE = """([phase,dual])=>{
+CAPTURE = """([phase,dual,portrait])=>{
   const range=document.querySelector('#phase'),source=document.querySelector('#movement');
   const cv=document.createElement('canvas');
-  cv.width=810;cv.height=450;
-  const width=dual?405:810;
+  cv.width=portrait?450:810;cv.height=portrait?600:450;
+  const width=dual?405:cv.width;
   source.style.width=width+'px';
-  source.style.height='450px';
+  source.style.height=cv.height+'px';
   source.style.maxWidth='none';
   const ctx=cv.getContext('2d');
   const paint=(value,x)=>{
     range.value=value;range.dispatchEvent(new Event('input'));
-    ctx.drawImage(source,x,0,width,450);
+    ctx.drawImage(source,x,0,width,cv.height);
   };
   if(dual){paint(0,0);paint(phase,405);}
   else paint(phase,0);
@@ -90,14 +90,14 @@ try:
                 phase = .125 if config["mode"] == "a" else .25
             if config.get("timing") == "rhythm" and (config["pattern"] == "carry" or config["style"] == "pogo"):
                 phase = .25
-            dual = config["position"] in ("stand", "seat", "step", "kneel", "hinge") and config["pattern"] not in ("fly", "pullup", "pushup", "machine", "flexibility")
+            dual = config["position"] in ("stand", "seat", "step", "kneel", "hinge") and config["pattern"] not in ("fly", "pullup", "pushup", "machine", "flexibility", "pole")
             if config.get("timing") == "hold" and (config["pattern"] in ("carry", "plankhold") or config["style"] == "tandem"):
                 dual = False
             if "variant" not in exercise["media"]["animation"]:
                 if exercise["id"] in {"bird-dog", "dead-bug", "standing-march", "single-leg-balance", "plank-reach", "flutter-kicks"}:
                     phase = .25
                 dual = exercise["id"] not in {"demo-push-up", "close-grip-push-up", "demo-glute-bridge", "single-leg-bridge", "side-plank", "bird-dog", "dead-bug", "plank-reach", "flutter-kicks", "floor-press", "heel-slide", "lying-extension", "wall-sit", "single-leg-balance"}
-            encoded = page.evaluate(CAPTURE, [phase, dual])
+            encoded = page.evaluate(CAPTURE, [phase, dual, config["pattern"] == "pole"])
             path.write_bytes(base64.b64decode(encoded))
             page.evaluate("dialog.close()")
             if index % 25 == 0 or index == len(variants):

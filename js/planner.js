@@ -110,7 +110,7 @@ const planner=(()=>{
     const matches=catalogue.filter(e=>{
       if(pickerMuscle&&!muscleIds(e).includes(pickerMuscle))return false;
       if(pickerEquipment&&!e.equipment.en.split(' + ').includes(pickerEquipment))return false;
-      const text=normalizeSearch([e.name.hr,e.name.en,...Object.values(e.muscles.names).map(m=>m.latin)].join(' '));
+      const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
       return words.every(word=>text.includes(word));
     });
     $('#plannerPickerCount').textContent=t('results')+' · '+matches.length;

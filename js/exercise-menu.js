@@ -12,6 +12,7 @@ const exerciseSections = {
   machines: ['machinePush','machinePull','machineLegs','machineCore'],
   flexibility: ['activeHip','activeUpper','activeSpine','activeAnkle'],
   stretching: ['stretchHip','stretchUpper','stretchSpine','stretchAnkle'],
+  pole: ['poleBasics','poleSpins','poleClimbs','poleConditioning','poleFlexibility'],
   conditioning: ['carry','cardioSteps','cardioJumps','cardioUpper'],
   other: ['other']
 };
@@ -43,6 +44,10 @@ const familySections = Object.fromEntries(
 function exerciseFamily(exercise) {
   const variant = exercise.media?.animation?.variant;
   if (!variant) return originalExerciseFamilies[exercise.id] || 'other';
+  if(variant.pattern==='pole'){
+    const group=exercise.sports?.find(entry=>entry.sport==='poledance')?.group;
+    return group?'pole'+group[0].toUpperCase()+group.slice(1):'other';
+  }
   if(variant.pattern==='machine'){
     if(['chestPress','chestNeutral','chestIncline','pecDeck','shoulderPress','shoulderNeutral','lateralRaise','tricepsDip'].includes(variant.style))return 'machinePush';
     if(['reverseDeck','rowNeutral','rowWide','latWide','latUnder','latClose','preacherCurl','assistedPullup'].includes(variant.style))return 'machinePull';
@@ -91,4 +96,26 @@ function exerciseMenuCounts(exercises) {
     counts.sections[section] = (counts.sections[section] || 0) + 1;
   }
   return counts;
+}
+
+
+// Sports are collections over the same catalogue, including exercises also
+// available in ordinary muscle and movement browsing.
+const sportSections = {
+  poledance:['basics','spins','climbs','conditioning','flexibility']
+};
+
+function sportMenuCounts(exercises){
+  const sections={},families={};
+  let total=0;
+  for(const exercise of exercises){
+    const memberships=(exercise.sports||[]).filter(entry=>sportSections[entry.sport]?.includes(entry.group));
+    if(memberships.length)total++;
+    for(const {sport,group} of memberships){
+      sections[sport]=(sections[sport]||0)+1;
+      families[sport]??={};
+      families[sport][group]=(families[sport][group]||0)+1;
+    }
+  }
+  return {sections,families,total};
 }

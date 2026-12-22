@@ -35,7 +35,7 @@ const query = $('#query');
 const dialog = $('#exerciseDialog');
 const modules = ['groups','library','stability','mobility'];
 const trainingModules = ['stability','mobility','endurance','isometric','flexibility','stretching'];
-const navModules = ['groups','library',...trainingModules,'breathing','pain','planner'];
+const navModules = ['groups','library',...trainingModules,'breathing','pain','planner','sports'];
 const descriptions = ['groupInfo','libraryInfo','stableInfo','mobileInfo'];
 const filters = ['muscle','category','equipment','level'];
 const mobile = matchMedia('(max-width: 760px)');
@@ -47,6 +47,7 @@ let painSelection = '';
 let browseSection = '';
 let browseFamily = '';
 let menuCounts = exerciseMenuCounts([]);
+let sportsCounts = sportMenuCounts([]);
 const pageSize = 24;
 let resultPage = 0;
 
@@ -54,15 +55,31 @@ function browseHash(section='',family='') {
   return '#library' + (section?'/'+section:'') + (family?'/'+family:'');
 }
 
-function browseLink(section='',family='') {
-  const name = family ? t('exerciseFamilies')[family] :
-    section ? t('exerciseSections')[section] : t('allExercises');
-  const count = family ? menuCounts.families[family] :
-    section ? menuCounts.sections[section] : data.length;
-  const selected = section === browseSection && (!family || family === browseFamily);
-  const current = page === 'library' && active === 'library' && selected;
-  return `<a href="${browseHash(section,family)}" data-browse
-    ${current ? 'aria-current="'+(!family && browseFamily?'location':'page')+'"' : ''}>
+function sportHash(section='',family=''){
+  return '#sports'+(section?'/'+section:'')+(family?'/'+family:'');
+}
+
+function browseContext(){
+  if(active==='sports')return {
+    sections:sportSections,sectionLabels:t('sportNames'),familyLabels:t('sportGroups'),
+    sectionCounts:sportsCounts.sections,familyCounts:sportsCounts.families[browseSection]||{},
+    allLabel:t('allSports'),total:sportsCounts.total,hash:sportHash
+  };
+  return {
+    sections:exerciseSections,sectionLabels:t('exerciseSections'),familyLabels:t('exerciseFamilies'),
+    sectionCounts:menuCounts.sections,familyCounts:menuCounts.families,
+    allLabel:t('allExercises'),total:data.length,hash:browseHash
+  };
+}
+
+function browseLink(section='',family=''){
+  const context=browseContext();
+  const name=family?context.familyLabels[family]:section?context.sectionLabels[section]:context.allLabel;
+  const count=family?context.familyCounts[family]:section?context.sectionCounts[section]:context.total;
+  const selected=section===browseSection&&(!family||family===browseFamily);
+  const current=page==='library'&&['library','sports'].includes(active)&&selected;
+  return `<a href="${context.hash(section,family)}" data-browse
+    ${current?'aria-current="'+(!family&&browseFamily?'location':'page')+'"':''}>
     <span>${safe(name)}</span><span class="browse-count">${count}</span></a>`;
 }
 
@@ -74,23 +91,27 @@ function syncNavigation() {
   navigation.sync();
 }
 
-function renderBrowse() {
-  const sections = Object.keys(exerciseSections).filter(id => menuCounts.sections[id]);
-  $('#browseSections').innerHTML = browseLink()+sections.map(section => browseLink(section)).join('');
-  const sectionSelect = $('#sectionSelect');
-  sectionSelect.replaceChildren(new Option(t('allExercises')+' ('+data.length+')',''),
-    ...sections.map(id => new Option(t('exerciseSections')[id]+' ('+menuCounts.sections[id]+')',id)));
-  sectionSelect.value = browseSection;
-  $('#browseMovements').hidden = !browseSection;
-  const families = browseSection ? exerciseSections[browseSection].filter(id => menuCounts.families[id]) : [];
-  $('#movementLinks').innerHTML = !browseSection ? '' :
-    `<a href="${browseHash(browseSection)}" data-browse ${!browseFamily?'aria-current="page"':''}>
-      <span>${t('allMovements')}</span><span class="browse-count">${menuCounts.sections[browseSection]}</span></a>`+
-    families.map(family => browseLink(browseSection,family)).join('');
-  const movementSelect = $('#movementSelect');
-  movementSelect.replaceChildren(new Option(t('allMovements'),''),...families.map(id =>
-    new Option(t('exerciseFamilies')[id]+' ('+menuCounts.families[id]+')',id)));
-  movementSelect.value = browseFamily;
+function renderBrowse(){
+  const context=browseContext();
+  $('#browseTitle').textContent=active==='sports'?t('sports'):t('browseExercises');
+  $('#browseSectionLabel').textContent=active==='sports'?t('sports'):t('browseBodyArea');
+  $('#browseSections').setAttribute('aria-label',active==='sports'?t('sports'):t('browseExercises'));
+  const sections=Object.keys(context.sections).filter(id=>context.sectionCounts[id]);
+  $('#browseSections').innerHTML=browseLink()+sections.map(section=>browseLink(section)).join('');
+  const sectionSelect=$('#sectionSelect');
+  sectionSelect.replaceChildren(new Option(context.allLabel+' ('+context.total+')',''),
+    ...sections.map(id=>new Option(context.sectionLabels[id]+' ('+context.sectionCounts[id]+')',id)));
+  sectionSelect.value=browseSection;
+  $('#browseMovements').hidden=!browseSection;
+  const families=browseSection?context.sections[browseSection].filter(id=>context.familyCounts[id]):[];
+  $('#movementLinks').innerHTML=!browseSection?'':
+    `<a href="${context.hash(browseSection)}" data-browse ${!browseFamily?'aria-current="page"':''}>
+      <span>${t('allMovements')}</span><span class="browse-count">${context.sectionCounts[browseSection]}</span></a>`+
+    families.map(family=>browseLink(browseSection,family)).join('');
+  const movementSelect=$('#movementSelect');
+  movementSelect.replaceChildren(new Option(t('allMovements'),''),...families.map(id=>
+    new Option(context.familyLabels[id]+' ('+context.familyCounts[id]+')',id)));
+  movementSelect.value=browseFamily;
 }
 
 function translate() {
@@ -134,8 +155,12 @@ function options(id, label, entries) {
 const normalizeSearch = value => String(value).toLowerCase().normalize('NFD')
   .replace(/\p{Diacritic}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 function matches(e) {
-  if (browseSection && exerciseSection(e) !== browseSection) return false;
-  if (browseFamily && exerciseFamily(e) !== browseFamily) return false;
+  if(active==='sports'){
+    if(!e.sports?.some(entry=>(!browseSection||entry.sport===browseSection)&&(!browseFamily||entry.group===browseFamily)))return false;
+  }else{
+    if(browseSection&&exerciseSection(e)!==browseSection)return false;
+    if(browseFamily&&exerciseFamily(e)!==browseFamily)return false;
+  }
   const muscles = [...e.muscles.primary,...e.muscles.secondary];
   const group = $('#muscle').value;
   const regions = {upper:['chest','shoulders','arms','biceps','triceps','back','upperBack','forearms','serratus','wristExtensors'],
@@ -150,6 +175,7 @@ function matches(e) {
     .flatMap(item => Object.values(item));
   terms.push(...muscles,...muscles.map(id => t('muscles')[id]),...e.categories.flatMap(id =>
     [translations.hr.categoriesMap[id],translations.en.categoriesMap[id]]));
+  terms.push(...(e.sports||[]).flatMap(({sport,group})=>[translations.hr.sportNames[sport],translations.en.sportNames[sport],translations.hr.sportGroups[group],translations.en.sportGroups[group],sport]));
   const search = normalizeSearch(query.value);
   if (!search) return true;
   const haystack = normalizeSearch(terms.join(' '));
@@ -157,11 +183,16 @@ function matches(e) {
 }
 
 function results() {
-  const list = data.filter(matches);
-  const breathingLinks=breathing.searchLinks(query.value);
+  const list=data.filter(matches);
+  if(active==='sports'){
+    // Show sport-specific technique before the supporting gym exercises.
+    const dedicated=exercise=>exercise.sports?.some(entry=>entry.specific&&(!browseSection||entry.sport===browseSection));
+    list.sort((a,b)=>Number(!!dedicated(b))-Number(!!dedicated(a)));
+  }
+  const breathingLinks=active==='sports'?'':breathing.searchLinks(query.value);
   $('#breathingMatches').hidden=!breathingLinks;
   $('#breathingMatches').innerHTML=breathingLinks;
-  const painLinks=painMap.searchLinks(query.value);
+  const painLinks=active==='sports'?'':painMap.searchLinks(query.value);
   $('#painMatches').hidden=!painLinks;
   $('#painMatches').innerHTML=painLinks;
   const pages = Math.ceil(list.length/pageSize);
@@ -224,11 +255,13 @@ function render() {
   query.setAttribute('aria-label',query.placeholder);
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
     page==='breathing'?t('respirationTitle'):
+    active==='sports'?safe(t('sportNames')[browseSection]||t('sports')):
     trainingModules.includes(active) ? t('trainingTitles')[active] : t(page);
-  $('#trainingInfo').hidden = !['flexibility','stretching'].includes(active);
-  $('#trainingInfo').textContent = t('categoryDescriptions')[active]||'';
-  document.title = (browseFamily ? t('exerciseFamilies')[browseFamily]+' · ' :
-    browseSection ? t('exerciseSections')[browseSection]+' · ' : '')+t(active)+' | Fitness Library';
+  $('#trainingInfo').hidden = !['flexibility','stretching','sports'].includes(active);
+  $('#trainingInfo').textContent=active==='sports'?t('sportIntro')[browseSection]||t('sportIntro').all:t('categoryDescriptions')[active]||'';
+  const context=browseContext();
+  document.title=(browseFamily?context.familyLabels[browseFamily]+' · ':
+    browseSection?context.sectionLabels[browseSection]+' · ':'')+t(active)+' | Fitness Library';
   syncNavigation();
   if(page==='breathing')breathing.render(breathingSelection);
   else breathing.suspend();
@@ -264,8 +297,10 @@ function navigate(hash, preserveFilters=false) {
   }
   breathingSelection = route==='breathing'?value||'':'';
   painSelection = route==='pain'?value||'':'';
-  browseSection = route==='library' && Object.hasOwn(exerciseSections,value) && menuCounts.sections[value] ? value : '';
-  browseFamily = browseSection && exerciseSections[browseSection].includes(family) && menuCounts.families[family] ? family : '';
+  const context=browseContext();
+  browseSection=['library','sports'].includes(route)&&Object.hasOwn(context.sections,value)&&context.sectionCounts[value]?value:'';
+  const families=browseContext().familyCounts;
+  browseFamily=browseSection&&context.sections[browseSection].includes(family)&&families[family]?family:'';
   if (!preserveFilters) {
     clearFilters();
     query.value = '';
@@ -278,7 +313,7 @@ function navigate(hash, preserveFilters=false) {
 }
 
 function navigateBrowse(hash) {
-  const preserveFilters = page === 'library';
+  const preserveFilters=page==='library'&&(active==='sports')===hash.startsWith('#sports');
   if (location.hash !== hash) history.pushState(null,'',hash);
   navigate(hash,preserveFilters);
 }
@@ -318,8 +353,8 @@ all('button[lang]').forEach(button => button.onclick = () => {
   translate();
 });
 navigation.init();
-$('#sectionSelect').onchange = event => navigateBrowse(browseHash(event.target.value));
-$('#movementSelect').onchange = event => navigateBrowse(browseHash(browseSection,event.target.value));
+$('#sectionSelect').onchange = event => navigateBrowse(browseContext().hash(event.target.value));
+$('#movementSelect').onchange = event => navigateBrowse(browseContext().hash(browseSection,event.target.value));
 document.addEventListener('keydown',event => {
   if (document.querySelector('dialog[open]')) return;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -360,7 +395,7 @@ $('#contextSearch').onsubmit = event => {
 };
 $('.filters').onchange = () => {
   resultPage = 0;
-  if (!/^#library(?:\/|$)/.test(location.hash)) {
+  if (active!=='sports'&&!/^#library(?:\/|$)/.test(location.hash)) {
     active = 'library';
     history.replaceState(null,'','#library');
   }
@@ -369,7 +404,7 @@ $('.filters').onchange = () => {
 $('#reset').onclick = () => {
   clearFilters();
   query.value = '';
-  if (active==='library' && browseSection) render();
+  if (active==='sports'||(active==='library'&&browseSection)) render();
   else {
     history.replaceState(null,'','#library');
     navigate('#library');
@@ -410,6 +445,7 @@ loadJSON('anatomy').then(payload => {
 loadJSON('exercises').then(payload => {
   data = payload.exercises;
   menuCounts = exerciseMenuCounts(data);
+  sportsCounts = sportMenuCounts(data);
   planner.setCatalogue(data);
   translate();
   navigate(location.hash);

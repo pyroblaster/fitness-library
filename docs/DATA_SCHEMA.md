@@ -13,10 +13,15 @@
 | `anatomy` | Muscle IDs and body views |
 | `media` | Transparent WebP preview path, animation settings and license text |
 | `sources` | Optional array of source labels and direct HTTPS URLs |
+| `sports` | Optional array of sport memberships with stable `sport`, `group` and optional boolean `specific` |
 
 The machine and flexibility catalogues are defined in `scripts/machine_families.tsv` and `scripts/flexibility_families.tsv`. Equipment labels use the existing bilingual separator, with a shared Weight machine label followed by the specific machine type. The `machine` and `flexibility` pose patterns use explicit styles and retain the same 16-bone pose and prop format. Stretching entries identify the target tissues. The `flexibility` and `stretching` classifications overlap with mobility, and the active flexibility and stretching movement families provide region-specific browsing. Regenerate the catalogue using `python scripts/expand_exercises.py`; keep existing IDs stable.
 
 Regenerate transparent previews using `python scripts/render_previews.py`, `python scripts/render_breathing_previews.py` and `python scripts/render_pain_previews.py`. All use local browser rendering of the bundled anatomy.
+
+The Sports directory is defined by `sportSections` in `js/exercise-menu.js` and localized names and group labels in `js/translations.js`. The route is `#sports/<sport>/<group>`, with the group optional. A specific sport exercise declares membership in its family TSV, and `scripts/sport_memberships.tsv` references existing exercise IDs for supporting conditioning. The optional `specific` flag determines whether a technique appears before general conditioning. Keep membership independent of ordinary movement-family classification.
+
+The pole-specific `scripts/pole_families.tsv` defines the `pole` pose pattern and dance-pole equipment code L. Its cylindrical apparatus uses a fixed world-space axis, coordinated hand grip coordinates, and orbit rotation for continuous turns. Render with `python scripts/render_previews.py --match pole-` and run the geometry regression.
 
 ## Anatomy profiles
 

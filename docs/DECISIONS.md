@@ -64,3 +64,7 @@ Present the assessment and plan before a major redesign. Record subsequent appro
 ## Gym machines, flexibility, stretching and transparent media
 
 On 2026-12-22, the project owner requested additional gym-machine exercises, separate flexibility and stretching sections and improved light-theme image backgrounds. Machine movement families use the existing pose renderer with a machine-specific equipment code and illustrative moving mechanisms. Flexibility and stretching are overlapping training categories with dedicated routes and body-area movement families. Existing exercise IDs and import compatibility are preserved. The site's generated WebP previews and live renderers use alpha transparency and theme-aware surfaces, with a luminance mask for decorative Overview imagery in light mode.
+
+## Sport-specific exercise collections
+
+On 2026-12-22, the project owner requested a separate Sports menu, starting with Pole Dance. Sports use collections over the existing exercise catalogue, with optional sport and movement-group membership. Pole technique entries have a dedicated pose pattern; gym conditioning records retain their existing IDs and movement classifications. The Sports disclosure menu and routes use the same accessible browsing and filters as the library. All exercise records remain available to the Workout Planner and anatomy links.

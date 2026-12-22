@@ -246,7 +246,9 @@ Provide a bilingual, interactive front and back body map with a keyboard-accessi
 
 ### 3.11 Workout Planner and central navigation
 
-Provide a sticky, centered navigation system with Anatomy, Exercises, Guides and Workout Planner menus, global search, language controls and a persistent light/dark theme. Retain the exercise library's contextual browsing controls. Implement a static bilingual planner that starts with an empty draft, uses existing exercise IDs, displays real thumbnails, offers an on-demand shared 3D preview, and supports ordering, blank per-set repetitions, fractional kg weights, optional rest, workout name and notes, entered-volume totals and local autosave. Support portable versioned URL-safe Base64 workout codes, manual import and shareable router fragments. Validate imported data before replacing the draft. Keep backend, registration, workout suggestions and sample data outside this scope.
+Provide a sticky, centered navigation system with Anatomy, Exercises, Sports, Guides and Workout Planner menus, global search, language controls and a persistent light/dark theme. Retain the exercise library's contextual browsing controls. Implement a static bilingual planner that starts with an empty draft, uses existing exercise IDs, displays real thumbnails, offers an on-demand shared 3D preview, and supports ordering, blank per-set repetitions, fractional kg weights, optional rest, workout name and notes, entered-volume totals and local autosave. Support portable versioned URL-safe Base64 workout codes, manual import and shareable router fragments. Validate imported data before replacing the draft. Keep backend, registration, workout suggestions and sample data outside this scope.
+
+Provide a Sports menu with discipline-specific collections and movement subgroups, beginning with Pole Dance. Reuse existing exercise records and animations for supporting training and allow sports techniques to be searched and added to workouts.
 
 ## 4. Exercise Classification System
 

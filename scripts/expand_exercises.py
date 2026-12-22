@@ -12,6 +12,8 @@ DATA = ROOT / "data/exercises.json"
 atlas = json.loads((ROOT / "data/anatomy.json").read_text(encoding="utf-8"))["muscles"]
 payload = json.loads(DATA.read_text(encoding="utf-8"))
 original = [e for e in payload["exercises"] if "variant" not in e["media"]["animation"]]
+for exercise in original:
+    exercise.pop("sports", None)  # Rebuild memberships from the curated table.
 
 # (Croatian equipment label, English equipment label, setup cue HR, setup cue EN)
 equipment = {
@@ -25,6 +27,7 @@ equipment = {
     "P": ("Ploča s utezima", "Weight plate", "Drži ploču sigurnim hvatom.", "Hold the weight plate with a secure grip."),
     "T": ("Vratilo", "Pull-up bar", "Uhvatiti vratilo objema rukama.", "Grasp the pull-up bar with both hands."),
     "J": ("Uže za preskakanje", "Jump rope", "Pripremi uže odgovarajuće duljine i slobodan prostor.", "Choose a rope of suitable length and clear space."),
+    "L": ("Plesna šipka", "Dance pole", "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.", "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision."),
     "M": ("Sprava s opterećenjem", "Weight machine", "Prilagodi sjedalo, hvatišta i opterećenje svojoj građi i ugodnom rasponu.", "Adjust the seat, contact pads and resistance for your body and comfortable range."),
 }
 positions = {
@@ -56,6 +59,7 @@ load_names = {
     "N": ("vlastita težina", "bodyweight"), "A": ("utezi za gležnjeve", "ankle weight"),
     "P": ("ploča", "plate"), "T": ("vratilo", "pull-up bar"), "J": ("uže", "jump-rope"),
     "M": ("sprava", "machine"),
+    "L": ("plesna šipka", "pole"),
 }
 existing = {
     ("curl", "stand", "supinated", "D", "b"),
@@ -97,7 +101,7 @@ def bilingual_list(hr, en):
 
 def catalogue():
     families = []
-    for filename in ("exercise_families.tsv", "conditioning_families.tsv", "machine_families.tsv", "flexibility_families.tsv"):
+    for filename in ("exercise_families.tsv", "conditioning_families.tsv", "machine_families.tsv", "flexibility_families.tsv", "pole_families.tsv"):
         with (ROOT / "scripts" / filename).open(encoding="utf-8", newline="") as file:
             families.extend(csv.DictReader(file, delimiter="\t"))
     return families
@@ -123,9 +127,9 @@ def make_record(f, load, mode):
             f'{f["name_hr"]} – sprava' + (f", {hr_mode}" if hr_mode else ""),
             english + (f" ({en_mode})" if en_mode else ""),
         )
-    elif pattern == "flexibility":
+    elif pattern in ("flexibility", "pole"):
         hr_title, en_title = f["name_hr"], f["name_en"]
-        if style == "sideBend":
+        if pattern == "flexibility" and style == "sideBend":
             hr_title += " " + hr_pos
             en_title = en_pos + " " + en_title
         name = localized(
@@ -223,6 +227,8 @@ def make_record(f, load, mode):
         "description": localized(f'{f["start_hr"]} {f["move_hr"]}', f'{f["start_en"]} {f["move_en"]}'),
         "muscleActivation": activation,
     }
+    if f.get("sport") and f.get("sport_group"):
+        result["sports"] = [{"sport": f["sport"], "group": f["sport_group"], "specific": True}]
     if f.get("source_url"):
         result["sources"] = [{"label": f["source_title"], "url": f["source_url"]}]
     return result
@@ -237,6 +243,17 @@ for family in catalogue():
                 generated.append(record)
 
 records = original + generated
+# Memberships reference existing exercise IDs, so conditioning recommendations
+# reuse the original record and animation in both the library and planner.
+by_id = {exercise["id"]: exercise for exercise in records}
+with (ROOT / "scripts" / "sport_memberships.tsv").open(encoding="utf-8", newline="") as file:
+    for membership in csv.DictReader(file, delimiter="\t"):
+        exercise = by_id[membership["id"]]
+        entry = {"sport": membership["sport"], "group": membership["group"]}
+        memberships = exercise.setdefault("sports", [])
+        if entry not in memberships:
+            memberships.append(entry)
+
 stretch_styles = {"calfStretch", "soleusStretch", "hipFlexorStretch", "hipFlexorReach",
     "hamstringStretch", "quadStretch", "figureFour", "butterfly", "kneeChest", "childPose",
     "crossBody", "wristStretchExt", "wristStretchFlex", "adductorRock", "hamstringFloss",

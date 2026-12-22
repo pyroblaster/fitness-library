@@ -92,15 +92,18 @@ try:
         page.wait_for_function("data.length>0")
         records = page.evaluate("""allWeights=>data.filter(e=>{
           const v=e.media.animation.variant;
-          return v&&(v.load==='B'||v.pattern==='machine'||v.position==='chestbench'||
+          return v&&(v.load==='B'||['machine','pole'].includes(v.pattern)||v.position==='chestbench'||
             e.id==='decline-pushup-step-n-b'||e.id==='sumo-deadlift-stand-k-b'||
             (allWeights&&['D','K','P'].includes(v.load)));
         }).map(e=>({id:e.id,variant:e.media.animation.variant}))""", args.all_weights)
+        sample_count = 0
         for record in records:
             exercise_id, variant = record["id"], record["variant"]
-            phases = 7 if args.all_weights else 13
-            poses = page.evaluate("""([e,count])=>Array.from({length:count},(_,i)=>
-              motionPose(e.id,i/((count-1)*2),e.variant))""", [record, phases])
+            pole = variant["pattern"] == "pole"
+            phases = 24 if pole else 7 if args.all_weights else 13
+            sample_count += phases
+            poses = page.evaluate("""([e,count,full])=>Array.from({length:count},(_,i)=>
+              motionPose(e.id,full?i/count:i/((count-1)*2),e.variant))""", [record, phases, pole])
             for step, pose in enumerate(poses):
                 matrices = np.asarray(pose["bones"]).reshape(16, 4, 4).transpose(0, 2, 1)
                 assert np.isfinite(matrices).all(), exercise_id
@@ -116,11 +119,16 @@ try:
                     for side in (-1, 1):
                         _, _, grip = check_arm(matrices, side)
                         assert np.linalg.norm(grip[1:] - np.asarray(bar[0])[1:]) < .001, (exercise_id, step, "grip")
+                if pole:
+                    for side in (-1, 1):
+                        _, _, grip = check_arm(matrices, side)
+                        if side == 1 or variant["style"] not in ("walk", "dip"):
+                            assert np.linalg.norm(grip[[0,2]]) < .001, (exercise_id, step, "pole grip")
                 if exercise_id == "decline-pushup-step-n-b":
                     for side in (-1, 1):
                         shoulder, wrist, _ = check_arm(matrices, side)
                         assert abs(wrist[1] - .04) < .001 and shoulder[1] > wrist[1] + .15, (exercise_id, step, "support")
         browser.close()
-        print(f"Checked {len(records)} animations at {phases} phase samples each")
+        print(f"Checked {len(records)} animations across {sample_count} phase samples")
 finally:
     server.shutdown()

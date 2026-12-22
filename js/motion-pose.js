@@ -151,7 +151,130 @@ const motionPose=(()=>{
     return [product(frame(upper,normal),transpose(frame(restUpper,restNormal))),
       product(frame(lower,normal),transpose(frame(restLower,restNormal)))];
   }
+  // The apparatus is the origin. Turns rotate the entire rig about its
+  // vertical axis while the grasp points remain on the stationary pole.
+  function polePose(config,phase){
+    const {style}=config,t=config.timing==='hold'?hold(phase):ease(phase);
+    const walking=['walk','dip'].includes(style),spinning=['chair','fireman'].includes(style);
+    const abs=['tuck','pike','straddle'].includes(style);
+    const orbit=yRot(walking||spinning?360*phase:0);
+    let distance=.34,height=.84,yaw=0,lean=0,high=1.58,low=1.28;
+    if(walking){
+      distance=.39;yaw=-65;height=.84-.12*(style==='dip'?t:0);high=1.59;
+    }else if(spinning||abs||['bracket','pushPull','hookPrep'].includes(style)){
+      yaw=style==='fireman'?-10:style==='straddle'?-82:-55;distance=style==='straddle'?.34:.32;
+      if(spinning||abs){height=.84+.095*t;high=1.65;low=1.30;}
+      if(style==='pushPull')distance=.32+.055*t;
+      if(style==='hookPrep'){height=.84;high=1.58;low=1.26;}
+    }else if(style==='row'){
+      distance=.37-.13*t;lean=-7*(1-t);high=1.40;low=1.26;
+    }else if(style==='scapular'){
+      height=.84+.035*t;distance=.27;high=1.63;low=1.46;
+    }else if(style==='squat'){
+      height=.84-.30*t;distance=.34+.14*t;lean=19*t;high=1.31;low=1.17;
+    }else if(style==='calf'){
+      height=.84+.07*t;high=1.38;low=1.24;
+    }else if(style==='climbPrep'||style==='climb'){
+      distance=.25-.025*t;height=.84+(style==='climb'?.25*t:0);
+      high=style==='climb'?1.72:1.55;low=style==='climb'?1.45:1.28;
+    }else if(style==='sitPrep'){
+      height=.84-.27*t;distance=.32-.085*t;lean=-5*t;high=1.40;low=1.24;
+    }else if(style==='latStretch'){
+      height=.84-.075*t;distance=.35+.22*t;lean=27*t;high=1.38;low=1.25;
+    }
+    const hip=[0,height,-distance],heading=yRot(yaw),torso=product(heading,xRot(lean));
+    const hips=product(heading,xRot(lean*.5)),bones=[],props=[];
+    const local=(p,rotation=torso)=>add(hip,apply(rotation,sub(p,origin)));
+    const set=(i,r,from,to)=>{
+      const rotation=product(orbit,r),position=apply(orbit,to);
+      bones[i]=[...transpose(rotation).flatMap(col=>[...col,0]),...sub(position,apply(rotation,from)),1];
+    };
+    const segment=(i,base,tip,start,end)=>{
+      const direction=unit(sub(end,start)),ref=Math.abs(direction[0])>.9?[0,0,1]:[1,0,0];
+      set(i,product(frame(sub(end,start),ref),transpose(frame(sub(tip,base),ref))),base,start);
+    };
+    // A standard dance pole with a 45 mm diameter and small floor plate.
+    props.push([[0,.018,0],[0,2.25,0],.0225,3],[[0,.003,0],[0,.018,0],.055,3]);
+    set(0,torso,origin,hip);set(1,hips,origin,hip);
+    set(2,torso,[0,1.488,0],local([0,1.488,0]));
+    for(const s of [1,-1]){
+      const arm=s===1?3:9,leg=arm+3;
+      const H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+      const S=[s*.173,1.38,-.029],E=[s*.216,1.104,-.038],W=[s*.26,.858,.014];
+      const root=local(H,hips),shoulder=local(S);
+      if(style==='scapular')shoulder[1]-=.025*t;
+      let hand,wrist,elbow,pole=apply(heading,[s*.70,-.7,-.22]);
+      if(walking&&s<0){
+        const outward=apply(heading,[-.5,-.83,.18]);
+        elbow=add(shoulder,mul(unit(outward),.279));
+        wrist=add(elbow,mul(unit(apply(heading,[-.30,-.90,.20])),.255));
+        hand=frame(sub(wrist,elbow));
+      }else{
+        // Solve the wrist from the centre of the shaft, using a vertical
+        // grip axis and reachable grip height.
+        hand=zRot(-s*90);
+        const offset=apply(hand,[0,-.068,.030]);
+        const target=[0,s===1?high:low,0];
+        wrist=sub(target,offset);
+        const horizontal=hypot(wrist[0]-shoulder[0],wrist[2]-shoulder[2]);
+        const reach=Math.sqrt(Math.max(0,.531**2-horizontal**2));
+        wrist[1]=Math.min(shoulder[1]+reach,Math.max(shoulder[1]-reach,wrist[1]));
+        elbow=joint(shoulder,wrist,.279,.255,pole);
+      }
+      const [upper,lower]=elbowFrames(S,E,W,shoulder,elbow,wrist,pole);
+      set(arm,upper,S,shoulder);set(arm+1,lower,E,elbow);set(arm+2,hand,W,wrist);
+
+      const feet=style==='squat'?.18:.115;
+      let ankle=add([hip[0],.077,hip[2]],apply(heading,[s*feet,0,.025]));
+      let knee,foot=heading,bend=apply(heading,[s*.20,0,1]);
+      const thigh=(a,b=a,width=0)=>{
+        const upper=apply(heading,unit([s*width,-cos(rad(a)),sin(rad(a))]));
+        const lower=apply(heading,unit([s*width,-cos(rad(b)),sin(rad(b))]));
+        knee=add(root,mul(upper,.416));ankle=add(knee,mul(lower,.356));
+        foot=product(heading,xRot(-b));
+      };
+      if(walking){
+        const step=sin(phase*4*PI+s*PI/2);
+        ankle=add([0,.077+Math.max(0,step)*.055,-distance],apply(heading,[s*.095,0,.145*step]));
+      }else if(style==='chair'||abs){
+        const a=85*t,b=style==='chair'||style==='tuck'?-32*t:a;
+        thigh(a,b,style==='straddle'?.36*t:.025*t);
+        foot=product(heading,xRot(-b+65*t));
+      }else if(['fireman','climb','climbPrep','hookPrep'].includes(style)){
+        if(style==='fireman'||style==='climb'||s===1){
+          const from=ankle.slice();
+          const targetK=style==='hookPrep'?[.15,hip[1]-.12,-.015]:[s*.135,hip[1]-.15,.025];
+          const targetA=style==='fireman'?[s*.155,hip[1]-.43,-.14]:
+            style==='hookPrep'?[.16,hip[1]-.37,-.20]:[s*.115,hip[1]-.49,.045];
+          ankle=add(mul(from,1-t),mul(targetA,t));
+          bend=style==='hookPrep'?[1,0,.25]:add(mul(bend,1-t),mul(sub(targetK,root),t*3));
+          foot=product(heading,xRot(style==='fireman'?48*t:style==='hookPrep'?40*t:-10*t));
+        }
+      }else if(style==='sitPrep'){
+        ankle=[s*.115,.077,.20*t-distance*(1-t)];
+      }else if(style==='calf'){
+        const pivot=add([0,.01,-distance],apply(heading,[s*.115,0,.14]));
+        foot=product(heading,xRot(33*t));
+        ankle=add(pivot,apply(foot,[0,.067,-.14]));
+      }else if(style==='latStretch'){
+        ankle=[s*.115,.077,-.35];
+      }else if(style==='squat'){
+        ankle=[s*.18,.077,-.32];foot=yRot(s*13);
+      }else if(style==='row'){
+        ankle=[s*.115,.077,-.34];
+      }
+      if(!knee){
+        const delta=sub(ankle,root);
+        if(length(delta)>.771)ankle=add(root,mul(unit(delta),.771));
+        knee=joint(root,ankle,.416,.356,bend);
+      }
+      segment(leg,H,K,root,knee);segment(leg+1,K,A,knee,ankle);set(leg+2,foot,A,ankle);
+    }
+    bones[15]=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+    return {bones:bones.flat(),props};
+  }
   function pose(id,phase,variant){
+    if(variant?.pattern==='pole')return polePose(variant,phase);
     if(variant) return variantPose(variant,phase);
     const t=ease(phase),h=hold(phase),alt=phase<.5?1:-1,w=ease(2*phase);
     let hip=[0,.85,0],lean=0,roll=0,pelvis=0,head,feet=.105;

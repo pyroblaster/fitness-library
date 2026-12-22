@@ -113,7 +113,13 @@
       "muscleActivation": {
         "hr": "Prsa stvaraju glavni potisak. Prednji dio ramena i triceps pomažu opružanju ruku; trbušni mišići stabiliziraju trup.",
         "en": "The chest produces the main pressing action. The front shoulders and triceps assist arm extension; the abdominal muscles help stabilize the trunk."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "demo-bodyweight-squat",
@@ -672,7 +678,13 @@
       "muscleActivation": {
         "hr": "Listovi sudjeluju u plantarnom pregibu gležnja, odnosno podizanju pete. Trup pomaže održati ravnotežu.",
         "en": "The calf muscles contribute to ankle plantar flexion, lifting the heel. The trunk helps maintain balance."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "band-row",
@@ -785,7 +797,13 @@
       "muscleActivation": {
         "hr": "široki leđni i trapezni mišić doprinose povlačenju i kontroli lopatica. Biceps pomaže savijanju lakta, a trup održava stabilan stav.",
         "en": "The latissimus dorsi and trapezius contribute to pulling and shoulder-blade control. The biceps assist elbow flexion and the trunk maintains a steady stance."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "standing-press",
@@ -988,7 +1006,13 @@
       "muscleActivation": {
         "hr": "Trbušni mišići pomažu kontrolirati položaj trupa. Pregibači kuka sudjeluju u kontroli položaja noge tijekom izmjene.",
         "en": "The abdominal muscles help control trunk position. The hip flexors contribute to controlling the leg position during alternating movement."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "side-plank",
@@ -1093,7 +1117,13 @@
       "muscleActivation": {
         "hr": "Bočni i drugi trbušni mišići rade izometrijski na održavanju trupa. Rame i stražnjica pomažu održati stabilan položaj.",
         "en": "The obliques and other abdominal muscles work isometrically to hold the trunk. The shoulder and glutes help maintain a stable position."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "bird-dog",
@@ -2370,7 +2400,13 @@
       "muscleActivation": {
         "hr": "Široki leđni mišić privodi nadlakticu trupu. Biceps pomaže pri savijanju lakta.",
         "en": "The lats draw the upper arms toward the body. The biceps assist elbow flexion."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "reverse-lunge",
@@ -32266,7 +32302,13 @@
       "muscleActivation": {
         "hr": "Glavne ciljane skupine: Pregibači ručnog zgloba.",
         "en": "Main target groups: Wrist flexors."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "wrist-extension-seat-d-s",
@@ -50817,7 +50859,13 @@
       "muscleActivation": {
         "hr": "Glavne ciljane skupine: Široki leđni mišić. Pomoć i stabilizacija: Dvoglavi nadlaktični mišić, Trapezni mišić, Pregibači ručnog zgloba.",
         "en": "Main target groups: Latissimus dorsi. Assistance and stabilization: Biceps, Trapezius, Wrist flexors."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "chinup-stand-t-b",
@@ -70208,7 +70256,13 @@
       "muscleActivation": {
         "hr": "Glavne ciljane skupine: Pregibači ručnog zgloba. Pomoć i stabilizacija: Široki leđni mišić, Deltoidni mišić.",
         "en": "Main target groups: Wrist flexors. Assistance and stabilization: Latissimus dorsi, Deltoid."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "chin-hold-stand-t-b",
@@ -76039,7 +76093,13 @@
       "muscleActivation": {
         "hr": "Cilj istezanja: Pregibači ručnog zgloba. Istaknute strukture prikazuju područje istezanja.",
         "en": "Stretch target: Wrist flexors. Highlighted structures identify the region being stretched."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
+        }
+      ]
     },
     {
       "id": "wrist-stretch-ext-seat-n-s",
@@ -86501,7 +86561,13 @@
       "muscleActivation": {
         "hr": "Glavne ciljane skupine: Trbušni mišići, Slabinsko-bedreni mišić. Pomoć i stabilizacija: Četveroglavi bedreni mišić, Deltoidni mišić.",
         "en": "Main target groups: Abdominal muscles, Iliopsoas. Assistance and stabilization: Quadriceps, Deltoid."
-      }
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning"
+        }
+      ]
     },
     {
       "id": "hollow-hold-supine-a-b",
@@ -101779,6 +101845,12 @@
           "label": "Dani Winks — Flexopedia",
           "url": "https://www.daniwinksflexibility.com/flexopedia"
         }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
+        }
       ]
     },
     {
@@ -102019,6 +102091,12 @@
           "label": "Dani Winks — Adductor flexibility",
           "url": "https://www.daniwinksflexibility.com/flexopedia/adductor-stretches"
         }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
+        }
       ]
     },
     {
@@ -102258,6 +102336,12 @@
         {
           "label": "Dani Winks — Hamstring flexibility",
           "url": "https://www.daniwinksflexibility.com/flexopedia/hamstring-stretches"
+        }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
         }
       ]
     },
@@ -102602,6 +102686,12 @@
         {
           "label": "Dani Winks — Hip rotation",
           "url": "https://www.daniwinksflexibility.com/flexopedia/hip-rotation-stretches"
+        }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
         }
       ]
     },
@@ -103297,6 +103387,12 @@
           "label": "Dani Winks — Hamstring flexibility",
           "url": "https://www.daniwinksflexibility.com/flexopedia/hamstring-stretches"
         }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
+        }
       ]
     },
     {
@@ -103539,6 +103635,12 @@
         {
           "label": "Dani Winks — Adductor flexibility",
           "url": "https://www.daniwinksflexibility.com/flexopedia/adductor-stretches"
+        }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
         }
       ]
     },
@@ -104129,6 +104231,12 @@
         {
           "label": "Dani Winks — Flexopedia",
           "url": "https://www.daniwinksflexibility.com/flexopedia"
+        }
+      ],
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility"
         }
       ]
     },
@@ -104921,6 +105029,2741 @@
         {
           "label": "NHS — Flexibility exercises",
           "url": "https://www.nhs.uk/live-well/exercise/flexibility-exercises/"
+        }
+      ]
+    },
+    {
+      "id": "pole-baseball-grip-l-b",
+      "status": "sample",
+      "name": {
+        "hr": "Hvat objema rukama na šipci",
+        "en": "Pole baseball grip"
+      },
+      "summary": {
+        "hr": "Obuhvati šipku objema šakama jednu iznad druge i održavaj aktivna ramena.",
+        "en": "Wrap both hands around the pole, one above the other, and maintain engaged shoulders."
+      },
+      "muscles": {
+        "primary": [
+          "forearms",
+          "back"
+        ],
+        "secondary": [
+          "biceps",
+          "shoulders"
+        ],
+        "names": {
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "biceps": {
+            "hr": "Dvoglavi nadlaktični mišić",
+            "en": "Biceps",
+            "latin": "Musculus biceps brachii"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "isometric"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Stani ispred šipke, s oba stopala na podu.",
+          "Obuhvati šipku objema šakama jednu iznad druge i održavaj aktivna ramena.",
+          "Zadrži položaj uz ravnomjerno disanje pa se kontrolirano vrati."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Stand facing the pole with both feet grounded.",
+          "Wrap both hands around the pole, one above the other, and maintain engaged shoulders.",
+          "Hold the position while breathing steadily, then return under control."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Visenje na pasivnim ramenima.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Hanging from relaxed shoulders.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-baseball-grip-l-b.webp",
+        "animation": {
+          "id": "pole-baseball-grip-l-b",
+          "angle": 35,
+          "duration": 6.0,
+          "tendons": [
+            "back",
+            "shoulders",
+            "biceps"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "baseball",
+            "load": "L",
+            "mode": "b",
+            "timing": "hold"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "forearms",
+          "back",
+          "biceps",
+          "shoulders"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Stani ispred šipke, s oba stopala na podu. Obuhvati šipku objema šakama jednu iznad druge i održavaj aktivna ramena.",
+        "en": "Stand facing the pole with both feet grounded. Wrap both hands around the pole, one above the other, and maintain engaged shoulders."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Pregibači ručnog zgloba, Široki leđni mišić. Pomoć i stabilizacija: Dvoglavi nadlaktični mišić, Deltoidni mišić.",
+        "en": "Main target groups: Wrist flexors, Latissimus dorsi. Assistance and stabilization: Biceps, Deltoid."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "basics",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Baseball grip",
+          "url": "https://polepedia.com/moves/baseball-grip/"
+        }
+      ]
+    },
+    {
+      "id": "pole-half-bracket-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Hvat s potiskom i povlačenjem, jednostrano",
+        "en": "Pole half-bracket grip (single-side)"
+      },
+      "summary": {
+        "hr": "Aktivno povlači gornjom rukom i lagano odguruj donjom, uz stopala na podu.",
+        "en": "Apply an opposing pull with the upper hand and push with the lower hand while keeping your feet grounded."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "shoulders"
+        ],
+        "secondary": [
+          "forearms",
+          "triceps",
+          "chest",
+          "core"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "triceps": {
+            "hr": "Troglavi nadlaktični mišić",
+            "en": "Triceps",
+            "latin": "Musculus triceps brachii"
+          },
+          "chest": {
+            "hr": "Veliki prsni mišić",
+            "en": "Pectoralis major",
+            "latin": "Musculus pectoralis major"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "isometric"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Stani malo bočno uz šipku s jednim hvatom iznad glave i drugim ispred trupa.",
+          "Aktivno povlači gornjom rukom i lagano odguruj donjom, uz stopala na podu.",
+          "Zadrži položaj uz ravnomjerno disanje pa se kontrolirano vrati. Ponovi drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Stand slightly to the side of the pole with one grip overhead and the other in front of your trunk.",
+          "Apply an opposing pull with the upper hand and push with the lower hand while keeping your feet grounded.",
+          "Hold the position while breathing steadily, then return under control. Repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Propadanje prema šipci ili zaključavanje donjeg lakta.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Collapsing toward the pole or locking the lower elbow.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-half-bracket-l-s.webp",
+        "animation": {
+          "id": "pole-half-bracket-l-s",
+          "angle": 40,
+          "duration": 6.0,
+          "tendons": [
+            "back",
+            "shoulders",
+            "triceps"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "bracket",
+            "load": "L",
+            "mode": "s",
+            "timing": "hold"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "shoulders",
+          "forearms",
+          "triceps",
+          "chest",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Stani malo bočno uz šipku s jednim hvatom iznad glave i drugim ispred trupa. Aktivno povlači gornjom rukom i lagano odguruj donjom, uz stopala na podu.",
+        "en": "Stand slightly to the side of the pole with one grip overhead and the other in front of your trunk. Apply an opposing pull with the upper hand and push with the lower hand while keeping your feet grounded."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Deltoidni mišić. Pomoć i stabilizacija: Pregibači ručnog zgloba, Troglavi nadlaktični mišić, Veliki prsni mišić, Trbušni mišići.",
+        "en": "Main target groups: Latissimus dorsi, Deltoid. Assistance and stabilization: Wrist flexors, Triceps, Pectoralis major, Abdominal muscles."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "basics",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Half-bracket grip",
+          "url": "https://polepedia.com/moves/half-bracket-grip/"
+        }
+      ]
+    },
+    {
+      "id": "pole-walk-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Hod oko šipke, jednostrano",
+        "en": "Pole walk (single-side)"
+      },
+      "summary": {
+        "hr": "Koračaj oko šipke malim, kontroliranim koracima uz uspravan trup.",
+        "en": "Walk around the pole with small controlled steps and an upright trunk."
+      },
+      "muscles": {
+        "primary": [
+          "calves",
+          "glutes"
+        ],
+        "secondary": [
+          "core",
+          "shoulders"
+        ],
+        "names": {
+          "calves": {
+            "hr": "Troglavi mišić potkoljenice",
+            "en": "Triceps surae",
+            "latin": "Musculus triceps surae"
+          },
+          "glutes": {
+            "hr": "Stražnjični mišići",
+            "en": "Gluteal muscles",
+            "latin": "Musculi glutei"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "endurance"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Postavi unutarnju ruku visoko na šipku.",
+          "Koračaj oko šipke malim, kontroliranim koracima uz uspravan trup.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Place the inside hand high on the pole.",
+          "Walk around the pole with small controlled steps and an upright trunk.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Povlačenje tijela samo rukom.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Dragging the body around with the arm alone.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-walk-l-s.webp",
+        "animation": {
+          "id": "pole-walk-l-s",
+          "angle": 30,
+          "duration": 6.0,
+          "tendons": [
+            "achilles",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "walk",
+            "load": "L",
+            "mode": "s",
+            "timing": "rhythm"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "calves",
+          "glutes",
+          "core",
+          "shoulders"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Postavi unutarnju ruku visoko na šipku. Koračaj oko šipke malim, kontroliranim koracima uz uspravan trup.",
+        "en": "Place the inside hand high on the pole. Walk around the pole with small controlled steps and an upright trunk."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Troglavi mišić potkoljenice, Stražnjični mišići. Pomoć i stabilizacija: Trbušni mišići, Deltoidni mišić.",
+        "en": "Main target groups: Triceps surae, Gluteal muscles. Assistance and stabilization: Abdominal muscles, Deltoid."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "basics",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "Skillwell — Basic pole walk and dip turn",
+          "url": "https://goskillwell.com/pole/dip-turn/"
+        }
+      ]
+    },
+    {
+      "id": "pole-dip-turn-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Okret s laganim spuštanjem, jednostrano",
+        "en": "Pole dip turn (single-side)"
+      },
+      "summary": {
+        "hr": "Savij koljena tijekom okreta i podigni se u stabilan položaj.",
+        "en": "Soften the knees during the supported turn and return to an upright position."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps",
+          "glutes"
+        ],
+        "secondary": [
+          "calves",
+          "core",
+          "shoulders"
+        ],
+        "names": {
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "glutes": {
+            "hr": "Stražnjični mišići",
+            "en": "Gluteal muscles",
+            "latin": "Musculi glutei"
+          },
+          "calves": {
+            "hr": "Troglavi mišić potkoljenice",
+            "en": "Triceps surae",
+            "latin": "Musculus triceps surae"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "mobility"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Postavi unutarnju ruku na šipku i započni lagani okret s osloncem na pod.",
+          "Savij koljena tijekom okreta i podigni se u stabilan položaj.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Hold the pole with the inside hand and begin an easy grounded turn.",
+          "Soften the knees during the supported turn and return to an upright position.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Naglo uvrtanje koljena uz nepomično stopalo.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Twisting the knee sharply over a fixed foot.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-dip-turn-l-s.webp",
+        "animation": {
+          "id": "pole-dip-turn-l-s",
+          "angle": 32,
+          "duration": 6.0,
+          "tendons": [
+            "quadriceps",
+            "achilles",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "dip",
+            "load": "L",
+            "mode": "s",
+            "timing": "rhythm"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "glutes",
+          "calves",
+          "core",
+          "shoulders"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Postavi unutarnju ruku na šipku i započni lagani okret s osloncem na pod. Savij koljena tijekom okreta i podigni se u stabilan položaj.",
+        "en": "Hold the pole with the inside hand and begin an easy grounded turn. Soften the knees during the supported turn and return to an upright position."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Četveroglavi bedreni mišić, Stražnjični mišići. Pomoć i stabilizacija: Troglavi mišić potkoljenice, Trbušni mišići, Deltoidni mišić.",
+        "en": "Main target groups: Quadriceps, Gluteal muscles. Assistance and stabilization: Triceps surae, Abdominal muscles, Deltoid."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "basics",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "Skillwell — Basic pole walk and dip turn",
+          "url": "https://goskillwell.com/pole/dip-turn/"
+        }
+      ]
+    },
+    {
+      "id": "pole-push-pull-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Potisak i povlačenje uz oslonac stopala, jednostrano",
+        "en": "Grounded pole push-pull drill (single-side)"
+      },
+      "summary": {
+        "hr": "Kontrolirano se odmakni od šipke i vrati, održavajući silu u oba smjera.",
+        "en": "Shift away from the pole and return under control while maintaining opposing hand forces."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "shoulders",
+          "chest"
+        ],
+        "secondary": [
+          "triceps",
+          "forearms",
+          "core"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "chest": {
+            "hr": "Veliki prsni mišić",
+            "en": "Pectoralis major",
+            "latin": "Musculus pectoralis major"
+          },
+          "triceps": {
+            "hr": "Troglavi nadlaktični mišić",
+            "en": "Triceps",
+            "latin": "Musculus triceps brachii"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Namjesti poluotvoreni hvat s nogama na podu.",
+          "Kontrolirano se odmakni od šipke i vrati, održavajući silu u oba smjera.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Set a half-bracket grip with feet on the floor.",
+          "Shift away from the pole and return under control while maintaining opposing hand forces.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Ispružanje lakta do krajnjeg položaja pod opterećenjem.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Loading the lower elbow in an extreme locked position.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-push-pull-l-s.webp",
+        "animation": {
+          "id": "pole-push-pull-l-s",
+          "angle": 40,
+          "duration": 5.0,
+          "tendons": [
+            "back",
+            "shoulders",
+            "triceps"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "pushPull",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "shoulders",
+          "chest",
+          "triceps",
+          "forearms",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Namjesti poluotvoreni hvat s nogama na podu. Kontrolirano se odmakni od šipke i vrati, održavajući silu u oba smjera.",
+        "en": "Set a half-bracket grip with feet on the floor. Shift away from the pole and return under control while maintaining opposing hand forces."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Deltoidni mišić, Veliki prsni mišić. Pomoć i stabilizacija: Troglavi nadlaktični mišić, Pregibači ručnog zgloba, Trbušni mišići.",
+        "en": "Main target groups: Latissimus dorsi, Deltoid, Pectoralis major. Assistance and stabilization: Triceps, Wrist flexors, Abdominal muscles."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Push-pull method",
+          "url": "https://polepedia.com/push-pull-method/"
+        }
+      ]
+    },
+    {
+      "id": "pole-supported-row-l-b",
+      "status": "sample",
+      "name": {
+        "hr": "Veslanje uz šipku s osloncem stopala",
+        "en": "Pole-supported standing row"
+      },
+      "summary": {
+        "hr": "Otpusti trup unatrag u malom rasponu pa se povuci prema šipci.",
+        "en": "Lean back slightly and pull yourself toward the pole through a controlled range."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "upperBack",
+          "biceps"
+        ],
+        "secondary": [
+          "forearms",
+          "core"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "upperBack": {
+            "hr": "Trapezni mišić",
+            "en": "Trapezius",
+            "latin": "Musculus trapezius"
+          },
+          "biceps": {
+            "hr": "Dvoglavi nadlaktični mišić",
+            "en": "Biceps",
+            "latin": "Musculus biceps brachii"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Drži šipku objema rukama i stani stabilno.",
+          "Otpusti trup unatrag u malom rasponu pa se povuci prema šipci.",
+          "Kontrolirano se vrati u početni položaj."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Grip the pole with both hands and stand steadily.",
+          "Lean back slightly and pull yourself toward the pole through a controlled range.",
+          "Return under control to the starting position."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Zaobljenje leđa ili trzanje rukama.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Rounding the back or jerking through the arms.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-supported-row-l-b.webp",
+        "animation": {
+          "id": "pole-supported-row-l-b",
+          "angle": 42,
+          "duration": 5.0,
+          "tendons": [
+            "back",
+            "biceps"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "row",
+            "load": "L",
+            "mode": "b"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "upperBack",
+          "biceps",
+          "forearms",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Drži šipku objema rukama i stani stabilno. Otpusti trup unatrag u malom rasponu pa se povuci prema šipci.",
+        "en": "Grip the pole with both hands and stand steadily. Lean back slightly and pull yourself toward the pole through a controlled range."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Trapezni mišić, Dvoglavi nadlaktični mišić. Pomoć i stabilizacija: Pregibači ručnog zgloba, Trbušni mišići.",
+        "en": "Main target groups: Latissimus dorsi, Trapezius, Biceps. Assistance and stabilization: Wrist flexors, Abdominal muscles."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole dance conditioning",
+          "url": "https://polepedia.com/pole-dance-conditioning/"
+        }
+      ]
+    },
+    {
+      "id": "pole-scapular-pull-l-b",
+      "status": "sample",
+      "name": {
+        "hr": "Aktivacija lopatica uz šipku",
+        "en": "Grounded pole scapular pull"
+      },
+      "summary": {
+        "hr": "Lagano spusti i stabiliziraj rameni obruč, zatim se vrati u početak.",
+        "en": "Gently draw the shoulder girdle down and stabilize it, then return to the start."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "upperBack"
+        ],
+        "secondary": [
+          "shoulders",
+          "forearms"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "upperBack": {
+            "hr": "Trapezni mišić",
+            "en": "Trapezius",
+            "latin": "Musculus trapezius"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Drži šipku visoko s lagano savijenim laktovima i oba stopala na podu.",
+          "Lagano spusti i stabiliziraj rameni obruč, zatim se vrati u početak.",
+          "Kontrolirano se vrati u početni položaj."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Hold the pole above chest level with soft elbows and both feet on the floor.",
+          "Gently draw the shoulder girdle down and stabilize it, then return to the start.",
+          "Return under control to the starting position."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Trzanje ramenima ili zadržavanje daha.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Jerking the shoulders or holding your breath.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-scapular-pull-l-b.webp",
+        "animation": {
+          "id": "pole-scapular-pull-l-b",
+          "angle": 35,
+          "duration": 5.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "scapular",
+            "load": "L",
+            "mode": "b"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "upperBack",
+          "shoulders",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Drži šipku visoko s lagano savijenim laktovima i oba stopala na podu. Lagano spusti i stabiliziraj rameni obruč, zatim se vrati u početak.",
+        "en": "Hold the pole above chest level with soft elbows and both feet on the floor. Gently draw the shoulder girdle down and stabilize it, then return to the start."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Trapezni mišić. Pomoć i stabilizacija: Deltoidni mišić, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Latissimus dorsi, Trapezius. Assistance and stabilization: Deltoid, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Push-pull method",
+          "url": "https://polepedia.com/push-pull-method/"
+        }
+      ]
+    },
+    {
+      "id": "pole-squat-l-b",
+      "status": "sample",
+      "name": {
+        "hr": "Čučanj uz oslonac na šipci",
+        "en": "Pole-supported squat"
+      },
+      "summary": {
+        "hr": "Spusti kukove između stopala i uspravi se uz lagani oslonac rukama.",
+        "en": "Lower between your feet and stand again using light hand support."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps",
+          "glutes"
+        ],
+        "secondary": [
+          "core",
+          "forearms"
+        ],
+        "names": {
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "glutes": {
+            "hr": "Stražnjični mišići",
+            "en": "Gluteal muscles",
+            "latin": "Musculi glutei"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Uhvati šipku ispred tijela, stopala malo šire od kukova.",
+          "Spusti kukove između stopala i uspravi se uz lagani oslonac rukama.",
+          "Kontrolirano se vrati u početni položaj."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Hold the pole in front of the body with feet slightly wider than the hips.",
+          "Lower between your feet and stand again using light hand support.",
+          "Return under control to the starting position."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Propadanje koljena prema unutra.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Letting the knees collapse inward.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-squat-l-b.webp",
+        "animation": {
+          "id": "pole-squat-l-b",
+          "angle": 45,
+          "duration": 5.0,
+          "tendons": [
+            "quadriceps",
+            "achilles"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "squat",
+            "load": "L",
+            "mode": "b"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "glutes",
+          "core",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Uhvati šipku ispred tijela, stopala malo šire od kukova. Spusti kukove između stopala i uspravi se uz lagani oslonac rukama.",
+        "en": "Hold the pole in front of the body with feet slightly wider than the hips. Lower between your feet and stand again using light hand support."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Četveroglavi bedreni mišić, Stražnjični mišići. Pomoć i stabilizacija: Trbušni mišići, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Quadriceps, Gluteal muscles. Assistance and stabilization: Abdominal muscles, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole dance conditioning",
+          "url": "https://polepedia.com/pole-dance-conditioning/"
+        }
+      ]
+    },
+    {
+      "id": "pole-calf-raise-l-b",
+      "status": "sample",
+      "name": {
+        "hr": "Podizanje peta uz šipku",
+        "en": "Pole-supported calf raise"
+      },
+      "summary": {
+        "hr": "Podigni pete i polako se spusti na pod.",
+        "en": "Rise onto the balls of your feet and lower slowly."
+      },
+      "muscles": {
+        "primary": [
+          "calves"
+        ],
+        "secondary": [
+          "core",
+          "forearms"
+        ],
+        "names": {
+          "calves": {
+            "hr": "Troglavi mišić potkoljenice",
+            "en": "Triceps surae",
+            "latin": "Musculus triceps surae"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Stani uz šipku i drži je za ravnotežu.",
+          "Podigni pete i polako se spusti na pod.",
+          "Kontrolirano se vrati u početni položaj."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Stand by the pole and hold it for balance.",
+          "Rise onto the balls of your feet and lower slowly.",
+          "Return under control to the starting position."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Prebacivanje težine na vanjski rub stopala.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Rolling onto the outer edge of the feet.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-calf-raise-l-b.webp",
+        "animation": {
+          "id": "pole-calf-raise-l-b",
+          "angle": 40,
+          "duration": 4.0,
+          "tendons": [
+            "achilles"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "calf",
+            "load": "L",
+            "mode": "b"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "calves",
+          "core",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Stani uz šipku i drži je za ravnotežu. Podigni pete i polako se spusti na pod.",
+        "en": "Stand by the pole and hold it for balance. Rise onto the balls of your feet and lower slowly."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Troglavi mišić potkoljenice. Pomoć i stabilizacija: Trbušni mišići, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Triceps surae. Assistance and stabilization: Abdominal muscles, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole dance conditioning",
+          "url": "https://polepedia.com/pole-dance-conditioning/"
+        }
+      ]
+    },
+    {
+      "id": "pole-tuck-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Privlačenje koljena uz šipku, jednostrano",
+        "en": "Pole tuck knee raise (single-side)"
+      },
+      "summary": {
+        "hr": "Kontrolirano privuci koljena prema trupu, zatim vrati stopala na pod uz zadržavanje hvata.",
+        "en": "Draw both knees toward the trunk and lower your feet under control while maintaining the grip."
+      },
+      "muscles": {
+        "primary": [
+          "hipFlexors",
+          "core"
+        ],
+        "secondary": [
+          "back",
+          "shoulders",
+          "forearms"
+        ],
+        "names": {
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Zauzmi stabilan hvat blizu šipke, s aktivnim ramenima.",
+          "Kontrolirano privuci koljena prema trupu, zatim vrati stopala na pod uz zadržavanje hvata.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Use a secure grip close to the pole with engaged shoulders.",
+          "Draw both knees toward the trunk and lower your feet under control while maintaining the grip.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Skakanje u pokret ili pasivno visenje.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Jumping into the movement or hanging passively.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-tuck-l-s.webp",
+        "animation": {
+          "id": "pole-tuck-l-s",
+          "angle": 110,
+          "duration": 6.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "tuck",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hipFlexors",
+          "core",
+          "back",
+          "shoulders",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Zauzmi stabilan hvat blizu šipke, s aktivnim ramenima. Kontrolirano privuci koljena prema trupu, zatim vrati stopala na pod uz zadržavanje hvata.",
+        "en": "Use a secure grip close to the pole with engaged shoulders. Draw both knees toward the trunk and lower your feet under control while maintaining the grip."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Slabinsko-bedreni mišić, Trbušni mišići. Pomoć i stabilizacija: Široki leđni mišić, Deltoidni mišić, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Iliopsoas, Abdominal muscles. Assistance and stabilization: Latissimus dorsi, Deltoid, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole abs",
+          "url": "https://polepedia.com/pole-abs/"
+        }
+      ]
+    },
+    {
+      "id": "pole-pike-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Podizanje ravnih nogu uz šipku, jednostrano",
+        "en": "Pole pike leg raise (single-side)"
+      },
+      "summary": {
+        "hr": "Podigni obje opružene noge u kontrolirani pretklon i polako ih spusti.",
+        "en": "Lift both straight legs into a controlled pike and lower them slowly."
+      },
+      "muscles": {
+        "primary": [
+          "hipFlexors",
+          "core",
+          "quadriceps"
+        ],
+        "secondary": [
+          "back",
+          "shoulders",
+          "forearms"
+        ],
+        "names": {
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Zauzmi stabilan hvat uz šipku; prethodno uvježbaj privlačenje koljena.",
+          "Podigni obje opružene noge u kontrolirani pretklon i polako ih spusti.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Set a secure pole grip after practising tuck raises.",
+          "Lift both straight legs into a controlled pike and lower them slowly.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Zamahivanje ili gubitak aktivnog hvata.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Swinging or losing an engaged grip.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-pike-l-s.webp",
+        "animation": {
+          "id": "pole-pike-l-s",
+          "angle": 110,
+          "duration": 6.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "pike",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hipFlexors",
+          "core",
+          "quadriceps",
+          "back",
+          "shoulders",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Zauzmi stabilan hvat uz šipku; prethodno uvježbaj privlačenje koljena. Podigni obje opružene noge u kontrolirani pretklon i polako ih spusti.",
+        "en": "Set a secure pole grip after practising tuck raises. Lift both straight legs into a controlled pike and lower them slowly."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Slabinsko-bedreni mišić, Trbušni mišići, Četveroglavi bedreni mišić. Pomoć i stabilizacija: Široki leđni mišić, Deltoidni mišić, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Iliopsoas, Abdominal muscles, Quadriceps. Assistance and stabilization: Latissimus dorsi, Deltoid, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole abs",
+          "url": "https://polepedia.com/pole-abs/"
+        }
+      ]
+    },
+    {
+      "id": "pole-straddle-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Podizanje nogu u raznoženju uz šipku, jednostrano",
+        "en": "Pole straddle leg raise (single-side)"
+      },
+      "summary": {
+        "hr": "Podigni ispružene noge u kontrolirano raznoženje te ih vrati na pod.",
+        "en": "Raise the straight legs into a controlled straddle and return to the floor."
+      },
+      "muscles": {
+        "primary": [
+          "hipFlexors",
+          "core",
+          "quadriceps"
+        ],
+        "secondary": [
+          "back",
+          "shoulders",
+          "adductors",
+          "forearms"
+        ],
+        "names": {
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "adductors": {
+            "hr": "Primicači natkoljenice",
+            "en": "Hip adductors",
+            "latin": "Musculi adductores femoris"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "flexibility",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Zauzmi stabilan hvat s aktivnim ramenima i mirnim trupom.",
+          "Podigni ispružene noge u kontrolirano raznoženje te ih vrati na pod.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Set a secure grip with active shoulders and a steady trunk.",
+          "Raise the straight legs into a controlled straddle and return to the floor.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Forsiranje raspona ili zamah prema inverziji.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Forcing the range or swinging toward an inversion.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-straddle-l-s.webp",
+        "animation": {
+          "id": "pole-straddle-l-s",
+          "angle": -65,
+          "duration": 6.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "straddle",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hipFlexors",
+          "core",
+          "quadriceps",
+          "back",
+          "shoulders",
+          "adductors",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Zauzmi stabilan hvat s aktivnim ramenima i mirnim trupom. Podigni ispružene noge u kontrolirano raznoženje te ih vrati na pod.",
+        "en": "Set a secure grip with active shoulders and a steady trunk. Raise the straight legs into a controlled straddle and return to the floor."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Slabinsko-bedreni mišić, Trbušni mišići, Četveroglavi bedreni mišić. Pomoć i stabilizacija: Široki leđni mišić, Deltoidni mišić, Primicači natkoljenice, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Iliopsoas, Abdominal muscles, Quadriceps. Assistance and stabilization: Latissimus dorsi, Deltoid, Hip adductors, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "conditioning",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole abs",
+          "url": "https://polepedia.com/pole-abs/"
+        }
+      ]
+    },
+    {
+      "id": "pole-chair-spin-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Okret u sjedećem položaju (Chair Spin), jednostrano",
+        "en": "Chair spin (single-side)"
+      },
+      "summary": {
+        "hr": "Uz kontrolirani zalet izvedi okret s podignutim savijenim nogama i spusti stopala prije puštanja hvata.",
+        "en": "Initiate a controlled turn, lift the bent legs to a seated shape, and land before releasing the grip."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "shoulders",
+          "hipFlexors",
+          "core"
+        ],
+        "secondary": [
+          "forearms",
+          "quadriceps",
+          "triceps"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "triceps": {
+            "hr": "Troglavi nadlaktični mišić",
+            "en": "Triceps",
+            "latin": "Musculus triceps brachii"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Uvježbaj poluotvoreni hvat i kontrolirano privlačenje koljena nisko uz šipku.",
+          "Uz kontrolirani zalet izvedi okret s podignutim savijenim nogama i spusti stopala prije puštanja hvata.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Practise the half-bracket grip and controlled low tuck before the spin.",
+          "Initiate a controlled turn, lift the bent legs to a seated shape, and land before releasing the grip.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Propadanje ramena ili prerano otpuštanje šipke.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Collapsing at the shoulder or releasing the pole before landing.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-chair-spin-l-s.webp",
+        "animation": {
+          "id": "pole-chair-spin-l-s",
+          "angle": -140,
+          "duration": 7.0,
+          "tendons": [
+            "back",
+            "shoulders",
+            "triceps"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "chair",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "shoulders",
+          "hipFlexors",
+          "core",
+          "forearms",
+          "quadriceps",
+          "triceps"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Uvježbaj poluotvoreni hvat i kontrolirano privlačenje koljena nisko uz šipku. Uz kontrolirani zalet izvedi okret s podignutim savijenim nogama i spusti stopala prije puštanja hvata.",
+        "en": "Practise the half-bracket grip and controlled low tuck before the spin. Initiate a controlled turn, lift the bent legs to a seated shape, and land before releasing the grip."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Deltoidni mišić, Slabinsko-bedreni mišić, Trbušni mišići. Pomoć i stabilizacija: Pregibači ručnog zgloba, Četveroglavi bedreni mišić, Troglavi nadlaktični mišić.",
+        "en": "Main target groups: Latissimus dorsi, Deltoid, Iliopsoas, Abdominal muscles. Assistance and stabilization: Wrist flexors, Quadriceps, Triceps."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "spins",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Chair spin",
+          "url": "https://polepedia.com/moves/chair-spin/"
+        }
+      ]
+    },
+    {
+      "id": "pole-fireman-spin-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Vatrogasni okret (Fireman Spin), jednostrano",
+        "en": "Fireman spin (single-side)"
+      },
+      "summary": {
+        "hr": "Nisko oko šipke okreni se sa savijenim nogama i kontrolirano sleti na oba stopala.",
+        "en": "Rotate low around the pole with bent legs positioned around it, then land under control."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "shoulders",
+          "forearms"
+        ],
+        "secondary": [
+          "core",
+          "adductors",
+          "hamstrings"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "adductors": {
+            "hr": "Primicači natkoljenice",
+            "en": "Hip adductors",
+            "latin": "Musculi adductores femoris"
+          },
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Zauzmi čvrst hvat blizu šipke, uz upute trenera.",
+          "Nisko oko šipke okreni se sa savijenim nogama i kontrolirano sleti na oba stopala.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Establish a secure grip close to the pole with instructor guidance.",
+          "Rotate low around the pole with bent legs positioned around it, then land under control.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Ispuštanje hvata prije sigurnog doskoka.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Releasing the grip before a secure landing.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-fireman-spin-l-s.webp",
+        "animation": {
+          "id": "pole-fireman-spin-l-s",
+          "angle": -140,
+          "duration": 7.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "fireman",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "shoulders",
+          "forearms",
+          "core",
+          "adductors",
+          "hamstrings"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Zauzmi čvrst hvat blizu šipke, uz upute trenera. Nisko oko šipke okreni se sa savijenim nogama i kontrolirano sleti na oba stopala.",
+        "en": "Establish a secure grip close to the pole with instructor guidance. Rotate low around the pole with bent legs positioned around it, then land under control."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Deltoidni mišić, Pregibači ručnog zgloba. Pomoć i stabilizacija: Trbušni mišići, Primicači natkoljenice, Mišići stražnje strane natkoljenice.",
+        "en": "Main target groups: Latissimus dorsi, Deltoid, Wrist flexors. Assistance and stabilization: Abdominal muscles, Hip adductors, Hamstrings."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "spins",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Fireman spin",
+          "url": "https://polepedia.com/moves/fireman-spin/"
+        }
+      ]
+    },
+    {
+      "id": "pole-hook-prep-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Priprema prednjeg zakačenja koljenom, jednostrano",
+        "en": "Front hook preparation (single-side)"
+      },
+      "summary": {
+        "hr": "Privuci unutarnju nogu uz šipku i uvježbaj položaj savijenog koljena uz stalni oslonac druge noge.",
+        "en": "Bring the inside leg toward the pole and rehearse the bent-knee position while keeping the other foot supported."
+      },
+      "muscles": {
+        "primary": [
+          "hipFlexors",
+          "hamstrings"
+        ],
+        "secondary": [
+          "back",
+          "shoulders",
+          "core",
+          "forearms"
+        ],
+        "names": {
+          "hipFlexors": {
+            "hr": "Slabinsko-bedreni mišić",
+            "en": "Iliopsoas",
+            "latin": "Musculus iliopsoas"
+          },
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "stability",
+        "flexibility"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "S oba stopala na podu drži šipku u stabilnom hvatu.",
+          "Privuci unutarnju nogu uz šipku i uvježbaj položaj savijenog koljena uz stalni oslonac druge noge.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Start with both feet grounded and a secure grip.",
+          "Bring the inside leg toward the pole and rehearse the bent-knee position while keeping the other foot supported.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Forsiranje hvata koljenom ili podizanje oslonca prije kontrole.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Forcing the knee contact or lifting the support foot before control is established.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-hook-prep-l-s.webp",
+        "animation": {
+          "id": "pole-hook-prep-l-s",
+          "angle": 40,
+          "duration": 6.0,
+          "tendons": [
+            "hamstrings",
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "hookPrep",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "hipFlexors",
+          "hamstrings",
+          "back",
+          "shoulders",
+          "core",
+          "forearms"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "S oba stopala na podu drži šipku u stabilnom hvatu. Privuci unutarnju nogu uz šipku i uvježbaj položaj savijenog koljena uz stalni oslonac druge noge.",
+        "en": "Start with both feet grounded and a secure grip. Bring the inside leg toward the pole and rehearse the bent-knee position while keeping the other foot supported."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Slabinsko-bedreni mišić, Mišići stražnje strane natkoljenice. Pomoć i stabilizacija: Široki leđni mišić, Deltoidni mišić, Trbušni mišići, Pregibači ručnog zgloba.",
+        "en": "Main target groups: Iliopsoas, Hamstrings. Assistance and stabilization: Latissimus dorsi, Deltoid, Abdominal muscles, Wrist flexors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "basics",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Front hook spin",
+          "url": "https://polepedia.com/moves/front-hook-spin/"
+        }
+      ]
+    },
+    {
+      "id": "pole-climb-prep-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Priprema penjanja uz šipku, jednostrano",
+        "en": "Pole climb preparation (single-side)"
+      },
+      "summary": {
+        "hr": "Podigni jedno koljeno i postavi potkoljenicu uz šipku, zadržavajući drugo stopalo na podu.",
+        "en": "Lift one knee and rehearse shin placement against the pole while the other foot stays grounded."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "shoulders",
+          "quadriceps"
+        ],
+        "secondary": [
+          "forearms",
+          "core",
+          "hamstrings"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "hamstrings": {
+            "hr": "Mišići stražnje strane natkoljenice",
+            "en": "Hamstrings",
+            "latin": "Musculi ischiocrurales"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Stani blizu šipke i uvježbaj hvat za penjanje s obje ruke.",
+          "Podigni jedno koljeno i postavi potkoljenicu uz šipku, zadržavajući drugo stopalo na podu.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Stand close to the pole and practise the climbing hold with both hands.",
+          "Lift one knee and rehearse shin placement against the pole while the other foot stays grounded.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Oslanjanje samo na ruke ili uvrtanje gležnja.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Relying only on the arms or twisting the ankle.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-climb-prep-l-s.webp",
+        "animation": {
+          "id": "pole-climb-prep-l-s",
+          "angle": 35,
+          "duration": 6.0,
+          "tendons": [
+            "back",
+            "shoulders",
+            "quadriceps"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "climbPrep",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "shoulders",
+          "quadriceps",
+          "forearms",
+          "core",
+          "hamstrings"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Stani blizu šipke i uvježbaj hvat za penjanje s obje ruke. Podigni jedno koljeno i postavi potkoljenicu uz šipku, zadržavajući drugo stopalo na podu.",
+        "en": "Stand close to the pole and practise the climbing hold with both hands. Lift one knee and rehearse shin placement against the pole while the other foot stays grounded."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Široki leđni mišić, Deltoidni mišić, Četveroglavi bedreni mišić. Pomoć i stabilizacija: Pregibači ručnog zgloba, Trbušni mišići, Mišići stražnje strane natkoljenice.",
+        "en": "Main target groups: Latissimus dorsi, Deltoid, Quadriceps. Assistance and stabilization: Wrist flexors, Abdominal muscles, Hamstrings."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "climbs",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Basic pole climb",
+          "url": "https://polepedia.com/moves/basic-pole-climb/"
+        }
+      ]
+    },
+    {
+      "id": "pole-climb-step-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Niski korak penjanja uz šipku, jednostrano",
+        "en": "Low basic pole climb step (single-side)"
+      },
+      "summary": {
+        "hr": "Izvedi jedan nizak korak penjanja uz oslonac nogu, pa se kontrolirano vrati na pod.",
+        "en": "Perform one low climbing step using leg support, then return to the floor under control."
+      },
+      "muscles": {
+        "primary": [
+          "quadriceps",
+          "back",
+          "shoulders"
+        ],
+        "secondary": [
+          "core",
+          "forearms",
+          "adductors"
+        ],
+        "names": {
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "adductors": {
+            "hr": "Primicači natkoljenice",
+            "en": "Hip adductors",
+            "latin": "Musculi adductores femoris"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "intermediate",
+      "categories": [
+        "strength",
+        "stability"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Uvježbaj hvat i postavljanje potkoljenica uz nadzor trenera i strunjaču.",
+          "Izvedi jedan nizak korak penjanja uz oslonac nogu, pa se kontrolirano vrati na pod.",
+          "Izvedi seriju drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Practise the grip and shin placement with an instructor and crash mat.",
+          "Perform one low climbing step using leg support, then return to the floor under control.",
+          "Repeat the set on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Penjanje samo povlačenjem rukama ili klizanje bez kontrole.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Climbing by arm pulling alone or sliding without control.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-climb-step-l-s.webp",
+        "animation": {
+          "id": "pole-climb-step-l-s",
+          "angle": 35,
+          "duration": 7.0,
+          "tendons": [
+            "quadriceps",
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "climb",
+            "load": "L",
+            "mode": "s"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "quadriceps",
+          "back",
+          "shoulders",
+          "core",
+          "forearms",
+          "adductors"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Uvježbaj hvat i postavljanje potkoljenica uz nadzor trenera i strunjaču. Izvedi jedan nizak korak penjanja uz oslonac nogu, pa se kontrolirano vrati na pod.",
+        "en": "Practise the grip and shin placement with an instructor and crash mat. Perform one low climbing step using leg support, then return to the floor under control."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Četveroglavi bedreni mišić, Široki leđni mišić, Deltoidni mišić. Pomoć i stabilizacija: Trbušni mišići, Pregibači ručnog zgloba, Primicači natkoljenice.",
+        "en": "Main target groups: Quadriceps, Latissimus dorsi, Deltoid. Assistance and stabilization: Abdominal muscles, Wrist flexors, Hip adductors."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "climbs",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Basic pole climb",
+          "url": "https://polepedia.com/moves/basic-pole-climb/"
+        }
+      ]
+    },
+    {
+      "id": "pole-sit-prep-l-s",
+      "status": "sample",
+      "name": {
+        "hr": "Priprema sjedenja na šipci, jednostrano",
+        "en": "Pole sit preparation (single-side)"
+      },
+      "summary": {
+        "hr": "Spusti se u nizak sjedeći položaj s unutarnjom stranom bedara uz šipku i stopalima na podu.",
+        "en": "Lower into a supported seated shape with the inner thighs near the pole and feet on the floor."
+      },
+      "muscles": {
+        "primary": [
+          "adductors",
+          "quadriceps"
+        ],
+        "secondary": [
+          "back",
+          "forearms",
+          "core"
+        ],
+        "names": {
+          "adductors": {
+            "hr": "Primicači natkoljenice",
+            "en": "Hip adductors",
+            "latin": "Musculi adductores femoris"
+          },
+          "quadriceps": {
+            "hr": "Četveroglavi bedreni mišić",
+            "en": "Quadriceps",
+            "latin": "Musculus quadriceps femoris"
+          },
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "forearms": {
+            "hr": "Pregibači ručnog zgloba",
+            "en": "Wrist flexors",
+            "latin": "Musculi flexores carpi"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "strength",
+        "stability",
+        "isometric"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Drži šipku objema rukama i postavi stopala blizu šipke.",
+          "Spusti se u nizak sjedeći položaj s unutarnjom stranom bedara uz šipku i stopalima na podu.",
+          "Zadrži položaj uz ravnomjerno disanje pa se kontrolirano vrati. Ponovi drugom stranom."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Hold the pole with both hands and place the feet close to the pole.",
+          "Lower into a supported seated shape with the inner thighs near the pole and feet on the floor.",
+          "Hold the position while breathing steadily, then return under control. Repeat on the other side."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Puštanje ruku ili forsiranje kontakta bedara.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Letting go with the hands or forcing thigh contact.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-sit-prep-l-s.webp",
+        "animation": {
+          "id": "pole-sit-prep-l-s",
+          "angle": 40,
+          "duration": 7.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "sitPrep",
+            "load": "L",
+            "mode": "s",
+            "timing": "hold"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "adductors",
+          "quadriceps",
+          "back",
+          "forearms",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Drži šipku objema rukama i postavi stopala blizu šipke. Spusti se u nizak sjedeći položaj s unutarnjom stranom bedara uz šipku i stopalima na podu.",
+        "en": "Hold the pole with both hands and place the feet close to the pole. Lower into a supported seated shape with the inner thighs near the pole and feet on the floor."
+      },
+      "muscleActivation": {
+        "hr": "Glavne ciljane skupine: Primicači natkoljenice, Četveroglavi bedreni mišić. Pomoć i stabilizacija: Široki leđni mišić, Pregibači ručnog zgloba, Trbušni mišići.",
+        "en": "Main target groups: Hip adductors, Quadriceps. Assistance and stabilization: Latissimus dorsi, Wrist flexors, Abdominal muscles."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "climbs",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole sit",
+          "url": "https://polepedia.com/moves/pole-sit/"
+        }
+      ]
+    },
+    {
+      "id": "pole-lat-stretch-l-b",
+      "status": "sample",
+      "name": {
+        "hr": "Istezanje leđa uz šipku",
+        "en": "Pole-supported lat stretch"
+      },
+      "summary": {
+        "hr": "Pomakni kukove unatrag i lagano nagni trup dok osjećaš ugodno istezanje leđa.",
+        "en": "Move the hips backward and hinge gently until you feel a comfortable stretch through the back."
+      },
+      "muscles": {
+        "primary": [
+          "back",
+          "shoulders"
+        ],
+        "secondary": [
+          "core"
+        ],
+        "names": {
+          "back": {
+            "hr": "Široki leđni mišić",
+            "en": "Latissimus dorsi",
+            "latin": "Musculus latissimus dorsi"
+          },
+          "shoulders": {
+            "hr": "Deltoidni mišić",
+            "en": "Deltoid",
+            "latin": "Musculus deltoideus"
+          },
+          "core": {
+            "hr": "Trbušni mišići",
+            "en": "Abdominal muscles",
+            "latin": "Musculi abdominis"
+          }
+        }
+      },
+      "equipment": {
+        "hr": "Plesna šipka",
+        "en": "Dance pole"
+      },
+      "difficulty": "beginner",
+      "categories": [
+        "flexibility",
+        "stretching",
+        "mobility"
+      ],
+      "type": "compound",
+      "instructions": {
+        "hr": [
+          "Provjeri stabilnost šipke prema uputama proizvođača. Za pokrete bez oslonca stopala koristi strunjaču i nadzor trenera.",
+          "Drži šipku ispred tijela na udobnoj visini.",
+          "Pomakni kukove unatrag i lagano nagni trup dok osjećaš ugodno istezanje leđa.",
+          "Zadrži položaj uz ravnomjerno disanje pa se kontrolirano vrati."
+        ],
+        "en": [
+          "Check pole stability according to the manufacturer’s instructions. For off-floor skills use a crash mat and instructor supervision.",
+          "Hold the pole in front of your body at a comfortable height.",
+          "Move the hips backward and hinge gently until you feel a comfortable stretch through the back.",
+          "Hold the position while breathing steadily, then return under control."
+        ]
+      },
+      "commonMistakes": {
+        "hr": [
+          "Forsiranje ramena ili oslanjanje cijele težine na hvat.",
+          "Gubitak kontrole pri povratku."
+        ],
+        "en": [
+          "Forcing the shoulders or hanging all your weight from the grip.",
+          "Losing control on the return."
+        ]
+      },
+      "breathing": {
+        "hr": "Diši ravnomjerno bez zadržavanja daha.",
+        "en": "Breathe steadily without holding your breath."
+      },
+      "media": {
+        "image": "assets/exercises/pole-lat-stretch-l-b.webp",
+        "animation": {
+          "id": "pole-lat-stretch-l-b",
+          "angle": 40,
+          "duration": 8.0,
+          "tendons": [
+            "back",
+            "shoulders"
+          ],
+          "variant": {
+            "pattern": "pole",
+            "position": "stand",
+            "style": "latStretch",
+            "load": "L",
+            "mode": "b",
+            "timing": "hold"
+          }
+        },
+        "license": "Z-Anatomy adaptation, CC BY-SA 4.0. See assets/Z-ANATOMY.md."
+      },
+      "anatomy": {
+        "muscleIds": [
+          "back",
+          "shoulders",
+          "core"
+        ],
+        "views": [
+          "front",
+          "back"
+        ]
+      },
+      "description": {
+        "hr": "Drži šipku ispred tijela na udobnoj visini. Pomakni kukove unatrag i lagano nagni trup dok osjećaš ugodno istezanje leđa.",
+        "en": "Hold the pole in front of your body at a comfortable height. Move the hips backward and hinge gently until you feel a comfortable stretch through the back."
+      },
+      "muscleActivation": {
+        "hr": "Cilj istezanja: Široki leđni mišić, Deltoidni mišić. Istaknute strukture prikazuju područje istezanja.",
+        "en": "Stretch target: Latissimus dorsi, Deltoid. Highlighted structures identify the region being stretched."
+      },
+      "sports": [
+        {
+          "sport": "poledance",
+          "group": "flexibility",
+          "specific": true
+        }
+      ],
+      "sources": [
+        {
+          "label": "PolePedia — Pole dance conditioning",
+          "url": "https://polepedia.com/pole-dance-conditioning/"
         }
       ]
     }

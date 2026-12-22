@@ -18,6 +18,10 @@ const navigation=(()=>{
           link(categoryHash(id),t('categoriesMap')[id]))),
         `<div class="mega-library-all">${link('#library',t('allExercises'),'data-browse')}</div>`
       ],
+      sports:[column(ui('sports'),[
+        ...Object.keys(sportSections).filter(id=>sportsCounts.sections[id]).map(id=>link(sportHash(id),t('sportNames')[id])),
+        link(sportHash(),t('allSports'))
+      ])],
       guides:[column(ui('guides'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#about',t('about'))])],
       planner:[column(ui('planner'),[link('#planner',ui('create')),link('#planner/import',ui('import')),link('#planner/share',ui('share'))])]
     };
@@ -33,11 +37,12 @@ const navigation=(()=>{
     paint();sync();themeLabel();
   }
   function sync(){
-    const group=active==='groups'?'anatomy':page==='library'?'exercises':
+    const group=active==='groups'?'anatomy':active==='sports'?'sports':page==='library'?'exercises':
       ['pain','breathing'].includes(active)?'guides':active==='planner'?'planner':'';
     all('[data-nav-menu]').forEach(button=>button.classList.toggle('nav-current',button.dataset.navMenu===group));
     all('#primaryNav a').forEach(a=>{
-      const current=a.hash===location.hash||a.hash==='#library'&&active==='library'&&!browseSection;
+      const current=a.hash===location.hash||a.hash==='#library'&&active==='library'&&!browseSection||
+        active==='sports'&&browseFamily&&a.hash===sportHash(browseSection);
       if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
   }
