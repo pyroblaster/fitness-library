@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d10">
   <title>Fitness Library</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('fitness.theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/anatomy.css">
   <link rel="stylesheet" href="css/movement.css">
   <link rel="stylesheet" href="css/breathing.css">
   <link rel="stylesheet" href="css/pain.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/planner.css">
+  <link rel="stylesheet" href="css/theme.css">
   <script defer src="js/translations.js"></script>
   <script defer src="js/anatomy.js"></script>
   <script defer src="js/body3d.js"></script>
@@ -21,26 +25,35 @@
   <script defer src="js/breathing.js"></script>
   <script defer src="js/pain.js"></script>
   <script defer src="js/exercise-menu.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/planner.js"></script>
   <script defer src="js/app.js"></script>
 </head>
 <body>
-  <aside id="rail">
-    <a class="brand" href="#home"><i></i><span>FITNESS<br><b>LIBRARY</b></span></a>
-    <nav></nav>
-    <a href="#about" class="about" data-text="about"></a>
-  </aside>
-  <button id="shade" hidden tabindex="-1" data-label="close"></button>
+  <header id="siteHeader">
+    <div class="topbar">
+      <a class="brand" href="#home" data-label="home"><i></i><span>FITNESS<br><b>LIBRARY</b></span></a>
+      <nav id="primaryNav" data-label="mainNavigation"></nav>
+      <div class="header-actions">
+        <button id="find" aria-controls="globalSearchPanel" aria-expanded="false" data-label="globalSearch"><span data-icon="search"></span><span class="search-label" data-text="globalSearch"></span></button>
+        <div class="language-switch" role="group" data-label="language"><button lang="hr">HR</button><button lang="en">EN</button></div>
+        <button id="themeToggle" data-label="themeToggle" aria-pressed="false"></button>
+        <button id="menu" aria-controls="primaryNav" aria-expanded="false" data-label="menu" data-icon="menu"></button>
+      </div>
+      <div id="globalSearchPanel" hidden>
+        <form id="globalSearchForm" role="search" data-label="globalSearch">
+          <span data-icon="search"></span>
+          <input type="search" id="globalQuery" data-label="globalSearch" autocomplete="off">
+          <button type="submit" data-icon="arrow" data-label="submit"></button>
+        </form>
+      </div>
+    </div>
+  </header>
   <main>
-    <header>
-      <button id="menu" aria-controls="rail" aria-expanded="false" data-label="menu" data-icon="menu"></button>
-      <a class="mobileBrand" href="#home"><i></i>Fitness Library</a>
-      <button id="find" data-icon="search" data-label="search"></button>
-      <div role="group" data-label="language"><button lang="hr">HR</button><button lang="en">EN</button></div>
-    </header>
     <section id="banner">
       <h1 tabindex="-1"></h1>
       <p data-text="intro"></p>
-      <form role="search">
+      <form id="contextSearch" role="search" data-label="search">
         <span data-icon="search"></span>
         <input type="search" data-label="search" id="query" autocomplete="off">
         <button data-icon="arrow" data-label="submit"></button>
@@ -65,6 +78,7 @@
     <section id="groups" hidden></section>
     <section id="breathingPage" hidden></section>
     <section id="painPage" hidden></section>
+    <section id="plannerPage" hidden></section>
     <section id="library" hidden>
       <section id="exerciseBrowse" aria-labelledby="browseTitle">
         <h2 id="browseTitle" data-text="browseExercises"></h2>
@@ -79,6 +93,7 @@
           <select id="movementSelect" class="browse-mobile" data-label="browseMovements"></select>
         </div>
       </section>
+      <div id="libraryResults">
       <div class="filters">
         <select id="muscle" data-label="filterGroups"></select>
         <select id="category" data-label="categories"></select>
@@ -95,12 +110,15 @@
         <span id="pageNumber" role="status"></span>
         <button id="nextPage" data-text="nextPage"></button>
       </div>
+      </div>
     </section>
     <footer id="about">
       <div><strong data-text="about"></strong><p data-text="aboutLead"></p></div>
       <a href="#banner" data-text="backTop"></a>
     </footer>
   </main>
-  <dialog aria-labelledby="exerciseTitle"></dialog>
+  <dialog id="exerciseDialog" aria-labelledby="exerciseTitle"></dialog>
+  <dialog id="plannerCodeDialog" aria-labelledby="plannerCodeTitle"></dialog>
+  <div id="plannerPreview" hidden></div>
 </body>
 </html>

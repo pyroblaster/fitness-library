@@ -14,7 +14,17 @@ Open [Fitness Library](http://127.0.0.1:8000/) or use VS Code Live Server. Openi
 
 ## Explore the library
 
-Start on Overview or press Ctrl+K (Cmd+K on Mac) to search. Expand Exercise Library in the sidebar or choose one of the eight browse groups in the library. Each group opens movement submenus such as presses, curls, squats, mobility, balance and conditioning drills. Direct sidebar links lead to Mobility, Stability, Endurance and Isometric exercises. Use the compact dropdown menus on phones. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. The browser remembers the language when local storage is available.
+Start on Overview or press Ctrl+K (Cmd+K on Mac) to open global search. The sticky navigation groups Anatomy, Exercises, Guides and Workout Planner into disclosure menus. Choose an exercise body group or training category, then use the contextual library browser to refine movement families such as presses, curls, squats, mobility, balance and conditioning drills. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. On phones the header becomes a compact expandable menu. The browser remembers the language and light/dark theme when local storage is available.
+
+## Workout Planner
+
+Open **Workout Planner → Create Workout**, or visit `#planner`. Search all 836 exercises in Croatian or English, filter by muscle and equipment, and add exercises in the desired order. Each exercise begins with one empty set. Add, remove or move exercises and individual sets, enter repetitions, weight in kg and optional rest in seconds, and add an optional workout name and notes. Fractional weights and zero values are supported. Volume is the sum of reps × weight for sets where both values are entered. The current draft is automatically saved in this browser.
+
+Hover over an exercise thumbnail to open an animated preview, or click, tap, Enter or Space to open it explicitly. Escape or the close button dismisses it. Both the picker and workspace use the existing exercise images and a single WebGL exercise player. Animations load on demand, start paused with reduced motion, and fall back to the existing static image when the renderer is unavailable.
+
+**Share workout** produces a portable `FL1.` code and, for reasonably sized codes, a shareable link at `#planner/import/<code>`. **Import code** accepts the code or link, including the prototype's older `#workout=...` links. Valid imports restore the stored values and order. Invalid imports preserve the current draft. Codes contain exercise IDs and workout values. They are readable portable data, so share them with the people you intend to have access to the workout. The planner stores one draft locally per browser origin and has no workout history, account-based synchronization or workout prescriptions.
+
+The [desktop dark](docs/screenshots/planner-desktop-dark.png), [desktop light](docs/screenshots/planner-desktop-light.png), [mobile dark](docs/screenshots/planner-mobile-dark.png), [mobile light](docs/screenshots/planner-mobile-light.png), [desktop 3D preview](docs/screenshots/planner-desktop-preview.png) and [mobile 3D preview](docs/screenshots/planner-mobile-preview.png) screenshots show a test draft created in an isolated browser. A new planner starts empty.
 
 ## Exercise demonstrations
 
@@ -28,7 +38,7 @@ Generated free-weight movements use clearance volumes fitted to the anatomy mesh
 
 ## Breathing exercises
 
-Open **Breathing** from the sidebar or the Overview shortcut. The module has 25 additional bilingual drills for foundations, pacing and relaxation, posture and mobility, and core coordination. Select an exercise and start the optional phase guide to see inhalation, exhalation and body-position motion in two synchronized 3D viewers. Adjust the demonstration speed, scrub the cycle, rotate the respiratory cutaway, or switch among lungs, diaphragm, ribs, core and pelvic close-up. The box-breathing drill offers optional short pauses that can be skipped. Timings are illustrative and can be adapted to a comfortable rhythm.
+Open **Breathing** from Guides or the Overview shortcut. The module has 25 additional bilingual drills for foundations, pacing and relaxation, posture and mobility, and core coordination. Select an exercise and start the optional phase guide to see inhalation, exhalation and body-position motion in two synchronized 3D viewers. Adjust the demonstration speed, scrub the cycle, rotate the respiratory cutaway, or switch among lungs, diaphragm, ribs, core and pelvic close-up. The box-breathing drill offers optional short pauses that can be skipped. Timings are illustrative and can be adapted to a comfortable rhythm.
 
 The learning guide explains how the lungs, diaphragm and intercostal muscles cooperate during breathing, how abdominal pressure and trunk stabilization relate to the pelvis and hips, and the distinction between respiratory movement and tendon loading. Each drill has technique, muscle and posture context, reminders and linked sources. The cutaway uses lung lobes, airways, skeletal and muscle surfaces adapted from the same licensed Z-Anatomy archive. Motion magnitude and airflow markers are illustrative rather than clinical measures. If WebGL is unavailable, an animated 2D respiratory schematic and rendered posture references remain usable.
 
@@ -46,7 +56,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 
 ## Pain map
 
-Open **Pain map** from the sidebar, Overview or search results. The front and back anatomical views cover 16 approximate body regions and 20 pain presentations, including neck and back pain, tendon-related pain, osteoarthritis, muscle strains, ankle instability and plantar heel pain. Select a region or search for a condition; some regions offer multiple presentations. Each entry describes common symptoms, affected structures and function, relevant exercise approaches, research findings and evidence limitations. It includes local assessment reminders and links to the original papers, guidelines and clinical resources. The 40 exercise examples include 25 distinct existing animated exercise records and four written movement examples.
+Open **Pain map** from Guides, Overview or search results. The front and back anatomical views cover 16 approximate body regions and 20 pain presentations, including neck and back pain, tendon-related pain, osteoarthritis, muscle strains, ankle instability and plantar heel pain. Select a region or search for a condition; some regions offer multiple presentations. Each entry describes common symptoms, affected structures and function, relevant exercise approaches, research findings and evidence limitations. It includes local assessment reminders and links to the original papers, guidelines and clinical resources. The 40 exercise examples include 25 distinct existing animated exercise records and four written movement examples.
 
 The map describes educational examples, not individual diagnoses or guaranteed cures. It identifies symptoms requiring assessment and includes entries such as unexplained chest pain and suspected sciatica where a generic exercise list is inappropriate. The cited studies apply to their specific populations and programs. The original bilingual summaries and exercise associations need independent clinical and translation review.
 
@@ -54,6 +64,8 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 
 - `index.html` contains the responsive shell and main views.
 - `css/styles.css` defines the theme and responsive layouts.
+- `js/navigation.js`, `css/navigation.css` and `css/theme.css` provide central navigation, global search and theme controls.
+- `js/planner.js` and `css/planner.css` provide the workout draft, picker, input controls, previews and FL1 import/export.
 - `js/app.js` handles navigation, search, filters and details.
 - `js/exercise-menu.js` defines the exercise groups and movement families used in the submenus.
 - `js/translations.js` holds Croatian and English interface strings.
@@ -64,6 +76,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
 - `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
 - `scripts/check_motion_clearance.py` checks sampled anatomy vertices against solid weights and chest-support benches, verifies shared barbell grips and arm lengths, and verifies the decline push-up support position. The optional `--all-weights` flag includes the generated free-weight catalogue.
+- `scripts/check_workout_planner.py` tests the real planner and existing routes under a repository subpath using Playwright and Edge. Pass `--screenshots docs/screenshots` to capture the test draft at desktop and mobile sizes.
 - `data/breathing.json`, `js/breathing.js`, `js/breathing-anatomy.js` and `css/breathing.css` provide the respiratory learning module. `scripts/build_breathing_anatomy.py` and `scripts/render_breathing_previews.py` generate its model and images.
 - `data/pain.json`, `js/pain.js` and `css/pain.css` provide the pain-area reference and research-linked exercise examples. The map uses front and back views in `assets/pain/`.
 

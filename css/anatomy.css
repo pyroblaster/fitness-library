@@ -34,7 +34,7 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 [data-open] span {display:block;font-size:12px;font-weight:500}
 @media(min-width:1051px) {
   body:not(.home):has(#groups:not([hidden])) #banner {display:flex;align-items:center;justify-content:space-between;gap:20px}
-  body:has(#groups:not([hidden])) form {width:42%;margin:0}
+  body:has(#groups:not([hidden])) #banner form {width:42%;margin:0}
 }
 @media(max-width:980px) {
   #groups {grid-template-columns:minmax(0,1fr)}

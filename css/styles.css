@@ -4,63 +4,45 @@
   --text:#f5f5f5; --muted:#a6b3c2; --accent:#f06472; --accent-fill:#8d2446; --accent-hover:#ad3456;
   --accent-soft:#351d29; --accent-border:#a34c67; --anatomy-primary:#b6f23b; --blue:#38bdf8;
   --display:"Space Grotesk",Arial,sans-serif;
-  --rail:clamp(200px,16vw,256px);
   --pad:clamp(24px,3vw,60px);
+  --body-copy:#d4dde5; --input-bg:#10171d; --input-border:#54616d;
+  --placeholder:#bac5ce; --on-accent:#fff; --media-bg:#0e1319; --media-text:#f5f5f5;
+  --anatomy-primary-text:#b6f23b; --anatomy-gold-text:#ffd47a;
 }
 * {box-sizing:border-box}
 [hidden] {display:none!important}
 body {margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Arial,sans-serif}
-body:has(dialog[open]),body:has(main[inert]) {overflow:hidden}
+body:has(dialog[open]) {overflow:hidden}
 button,input,select {font:inherit;color:inherit;background:none;border:0;padding:0;min-width:0}
 button,select,a {cursor:pointer}
 a {color:inherit;text-decoration:none}
 button:hover,a:hover {color:var(--accent)}
 :focus-visible {outline:3px solid var(--blue);outline-offset:3px}
 svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
-#rail {position:fixed;inset:0 auto 0 0;width:var(--rail);background:#0d1115;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:36px 14px;overflow:auto;z-index:5}
-.brand,.mobileBrand {display:flex;align-items:center;gap:14px;font:700 19px/.98 var(--display);letter-spacing:.03em}
-.brand {margin:0 0 46px 20px}
+.brand {display:flex;align-items:center;gap:12px;font:700 19px/.98 var(--display);letter-spacing:.03em}
 .brand b {font-weight:500;letter-spacing:.07em}
-i {display:inline-block;width:28px;height:29px;transform:skew(-24deg);border-inline:11px solid var(--accent)}
-nav {display:grid;gap:7px;margin-bottom:32px}
-nav a,.about {display:flex;align-items:center;gap:14px;padding:14px;border-radius:9px;font-weight:500;font-size:14px}
-nav a:hover,.about:hover {background:var(--panel)}
-nav a[aria-current],nav a.module-active {background:var(--accent-soft);color:var(--accent)}
-.library-nav-heading {display:flex;align-items:center;gap:3px}
-.library-nav-heading>a {flex:1;min-width:0}
-#libraryDisclosure {flex:none;display:grid;place-items:center;width:34px;height:42px;border-radius:8px;color:var(--muted)}
-#libraryDisclosure:hover,#libraryDisclosure[aria-expanded=true] {background:var(--panel);color:var(--accent)}
-#libraryDisclosure svg {width:18px;height:18px;transition:transform .15s}
-#libraryDisclosure[aria-expanded=true] svg {transform:rotate(180deg)}
-.library-submenu {display:grid;gap:3px;margin:6px 0 8px 19px;padding-left:9px;border-left:1px solid var(--line)}
-.library-submenu a {padding:8px 9px;justify-content:space-between;gap:6px;font-size:13px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.brand i {display:inline-block;width:28px;height:29px;transform:skew(-24deg);border-inline:11px solid var(--accent)}
 .browse-count {flex:none;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
-.library-submenu a[aria-current] .browse-count {color:var(--accent)}
-.about {margin-top:auto;color:var(--muted)}
-main {position:relative;margin-left:var(--rail);padding:0 var(--pad);isolation:isolate}
-header {display:flex;align-items:center;justify-content:flex-end;gap:16px;height:78px}
-header button,.close {height:40px;width:40px;border-radius:50%;background:var(--card)}
-header div {display:flex}
-header div button {background:none;font-weight:600;font-size:14px}
-header button[aria-pressed=true] {color:var(--accent);background:var(--accent-soft);border-radius:9px}
-#menu,.mobileBrand {display:none}
-#banner {padding:8px 0 32px}
+main {position:relative;max-width:1700px;margin:0 auto;padding:0 var(--pad);isolation:isolate}
+.close {height:40px;width:40px;border-radius:50%;background:var(--card)}
+#banner {padding:28px 0 26px}
 .home #banner {padding:clamp(40px,5vw,110px) 0 clamp(58px,6vw,120px) 2%}
 .home #banner:before {content:"";position:absolute;inset:0 0 auto;height:clamp(490px,39vw,795px);background:url(../assets/overview.png) right center/auto 100% no-repeat;z-index:-1;mask-image:linear-gradient(to right,transparent 28%,black 61%),linear-gradient(black 68%,transparent);mask-composite:intersect}
 .home #banner:before {filter:hue-rotate(-76deg) saturate(.85)}
 h1,h2,h3,p {margin:0}
 h1,h2,h3,strong {font-family:var(--display)}
 h1 {font-size:clamp(30px,3vw,50px);line-height:1.05;letter-spacing:-.04em;outline:none}
+h1:focus {outline:none}
 .home h1 {font-size:clamp(34px,3.55vw,78px);max-width:62%;text-wrap:balance}
 h1 span,#reset,dialog small {color:var(--accent)}
 #banner p {display:none}
-.home #banner p {display:block;margin-top:18px;font-size:clamp(16px,1.3vw,23px);max-width:min(46%,28em);color:#d2d9e1}
-form {display:flex;align-items:center;gap:12px;width:min(100%,580px);padding:6px 6px 6px 16px;margin-top:26px;border:1px solid #54616d;border-radius:13px;background:#10171df5}
+.home #banner p {display:block;margin-top:18px;font-size:clamp(16px,1.3vw,23px);max-width:min(46%,28em);color:var(--body-copy)}
+form[role=search] {display:flex;align-items:center;gap:12px;width:min(100%,580px);padding:6px 6px 6px 16px;margin-top:26px;border:1px solid var(--input-border);border-radius:13px;background:var(--input-bg)}
 .home form {width:min(48%,600px)}
 form:focus-within {border-color:var(--accent)}
-input {flex:1;outline:none!important}
-input::placeholder {color:#bac5ce}
-form button {flex:none;background:var(--accent-fill);width:40px;height:40px;border-radius:8px;color:var(--text)}
+input {flex:1}
+input::placeholder,textarea::placeholder {color:var(--placeholder)}
+form[role=search] button {flex:none;background:var(--accent-fill);width:40px;height:40px;border-radius:8px;color:var(--on-accent)}
 form button:hover {background:var(--accent-hover);color:var(--text)}
 #modules,#categories,#groups,#cards {display:grid;gap:15px}
 #modules {grid-template-columns:repeat(4,1fr)}
@@ -108,11 +90,11 @@ select {padding:12px;border:1px solid var(--line);border-radius:9px;background:v
 .card img,dialog img {width:calc(100% + 36px);height:150px;object-fit:contain;background:#142a44;margin:0 -18px 16px;filter:grayscale(.8)}
 .card span {color:var(--accent);font-size:13px;margin-top:auto}
 dialog {width:min(680px,95vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:24px;overscroll-behavior:contain}
-dialog::backdrop,#shade {background:#000b}
+dialog::backdrop {background:#000b}
 .close {float:right;position:sticky;top:0;z-index:1}
 dialog h2 {margin:0 44px 0 0}
 dialog h3 {margin-top:20px}
-dialog p,dialog li {margin:8px 0;color:#d4dde5}
+dialog p,dialog li {margin:8px 0;color:var(--body-copy)}
 dialog img {height:190px;width:100%;margin:0;border-radius:10px}
 dialog li::marker {color:var(--accent)}
 footer {border-top:1px solid var(--line);margin-top:56px;padding:24px 0 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--muted);font-size:13px}
@@ -126,9 +108,7 @@ footer a {white-space:nowrap}
   .home #banner:before {background-position:calc(100% + 100px) top}
 }
 @media(max-width:1020px){
-  :root {--rail:182px;--pad:18px}
-  #rail {padding-inline:7px}
-  nav a {gap:8px;padding-inline:9px}
+  :root {--pad:18px}
   .home #banner:before {background-size:auto 90%;background-position:calc(100% + 160px) top;mask-image:linear-gradient(to right,transparent 36%,black 76%),linear-gradient(black 60%,transparent 90%)}
   .home form {width:75%}
   #categories {grid-template-columns:repeat(3,1fr)}
@@ -136,16 +116,6 @@ footer a {white-space:nowrap}
   #modules div {margin-left:45%}
 }
 @media(max-width:760px){
-  #rail {width:240px;padding:26px 14px}
-  #rail[inert] {display:none}
-  #shade {position:fixed;inset:0;z-index:4}
-  main {margin:0}
-  header {height:65px;gap:8px}
-  #menu,.mobileBrand {display:flex;align-items:center}
-  #menu {justify-content:center}
-  .mobileBrand {margin-right:auto;gap:7px;font-size:16px}
-  i {height:19px;width:17px;border-width:7px}
-  #find {display:none}
   .home #banner {padding:64px 0 32px}
   .home #banner:before {background-position:68% top;background-size:auto 100%;height:380px;mask-image:linear-gradient(to right,#0003,black),linear-gradient(black 35%,transparent 100%)}
   .home h1 {max-width:72%;font-size:clamp(31px,6vw,42px)}

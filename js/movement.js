@@ -238,21 +238,72 @@ const movement = (()=>{
   }
   function tick(now){
     const p=current;
-    if(!p || !p.playing || !dialog.open) return;
+    if(!p || !p.playing || (p.owner==='dialog'?!dialog.open:!p.host?.isConnected||p.host.closest('[hidden]'))) return;
     if(!document.hidden && now-p.last>=32){
       p.phase=(p.phase+Math.min(now-p.last,100)*p.speed/(p.duration*1000))%1;
       p.last=now;
-      $('#phase').value=p.phase;
+      if(p.phaseInput)p.phaseInput.value=p.phase;
       draw(p);
     }
     frame=requestAnimationFrame(tick);
   }
   function play(on){
+    if(!current?.loaded)return;
     cancelAnimationFrame(frame);
     current.playing=on;
-    $('#play').textContent=label(on?'pause':'play');
+    if(current.playButton)current.playButton.textContent=label(on?'pause':'play');
     current.last=performance.now();
     if(on) frame=requestAnimationFrame(tick);
+  }
+  // Both exercise consumers use the same mesh, canvas, highlighted tissues
+  // and grip shader. The owner token protects against late asynchronous mounts.
+  function exercisePlayer(e,owner,host){
+    stop();
+    return current={...e.media.animation,owner,host,exercise:e,phase:0,layer:0,tilt:9,zoom:1,speed:1};
+  }
+  async function prepareExercise(p){
+    ready??=load().catch(error=>{ready=null;throw error;});
+    await ready;
+    if(p!==current||!p.host.isConnected||p.host.closest('[hidden]')||
+      (p.owner==='dialog'&&!dialog.open))return false;
+    const e=p.exercise,cfg=e.media.animation;
+    p.points=bounds(p.id,p.variant);
+    p.loaded=true;
+    gl.uniform1iv(uniform('roles[0]'),groups.map(id=>regions(e,'primary').includes(id)?1:regions(e,'secondary').includes(id)?2:0));
+    const variantGrip=p.variant&&((p.variant.pattern==='aerobic'&&p.variant.style==='boxing')||
+      (!['N','A'].includes(p.variant.load)&&!['hip','legcurl','legextension','legraise','bird'].includes(p.variant.pattern)));
+    gl.uniform1i(uniform('grip'),variantGrip||['standing-press','band-row','dumbbell-curl','triceps-kickback',
+      'hammer-curl','dumbbell-squat','weighted-calf-raise','lying-extension','single-arm-press','band-pull-apart',
+      'lateral-raise','front-raise','dumbbell-row','dumbbell-rdl','floor-press','band-pulldown'].includes(e.id));
+    gl.uniform1iv(uniform('tendons[0]'),groups.map(id=>cfg.tendons.includes(id)?3:0));
+    canvas.setAttribute('aria-label',e.name[language]+' · '+label('drag'));
+    canvas.setAttribute('role','img');
+    p.host.replaceChildren(canvas);
+    return true;
+  }
+  function enableOrbit(p,updateAngle=()=>{}){
+    const orbit=(angle,tilt)=>{
+      p.angle=(angle+540)%360-180;p.tilt=Math.min(70,Math.max(-55,tilt));
+      p.camera=null;updateAngle(p.angle);draw(p);
+    };
+    let drag;
+    canvas.onpointerdown=event=>{
+      canvas.setPointerCapture(event.pointerId);
+      drag=[event.clientX,event.clientY,p.angle,p.tilt];
+    };
+    canvas.onpointermove=event=>{
+      if(drag)orbit(drag[2]+(event.clientX-drag[0])*.65,drag[3]+(event.clientY-drag[1])*.35);
+    };
+    canvas.onlostpointercapture=()=>drag=null;
+    return orbit;
+  }
+  function bindPlayback(p,playButton,phaseInput){
+    p.playButton=playButton;p.phaseInput=phaseInput;
+    playButton.onclick=()=>{if(current===p)play(!p.playing);};
+    phaseInput.oninput=event=>{
+      if(current!==p)return;
+      play(false);p.phase=+event.target.value;draw(p);
+    };
   }
   function html(e){
     if(!e.media.animation) return '';
@@ -281,48 +332,19 @@ const movement = (()=>{
     </section>`;
   }
   async function mount(e){
-    stop();
     if(!e.media.animation) return;
     const cfg=e.media.animation;
-    const p=current={...cfg,phase:0,layer:0,tilt:9,zoom:1,speed:1};
-    const screen=$('.screen');
+    const p=exercisePlayer(e,'dialog',dialog.querySelector('.screen'));
     try{
-      ready??=load().catch(error=>{ready=null;throw error;});
-      await ready;
-      if(p!==current || !dialog.open) return;
-      p.points=bounds(p.id,p.variant);
-      p.loaded=true;
-      gl.uniform1iv(uniform('roles[0]'),groups.map(id=>regions(e,'primary').includes(id)?1:regions(e,'secondary').includes(id)?2:0));
-      const variantGrip=p.variant&&((p.variant.pattern==='aerobic'&&p.variant.style==='boxing')||
-        (!['N','A'].includes(p.variant.load)&&!['hip','legcurl','legextension','legraise','bird'].includes(p.variant.pattern)));
-      gl.uniform1i(uniform('grip'),variantGrip||['standing-press','band-row','dumbbell-curl','triceps-kickback',
-        'hammer-curl','dumbbell-squat','weighted-calf-raise','lying-extension','single-arm-press','band-pull-apart',
-        'lateral-raise','front-raise','dumbbell-row','dumbbell-rdl','floor-press','band-pulldown'].includes(e.id));
-      gl.uniform1iv(uniform('tendons[0]'),groups.map(id=>cfg.tendons.includes(id)?3:0));
-      canvas.setAttribute('aria-label',e.name[language]+' · '+label('drag'));
-      canvas.setAttribute('role','img');
-      screen.replaceChildren(canvas);
+      if(!await prepareExercise(p))return;
       $('#transport').hidden=false;
-      $('#play').onclick=()=>play(!p.playing);
+      bindPlayback(p,$('#play'),$('#phase'));
       $('#restart').onclick=()=>{p.phase=0;$('#phase').value=0;draw(p);};
-      $('#phase').oninput=event=>{play(false);p.phase=+event.target.value;draw(p);};
       $('#speed').onchange=event=>p.speed=+event.target.value;
-      const orbit=(angle,tilt)=>{
-        p.angle=(angle+540)%360-180;p.tilt=Math.min(70,Math.max(-55,tilt));
-        p.camera=null;$('#orbit').value=p.angle;draw(p);
-      };
+      const orbit=enableOrbit(p,angle=>$('#orbit').value=angle);
       $('#orbit').value=p.angle;
       $('#orbit').oninput=event=>orbit(+event.target.value,p.tilt);
       $('#resetMotion').onclick=()=>orbit(cfg.angle,9);
-      let drag;
-      canvas.onpointerdown=event=>{
-        canvas.setPointerCapture(event.pointerId);
-        drag=[event.clientX,event.clientY,p.angle,p.tilt];
-      };
-      canvas.onpointermove=event=>{
-        if(drag) orbit(drag[2]+(event.clientX-drag[0])*.65,drag[3]+(event.clientY-drag[1])*.35);
-      };
-      canvas.onlostpointercapture=()=>drag=null;
       all('[data-mode-index]').forEach(button=>button.onclick=()=>{
         p.layer=+button.dataset.modeIndex;
         all('[data-mode-index]').forEach(el=>el.setAttribute('aria-pressed',el===button));
@@ -332,14 +354,32 @@ const movement = (()=>{
       play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     }catch(error){
       console.warn(error);
-      if(p===current) fallback(e);
+      if(p===current) fallback(p);
+    }
+  }
+  async function mountExercisePreview(e,host,controls){
+    if(!e.media.animation)return false;
+    const p=exercisePlayer(e,'planner',host);
+    p.controls=controls;
+    try{
+      if(!await prepareExercise(p))return false;
+      controls.root.hidden=false;
+      bindPlayback(p,controls.play,controls.phase);
+      enableOrbit(p);
+      draw(p);
+      play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+      return true;
+    }catch(error){
+      console.warn('Exercise preview:',error);
+      if(p===current)fallback(p);
+      return false;
     }
   }
   // The breathing page shares the exercise renderer without its dialog player.
   // Its respiratory clock supplies both lung expansion and the posture phase.
   async function mountPreview(host, config, caption, image){
     stop();
-    const p=current={...config,preview:true,host,image,caption,phase:0,breathAmount:0,
+    const p=current={...config,owner:'breathing',preview:true,host,image,caption,phase:0,breathAmount:0,
       layer:0,tilt:config.tilt??9,zoom:1,speed:1};
     try{
       ready??=load().catch(error=>{ready=null;throw error;});
@@ -369,22 +409,26 @@ const movement = (()=>{
     draw(current);
   }
   function stopPreview(){if(current?.preview)stop();}
+  function stopPlanner(){if(current?.owner==='planner')stop();}
+  function stopDialog(){if(current?.owner==='dialog')stop();}
   function previewFallback(p){
     stop();
     if(p.host?.isConnected)p.host.innerHTML=`<img src="${safe(p.image)}" alt="${safe(p.caption)}">
       <span class="breath-fallback-note">${label('fallback')}</span>`;
   }
   new ResizeObserver(()=>draw(current)).observe(canvas);
-  function fallback(e){
+  function fallback(p){
     stop();
-    $('#transport').hidden=true;
-    $('.screen').innerHTML=`<img src="${safe(e.media.image)}" alt="${safe(e.name[language])}"><span role="status">${label('fallback')}</span>`;
+    const e=p.exercise;
+    if(p.owner==='planner')p.controls.root.hidden=true;
+    else $('#transport').hidden=true;
+    if(p.host?.isConnected)p.host.innerHTML=`<img src="${safe(e.media.image)}" alt="${safe(e.name[language])}"><span role="status">${label('fallback')}</span>`;
   }
   canvas.onwebglcontextlost=event=>{
     event.preventDefault();
     ready=null;
     if(current?.preview) previewFallback(current);
-    else if(current) fallback(data.find(e=>e.id===current.id));
+    else if(current) fallback(current);
   };
-  return {html,mount,stop,mountPreview,previewFrame,stopPreview};
+  return {html,mount,stop,stopDialog,mountPreview,previewFrame,stopPreview,mountExercisePreview,stopPlanner};
 })();

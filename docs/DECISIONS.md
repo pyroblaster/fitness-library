@@ -11,13 +11,15 @@ These decisions come from [product specification v1.0](PROJECT_SPEC.md). Track i
 | Preferences | Default to Croatian, support English and include Latin anatomical terms. Use localStorage for language and initial favorites. | Support bilingual use without accounts. |
 | Data | Use stable IDs, shared entities and multiple classifications. | Support filtering and reuse across modules as the collection grows. |
 | Content | Verify provenance, rights and evidence separately. | Permission to reuse an asset does not establish anatomical accuracy. |
-| Future scope | Defer fitness management, accounts and synchronization. | Keep delivery focused on the educational library. |
+| Future scope | Implement the local Workout Planner; defer workout history, accounts and synchronization. | Support creating and sharing workouts within the static educational library. |
 
 On 2026-12-22, the project owner requested a burgundy, maroon and red interface palette and a substantial expansion of mobility, stability, endurance and isometric exercises. The UI accent is updated in the design system. The established lime, blue and gold anatomical highlight meanings remain in use so muscles and tendons can be distinguished from interface controls.
 
 On 2026-12-22, the project owner requested a dedicated breathing module with animated exercises and explanations of the lungs, diaphragm, muscles, tendons, posture and hips. The new catalogue is separate from the 836 exercise records and is accessible through navigation, the Overview shortcut and global search. It uses the project atlas and sourced educational explanations with illustrative breathing timing.
 
 On 2026-12-22, the project owner requested an evidence-informed pain-area map explaining pain patterns, affected structures and exercise approaches. The map reuses the licensed anatomy renderer's front and back views and the existing exercise library. Each presentation includes its own evidence summary, limits, assessment guidance and primary references. It is an educational reference; the selected location does not constitute a diagnosis or rehabilitation prescription.
+
+On 2026-12-22, the project owner approved a centered sticky navigation bar, structured disclosure menus, local light/dark theme selection and a Workout Planner. The supplied HTML prototype establishes the visual reference and version-one FL1 code format. The existing app, exercise IDs, images, pose definitions and single shared WebGL player are reused. The planner begins with an empty draft, stores entered values locally, permits manual code and link import, and validates before replacing a draft. The local planner is an approved part of the current scope.
 
 ## Development workflow
 

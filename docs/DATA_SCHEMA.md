@@ -53,6 +53,12 @@ The respiratory cutaway is `assets/breathing-anatomy.bin.gz` with `data/breathin
 
 Exercise examples reference an existing `data/exercises.json` exercise ID and bilingual explanation of its relevance, or provide an original bilingual name, instructions, rationale and source ID for a written example. Evidence summaries refer to the relevant studied interventions and populations. The sample movements illustrate components of those approaches; they are not validated copies of trial protocols. An empty example array represents a presentation for which assessment should precede exercise selection. Validate every region and topic ID, translated field, source reference, image path and exercise reference when editing or expanding the module.
 
+## Workout Planner draft and export
+
+The planner stores a version-one object in `localStorage` under `fitness.planner.v1`. Its compact shape is `{"v":1,"n":"","notes":"","ex":[{"i":"exercise-id","sets":[{"r":"","w":"","t":""}]}]}`. The example depicts the format only. Every exercise ID resolves to an existing catalogue record, and list order is significant for both exercises and sets. Names and notes are optional strings, with limits of 80 and 300 characters. Set values are numeric strings or the empty string. Zero and empty remain distinct, and valid fractional weights are preserved. Missing optional rest is normalized to empty. Allow 100 exercises and up to 30 sets each. Validate finite, nonnegative numbers within the prototype's bounds (reps 999, kg 2000, seconds 3600).
+
+`FL1.` followed by unpadded URL-safe Base64 of UTF-8 JSON uses the supplied prototype's version-one schema. Code imports accept the raw code, `#planner/import/<code>` links and legacy `#workout=<code>` links. The 100,000-character code cap protects decoding. Link generation is limited to codes of 16,000 characters for portability; larger valid codes can be copied directly. Imported data is validated against the loaded catalogue before replacing the current draft. On successful or invalid routed imports the router consumes the fragment and replaces it with `#planner`, preserving browser Back behavior. A planner exercise may contain zero sets during editing. Earlier prototype exports with one or more valid sets per exercise remain importable. No image, anatomy model or exercise description is embedded in the code.
+
 ## Target architecture
 
 Use stable and unique identifiers for exercises, muscles, equipment, joints and classifications.

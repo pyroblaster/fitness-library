@@ -242,6 +242,10 @@ The project owner requested a dedicated bilingual breathing module with guided b
 
 Provide a bilingual, interactive front and back body map with a keyboard-accessible region list and searchable pain presentations. Describe the type and location of symptoms, affected anatomical structures and activities, the potential role of exercise and the research supporting the approach. Link appropriate examples to existing animated exercise records, and provide cited written examples where the library has no relevant demonstration. Distinguish clinical guidelines, systematic reviews, trials and other kinds of evidence. Include limitations and relevant medical-assessment reminders, and avoid inferring a diagnosis or promising a cure from a selected region. For presentations requiring assessment before exercise selection, explain why a generic exercise list is inappropriate.
 
+### 3.11 Workout Planner and central navigation
+
+Provide a sticky, centered navigation system with Anatomy, Exercises, Guides and Workout Planner menus, global search, language controls and a persistent light/dark theme. Retain the exercise library's contextual browsing controls. Implement a static bilingual planner that starts with an empty draft, uses existing exercise IDs, displays real thumbnails, offers an on-demand shared 3D preview, and supports ordering, blank per-set repetitions, fractional kg weights, optional rest, workout name and notes, entered-volume totals and local autosave. Support portable versioned URL-safe Base64 workout codes, manual import and shareable router fragments. Validate imported data before replacing the draft. Keep backend, registration, workout suggestions and sample data outside this scope.
+
 ## 4. Exercise Classification System
 
 Exercises should support multiple classifications rather than being restricted to a single category.

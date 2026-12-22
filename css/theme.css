@@ -1,0 +1,43 @@
+/* Keep the media stages dark so the licensed rendered anatomy and thumbnails
+   retain their original colors. Interface surfaces use shared theme tokens. */
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#f4f6f8;--panel:#fff;--card:#f0f2f5;--line:#d5dbe2;
+  --text:#19212a;--muted:#516170;--accent:#8d2446;--accent-fill:#8d2446;
+  --accent-hover:#ad3456;--accent-soft:#f6e5ec;--accent-border:#aa5573;
+  --blue:#096e9c;--body-copy:#384655;--input-bg:#fff;--input-border:#9ba9b6;
+  --placeholder:#65717d;--anatomy-primary-text:#497300;--anatomy-gold-text:#815400;
+}
+:root[data-theme=light] .home #banner:before {opacity:.78;mask-image:linear-gradient(to right,transparent 46%,black 75%),linear-gradient(black 68%,transparent)}
+:root[data-theme=light] .home #banner p {color:var(--body-copy)}
+:root[data-theme=light] .art {mix-blend-mode:multiply}
+:root[data-theme=light] .tools button,:root[data-theme=light] .related button[data-map] {background:var(--card)}
+:root[data-theme=light] .tools [aria-pressed=true],:root[data-theme=light] .related button[aria-pressed=true] {background:var(--accent-fill);color:var(--on-accent)}
+:root[data-theme=light] .tools [data-layer=tendon][aria-pressed=true],:root[data-theme=light] .directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658;color:#0b0d10}
+:root[data-theme=light] #atlasQuery {background:var(--input-bg);border-color:var(--input-border)}
+:root[data-theme=light] #atlasList button:hover {background:var(--card)}
+:root[data-theme=light] #atlasList button.tissue-gold[aria-pressed=true] {background:#fff0d6;color:var(--anatomy-gold-text)}
+:root[data-theme=light] .pain-alert {background:#fff5e9;border-color:#bc8a55}
+:root[data-theme=light] .pain-alert h3 {color:#824719}
+:root[data-theme=light] .pain-research {background:var(--card)}
+:root[data-theme=light] .pain-region-number {background:var(--accent-soft);color:var(--accent)}
+:root[data-theme=light] .breath-card-tag,:root[data-theme=light] .motion-badge,
+:root[data-theme=light] .breath-fallback-note,:root[data-theme=light] .screen span,
+:root[data-theme=light] #atlasTag {color:var(--media-text)}
+:root[data-theme=light] .camera button {background:#202b36eb;color:var(--media-text)}
+:root[data-theme=light] #atlasTag .primary {color:#b6f23b}
+:root[data-theme=light] #atlasTag .gold {color:#ffd47a}
+:root[data-theme=light] .viewport figcaption,:root[data-theme=light] #stage>span,
+:root[data-theme=light] #atlasStage>span,:root[data-theme=light] .respiratory-model>span {color:var(--media-text)}
+:root[data-theme=light] .strength,:root[data-theme=light] .hypertrophy {--color:var(--accent)}
+:root[data-theme=light] .stability {--color:#9e4a06}
+:root[data-theme=light] .isometric {--color:#71359e}
+:root[data-theme=light] .endurance {--color:#846600}
+#profile p,.breath-lead>p,.breath-guide p,.breath-guide li,.breath-lessons p,.comparison-grid p,.comparison-grid dd,.breath-card-copy p {color:var(--body-copy)}
+.gold {color:var(--anatomy-gold-text)}
+.primary {color:var(--anatomy-primary-text)}
+.secondary {color:var(--blue)}
+.screen,.screen span,.motion-badge {color:var(--media-text)}
+#play,.layers button[aria-pressed=true],#breathPlay,.breath-layer-controls button[aria-pressed=true],.breath-filters button[aria-pressed=true] {color:var(--on-accent)}
+.layers button[data-mode-index="2"][aria-pressed=true] {color:#0b0d10}
+.card .motion-badge {color:var(--media-text)}

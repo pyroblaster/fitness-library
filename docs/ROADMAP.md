@@ -6,6 +6,8 @@ The responsive shell and Overview are implemented. The first supplied mockup gui
 
 The library supports combined group, category, equipment and difficulty filters, bilingual search, keyboard selection and a detail dialog. Language preference persists when local storage is available. Damaged Croatian characters were restored. The schema remains at 0.1.0.
 
+The sticky central navigation provides Anatomy, Exercises, Guides and Workout Planner disclosure menus, site-wide search, persisted light/dark themes and a compact mobile menu. The library retains its contextual exercise-group browser and movement submenus.
+
 All 836 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
 
 ## Pre-redesign baseline
@@ -48,9 +50,9 @@ Keep the current library usable throughout.
 
 The initial 40 records include direct arm exercises, dumbbell presses and rows, a band pulldown, unilateral leg work and mobility exercises. The expanded catalogue adds 460 exercise variations with explicit equipment, posture, movement and side configurations. Shared joint-space motions and equipment geometry support these variations, and each has a rendered preview, bilingual technique cues and muscle associations. Difficulty labels are editorial estimates. Search accepts multiple words, equipment filters include combinations with benches and chairs, and the library displays 24 results per page. The anatomy overview lists up to 12 related exercises and links to the full filtered result set.
 
-The exercise library provides nested sidebar navigation and in-page browsing in eight groups and 46 movement families. Each exercise belongs to one browse family. Menu counts come from the full catalogue, while search and filters narrow the current selection. Deep links use `#library/<group>/<family>`. The phone layout uses compact native dropdowns. The existing anatomy and training-category links remain supported.
+The exercise library provides contextual sidebar navigation and in-page browsing in eight groups and 46 movement families. Each exercise belongs to one browse family. Menu counts come from the full catalogue, while search and filters narrow the current selection. Deep links use `#library/<group>/<family>`. The phone layout uses compact native dropdowns. The existing anatomy and training-category links remain supported.
 
-The conditioning expansion adds 336 records covering static holds, controlled mobility, balance, anti-rotation, core control, carries and rhythmic drills. The category totals are 85 mobility, 167 stability, 80 endurance and 180 isometric, with overlapping classifications. Direct sidebar routes expose all four categories. The interface uses the requested burgundy and red palette.
+The conditioning expansion adds 336 records covering static holds, controlled mobility, balance, anti-rotation, core control, carries and rhythmic drills. The category totals are 85 mobility, 167 stability, 80 endurance and 180 isometric, with overlapping classifications. The Exercises menu exposes the training categories. The interface uses the requested burgundy and red palette.
 
 The animation correction introduces free-weight clearance constraints, a rigid two-handed barbell path, corrected chest-supported bench geometry and coordinated elbow frames for rows, push-ups and plank variations. The affected previews are regenerated from the corrected poses. Additional visual and anatomical validation remains open for other complex equipment and body contacts.
 
@@ -97,11 +99,13 @@ The pain-area map covers 16 selectable regions and 20 bilingual clinical present
 
 ### Phase 6 — Future Fitness Management Features
 
+The initial Workout Planner is implemented at `#planner`. It includes a searchable, filtered exercise picker, existing animated previews, a single local draft, ordered exercises and sets, optional notes and rest, entered-volume metrics, and portable FL1 code and URL sharing. It supports light/dark themes and both languages. Further work includes workout history, physical-device and assistive-technology testing, and account-free multi-draft workflows if requested.
+
+The browser regression suite verifies the planner at 1440, 768 and 390 pixels, both themes and languages, set and exercise editing, local draft reload, exact code round trips, invalid imports, clipboard actions, repository-subpath links and browser history, shared preview switching with delayed loading, reduced motion and WebGL fallback. It also checks the existing library, detailed atlas, breathing and pain-map routes. The test screenshots are in `docs/screenshots/`.
+
 Potential future modules:
 
-- Workout planner.
 - Workout logging.
-- Sets, repetitions and weights.
 - Personal records.
 - Training history.
 - Training volume analytics.
@@ -114,4 +118,4 @@ Potential future modules:
 - User accounts.
 - Cross-device synchronization.
 
-These features are not part of the immediate implementation scope.
+These remaining features are future scope.

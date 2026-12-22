@@ -16,7 +16,13 @@ const icons = {
   chevron:'M6 9 12 15 18 9',
   menu:'M3 5H21M3 12H21M3 19H21',
   arrow:'M3 12H21M14 5 21 12 14 19',
-  close:'M5 5 19 19M5 19 19 5'
+  close:'M5 5 19 19M5 19 19 5',
+  planner:'M6 4H18V21H6ZM9 2H15V6H9ZM9 11H15M9 15H15',
+  sun:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1V4M12 20V23M1 12H4M20 12H23M4 4 6 6M18 18 20 20M4 20 6 18M18 6 20 4',
+  moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',
+  plus:'M12 5V19M5 12H19',
+  up:'M6 14 12 8 18 14',
+  down:'M6 10 12 16 18 10'
 };
 const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[key]}"/></svg>`;
 const safe=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -24,10 +30,10 @@ let language = 'hr';
 try { if (localStorage.getItem('fitness.language') === 'en') language = 'en'; } catch {}
 const t = key => translations[language][key];
 const query = $('#query');
-const dialog = $('dialog');
+const dialog = $('#exerciseDialog');
 const modules = ['groups','library','stability','mobility'];
 const trainingModules = ['stability','mobility','endurance','isometric'];
-const navModules = ['groups','library',...trainingModules,'breathing','pain'];
+const navModules = ['groups','library',...trainingModules,'breathing','pain','planner'];
 const descriptions = ['groupInfo','libraryInfo','stableInfo','mobileInfo'];
 const filters = ['muscle','category','equipment','level'];
 const mobile = matchMedia('(max-width: 760px)');
@@ -38,7 +44,6 @@ let breathingSelection = '';
 let painSelection = '';
 let browseSection = '';
 let browseFamily = '';
-let libraryMenuOpen = false;
 let menuCounts = exerciseMenuCounts([]);
 const pageSize = 24;
 let resultPage = 0;
@@ -60,37 +65,11 @@ function browseLink(section='',family='') {
 }
 
 function renderNavigation() {
-  $('nav').innerHTML = ['home',...navModules].map(id => {
-    const link = `<a href="#${id}" data-module="${id}">${icon(id)}<span>${t(id)}</span></a>`;
-    if (id !== 'library') return link;
-    return `<div class="library-nav">
-      <div class="library-nav-heading">${link}
-        <button id="libraryDisclosure" aria-label="${safe(t('browseExercises'))}"
-          aria-controls="librarySubmenu" aria-expanded="false">${icon('chevron')}</button>
-      </div>
-      <div id="librarySubmenu" class="library-submenu" hidden>
-        ${Object.keys(exerciseSections).filter(section => menuCounts.sections[section])
-          .map(section => browseLink(section)).join('')}
-      </div>
-    </div>`;
-  }).join('');
+  navigation.render();
 }
 
 function syncNavigation() {
-  all('nav [data-module]').forEach(link => {
-    const selected = link.dataset.module === active;
-    link.classList.toggle('module-active',selected);
-    if (selected && (active!=='library' || !browseSection)) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  const submenu = $('#librarySubmenu');
-  submenu.hidden = !libraryMenuOpen;
-  $('#libraryDisclosure').setAttribute('aria-expanded',libraryMenuOpen);
-  all('#librarySubmenu a').forEach(link => {
-    if (active==='library' && link.hash===browseHash(browseSection))
-      link.setAttribute('aria-current',browseFamily?'location':'page');
-    else link.removeAttribute('aria-current');
-  });
+  navigation.sync();
 }
 
 function renderBrowse() {
@@ -217,7 +196,7 @@ function details(e) {
     <h3>${t('mistakes')}</h3><ul>${list('commonMistakes')}</ul>
     ${['primary','secondary'].map(key => `<h3>${t(key)}</h3><ul>${muscles(key)}</ul>`).join('')}
     <h3>${t('activation')}</h3><p>${local('muscleActivation')}</p><small>${t('aboutLead')}</small>`;
-  $('.close').onclick = () => dialog.close();
+  dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.showModal();
   movement.mount(e);
   dialog.scrollTop = 0;
@@ -232,6 +211,9 @@ function render() {
   $('#breathingPage').hidden = page !== 'breathing';
   $('#painPage').hidden = page !== 'pain';
   $('#library').hidden = page !== 'library';
+  $('#plannerPage').hidden = page !== 'planner';
+  document.body.classList.toggle('planner-page',page==='planner');
+  $('#contextSearch').hidden = page==='planner';
   query.placeholder = page==='breathing'?t('respirationUi').search:page==='pain'?t('painUi').search:t('search');
   query.setAttribute('aria-label',query.placeholder);
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
@@ -242,6 +224,8 @@ function render() {
   syncNavigation();
   if(page==='breathing')breathing.render(breathingSelection);
   else breathing.suspend();
+  if(page==='planner')planner.render();
+  else planner.suspend();
   if(page==='pain')painMap.render(painSelection);
   if (page === 'library') {
     renderBrowse();
@@ -256,16 +240,24 @@ function clearFilters() {
 }
 
 function navigate(hash, preserveFilters=false) {
+  const legacyCode=hash.startsWith('#workout=')?hash.slice(9):'';
   const [path,value,family] = hash.slice(1).split('/');
-  const route = path === 'anatomy' ? 'groups' : path;
+  const route = legacyCode?'planner':path === 'anatomy' ? 'groups' : path;
   if (route === 'about' || route === 'banner') return;
   active = navModules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
-  page = ['groups','home','breathing','pain'].includes(active) ? active : 'library';
+  page = ['groups','home','breathing','pain','planner'].includes(active) ? active : 'library';
+  if(route==='groups'&&['muscles','atlas','tendons'].includes(value)){
+    explore.detailed=value==='atlas';
+    explore.tendons=value==='tendons';
+    explore.muscle=value==='tendons'?'achilles':'chest';
+    explore.exercise=null;
+    explore.zoom=1;
+    if(value==='atlas')atlas.tissue='all';
+  }
   breathingSelection = route==='breathing'?value||'':'';
   painSelection = route==='pain'?value||'':'';
   browseSection = route==='library' && Object.hasOwn(exerciseSections,value) && menuCounts.sections[value] ? value : '';
   browseFamily = browseSection && exerciseSections[browseSection].includes(family) && menuCounts.families[family] ? family : '';
-  libraryMenuOpen = active === 'library';
   if (!preserveFilters) {
     clearFilters();
     query.value = '';
@@ -273,6 +265,7 @@ function navigate(hash, preserveFilters=false) {
   if (trainingModules.includes(active)) $('#category').value = active;
   if (route === 'category' || route === 'muscle') $('#'+route).value = value;
   render();
+  if(page==='planner')planner.route(legacyCode?'import':value,legacyCode||family||'');
   window.scrollTo(0,0);
 }
 
@@ -295,19 +288,19 @@ function search() {
     history.pushState(null,'','#library');
     active = page = 'library';
     browseSection = browseFamily = '';
-    libraryMenuOpen = true;
     clearFilters();
     render();
   } else results();
 }
 
-function menu(open, restore = true) {
-  $('#rail').inert = mobile.matches && !open;
-  $('main').inert = open;
-  $('#shade').hidden = !open;
-  $('#menu').setAttribute('aria-expanded',open);
-  if (open) $('nav a').focus();
-  else if (restore) $('#menu').focus();
+function globalSearch(value) {
+  if(dialog.open)dialog.close();
+  if(location.hash!=='#library')history.pushState(null,'','#library');
+  navigate('#library');
+  query.value=value;
+  results();
+  $('#count').scrollIntoView({block:'start'});
+  query.focus({preventScroll:true});
 }
 
 all('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
@@ -316,24 +309,14 @@ all('button[lang]').forEach(button => button.onclick = () => {
   try { localStorage.setItem('fitness.language',language); } catch {}
   translate();
 });
-$('#menu').onclick = () => menu(true);
-$('#shade').onclick = () => menu(false);
-mobile.onchange = () => menu(false,false);
-$('#find').onclick = () => query.focus();
+navigation.init();
 $('#sectionSelect').onchange = event => navigateBrowse(browseHash(event.target.value));
 $('#movementSelect').onchange = event => navigateBrowse(browseHash(browseSection,event.target.value));
-$('nav').onclick = event => {
-  if (!event.target.closest('#libraryDisclosure')) return;
-  libraryMenuOpen = !libraryMenuOpen;
-  syncNavigation();
-};
 document.addEventListener('keydown',event => {
-  if (dialog.open) return;
-  if (event.key === 'Escape' && !$('#shade').hidden) menu(false);
+  if (document.querySelector('dialog[open]')) return;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
-    menu(false,false);
-    query.focus();
+    navigation.openSearch();
   }
 });
 document.addEventListener('click',event => {
@@ -344,7 +327,7 @@ document.addEventListener('click',event => {
     event.preventDefault();
     const browseContainer = link.closest('#browseSections,#movementLinks');
     const hash = link.hash;
-    menu(false,false);
+    navigation.close();
     navigateBrowse(hash);
     if (browseContainer) {
       // The menu is recreated after navigation. Restore focus to its active link.
@@ -352,16 +335,17 @@ document.addEventListener('click',event => {
     } else $('h1').focus({preventScroll:true});
     return;
   }
-  menu(false,false);
+  if(link.closest('#siteHeader'))navigation.close();
   if (link.hash === location.hash) navigate(link.hash);
 });
 window.onhashchange = () => {
   if (dialog.open) dialog.close();
+  navigation.close();
   navigate(location.hash);
   if (!['#about','#banner'].includes(location.hash)) $('h1').focus({preventScroll:true});
 };
 query.oninput = () => { resultPage=0; if (page === 'library') results(); else if(page==='breathing')breathing.filter(); else if(page==='pain')painMap.filter(); };
-$('form').onsubmit = event => {
+$('#contextSearch').onsubmit = event => {
   event.preventDefault();
   search();
   $(page==='breathing'?'#breathExercises':page==='pain'?'#painRegions':'#count')?.scrollIntoView({block:'nearest'});
@@ -370,7 +354,6 @@ $('.filters').onchange = () => {
   resultPage = 0;
   if (!/^#library(?:\/|$)/.test(location.hash)) {
     active = 'library';
-    libraryMenuOpen = true;
     history.replaceState(null,'','#library');
   }
   render();
@@ -396,14 +379,13 @@ function changePage(delta){
 }
 $('#previousPage').onclick = () => changePage(-1);
 $('#nextPage').onclick = () => changePage(1);
-dialog.onclose = () => {if(!dialog.open&&page!=='breathing') movement.stop();};
+dialog.onclose = () => {if(!dialog.open) movement.stopDialog();};
 dialog.onclick = event => {
   const box = dialog.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right ||
       event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 };
 
-menu(false,false);
 translate();
 async function loadJSON(file) {
   const response = await fetch('./data/'+file+'.json');
@@ -420,6 +402,7 @@ loadJSON('anatomy').then(payload => {
 loadJSON('exercises').then(payload => {
   data = payload.exercises;
   menuCounts = exerciseMenuCounts(data);
+  planner.setCatalogue(data);
   translate();
   navigate(location.hash);
 }).catch(error => {

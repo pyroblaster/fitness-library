@@ -21,6 +21,8 @@ The decorative Overview hero and anatomy shortcut use a red-toned CSS treatment 
 - Primary text: #F5F5F5
 - Secondary text: #94A3B8
 
+The light theme uses #F4F6F8 for the page, #FFFFFF for panels, #F0F2F5 for cards, #19212A for text, #516170 for secondary text and #8D2446 for readable burgundy accents and action fills. Shared CSS tokens define both themes. Under either theme, keep the 3D render stages, anatomical model tissue colors and existing exercise image backgrounds intact. Provide readable light-theme alternatives for tissue labels, selected controls and alert surfaces.
+
 ## Typography
 
 - Headings: Space Grotesk.
@@ -30,7 +32,7 @@ The decorative Overview hero and anatomy shortcut use a red-toned CSS treatment 
 
 ## Visual Style
 
-- Dark mode.
+- Dark and light modes, with the selected preference stored locally.
 - Premium and professional.
 - Subtle borders.
 - Moderately rounded corners.
@@ -54,22 +56,9 @@ Avoid:
 
 ## Navigation
 
-Desktop sidebar:
+The sticky header places the existing wordmark on the left, the Anatomy, Exercises, Guides and Workout Planner disclosure buttons centrally, and global search, HR/EN and theme toggles on the right. Mega menus contain real destinations, grouped by function. The planner menu has Create Workout, Import Workout and Share Workout actions. Escape restores the trigger, Arrow Down enters a menu, and clicking outside closes it. At smaller widths the menu is expandable. The exercise library retains contextual group and movement navigation alongside results on desktop and compact dropdowns on phones.
 
-- Overview.
-- Anatomy Explorer.
-- Exercise Library.
-- Joint & Tendon Health.
-- Mobility.
-- Favorites.
-
-Top navigation:
-
-- Global search.
-- Language selector.
-- Future account and settings controls when implemented.
-
-Mobile navigation should adapt appropriately to smaller screens.
+The workout planner uses a searchable, filterable exercise picker on the left and a draft workspace on the right. At tablet and phone sizes the workspace is first, with an explicit button to expand the picker. Actual exercise images serve as focusable preview buttons, separate from Add actions. Desktop hover previews are nonmodal and delayed. Click, tap or keyboard activation opens the shared player with close and playback controls. Maintain input focus and scroll position when dismissing a preview. Show empty fields and metrics without invented workouts or training values.
 
 ## Category Colors
 
@@ -87,7 +76,7 @@ Colors must not be the only way of communicating categories or states.
 
 Two AI-generated visual mockups have been created during the project planning discussion.
 
-Both mockups were supplied during Phase 1. Follow the first Overview for the double-slash wordmark, left navigation, large search field, right-aligned hero, four illustrated shortcuts and colored category icons. Use the second reference for library filters, bilingual cards and exercise detail hierarchy. Show only destinations supported by current data. On phones, collapse the navigation and reflow shortcuts into two columns.
+Both mockups were supplied during Phase 1. Follow the first Overview for the double-slash wordmark, large search field, right-aligned hero, four illustrated shortcuts and colored category icons. Use the second reference for library filters, bilingual cards and exercise detail hierarchy. The later Workout Planner HTML prototype informs the centered header and picker/workspace layout. Show only destinations supported by current data. On phones, collapse navigation and reflow shortcuts into two columns.
 
 Use these mockups as the primary visual direction for:
 
@@ -95,7 +84,7 @@ Use these mockups as the primary visual direction for:
 - Anatomy Explorer.
 - Exercise Library.
 - Individual exercise pages.
-- Sidebar navigation.
+- Central and contextual navigation.
 - Card layouts.
 - Visual hierarchy.
 - Typography.
