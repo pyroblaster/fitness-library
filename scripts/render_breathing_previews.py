@@ -35,7 +35,7 @@ CAPTURE = """([dual,amount])=>{
   const cv=document.createElement('canvas');cv.width=810;cv.height=450;
   const width=dual?405:810;
   source.style.width=width+'px';source.style.height='450px';source.style.maxWidth='none';
-  const ctx=cv.getContext('2d');ctx.fillStyle='#0e1319';ctx.fillRect(0,0,810,450);
+  const ctx=cv.getContext('2d');
   const paint=(value,x)=>{movement.previewFrame(.35,value);ctx.drawImage(source,x,0,width,450);};
   if(dual){paint(0,0);paint(1,405);}else paint(amount,0);
   source.removeAttribute('style');

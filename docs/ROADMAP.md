@@ -8,7 +8,9 @@ The library supports combined group, category, equipment and difficulty filters,
 
 The sticky central navigation provides Anatomy, Exercises, Guides and Workout Planner disclosure menus, site-wide search, persisted light/dark themes and a compact mobile menu. The library retains its contextual exercise-group browser and movement submenus.
 
-All 836 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
+All 917 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
+
+The catalogue now includes 47 machine variations from 32 movement families and 34 newly authored flexibility and stretching variations. Existing mobility entries were classified where appropriate, so flexibility and stretching contain 107 and 52 records respectively. All exercise, breathing and pain-map WebPs were regenerated with transparent backgrounds, and live anatomy and movement surfaces follow the theme. Further work includes independent review of exercise poses, anatomical associations and machine-specific contacts.
 
 ## Pre-redesign baseline
 

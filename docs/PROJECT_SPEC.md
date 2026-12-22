@@ -186,6 +186,8 @@ Exercise classifications:
 - Joint stability.
 - Proprioception.
 - Mobility.
+- Flexibility.
+- Stretching.
 - Balance and motor control.
 
 Clearly distinguish between muscles, tendons, ligaments and joints.
@@ -255,6 +257,8 @@ Main classifications:
 - Strength.
 - Hypertrophy.
 - Mobility.
+- Flexibility.
+- Stretching.
 - Stability.
 - Isometric.
 - Proprioception.

@@ -39,7 +39,7 @@
 #breathPace .is-current {border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
 .respiratory-model,.breath-position {
   position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;
-  background:radial-gradient(ellipse,#1c2832,#0e1319 72%);border-radius:11px
+  background:var(--media-bg);border-radius:11px
 }
 .respiratory-model {height:clamp(300px,38vh,420px);margin-top:12px}
 #respiratoryCanvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -49,7 +49,7 @@
 .respiratory-fallback[data-mode="core"] .fallback-lung {opacity:.33}
 .respiratory-fallback:not([data-mode="core"]):not([data-mode="pelvis"]) .fallback-core {opacity:.35}
 .respiratory-fallback[data-mode="pelvis"] .fallback-lung {opacity:.2}
-.breath-fallback-note {position:absolute;bottom:5px;left:8px;right:8px;color:var(--muted);font-size:11px;background:#0e1319dc;padding:4px;text-align:center}
+.breath-fallback-note {position:absolute;bottom:5px;left:8px;right:8px;color:var(--muted);font-size:11px;background:var(--panel);padding:4px;text-align:center}
 .breath-controls,.breath-angle {display:flex;align-items:center;gap:8px;margin-top:12px;min-width:0}
 .breath-controls button,.breath-controls select {flex:none}
 .breath-controls input,.breath-angle input {width:100%;min-width:0;accent-color:var(--accent);cursor:pointer}
@@ -100,7 +100,7 @@
 .breath-card {display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);color:var(--text)}
 .breath-card:hover,.breath-card[aria-current] {border-color:var(--accent-border)}
 .breath-card[aria-current] {box-shadow:inset 0 0 0 1px var(--accent-border)}
-.breath-card-art {position:relative;height:155px;background:#0e1319}
+.breath-card-art {position:relative;height:155px;background:var(--media-bg)}
 .breath-card-art img {width:100%;height:100%;object-fit:contain;display:block}
 .breath-card-tag {position:absolute;top:8px;left:8px;padding:4px 7px;background:#131a22eb;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:11px}
 .breath-card-copy {padding:13px;display:flex;flex-direction:column;flex:1}

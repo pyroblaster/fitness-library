@@ -60,3 +60,7 @@ Do not introduce unnecessary dependencies.
 Do not remove working functionality during visual redesigns.
 
 Present the assessment and plan before a major redesign. Record subsequent approved changes here with the date, rationale, scope and any superseded decision. Update the relevant specifications, roadmap, README and [agent guidance](../AGENTS.md) together.
+
+## Gym machines, flexibility, stretching and transparent media
+
+On 2026-12-22, the project owner requested additional gym-machine exercises, separate flexibility and stretching sections and improved light-theme image backgrounds. Machine movement families use the existing pose renderer with a machine-specific equipment code and illustrative moving mechanisms. Flexibility and stretching are overlapping training categories with dedicated routes and body-area movement families. Existing exercise IDs and import compatibility are preserved. The site's generated WebP previews and live renderers use alpha transparency and theme-aware surfaces, with a luminance mask for decorative Overview imagery in light mode.

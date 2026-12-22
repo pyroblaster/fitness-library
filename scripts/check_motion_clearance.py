@@ -92,7 +92,7 @@ try:
         page.wait_for_function("data.length>0")
         records = page.evaluate("""allWeights=>data.filter(e=>{
           const v=e.media.animation.variant;
-          return v&&(v.load==='B'||v.position==='chestbench'||
+          return v&&(v.load==='B'||v.pattern==='machine'||v.position==='chestbench'||
             e.id==='decline-pushup-step-n-b'||e.id==='sumo-deadlift-stand-k-b'||
             (allWeights&&['D','K','P'].includes(v.load)));
         }).map(e=>({id:e.id,variant:e.media.animation.variant}))""", args.all_weights)
@@ -108,8 +108,8 @@ try:
                 for prop in pose["props"]:
                     if prop[2] and prop[3] == 3:
                         assert not cylinder_hits(points, prop), (exercise_id, step, "weight")
-                    elif not prop[2] and variant["position"] == "chestbench":
-                        assert not box_hits(points, prop), (exercise_id, step, "bench")
+                    elif not prop[2] and (variant["position"] == "chestbench" or variant["pattern"] == "machine"):
+                        assert not box_hits(points, prop), (exercise_id, step, "support")
                 if variant["load"] == "B":
                     bar = next(prop for prop in pose["props"] if prop[2] == .015
                                and np.linalg.norm(np.asarray(prop[1]) - prop[0]) > 1.3)

@@ -1,16 +1,35 @@
-/* Keep the media stages dark so the licensed rendered anatomy and thumbnails
-   retain their original colors. Interface surfaces use shared theme tokens. */
+/* Shared theme surfaces for transparent rendered anatomy and previews. */
 :root[data-theme=light] {
   color-scheme:light;
   --bg:#f4f6f8;--panel:#fff;--card:#f0f2f5;--line:#d5dbe2;
   --text:#19212a;--muted:#516170;--accent:#8d2446;--accent-fill:#8d2446;
   --accent-hover:#ad3456;--accent-soft:#f6e5ec;--accent-border:#aa5573;
   --blue:#096e9c;--body-copy:#384655;--input-bg:#fff;--input-border:#9ba9b6;
-  --placeholder:#65717d;--anatomy-primary-text:#497300;--anatomy-gold-text:#815400;
+  --media-bg:#e9edf1;--media-text:#19212a;--placeholder:#65717d;--anatomy-primary-text:#497300;--anatomy-gold-text:#815400;
 }
-:root[data-theme=light] .home #banner:before {opacity:.78;mask-image:linear-gradient(to right,transparent 46%,black 75%),linear-gradient(black 68%,transparent)}
+/* The decorative Overview artwork has dark painted surroundings. In light
+   mode a luminance mask follows the same crop and fades those surroundings. */
+:root[data-theme=light] .home #banner:before {
+  --hero-pos:right center;--hero-size:auto 100%;
+  opacity:.86;background-position:var(--hero-pos);background-size:var(--hero-size);
+  mask-image:url(../assets/overview.png),linear-gradient(to right,transparent 43%,black 70%),linear-gradient(black 65%,transparent);
+  mask-mode:luminance,alpha,alpha;mask-size:var(--hero-size),100% 100%,100% 100%;
+  mask-position:var(--hero-pos),center,center;mask-repeat:no-repeat;mask-composite:intersect;
+}
+@media(max-width:1250px){:root[data-theme=light] .home #banner:before {--hero-pos:calc(100% + 100px) top}}
+@media(max-width:1020px){:root[data-theme=light] .home #banner:before {--hero-pos:calc(100% + 160px) top;--hero-size:auto 90%}}
+@media(max-width:760px){:root[data-theme=light] .home #banner:before {--hero-pos:68% top;--hero-size:auto 100%}}
+@media(max-width:540px){:root[data-theme=light] .home #banner:before {--hero-pos:58% top}}
 :root[data-theme=light] .home #banner p {color:var(--body-copy)}
-:root[data-theme=light] .art {mix-blend-mode:multiply}
+:root[data-theme=light] .art {
+  --tile-pos:0 0;mix-blend-mode:normal;
+  mask-image:url(../assets/modules.png),linear-gradient(to left,transparent,#000 17%),linear-gradient(transparent,#000 6%,#000 85%,transparent);
+  mask-mode:luminance,alpha,alpha;mask-size:200% 200%,100% 100%,100% 100%;
+  mask-position:var(--tile-pos),center,center;mask-repeat:no-repeat;mask-composite:intersect;
+}
+:root[data-theme=light] #modules a:nth-child(2) .art {--tile-pos:100% 0}
+:root[data-theme=light] #modules a:nth-child(3) .art {--tile-pos:0 100%}
+:root[data-theme=light] #modules a:nth-child(4) .art {--tile-pos:100% 100%}
 :root[data-theme=light] .tools button,:root[data-theme=light] .related button[data-map] {background:var(--card)}
 :root[data-theme=light] .tools [aria-pressed=true],:root[data-theme=light] .related button[aria-pressed=true] {background:var(--accent-fill);color:var(--on-accent)}
 :root[data-theme=light] .tools [data-layer=tendon][aria-pressed=true],:root[data-theme=light] .directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658;color:#0b0d10}
@@ -22,9 +41,8 @@
 :root[data-theme=light] .pain-research {background:var(--card)}
 :root[data-theme=light] .pain-region-number {background:var(--accent-soft);color:var(--accent)}
 :root[data-theme=light] .breath-card-tag,:root[data-theme=light] .motion-badge,
-:root[data-theme=light] .breath-fallback-note,:root[data-theme=light] .screen span,
-:root[data-theme=light] #atlasTag {color:var(--media-text)}
-:root[data-theme=light] .camera button {background:#202b36eb;color:var(--media-text)}
+:root[data-theme=light] #atlasTag {color:#f5f5f5}
+:root[data-theme=light] .camera button {background:#202b36eb;color:#f5f5f5}
 :root[data-theme=light] #atlasTag .primary {color:#b6f23b}
 :root[data-theme=light] #atlasTag .gold {color:#ffd47a}
 :root[data-theme=light] .viewport figcaption,:root[data-theme=light] #stage>span,
@@ -37,7 +55,7 @@
 .gold {color:var(--anatomy-gold-text)}
 .primary {color:var(--anatomy-primary-text)}
 .secondary {color:var(--blue)}
-.screen,.screen span,.motion-badge {color:var(--media-text)}
+.screen,.screen span {color:var(--media-text)}
 #play,.layers button[aria-pressed=true],#breathPlay,.breath-layer-controls button[aria-pressed=true],.breath-filters button[aria-pressed=true] {color:var(--on-accent)}
 .layers button[data-mode-index="2"][aria-pressed=true] {color:#0b0d10}
-.card .motion-badge {color:var(--media-text)}
+.card .motion-badge,.breath-card-tag {color:#f5f5f5}

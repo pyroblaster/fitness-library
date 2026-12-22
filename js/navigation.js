@@ -12,10 +12,10 @@ const navigation=(()=>{
         column(ui('related'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain'))])
       ],
       exercises:[
-        column(t('browseBodyArea'),Object.keys(exerciseSections).filter(id=>menuCounts.sections[id]).map(id=>
+        column(t('browseExercises'),Object.keys(exerciseSections).filter(id=>menuCounts.sections[id]).map(id=>
           link(browseHash(id),t('exerciseSections')[id],'data-browse'))),
         column(ui('trainingCategories'),Object.keys(t('categoriesMap')).filter(id=>data.some(e=>e.categories.includes(id))).map(id=>
-          link('#category/'+id,t('categoriesMap')[id]))),
+          link(categoryHash(id),t('categoriesMap')[id]))),
         `<div class="mega-library-all">${link('#library',t('allExercises'),'data-browse')}</div>`
       ],
       guides:[column(ui('guides'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#about',t('about'))])],

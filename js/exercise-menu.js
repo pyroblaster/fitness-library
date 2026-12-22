@@ -9,6 +9,9 @@ const exerciseSections = {
     'calf','toeRaise','hipExtension','hipAbduction','hipAdduction','hipFlexion'],
   core: ['crunch','legraise','plankhold','bird','sidebend','hollow','pallof'],
   mobility: ['balance','jointMobility','spineMobility','shoulderMobility','wristMobility'],
+  machines: ['machinePush','machinePull','machineLegs','machineCore'],
+  flexibility: ['activeHip','activeUpper','activeSpine','activeAnkle'],
+  stretching: ['stretchHip','stretchUpper','stretchSpine','stretchAnkle'],
   conditioning: ['carry','cardioSteps','cardioJumps','cardioUpper'],
   other: ['other']
 };
@@ -40,6 +43,20 @@ const familySections = Object.fromEntries(
 function exerciseFamily(exercise) {
   const variant = exercise.media?.animation?.variant;
   if (!variant) return originalExerciseFamilies[exercise.id] || 'other';
+  if(variant.pattern==='machine'){
+    if(['chestPress','chestNeutral','chestIncline','pecDeck','shoulderPress','shoulderNeutral','lateralRaise','tricepsDip'].includes(variant.style))return 'machinePush';
+    if(['reverseDeck','rowNeutral','rowWide','latWide','latUnder','latClose','preacherCurl','assistedPullup'].includes(variant.style))return 'machinePull';
+    if(['abCrunch','backExtension'].includes(variant.style))return 'machineCore';
+    return 'machineLegs';
+  }
+  if(variant.pattern==='flexibility'||(variant.pattern==='mobility'&&exercise.categories.includes('flexibility'))){
+    const prefix=exercise.categories.includes('stretching')?'stretch':'active';
+    const style=variant.style;
+    if(['neckSide','neckTurn','sideBend','catcow','thoracic','trunkRoll','openBook','childPose'].includes(style))return prefix+'Spine';
+    if(['pointFlex','anklePlantar','toeTuck','ankle','ankleCircle','calfStretch','soleusStretch'].includes(style))return prefix+'Ankle';
+    if(['tricepsStretch','wallChest','latBench','wallAngel','proneArmLift','armcircle','shoulderroll','wallSlide','overheadReach','crossBody','chestOpen'].includes(style)||style.startsWith('wrist'))return prefix+'Upper';
+    return prefix+'Hip';
+  }
   if (variant.pattern === 'hip') {
     const hips = {extension:'hipExtension',abduction:'hipAbduction',adduction:'hipAdduction',flexion:'hipFlexion'};
     return hips[variant.style] || 'other';

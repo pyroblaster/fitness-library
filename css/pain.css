@@ -76,7 +76,7 @@
 .pain-exercise {display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;text-align:left;
   border:1px solid var(--line);border-radius:9px;background:var(--card);padding:8px;cursor:pointer}
 .pain-exercise:hover {border-color:var(--accent-border)}
-.pain-exercise img {width:100%;aspect-ratio:16/10;object-fit:contain;background:#0d1218;border-radius:5px}
+.pain-exercise img {width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--media-bg);border-radius:5px}
 .pain-exercise strong {font-size:13px;line-height:1.4;display:block}
 .pain-exercise small {display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:5px}
 .pain-open-motion {display:flex;align-items:center;gap:6px;color:var(--accent);font-size:11px;font-weight:600;margin-top:7px}

@@ -6,6 +6,8 @@ const icons = {
   library:'M8 5H4V22H20V5H16M8 3H16V7H8ZM8 12H16M8 16H13',
   stability:'M12 3V21M6 21H18M3 6H21M5 6 1 15Q5 19 9 15ZM19 6 15 15Q19 19 23 15Z',
   mobility:'M13 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 11 9 7 14 9 17 12 22 10M13 9 9 15 15 16 17 22M9 15 6 20H2',
+  flexibility:'M12 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4M3 9 12 11 21 9M12 7V15M12 15 5 21M12 15 19 21',
+  stretching:'M8 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4M8 7 11 13 20 18M11 13 6 21H2M11 13 17 10 21 11',
   strength:'M2 12H5M8 12H16M19 12H22M5 6H8V18H5ZM16 6H19V18H16ZM2 9V15M22 9V15',
   hypertrophy:'M3 18 5 7 9 3 12 5 10 8 8 7 8 13Q12 9 15 13Q20 9 22 16Q17 24 3 18Z',
   isometric:'M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17',
@@ -32,7 +34,7 @@ const t = key => translations[language][key];
 const query = $('#query');
 const dialog = $('#exerciseDialog');
 const modules = ['groups','library','stability','mobility'];
-const trainingModules = ['stability','mobility','endurance','isometric'];
+const trainingModules = ['stability','mobility','endurance','isometric','flexibility','stretching'];
 const navModules = ['groups','library',...trainingModules,'breathing','pain','planner'];
 const descriptions = ['groupInfo','libraryInfo','stableInfo','mobileInfo'];
 const filters = ['muscle','category','equipment','level'];
@@ -106,7 +108,7 @@ function translate() {
       <small>${t(descriptions[i])}</small>${icon('arrow')}</div></a>`).join('');
   const categories = Object.keys(t('categoriesMap')).filter(id => data.some(e => e.categories.includes(id)));
   $('#categories').innerHTML = categories.map(id =>
-    `<a href="#category/${id}" class="${id}" title="${safe(t('categoryDescriptions')[id])}">${icon(id)}${t('categoriesMap')[id]}</a>`).join('');
+    `<a href="${categoryHash(id)}" class="${id}" title="${safe(t('categoryDescriptions')[id])}">${icon(id)}${t('categoriesMap')[id]}</a>`).join('');
   const ids = [...new Set(data.flatMap(e => [...e.muscles.primary,...e.muscles.secondary,...regions(e,'primary'),...regions(e,'secondary')]))];
   const muscles = Object.fromEntries(ids.map(id => [id,t('muscles')[id] || id]));
   options('muscle', 'allGroups', {upper:t('upperBody'),lower:t('lowerBody'),full:t('fullBody'),...muscles});
@@ -178,6 +180,8 @@ function results() {
     </button>`).join('');
 }
 
+function categoryHash(id){return ['flexibility','stretching'].includes(id)?'#'+id:'#category/'+id;}
+
 function details(e) {
   const local = key => safe(e[key][language]);
   const list = key => e[key][language].map(line => `<li>${safe(line)}</li>`).join('');
@@ -194,8 +198,10 @@ function details(e) {
     <h3>${t('instructions')}</h3><ol>${list('instructions')}</ol>
     <h3>${t('breathing')}</h3><p>${local('breathing')}</p>
     <h3>${t('mistakes')}</h3><ul>${list('commonMistakes')}</ul>
-    ${['primary','secondary'].map(key => `<h3>${t(key)}</h3><ul>${muscles(key)}</ul>`).join('')}
-    <h3>${t('activation')}</h3><p>${local('muscleActivation')}</p><small>${t('aboutLead')}</small>`;
+    ${['primary','secondary'].map(key => `<h3>${t(key==='primary'&&e.categories.includes('stretching')?'stretchTarget':key)}</h3><ul>${muscles(key)}</ul>`).join('')}
+    <h3>${t('activation')}</h3><p>${local('muscleActivation')}</p>
+    ${e.sources?.length?'<h3>'+t('source')+'</h3><ul>'+e.sources.map(source=>'<li><a href="'+safe(source.url)+'" target="_blank" rel="noopener noreferrer">'+safe(source.label)+'</a></li>').join('')+'</ul>':''}
+    <small>${t('aboutLead')}</small>`;
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.showModal();
   movement.mount(e);
@@ -219,6 +225,8 @@ function render() {
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
     page==='breathing'?t('respirationTitle'):
     trainingModules.includes(active) ? t('trainingTitles')[active] : t(page);
+  $('#trainingInfo').hidden = !['flexibility','stretching'].includes(active);
+  $('#trainingInfo').textContent = t('categoryDescriptions')[active]||'';
   document.title = (browseFamily ? t('exerciseFamilies')[browseFamily]+' · ' :
     browseSection ? t('exerciseSections')[browseSection]+' · ' : '')+t(active)+' | Fitness Library';
   syncNavigation();

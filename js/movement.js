@@ -78,7 +78,7 @@ const movement = (()=>{
     gl.vertexAttribPointer(loc,num,type,normalized,stride,at);
   }
   async function load(){
-    gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
+    gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
     if(!gl) throw Error('WebGL 2');
     const [response,items]=await Promise.all([fetch('assets/movement.bin.gz'),loadJSON('atlas')]);
     if(!response.ok) throw Error(response.status);
@@ -141,7 +141,7 @@ const movement = (()=>{
     attribute(2,1,gl.FLOAT,false,28,24);
     gl.vertexAttrib2f(3,15,15);
     gl.enable(gl.DEPTH_TEST);
-    gl.clearColor(.054,.076,.098,1);
+    gl.clearColor(0,0,0,0);
   }
   function props(parts){
     const out=[];
@@ -182,7 +182,19 @@ const movement = (()=>{
         const at=i=>b[i]*x+b[i+4]*y+b[i+8]*z+b[i+12];
         points.push([0,1,2].map(n=>at(j+n)*(1-w)+at(k+n)*w));
       }
-      for(const [a,c,r] of props) if(r) points.push(a,c);
+      for(const [a,c,r,,rotation] of props){
+        if(r){
+          points.push(a,c);
+          if(variant?.pattern==='machine')for(const p of [a,c])for(const axis of [0,1,2])for(const sign of [-1,1]){
+            const corner=p.slice();corner[axis]+=r*sign;points.push(corner);
+          }
+        }else if(variant?.pattern==='machine'){
+          for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+            const offset=[x*c[0]/2,y*c[1]/2,z*c[2]/2];
+            points.push(a.map((v,i)=>v+(rotation?rotation[i].reduce((n,k,j)=>n+k*offset[j],0):offset[i])));
+          }
+        }
+      }
     }
     return points;
   }
@@ -324,7 +336,7 @@ const movement = (()=>{
         </div>
       </div>
       <div class="tissue-key">
-        <p><b class="primary">${t('primary')}</b> ${names(regions(e,'primary'))}</p>
+        <p><b class="primary">${t(e.categories.includes('stretching')?'stretchTarget':'primary')}</b> ${names(regions(e,'primary'))}</p>
         <p><b class="secondary">${t('secondary')}</b> ${names(regions(e,'secondary'))}</p>
         <p><b class="gold">${label('associated')}</b> ${e.media.animation.tendons.map(id=>label('tendonNames')[id]).join(', ')||label('noTendonSelection')}</p>
       </div>

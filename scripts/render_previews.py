@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--channel", default="msedge", help="Playwright browser channel")
+parser.add_argument("--original", action="store_true", help="Render only the original demonstrations")
 parser.add_argument("--missing", action="store_true", help="Skip previews that exist")
 parser.add_argument("--match", action="append", default=[], help="Only render IDs containing one of these strings (repeatable)")
 args = parser.parse_args()
@@ -35,8 +36,8 @@ server = http.server.ThreadingHTTPServer(
 )
 threading.Thread(target=server.serve_forever, daemon=True).start()
 records = json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))["exercises"]
-variants = [e for e in records if "variant" in e["media"]["animation"]
-            and (not args.match or any(part in e["id"] for part in args.match))]
+variants = [e for e in records if (not args.match or any(part in e["id"] for part in args.match))
+            and (not args.original or "variant" not in e["media"]["animation"])]
 
 CAPTURE = """([phase,dual])=>{
   const range=document.querySelector('#phase'),source=document.querySelector('#movement');
@@ -47,7 +48,6 @@ CAPTURE = """([phase,dual])=>{
   source.style.height='450px';
   source.style.maxWidth='none';
   const ctx=cv.getContext('2d');
-  ctx.fillStyle='#0e1319';ctx.fillRect(0,0,810,450);
   const paint=(value,x)=>{
     range.value=value;range.dispatchEvent(new Event('input'));
     ctx.drawImage(source,x,0,width,450);
@@ -82,7 +82,7 @@ try:
             path = ROOT / exercise["media"]["image"]
             if args.missing and path.exists():
                 continue
-            config = exercise["media"]["animation"]["variant"]
+            config = {"mode":"b","style":"","pattern":"","position":"", **exercise["media"]["animation"].get("variant",{})}
             page.evaluate("(id)=>details(data.find(e=>e.id===id))", exercise["id"])
             page.wait_for_selector("#movement", timeout=20000)
             phase = .25 if config["mode"] == "a" or config["style"] in ("hipcircle", "armcircle", "shoulderroll") else .5
@@ -90,9 +90,13 @@ try:
                 phase = .125 if config["mode"] == "a" else .25
             if config.get("timing") == "rhythm" and (config["pattern"] == "carry" or config["style"] == "pogo"):
                 phase = .25
-            dual = config["position"] in ("stand", "seat", "step", "kneel", "hinge") and config["pattern"] not in ("fly", "pullup", "pushup")
+            dual = config["position"] in ("stand", "seat", "step", "kneel", "hinge") and config["pattern"] not in ("fly", "pullup", "pushup", "machine", "flexibility")
             if config.get("timing") == "hold" and (config["pattern"] in ("carry", "plankhold") or config["style"] == "tandem"):
                 dual = False
+            if "variant" not in exercise["media"]["animation"]:
+                if exercise["id"] in {"bird-dog", "dead-bug", "standing-march", "single-leg-balance", "plank-reach", "flutter-kicks"}:
+                    phase = .25
+                dual = exercise["id"] not in {"demo-push-up", "close-grip-push-up", "demo-glute-bridge", "single-leg-bridge", "side-plank", "bird-dog", "dead-bug", "plank-reach", "flutter-kicks", "floor-press", "heel-slide", "lying-extension", "wall-sit", "single-leg-balance"}
             encoded = page.evaluate(CAPTURE, [phase, dual])
             path.write_bytes(base64.b64decode(encoded))
             page.evaluate("dialog.close()")

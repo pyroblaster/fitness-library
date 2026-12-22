@@ -1,10 +1,10 @@
-.card img {filter:none;background:#0e1319;object-fit:contain;height:clamp(170px,14vw,245px)}
+.card img {filter:none;background:var(--media-bg);object-fit:contain;height:clamp(170px,14vw,245px)}
 .motion {border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
-.screen {position:relative;background:#0e1319}
+.screen {position:relative;background:var(--media-bg)}
 .screen img,#movement {display:block;width:100%;height:clamp(250px,46vh,470px);margin:0;filter:none;background:none;object-fit:contain}
 #movement {cursor:grab;touch-action:none}
 #movement:active {cursor:grabbing}
-.screen span {position:absolute;inset:auto 0 0;background:#0b0d10ee;padding:10px;font-size:13px;text-align:center}
+.screen span {position:absolute;inset:auto 0 0;background:var(--panel);padding:10px;font-size:13px;text-align:center}
 .track,.layers {display:flex;align-items:center;gap:7px;margin:10px 12px;font-size:13px}
 .track button,.track select,.layers button {min-height:36px;border-radius:7px;padding:6px 10px;background:var(--card);font-weight:600;flex:none}
 .track input {accent-color:var(--accent);flex:1;cursor:pointer}

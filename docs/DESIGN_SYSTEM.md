@@ -21,7 +21,7 @@ The decorative Overview hero and anatomy shortcut use a red-toned CSS treatment 
 - Primary text: #F5F5F5
 - Secondary text: #94A3B8
 
-The light theme uses #F4F6F8 for the page, #FFFFFF for panels, #F0F2F5 for cards, #19212A for text, #516170 for secondary text and #8D2446 for readable burgundy accents and action fills. Shared CSS tokens define both themes. Under either theme, keep the 3D render stages, anatomical model tissue colors and existing exercise image backgrounds intact. Provide readable light-theme alternatives for tissue labels, selected controls and alert surfaces.
+The light theme uses #F4F6F8 for the page, #FFFFFF for panels, #F0F2F5 for cards, #19212A for text, #516170 for secondary text and #8D2446 for readable burgundy accents and action fills. Shared CSS tokens define both themes. Preserve anatomical tissue colors in both themes. Render anatomy and exercise WebP previews with alpha transparency and use the shared media surface token for canvas and thumbnail backgrounds. The light theme uses #E9EDF1 for media surfaces. Decorative Overview imagery uses a luminance mask in light mode to fade its painted surroundings. Provide readable light-theme alternatives for tissue labels, selected controls and alert surfaces.
 
 ## Typography
 
@@ -69,6 +69,8 @@ The workout planner uses a searchable, filterable exercise picker on the left an
 - Isometric: Purple.
 - Proprioception: Turquoise.
 - Endurance: Yellow.
+
+Flexibility uses teal and stretching uses soft violet, with darker shades in light mode. Gym machines are a movement browser section with equipment-specific filters.
 
 Colors must not be the only way of communicating categories or states.
 

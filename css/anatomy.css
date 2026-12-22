@@ -6,7 +6,7 @@
 #larger,#smaller {font-size:20px;padding:5px 12px}
 .tools button:disabled {color:var(--muted);opacity:.55;cursor:default}
 .tools [aria-pressed=true],.related button[aria-pressed=true] {background:var(--accent-fill);color:var(--text)}
-.viewport {overflow:auto;background:radial-gradient(ellipse,#19232d,#090f14);border-radius:12px;max-height:clamp(390px,63vh,660px)}
+.viewport {overflow:auto;background:var(--media-bg);border-radius:12px;max-height:clamp(390px,63vh,660px)}
 #figures {display:flex;justify-content:center;align-items:center;width:calc(100% * var(--zoom,1));padding:12px 0}
 #figures figure {margin:0;min-width:0;flex:1;text-align:center}
 #figures svg {width:100%;height:auto;max-height:calc(clamp(320px,54vh,575px) * var(--zoom,1));fill:#42515e;stroke:#0e151d;stroke-width:1}
@@ -49,7 +49,7 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 .tools [data-layer="tendon"][aria-pressed=true] {background:#ffc658;color:#0b0d10}
 .gold {color:#ffd47a}
 .linked {color:var(--accent);padding:10px 0}
-#stage {position:relative;background:radial-gradient(ellipse,#24303b,#080d11);border-radius:12px}
+#stage {position:relative;background:var(--media-bg);border-radius:12px}
 #body3d {display:block;width:100%;height:clamp(390px,58vh,680px);touch-action:none;cursor:grab}
 #body3d:active {cursor:grabbing}
 #stage span {position:absolute;inset:48% 0 auto;text-align:center;pointer-events:none}
@@ -60,7 +60,7 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 .atlas-actions,.directory .tools {flex-wrap:wrap}
 .atlas-actions button,.directory .tools button {flex:1 1 auto}
 .directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658;color:#0b0d10}
-#atlasStage {position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse,#24303b,#080d11);min-height:180px}
+#atlasStage {position:relative;overflow:hidden;border-radius:12px;background:var(--media-bg);min-height:180px}
 #atlasTag {position:absolute;top:10px;left:10px;max-width:38%;pointer-events:none;padding:7px 10px;background:#080d11dd;border:1px solid #ffffff24;border-radius:9px;font-size:13px;overflow-wrap:anywhere}
 #atlasTag span {display:block;font-size:11px;font-weight:600;margin-bottom:3px}
 @media(max-width:600px){

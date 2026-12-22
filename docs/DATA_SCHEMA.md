@@ -11,7 +11,12 @@
 | `instructions`, `commonMistakes` | Lists keyed by language |
 | `muscles.primary`, `muscles.secondary` | ID lists with inline `muscles.names` entries for HR, EN and Latin |
 | `anatomy` | Muscle IDs and body views |
-| `media` | WebP preview path, animation settings and license text |
+| `media` | Transparent WebP preview path, animation settings and license text |
+| `sources` | Optional array of source labels and direct HTTPS URLs |
+
+The machine and flexibility catalogues are defined in `scripts/machine_families.tsv` and `scripts/flexibility_families.tsv`. Equipment labels use the existing bilingual separator, with a shared Weight machine label followed by the specific machine type. The `machine` and `flexibility` pose patterns use explicit styles and retain the same 16-bone pose and prop format. Stretching entries identify the target tissues. The `flexibility` and `stretching` classifications overlap with mobility, and the active flexibility and stretching movement families provide region-specific browsing. Regenerate the catalogue using `python scripts/expand_exercises.py`; keep existing IDs stable.
+
+Regenerate transparent previews using `python scripts/render_previews.py`, `python scripts/render_breathing_previews.py` and `python scripts/render_pain_previews.py`. All use local browser rendering of the bundled anatomy.
 
 ## Anatomy profiles
 

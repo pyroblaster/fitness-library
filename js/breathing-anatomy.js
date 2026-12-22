@@ -164,7 +164,7 @@ const breathingAnatomy = (() => {
     attribute(0,3,gl.FLOAT,false,12,0);
     gl.vertexAttrib3f(1,0,0,1);gl.vertexAttrib1f(2,13);
     gl.enable(gl.DEPTH_TEST);
-    gl.clearColor(.054,.076,.098,1);
+    gl.clearColor(0,0,0,0);
   }
 
   function updateFallback() {
@@ -238,7 +238,7 @@ const breathingAnatomy = (() => {
     gl.uniform1i(u('points'),false);
     gl.uniform1i(u('cutFront'),mode!=='ribs');
     gl.bindVertexArray(model);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     for(const [id,opacity] of layouts[mode]){
       const part=parts[id];
       gl.depthMask(opacity===1);
@@ -255,7 +255,7 @@ const breathingAnatomy = (() => {
     host=target;fallback=null;
     canvas.setAttribute('aria-label',t('respirationUi').modelAlt);
     try {
-      gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
+      gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
       if(!gl)throw Error('WebGL 2');
       ready??=load().catch(error=>{ready=null;program=null;throw error;});
       await ready;

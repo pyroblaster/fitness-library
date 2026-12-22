@@ -25,6 +25,7 @@ equipment = {
     "P": ("Ploča s utezima", "Weight plate", "Drži ploču sigurnim hvatom.", "Hold the weight plate with a secure grip."),
     "T": ("Vratilo", "Pull-up bar", "Uhvatiti vratilo objema rukama.", "Grasp the pull-up bar with both hands."),
     "J": ("Uže za preskakanje", "Jump rope", "Pripremi uže odgovarajuće duljine i slobodan prostor.", "Choose a rope of suitable length and clear space."),
+    "M": ("Sprava s opterećenjem", "Weight machine", "Prilagodi sjedalo, hvatišta i opterećenje svojoj građi i ugodnom rasponu.", "Adjust the seat, contact pads and resistance for your body and comfortable range."),
 }
 positions = {
     "stand": ("u stajanju", "standing", "", ""),
@@ -54,6 +55,7 @@ load_names = {
     "B": ("šipka", "barbell"), "R": ("traka", "band"), "C": ("sajla", "cable"),
     "N": ("vlastita težina", "bodyweight"), "A": ("utezi za gležnjeve", "ankle weight"),
     "P": ("ploča", "plate"), "T": ("vratilo", "pull-up bar"), "J": ("uže", "jump-rope"),
+    "M": ("sprava", "machine"),
 }
 existing = {
     ("curl", "stand", "supinated", "D", "b"),
@@ -95,7 +97,7 @@ def bilingual_list(hr, en):
 
 def catalogue():
     families = []
-    for filename in ("exercise_families.tsv", "conditioning_families.tsv"):
+    for filename in ("exercise_families.tsv", "conditioning_families.tsv", "machine_families.tsv", "flexibility_families.tsv"):
         with (ROOT / "scripts" / filename).open(encoding="utf-8", newline="") as file:
             families.extend(csv.DictReader(file, delimiter="\t"))
     return families
@@ -114,10 +116,31 @@ def make_record(f, load, mode):
         f'{f["name_hr"]} {hr_pos} – {hr_load}' + (f", {hr_mode}" if hr_mode else ""),
         f'{en_pos.capitalize()} {en_load} {f["name_en"]}' + (f" ({en_mode})" if en_mode else ""),
     )
+    if pattern == "machine":
+        title = f["name_en"]
+        english = title[0].upper() + title[1:] if title.startswith("Smith") else "Machine " + title
+        name = localized(
+            f'{f["name_hr"]} – sprava' + (f", {hr_mode}" if hr_mode else ""),
+            english + (f" ({en_mode})" if en_mode else ""),
+        )
+    elif pattern == "flexibility":
+        hr_title, en_title = f["name_hr"], f["name_en"]
+        if style == "sideBend":
+            hr_title += " " + hr_pos
+            en_title = en_pos + " " + en_title
+        name = localized(
+            hr_title + (f", {hr_mode}" if hr_mode else ""),
+            en_title[0].upper() + en_title[1:] + (f" ({en_mode})" if en_mode else ""),
+        )
+        if style == "latBench":
+            support_hr, support_en = "Stabilna klupa", "Stable bench"
     eq_hr, eq_en, cue_hr, cue_en = equipment[load]
     if style == "box" and pattern == "squat":
         support_hr, support_en = "Stabilna klupa", "Stable bench"
-    if support_hr:
+    if load == "M":
+        eq_hr = f"{eq_hr} + {f['machine_hr']}"
+        eq_en = f"{eq_en} + {f['machine_en']}"
+    elif support_hr:
         eq_hr = support_hr if load == "N" else f"{eq_hr} + {support_hr}"
         eq_en = support_en if load == "N" else f"{eq_en} + {support_en}"
     if timing == "hold":
@@ -139,7 +162,7 @@ def make_record(f, load, mode):
     secondary = f["secondary"].split()
     categories = f["category"].split()
     stabilizing = "stability" in categories or "isometric" in categories
-    mobility = "mobility" in categories
+    mobility = any(category in categories for category in ("mobility", "flexibility", "stretching"))
     if mode in ("s", "a") and position in ("stand", "plank") and "core" not in primary + secondary:
         secondary.append("core")
     ids = primary + secondary
@@ -152,6 +175,11 @@ def make_record(f, load, mode):
         f"Glavne ciljane skupine: {hr_role}." + (f" Pomoć i stabilizacija: {hr_secondary}." if secondary else ""),
         f"Main target groups: {en_role}." + (f" Assistance and stabilization: {en_secondary}." if secondary else ""),
     )
+    if "stretching" in categories:
+        activation = localized(
+            f"Cilj istezanja: {hr_role}. Istaknute strukture prikazuju područje istezanja.",
+            f"Stretch target: {en_role}. Highlighted structures identify the region being stretched.",
+        )
     summary = localized(f["move_hr"], f["move_en"])
     if categories == ["strength"]:
         categories.append("hypertrophy")
@@ -165,7 +193,7 @@ def make_record(f, load, mode):
     if f.get("range"):
         variant["range"] = float(f["range"])
     duration = float(f["duration"]) if f.get("duration") else 6 if mode == "a" else 4
-    return {
+    result = {
         "id": eid, "status": "sample", "name": name, "summary": summary,
         "muscles": {"primary": primary, "secondary": secondary, "names": names},
         "equipment": localized(eq_hr, eq_en), "difficulty": difficulty,
@@ -195,6 +223,9 @@ def make_record(f, load, mode):
         "description": localized(f'{f["start_hr"]} {f["move_hr"]}', f'{f["start_en"]} {f["move_en"]}'),
         "muscleActivation": activation,
     }
+    if f.get("source_url"):
+        result["sources"] = [{"label": f["source_title"], "url": f["source_url"]}]
+    return result
 
 generated = []
 for family in catalogue():
@@ -206,6 +237,29 @@ for family in catalogue():
                 generated.append(record)
 
 records = original + generated
+stretch_styles = {"calfStretch", "soleusStretch", "hipFlexorStretch", "hipFlexorReach",
+    "hamstringStretch", "quadStretch", "figureFour", "butterfly", "kneeChest", "childPose",
+    "crossBody", "wristStretchExt", "wristStretchFlex", "adductorRock", "hamstringFloss",
+    "legSwingFront", "legSwingSide", "chestOpen"}
+active_range_styles = {"thoracic", "catcow", "openBook", "trunkRoll", "rockback", "hipcircle",
+    "hipRotation", "ankle", "ankleCircle", "armcircle", "shoulderroll", "wallSlide",
+    "overheadReach", "wristCircle"}
+for exercise in records:
+    variant = exercise["media"]["animation"].get("variant", {})
+    categories = exercise["categories"]
+    if variant.get("pattern") == "mobility" and variant.get("style") in stretch_styles | active_range_styles:
+        for category in ("flexibility", "stretching") if variant["style"] in stretch_styles else ("flexibility",):
+            if category not in categories:
+                categories.append(category)
+    if "stretching" in categories:
+        hr_role = ", ".join(exercise["muscles"]["names"][m]["hr"] for m in exercise["muscles"]["primary"])
+        en_role = ", ".join(exercise["muscles"]["names"][m]["en"] for m in exercise["muscles"]["primary"])
+        exercise["muscleActivation"] = localized(
+            f"Cilj istezanja: {hr_role}. Istaknute strukture prikazuju područje istezanja.",
+            f"Stretch target: {en_role}. Highlighted structures identify the region being stretched.",
+        )
+    if exercise["id"] in {"ankle-rock", "heel-slide"} and "flexibility" not in categories:
+        categories.append("flexibility")
 configs = [tuple(e["media"]["animation"]["variant"].values()) for e in generated]
 assert len(set(configs)) == len(configs), "Duplicate motion configuration"
 assert len({e["id"] for e in records}) == len(records), "Duplicate exercise ID"

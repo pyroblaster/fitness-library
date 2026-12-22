@@ -46,7 +46,7 @@ form[role=search] button {flex:none;background:var(--accent-fill);width:40px;hei
 form button:hover {background:var(--accent-hover);color:var(--text)}
 #modules,#categories,#groups,#cards {display:grid;gap:15px}
 #modules {grid-template-columns:repeat(4,1fr)}
-#modules a,#categories a,#groups a,.card {border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .15s,background .15s}
+#modules a,#categories a,#groups a,.card {border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .15s}
 #modules a:hover,#categories a:hover,#groups a:hover,.card:hover {border-color:var(--accent-border);background:var(--card)}
 #modules a {display:flex;align-items:center;position:relative;min-height:clamp(155px,11vw,240px)}
 .art {position:absolute;width:49%;aspect-ratio:1;left:0;background:url(../assets/modules.png) 0 0/200% 200%;mix-blend-mode:screen;mask-image:linear-gradient(to left,transparent,#000 17%),linear-gradient(transparent,#000 6%,#000 85%,transparent);mask-composite:intersect}
@@ -59,7 +59,7 @@ strong {display:block;font-size:clamp(17px,1.25vw,25px);line-height:1.17}
 small {display:block;font-size:13px;color:var(--muted);margin:7px 0 14px}
 #modules svg,#groups svg {color:var(--accent)}
 h2 {font-size:clamp(21px,1.65vw,32px);letter-spacing:-.03em;margin:34px 0 15px}
-#categories {grid-template-columns:repeat(6,1fr)}
+#categories {grid-template-columns:repeat(4,1fr)}
 #categories a {display:grid;justify-items:center;gap:10px;padding:22px 4px;font-size:14px;font-weight:600}
 #categories svg {width:31px;height:31px;color:var(--color,var(--accent))}
 .mobility {--color:var(--blue)}
@@ -87,7 +87,7 @@ select {padding:12px;border:1px solid var(--line);border-radius:9px;background:v
 .pagination button:disabled {opacity:.45;cursor:default}
 .pagination span {color:var(--muted);font-size:14px}
 .card {padding:0 18px 18px;text-align:left;display:flex;flex-direction:column}
-.card img,dialog img {width:calc(100% + 36px);height:150px;object-fit:contain;background:#142a44;margin:0 -18px 16px;filter:grayscale(.8)}
+.card img,dialog img {width:calc(100% + 36px);height:150px;object-fit:contain;background:var(--media-bg);margin:0 -18px 16px;filter:grayscale(.8)}
 .card span {color:var(--accent);font-size:13px;margin-top:auto}
 dialog {width:min(680px,95vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:24px;overscroll-behavior:contain}
 dialog::backdrop {background:#000b}
@@ -147,3 +147,11 @@ footer a {white-space:nowrap}
   footer p {margin-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){* {transition:none!important}}
+
+#banner #trainingInfo:not([hidden]) {display:block;color:var(--muted);max-width:65ch;margin:8px 0 14px}
+.flexibility {--color:#5bb7b4}
+.stretching {--color:#c58bd8}
+:root[data-theme=light] .flexibility {--color:#176965}
+:root[data-theme=light] .stretching {--color:#81519b}
+
+dialog > ul a {text-decoration:underline;color:var(--accent)}

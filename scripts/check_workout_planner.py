@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOGUE_COUNT = str(len(json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))["exercises"]))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--channel", default="msedge")
 parser.add_argument("--screenshots", type=Path)
@@ -110,7 +111,7 @@ try:
         page.wait_for_selector("#plannerWorkspace")
         assert page.locator(".planner-exercise").count() == 0
         assert page.locator(".planner-picker-row").count() == 30
-        assert "836" in page.inner_text("#plannerPickerCount")
+        assert CATALOGUE_COUNT in page.inner_text("#plannerPickerCount")
         assert not any("movement.bin.gz" in url for url in requests)
         page.locator('button[lang="en"]').click()
         # Disclosure navigation, keyboard support and outside dismissal.
@@ -325,7 +326,7 @@ try:
         page.wait_for_selector("#breathingMatches a")
         page.click("#reset")
         page.wait_for_selector("#cards .card")
-        assert page.inner_text("#count").endswith("836")
+        assert page.inner_text("#count").endswith(CATALOGUE_COUNT)
         page.click('#browseSections a[href="#library/chest"]')
         assert page.is_visible("#movementLinks")
         page.click("#cards .card")

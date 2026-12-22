@@ -15,11 +15,13 @@ const translations = {
     "allExercises": "Sve vježbe",
     "allMovements": "Svi pokreti",
     "exerciseSections": {
+      "machines": "Sprave", "flexibility": "Aktivna fleksibilnost", "stretching": "Istezanje",
       "chest": "Prsa", "back": "Leđa", "shoulders": "Ramena",
       "arms": "Ruke", "lower": "Noge i stražnjica", "core": "Trup",
       "mobility": "Mobilnost i ravnoteža", "conditioning": "Kondicija", "other": "Ostalo"
     },
     "exerciseFamilies": {
+      "machinePush": "Potisci na spravama", "machinePull": "Povlačenja na spravama", "machineLegs": "Noge i kukovi na spravama", "machineCore": "Trup na spravama", "activeHip": "Aktivni kukovi i noge", "activeUpper": "Aktivna ramena i ruke", "activeSpine": "Aktivna kralježnica i vrat", "activeAnkle": "Aktivni gležnjevi", "stretchHip": "Istezanje kukova i nogu", "stretchUpper": "Istezanje ruku i ramena", "stretchSpine": "Istezanje vrata i trupa", "stretchAnkle": "Istezanje gležnjeva i stopala",
       "chestpress": "Potisci za prsa", "pushup": "Sklekovi", "fly": "Letenje za prsa",
       "row": "Veslanja", "pulldown": "Povlačenja odozgo", "pullup": "Zgibovi",
       "straightpull": "Povlačenja ravnim rukama", "shrug": "Podizanje ramena",
@@ -51,6 +53,7 @@ const translations = {
     "primary": "Primarni mišići",
     "secondary": "Sekundarni mišići",
     "activation": "Uloga mišića",
+    "stretchTarget": "Cilj istezanja",
     "instructions": "Upute",
     "mistakes": "Česte greške",
     "breathing": "Disanje",
@@ -230,6 +233,7 @@ const translations = {
     "level": "Razina",
     "close": "Zatvori",
     "categoriesMap": {
+      "flexibility": "Fleksibilnost", "stretching": "Istezanje",
       "all": "Sve",
       "strength": "Snaga",
       "hypertrophy": "Hipertrofija",
@@ -266,6 +270,7 @@ const translations = {
       "advanced": "Napredna"
     },
     "categoryDescriptions": {
+      "flexibility": "Aktivna kontrola i povećanje dostupnog opsega pokreta.", "stretching": "Statičko i dinamičko istezanje ciljanih mišićnih skupina.",
       "strength": "Snaga i kontrola kroz cijeli opseg pokreta.",
       "hypertrophy": "Razvoj mišića kroz strukturirani trening.",
       "mobility": "Ugodan opseg i kontrola pokreta.",
@@ -280,7 +285,9 @@ const translations = {
     "mobility": "Mobilnost",
     "endurance": "Izdržljivost",
     "isometric": "Izometrija",
+    "flexibility": "Fleksibilnost", "stretching": "Istezanje",
     "trainingTitles": {
+      "flexibility": "Fleksibilnost", "stretching": "Istezanje",
       "stability": "Vježbe stabilnosti", "mobility": "Vježbe mobilnosti",
       "endurance": "Vježbe izdržljivosti", "isometric": "Izometričke vježbe"
     },
@@ -425,11 +432,13 @@ const translations = {
     "allExercises": "All exercises",
     "allMovements": "All movements",
     "exerciseSections": {
+      "machines": "Gym machines", "flexibility": "Active flexibility", "stretching": "Stretching",
       "chest": "Chest", "back": "Back", "shoulders": "Shoulders",
       "arms": "Arms", "lower": "Legs & glutes", "core": "Core",
       "mobility": "Mobility & balance", "conditioning": "Conditioning", "other": "Other"
     },
     "exerciseFamilies": {
+      "machinePush": "Machine pushing", "machinePull": "Machine pulling", "machineLegs": "Machine legs & hips", "machineCore": "Machine core", "activeHip": "Active hips & legs", "activeUpper": "Active shoulders & arms", "activeSpine": "Active spine & neck", "activeAnkle": "Active ankles", "stretchHip": "Hip & leg stretches", "stretchUpper": "Upper body stretches", "stretchSpine": "Neck & spine stretches", "stretchAnkle": "Ankle & foot stretches",
       "chestpress": "Chest presses", "pushup": "Push-ups", "fly": "Chest flyes",
       "row": "Rows", "pulldown": "Pulldowns", "pullup": "Pull-ups & chin-ups",
       "straightpull": "Straight-arm pulldowns", "shrug": "Shrugs", "pullapart": "Band pull-aparts",
@@ -458,6 +467,7 @@ const translations = {
     "primary": "Primary muscles",
     "secondary": "Secondary muscles",
     "activation": "Muscle role",
+    "stretchTarget": "Stretch target",
     "instructions": "Instructions",
     "mistakes": "Common mistakes",
     "breathing": "Breathing",
@@ -637,6 +647,7 @@ const translations = {
     "level": "Level",
     "close": "Close",
     "categoriesMap": {
+      "flexibility": "Flexibility", "stretching": "Stretching",
       "all": "All",
       "strength": "Strength",
       "hypertrophy": "Hypertrophy",
@@ -673,6 +684,7 @@ const translations = {
       "advanced": "Advanced"
     },
     "categoryDescriptions": {
+      "flexibility": "Active control and development of available range of motion.", "stretching": "Static and dynamic stretches for targeted muscle groups.",
       "strength": "Strength and control through the range of motion.",
       "hypertrophy": "Muscle development through structured training.",
       "mobility": "Comfortable range and movement control.",
@@ -687,7 +699,9 @@ const translations = {
     "mobility": "Mobility",
     "endurance": "Endurance",
     "isometric": "Isometric",
+    "flexibility": "Flexibility", "stretching": "Stretching",
     "trainingTitles": {
+      "flexibility": "Flexibility", "stretching": "Stretching",
       "stability": "Stability exercises", "mobility": "Mobility exercises",
       "endurance": "Endurance exercises", "isometric": "Isometric exercises"
     },
