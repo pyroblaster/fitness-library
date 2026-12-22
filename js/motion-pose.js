@@ -571,6 +571,29 @@ const motionPose=(()=>{
         if(style==='toeTap') box([0,.075,.39],[.57,.15,.32]);
         break;
       }
+      case 'breath':{
+        // Position reference for a respiratory exercise. The separate cutaway
+        // illustrates diaphragm and rib motion; this pose shows the setup.
+        if(style==='wall'){
+          hip=[0,.85,.025];box([0,.95,-.22],[.80,1.90,.04]);
+        }else if(style==='supported'){
+          lean=23;pelvis=12;hip=[0,.49,-.035];
+        }else if(style==='ninety'){
+          box([0,.275,.35],[.43,.44,.55]);
+        }else if(style==='child'){
+          hip=[0,.245,-.34];lean=pelvis=94;
+        }else if(style==='pelvicTilt'){
+          pelvis=-90-9*t;hip=[0,.128+.012*t,0];lean=-90;
+        }else if(style==='bridge'){
+          lean=pelvis=-90-25*t;hip=[0,.132+.22*t,.53*(cos(rad(25*t))-1)];head=xRot(-90);
+        }else if(style==='squat'){
+          feet=.16;hip=[0,.845-.29*t,-.17*t];lean=26*t;pelvis=21*t;
+        }else if(style==='sitStand'){
+          hip=[0,.49+.355*t,.04];lean=22*sin(PI*t);pelvis=lean*.65;
+        }else if(style==='sideReach') roll=-16*t;
+        else if(style==='openBook') roll=90-43*t;
+        break;
+      }
     }
     const torso=product(yRot(yaw),product(zRot(roll),xRot(lean)));
     const hips=product(zRot(pattern==='sideplank'?roll:position==='side'?90:pelvisRoll),xRot(pelvis));
@@ -1170,6 +1193,60 @@ const motionPose=(()=>{
             const target=add(shoulder,[s*.01,-.10,.17+.33*x]);
             reach(target,[s*.35,-1,0]);
             hand=frame(sub(wrist,elbow));
+          }
+          break;
+        }
+        case 'breath':{
+          const touch=(p,bend=[s*.6,-.6,0])=>reach(local(p),bend);
+          if(style==='hands'){
+            // A hand on the upper chest and the other on the abdomen.
+            touch([s*.075,s===1?1.31:1.04,.138]);
+            hand=product(torso,yRot(180));
+          }else if(style==='ribHands'||style==='wall'||style==='brace'||style==='ninety'){
+            touch([s*.11,1.18,.09],[s*.75,-.6,.15]);
+            hand=product(torso,yRot(-s*90));
+          }else if(style==='supported'){
+            reach([s*.13,.60,.29],[s*.25,-1,0]);
+          }else if(style==='prone'){
+            thigh(-90);foot=xRot(90);
+            reach([s*.075,.115,.70]);hand=product(xRot(-90),yRot(180));
+          }else if(style==='side'){
+            knee=add(root,[.27,0,.29]);ankle=add(knee,[.25,0,-.24]);
+            if(s>0) touch([s*.115,1.19,.08]);
+            else reach([-.32,.045,.30]);
+          }else if(style==='child'){
+            knee=[s*.10,.065,-.17];ankle=[s*.10,.075,-.52];foot=xRot(90);
+            reach([s*.18,.04,.45]);hand=product(xRot(-90),yRot(180));
+          }else if(style==='quad'){
+            knee=[s*.10,.065,-.17];ankle=[s*.10,.075,-.52];foot=xRot(90);
+            reach([s*.18,.04,.36]);hand=product(xRot(-90),yRot(180));
+          }else if(style==='pelvicTilt'||style==='bridge'){
+            ankle=[s*.123,.077,.535];arms(75,88);hand=product(xRot(-90),yRot(180));
+            if(style==='pelvicTilt') touch([s*.09,1.01,.12]);
+          }else if(style==='heelTap'){
+            if(s>0)thigh(178-79*t,90-50*t);
+            else thigh(178,90);
+            arms(180);
+          }else if(style==='armReach'){
+            arms(35+58*t,55+38*t);
+          }else if(style==='sideReach'){
+            if(s<0)arms(30+140*t,35+140*t);else arms(0,8);
+          }else if(style==='openBook'){
+            knee=add(root,[.27,0,.29]);ankle=add(knee,[.25,0,-.24]);
+            if(s>0){const a=rad(150*t);armVector([.04,sin(a),cos(a)]);}
+            else armVector([0,0,1]);
+          }else if(style==='squat'){
+            pole=[s*.28,0,1];foot=yRot(s*13);
+            arms(22+55*t,42+45*t);
+          }else if(style==='sitStand'){
+            ankle=[s*.125,.077,.29];
+            knee=undefined;arms(20+30*(1-t),62);
+          }else{
+            if(position==='seat') reach([s*.14,.55,.31]);
+            else arms(0,8);
+          }
+          if(style==='ninety'){
+            knee=link(root,178,.416);ankle=link(knee,90,.356);foot=xRot(-90);
           }
           break;
         }

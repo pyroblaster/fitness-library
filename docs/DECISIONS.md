@@ -15,6 +15,8 @@ These decisions come from [product specification v1.0](PROJECT_SPEC.md). Track i
 
 On 2026-12-22, the project owner requested a burgundy, maroon and red interface palette and a substantial expansion of mobility, stability, endurance and isometric exercises. The UI accent is updated in the design system. The established lime, blue and gold anatomical highlight meanings remain in use so muscles and tendons can be distinguished from interface controls.
 
+On 2026-12-22, the project owner requested a dedicated breathing module with animated exercises and explanations of the lungs, diaphragm, muscles, tendons, posture and hips. The new catalogue is separate from the 836 exercise records and is accessible through navigation, the Overview shortcut and global search. It uses the project atlas and sourced educational explanations with illustrative breathing timing.
+
 ## Development workflow
 
 ChatGPT is used for:

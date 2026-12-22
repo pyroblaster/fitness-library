@@ -24,6 +24,12 @@ The interface uses a burgundy and red accent palette. Inside anatomical demonstr
 
 The movements are illustrative poses on a simplified [Z-Anatomy model](assets/Z-ANATOMY.md). They have not been independently reviewed for clinical or rehabilitation use.
 
+## Breathing exercises
+
+Open **Breathing** from the sidebar or the Overview shortcut. The module has 25 additional bilingual drills for foundations, pacing and relaxation, posture and mobility, and core coordination. Select an exercise and start the optional phase guide to see inhalation, exhalation and body-position motion in two synchronized 3D viewers. Adjust the demonstration speed, scrub the cycle, rotate the respiratory cutaway, or switch among lungs, diaphragm, ribs, core and pelvic close-up. The box-breathing drill offers optional short pauses that can be skipped. Timings are illustrative and can be adapted to a comfortable rhythm.
+
+The learning guide explains how the lungs, diaphragm and intercostal muscles cooperate during breathing, how abdominal pressure and trunk stabilization relate to the pelvis and hips, and the distinction between respiratory movement and tendon loading. Each drill has technique, muscle and posture context, reminders and linked sources. The cutaway uses lung lobes, airways, skeletal and muscle surfaces adapted from the same licensed Z-Anatomy archive. Motion magnitude and airflow markers are illustrative rather than clinical measures. If WebGL is unavailable, an animated 2D respiratory schematic and rendered posture references remain usable.
+
 ## Anatomy Explorer
 
 Open the first Overview tile or visit `#anatomy`. Drag horizontally to turn the 3D figure and vertically to move it. You can also focus the figure and use the arrow keys. Use the zoom buttons for a closer look. The 2D diagrams remain available when WebGL 2 or the model is unavailable.
@@ -49,6 +55,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 - `data/exercises.json` contains bilingual exercise records and muscle names in Croatian, English and Latin.
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
 - `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
+- `data/breathing.json`, `js/breathing.js`, `js/breathing-anatomy.js` and `css/breathing.css` provide the respiratory learning module. `scripts/build_breathing_anatomy.py` and `scripts/render_breathing_previews.py` generate its model and images.
 
 ## Documentation
 

@@ -53,10 +53,12 @@ function atlasSelect(item,fit=false){
   atlas.chosen=item;
   $('#atlasTag').innerHTML=`<span class="${item.tendon?'gold':'primary'}">${at(item.side)} · ${item.tendon?t('layerTendons'):t('layerMuscles')}</span> ${safe(item.name)}`;
   const mate=atlas.items.find(other=>other.name===item.name && other.side===item.side && other.tendon!==item.tendon);
+  const respiratory=/diaphragm|intercostal|abdominis|abdominal oblique|scalenus|sternocleidomastoid|pubococcygeus|iliococcygeus|coccygeus|psoas major/i.test(item.name);
   $('#atlasSelection').innerHTML=`<small>${at(item.area)} · ${at(item.side)}</small>
     <h2 class="${item.tendon?'gold':'primary'}">${safe(atlasName(item))}</h2>
     ${mate?`<button id="mate">${at(mate.tendon?'tendon':'muscle')} ${icon('arrow')}</button>`:''}
-    ${item.group?`<button id="toGroup">${at('group')} ${icon('arrow')}</button>`:''}`;
+    ${item.group?`<button id="toGroup">${at('group')} ${icon('arrow')}</button>`:''}
+    ${respiratory?`<a class="source" href="#breathing">${t('respirationTitle')} ${icon('arrow')}</a>`:''}`;
   if(mate) $('#mate').onclick=()=>atlasReveal(mate,true);
   if(item.group) $('#toGroup').onclick=()=>{
     explore.tendons=!!anatomy.tendons[item.group];

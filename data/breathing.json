@@ -1,0 +1,2272 @@
+{
+  "schemaVersion": "1.0",
+  "sources": {
+    "lungs": {
+      "label": {
+        "hr": "NHLBI — Kako pluća rade",
+        "en": "NHLBI — How the lungs work"
+      },
+      "url": "https://www.nhlbi.nih.gov/health/lungs"
+    },
+    "controls": {
+      "label": {
+        "hr": "NHLBI — Mišići i kontrola disanja",
+        "en": "NHLBI — Muscles and control of breathing"
+      },
+      "url": "https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing"
+    },
+    "gas": {
+      "label": {
+        "hr": "NHLBI — Izmjena plinova",
+        "en": "NHLBI — Gas exchange"
+      },
+      "url": "https://www.nhlbi.nih.gov/health/lungs/breathing-benefits"
+    },
+    "mechanics": {
+      "label": {
+        "hr": "OpenStax — Mehanika disanja",
+        "en": "OpenStax — Process of breathing"
+      },
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+    },
+    "muscles": {
+      "label": {
+        "hr": "OpenStax — Mišići prsnog koša i trbuha",
+        "en": "OpenStax — Thorax and abdominal muscles"
+      },
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+    },
+    "diaphragm": {
+      "label": {
+        "hr": "Cleveland Clinic — Dijafragmalno disanje",
+        "en": "Cleveland Clinic — Diaphragmatic breathing"
+      },
+      "url": "https://my.clevelandclinic.org/health/treatments/9445-diaphragmatic-breathing"
+    },
+    "lips": {
+      "label": {
+        "hr": "Cleveland Clinic — Izdisaj kroz skupljene usne",
+        "en": "Cleveland Clinic — Pursed-lip breathing"
+      },
+      "url": "https://my.clevelandclinic.org/health/treatments/9443-pursed-lip-breathing"
+    },
+    "stress": {
+      "label": {
+        "hr": "NHS — Vježbe disanja za stres",
+        "en": "NHS — Breathing exercises for stress"
+      },
+      "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/"
+    },
+    "pelvic": {
+      "label": {
+        "hr": "NHS Plymouth — Opuštanje zdjeličnog dna",
+        "en": "NHS Plymouth — Pelvic floor relaxation"
+      },
+      "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-pelvic-floor-relaxation-5338/"
+    },
+    "coordination": {
+      "label": {
+        "hr": "NHS Wirral — Učenje disanja",
+        "en": "NHS Wirral — Learn to breathe"
+      },
+      "url": "https://www.wchc.nhs.uk/services/pelvic-health/learn-to-breathe/"
+    },
+    "posture": {
+      "label": {
+        "hr": "Hodges i Gandevia — Disanje i kontrola trupa",
+        "en": "Hodges & Gandevia — Respiratory and postural activity"
+      },
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2269747/"
+    },
+    "demand": {
+      "label": {
+        "hr": "Hodges i sur. — Posturalna aktivnost i zahtjevi disanja",
+        "en": "Hodges et al. — Postural activity and respiratory demand"
+      },
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2278995/"
+    },
+    "mri": {
+      "label": {
+        "hr": "Talasz i sur. — MR studija gibanja dijafragme i zdjeličnog dna",
+        "en": "Talasz et al. — MRI study of diaphragm and pelvic floor motion"
+      },
+      "url": "https://doi.org/10.1007/s00192-010-1240-z"
+    },
+    "slow": {
+      "label": {
+        "hr": "Studija — Sporo disanje i omjer udaha i izdaha",
+        "en": "Trial — Slow breathing and exhale-to-inhale ratios"
+      },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36871835/"
+    },
+    "box": {
+      "label": {
+        "hr": "Cleveland Clinic — Kvadratno disanje",
+        "en": "Cleveland Clinic — Box breathing"
+      },
+      "url": "https://health.clevelandclinic.org/box-breathing-benefits"
+    },
+    "positions": {
+      "label": {
+        "hr": "NHS — Položaji za olakšano disanje",
+        "en": "NHS — Breathing control and supported positions"
+      },
+      "url": "https://www.cuh.nhs.uk/patient-information/breathing-pattern-disorders-and-physiotherapy/"
+    },
+    "safety": {
+      "label": {
+        "hr": "NHS — Kada potražiti pomoć zbog otežanog disanja",
+        "en": "NHS — When to seek help for breathlessness"
+      },
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/"
+    }
+  },
+  "lessons": [
+    {
+      "id": "air",
+      "title": {
+        "hr": "Pluća, dijafragma i zrak",
+        "en": "Lungs, diaphragm and air"
+      },
+      "paragraphs": [
+        {
+          "hr": "Pluća su elastični organi u prsnom košu. Zrak kroz nos ili usta i dušnik dolazi do plućnih mjehurića, gdje kisik ulazi u krv, a ugljikov dioksid prelazi iz krvi u zrak koji izdišemo.",
+          "en": "The lungs are elastic organs inside the chest. Air passes through the nose or mouth and trachea to the alveoli, where oxygen enters the blood and carbon dioxide moves from blood into exhaled air."
+        },
+        {
+          "hr": "Dijafragma je kupolasti skeletni mišić između prsnog koša i trbuha. Pluća se ne pune zato što ih svjesno stišćemo, već zato što respiratorni mišići mijenjaju volumen i tlak prsne šupljine.",
+          "en": "The diaphragm is a dome-shaped skeletal muscle dividing the chest from the abdomen. Respiratory muscles change the volume and pressure inside the chest, causing air to move into or out of the lungs."
+        }
+      ],
+      "sources": [
+        "lungs",
+        "gas",
+        "mechanics"
+      ]
+    },
+    {
+      "id": "inhale",
+      "title": {
+        "hr": "Što se događa pri udahu?",
+        "en": "What happens on inhalation?"
+      },
+      "paragraphs": [
+        {
+          "hr": "Dijafragma se kontrahira i njezina kupola spušta i izravnava. Vanjski međurebreni mišići pomažu širiti i podizati rebra. Prostor za pluća povećava se, tlak u njima pada ispod atmosferskog i zrak ulazi.",
+          "en": "The diaphragm contracts, and its dome flattens and descends. External intercostal muscles help expand and elevate the ribs. The space available to the lungs increases, pressure falls below atmospheric pressure, and air enters."
+        },
+        {
+          "hr": "Pritom se trbušna stijenka može prirodno pomaknuti prema van. Zrak ostaje u plućima: osjećaj širenja trbuha, bokova i leđa posljedica je gibanja tkiva i promjene tlaka, ne dolaska zraka u trbuh.",
+          "en": "The abdominal wall may naturally expand outward. Air remains in the lungs. Feeling expansion in the belly, sides or back reflects tissue movement and changing pressure."
+        }
+      ],
+      "sources": [
+        "controls",
+        "mechanics",
+        "muscles"
+      ]
+    },
+    {
+      "id": "exhale",
+      "title": {
+        "hr": "Što se događa pri izdahu?",
+        "en": "What happens on exhalation?"
+      },
+      "paragraphs": [
+        {
+          "hr": "Pri mirnom izdahu dijafragma i mišići udaha opuštaju se. Elastični povrat pluća i prsnog koša smanjuje volumen prsne šupljine pa zrak izlazi. Pri bržem ili snažnom izdahu trbušni mišići i dio unutarnjih međurebrenih mišića mogu pomoći.",
+          "en": "During quiet exhalation, the diaphragm and inspiratory muscles relax. Elastic recoil of the lungs and chest reduces chest volume and air flows out. During faster or forceful expiration, abdominal muscles and portions of the internal intercostals can assist."
+        },
+        {
+          "hr": "Kod vježbi sporog disanja izdah neka bude blag i prirodan, bez forsiranja posljednje količine zraka. U naporu ritam i dubina disanja prirodno se prilagođavaju zahtjevu aktivnosti.",
+          "en": "During paced breathing practice keep the exhale gentle and natural. During physical effort, breathing rate and depth naturally adapt to the activity."
+        }
+      ],
+      "sources": [
+        "gas",
+        "controls",
+        "mechanics"
+      ]
+    },
+    {
+      "id": "posture",
+      "title": {
+        "hr": "Rebra, kralježnica i postura",
+        "en": "Ribs, spine and posture"
+      },
+      "paragraphs": [
+        {
+          "hr": "Dijafragma sudjeluje i u regulaciji tlaka u trbuhu tijekom zadataka stabilizacije trupa. Trbušna stijenka i mišići uz kralježnicu surađuju kako bi pomogli kontroli trupa dok dišemo i mičemo se. Uloga dijafragme mijenja se kada porastu respiratorni zahtjevi.",
+          "en": "The diaphragm also helps regulate abdominal pressure during trunk stabilization tasks. Abdominal and spinal muscles coordinate to help control the torso while we breathe and move. The diaphragm's contribution changes as respiratory demands rise."
+        },
+        {
+          "hr": "Položaj trupa mijenja oslonac i raspoloživi prostor za gibanje rebara. Vježbanje u više udobnih položaja može pomoći u osvještavanju disanja i napetosti. Nema jedne obvezne idealne posture, a sama vježba disanja ne preoblikuje kralježnicu.",
+          "en": "Torso position changes support and the available rib movement. Practising in different comfortable positions can help you notice breathing and tension. There is no single required ideal posture, and breathing practice alone does not reshape the spine."
+        }
+      ],
+      "sources": [
+        "posture",
+        "demand",
+        "positions"
+      ]
+    },
+    {
+      "id": "hips",
+      "title": {
+        "hr": "Zdjelica, kukovi i zdjelično dno",
+        "en": "Pelvis, hips and pelvic floor"
+      },
+      "paragraphs": [
+        {
+          "hr": "Dijafragma čini gornji dio sustava koji upravlja tlakom u trbuhu, dok zdjelično dno i trbušna stijenka sudjeluju u potpori zdjeličnih organa i kontroli tlaka. Pri mirnom udahu zdjelično dno može se blago spustiti, a pri izdahu vratiti prema gore. To je opaženo u maloj MR studiji zdravih žena; gibanje ovisi o položaju i naporu.",
+          "en": "The diaphragm forms the upper part of the abdominal pressure system, while the pelvic floor and abdominal wall help support pelvic organs and regulate pressure. During quiet inhalation the pelvic floor may descend slightly, and during exhalation it may return upward. This was observed in a small MRI study of healthy women; movement varies with position and effort."
+        },
+        {
+          "hr": "Savijanje kukova, oslonac stopala ili položaj na boku mogu promijeniti osjećaj napetosti trupa i zdjelice. To može olakšati uvježbavanje koordinacije u određenom položaju. Zrak ne putuje u kukove, a disanje samo po sebi ne vraća zdjelicu u određeni položaj niti zamjenjuje trening mišića kukova.",
+          "en": "Hip flexion, foot support or side-lying can change the sensation of trunk and pelvic tension. This may make coordination easier to practise in a given position. Air does not travel into the hips, and breathing alone does not reposition the pelvis or replace hip muscle training."
+        }
+      ],
+      "sources": [
+        "pelvic",
+        "mri",
+        "posture"
+      ]
+    },
+    {
+      "id": "tendon",
+      "title": {
+        "hr": "Mišići, tetive i vezivna tkiva",
+        "en": "Muscles, tendons and connective tissues"
+      },
+      "paragraphs": [
+        {
+          "hr": "Mišićni dio dijafragme pripojen je na središnju tetivu koja prenosi sile tijekom kontrakcije. Zlatna površina u prikazu označava tu tetivnu regiju. Plućno tkivo i pleura sudjeluju u elastičnom povratu i prijenosu promjena tlaka; nisu skeletni mišići.",
+          "en": "The muscular diaphragm attaches to a central tendon that transmits force during contraction. The gold surface in the cutaway identifies this tendinous region. Lung tissue and pleura contribute to elastic recoil and pressure transmission and are not skeletal muscles."
+        },
+        {
+          "hr": "Mirno disanje proizvodi malu, ponavljajuću aktivnost respiratornih mišića. Takve vježbe nisu zamjena za progresivno opterećenje tetiva i ne mogu izolirano ojačati Ahilovu, patelarnu ili druge tetive. U treningu disanje može pomoći uskladiti napor i stabilizaciju trupa.",
+          "en": "Quiet breathing produces small, repeated respiratory muscle activity. Breathing drills do not substitute for progressive tendon loading and cannot selectively strengthen the Achilles, patellar or other tendons. During training, breathing can help coordinate effort and trunk control."
+        }
+      ],
+      "sources": [
+        "muscles",
+        "mechanics",
+        "posture"
+      ]
+    },
+    {
+      "id": "pace",
+      "title": {
+        "hr": "Ritam, nos, usta i napor",
+        "en": "Pace, nose, mouth and effort"
+      },
+      "paragraphs": [
+        {
+          "hr": "U miru je udah kroz nos često ugodan, a izdah kroz nos ili usta moguć je ovisno o aktivnosti i prolaznosti dišnih putova. Tijekom vježbanja disanje kroz usta može biti prirodan način zadovoljavanja većih ventilacijskih potreba.",
+          "en": "At rest, nasal inhalation is often comfortable. Exhaling through the nose or mouth is possible depending on the activity and airway patency. During exercise, mouth breathing can naturally meet higher ventilation demands."
+        },
+        {
+          "hr": "Sporo, ugodno disanje može pomoći opuštanju i usmjeravanju pažnje. Dulji izdah nekima odgovara, no istraživanje nije pokazalo pouzdanu prednost nad jednako dugim udahom i izdahom. U laganim pokretima možeš vježbati izdah tijekom napora. Upute za teško dizanje ili zadržavanje daha zahtijevaju drugačiji kontekst.",
+          "en": "Slow, comfortable breathing can support relaxation and focused attention. Some people prefer longer exhales, but one trial found no reliable advantage over equal-phase breathing. In light movements, practise breathing out during the effort. Heavy lifting and breath-hold techniques require a different context."
+        }
+      ],
+      "sources": [
+        "stress",
+        "slow",
+        "coordination",
+        "controls"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "name": {
+        "hr": "Dijafragmalno / trbušno",
+        "en": "Diaphragmatic / belly breathing"
+      },
+      "feel": {
+        "hr": "Blago širenje donjih rebara i trbuha, bez forsiranja.",
+        "en": "Gentle expansion of the lower ribs and abdominal wall."
+      },
+      "mechanism": {
+        "hr": "Dijafragma i vanjski međurebreni mišići koordinirano rade.",
+        "en": "Diaphragm and external intercostals work together."
+      },
+      "use": {
+        "hr": "Osvještavanje mirnog disanja u udobnom položaju.",
+        "en": "Awareness of relaxed breathing in a comfortable position."
+      }
+    },
+    {
+      "name": {
+        "hr": "Bočno / 360° disanje",
+        "en": "Lateral / 360° breathing"
+      },
+      "feel": {
+        "hr": "Osjeća se širenje rebara prema naprijed, bočno i straga.",
+        "en": "Notice expansion around the front, sides and back of the ribs."
+      },
+      "mechanism": {
+        "hr": "Ista fiziologija udaha uz naglasak na gibanju prsnog koša.",
+        "en": "Same inhalation physiology with attention to chest-wall motion."
+      },
+      "use": {
+        "hr": "Učenje gibanja rebara i koordinacije s trupom.",
+        "en": "Practising rib motion and trunk coordination."
+      }
+    },
+    {
+      "name": {
+        "hr": "Gornji prsni koš",
+        "en": "Upper-chest breathing"
+      },
+      "feel": {
+        "hr": "Više gibanja u gornjim rebrima, ramenima ili vratu.",
+        "en": "More movement in the upper ribs, shoulders or neck."
+      },
+      "mechanism": {
+        "hr": "Pomoćni mišići vrata i prsnog koša mogu više sudjelovati, osobito pri većem naporu.",
+        "en": "Accessory muscles of the neck and chest may contribute more, particularly during higher effort."
+      },
+      "use": {
+        "hr": "Prirodan dio prilagodbe na veće zahtjeve; u miru nije cilj forsirati podizanje ramena.",
+        "en": "A natural component of increased demand; at rest, avoid deliberately forcing the shoulders up."
+      }
+    },
+    {
+      "name": {
+        "hr": "Izdisaj kroz skupljene usne",
+        "en": "Pursed-lip breathing"
+      },
+      "feel": {
+        "hr": "Blag, usporen izdah kroz mali otvor usana.",
+        "en": "Gentle, slower exhalation through a small lip opening."
+      },
+      "mechanism": {
+        "hr": "Mali otpor na izlazu zraka pomaže kontrolirati protok.",
+        "en": "Mild resistance at the outlet helps control airflow."
+      },
+      "use": {
+        "hr": "Učenje ritma izdaha; kod dišnih bolesti primjenjivati prema savjetu stručnjaka.",
+        "en": "Practice exhale pacing; use clinician guidance for respiratory conditions."
+      }
+    },
+    {
+      "name": {
+        "hr": "Disanje uz stabilizaciju trupa",
+        "en": "Breathing with trunk bracing"
+      },
+      "feel": {
+        "hr": "Umjerena napetost oko trupa uz nastavak disanja.",
+        "en": "Mild tension around the trunk while continuing to breathe."
+      },
+      "mechanism": {
+        "hr": "Dijafragma, trbušna stijenka i drugi stabilizatori koordiniraju tlak i pokret.",
+        "en": "The diaphragm, abdominal wall and other stabilizers coordinate pressure and movement."
+      },
+      "use": {
+        "hr": "Koordinacija lakih pokreta i disanja bez prisilnog zadržavanja daha.",
+        "en": "Coordination of light movement and breathing without forced breath holding."
+      }
+    }
+  ],
+  "safety": {
+    "hr": "Vježbaj udobno i bez forsiranja. Slobodno skrati brojanje ili se vrati normalnom disanju. Ako osjetiš vrtoglavicu, nedostatak zraka, bol ili nelagodu, prekini. Kod novih ili pogoršanih problema s disanjem potraži stručnu procjenu; iznenadano teško disanje ili jaka bol u prsima zahtijevaju hitnu pomoć.",
+    "en": "Practise comfortably without forcing. Shorten counts or return to ordinary breathing whenever needed. Stop if you feel dizzy, short of breath, painful or uncomfortable. Seek professional assessment for new or worsening breathing problems; sudden severe difficulty breathing or severe chest pain requires urgent help."
+  },
+  "exercises": [
+    {
+      "id": "supine-diaphragm",
+      "group": "foundations",
+      "name": {
+        "hr": "Dijafragmalno disanje ležeći",
+        "en": "Supine diaphragmatic breathing"
+      },
+      "position": {
+        "hr": "Na leđima, savijena koljena",
+        "en": "Supine, knees bent"
+      },
+      "summary": {
+        "hr": "Upoznaj prirodno gibanje donjih rebara i trbuha.",
+        "en": "Notice the natural movement of the lower ribs and abdominal wall."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na leđa s udobno savijenim koljenima. Jedan dlan položi na prsa, drugi na trbuh.",
+          "en": "Lie on your back with knees comfortably bent. Place one hand on the chest and one on the abdomen."
+        },
+        {
+          "hr": "Udahni tiho kroz nos i osjeti kako se donja rebra i trbuh blago šire.",
+          "en": "Inhale gently through the nose and notice the lower ribs and belly expand slightly."
+        },
+        {
+          "hr": "Izdahni bez pritiska. Dopusti da se trbuh i rebra vrate.",
+          "en": "Exhale gently and let the abdomen and ribs return."
+        }
+      ],
+      "effects": {
+        "hr": "Oslonac leđa i nogu smanjuje potrebu za održavanjem uspravnog položaja, pa se lakše usredotočuješ na disanje i napetost oko trupa.",
+        "en": "Supporting the back and legs reduces the demand of standing upright, allowing attention to breathing and trunk tension."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i vanjski međurebreni mišići sudjeluju u udahu; izdah je uglavnom elastičan povrat.",
+        "en": "The diaphragm and external intercostals contribute to inhalation; quiet exhalation is mainly elastic recoil."
+      },
+      "avoid": {
+        "hr": "Nemoj namjerno gurati trbuh rukom ni zadržavati ramena ukočena.",
+        "en": "Avoid pushing the abdomen outward or holding the shoulders rigid."
+      },
+      "sources": [
+        "diaphragm",
+        "mechanics",
+        "stress"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/supine-diaphragm.webp",
+      "pose": {
+        "id": "breath-supine-diaphragm",
+        "angle": 65,
+        "variant": {
+          "pattern": "breath",
+          "position": "supine",
+          "style": "hands",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "seated-diaphragm",
+      "group": "foundations",
+      "name": {
+        "hr": "Dijafragmalno disanje sjedeći",
+        "en": "Seated diaphragmatic breathing"
+      },
+      "position": {
+        "hr": "Sjed na stabilnoj stolici",
+        "en": "Seated on a stable chair"
+      },
+      "summary": {
+        "hr": "Primijeni mirno disanje u svakodnevnom sjedećem položaju.",
+        "en": "Practise relaxed breathing in an everyday seated position."
+      },
+      "instructions": [
+        {
+          "hr": "Sjedni udobno, stopala osloni na pod. Postavi dlanove na prsa i trbuh.",
+          "en": "Sit comfortably with feet supported on the floor. Rest hands on chest and belly."
+        },
+        {
+          "hr": "Udahni do ugodne dubine uz opušten vrat i ramena.",
+          "en": "Take a comfortable inhalation with neck and shoulders relaxed."
+        },
+        {
+          "hr": "Izdahni tiho kroz nos ili blago otvorena usta.",
+          "en": "Exhale quietly through the nose or gently open mouth."
+        }
+      ],
+      "effects": {
+        "hr": "Pomaže vježbati disanje dok je trup uspravan. Oslonac stopala i sjedala mijenja osjećaj stabilnosti zdjelice bez prisilnog namještanja posture.",
+        "en": "Practises breathing with the trunk upright. Foot and seat support change how pelvic stability feels without forcing a posture."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i međurebreni mišići stvaraju udah, a trbušna stijenka se prilagođava.",
+        "en": "The diaphragm and intercostals produce inhalation while the abdominal wall accommodates movement."
+      },
+      "avoid": {
+        "hr": "Ne izvijaj leđa niti stišći trbuh kako bi sjedio 'savršeno'.",
+        "en": "Avoid arching your back or gripping your abdomen to sit 'perfectly'."
+      },
+      "sources": [
+        "diaphragm",
+        "stress",
+        "posture"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/seated-diaphragm.webp",
+      "pose": {
+        "id": "breath-seated-diaphragm",
+        "angle": 42,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "hands",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "standing-breath",
+      "group": "foundations",
+      "name": {
+        "hr": "Mirno disanje u stajanju",
+        "en": "Quiet standing breathing"
+      },
+      "position": {
+        "hr": "Uspravni stav",
+        "en": "Upright standing"
+      },
+      "summary": {
+        "hr": "Uskladi mirno disanje s osloncem na stopalima.",
+        "en": "Coordinate relaxed breathing while supported on both feet."
+      },
+      "instructions": [
+        {
+          "hr": "Stani u prirodan stav, ravnomjerno rasporedi težinu i opusti koljena.",
+          "en": "Stand naturally with weight distributed comfortably and knees relaxed."
+        },
+        {
+          "hr": "Udahni bez forsiranja i primijeti gibanje donjih rebara.",
+          "en": "Inhale without forcing and notice the motion of the lower ribs."
+        },
+        {
+          "hr": "Izdahni bez namjernog stiskanja stražnjice ili trbuha.",
+          "en": "Exhale without deliberately squeezing glutes or abdomen."
+        }
+      ],
+      "effects": {
+        "hr": "Stajanje traži tihu kontrolu ravnoteže i trupa. Vježba povezuje tu kontrolu s neprekinutim respiratornim ritmom.",
+        "en": "Standing requires quiet balance and trunk control. This drill practises maintaining that control while breathing continues."
+      },
+      "muscleRoles": {
+        "hr": "Respiratorni mišići rade uz posturalnu aktivnost trupa i nogu.",
+        "en": "Breathing muscles work alongside postural activity in the trunk and legs."
+      },
+      "avoid": {
+        "hr": "Nemoj zaključavati koljena ili podizati ramena pri svakom udahu.",
+        "en": "Avoid locking the knees or lifting the shoulders on every breath."
+      },
+      "sources": [
+        "controls",
+        "diaphragm",
+        "posture"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 3
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/standing-breath.webp",
+      "pose": {
+        "id": "breath-standing-breath",
+        "angle": 42,
+        "variant": {
+          "pattern": "breath",
+          "position": "stand",
+          "style": "hands",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "rib-expansion",
+      "group": "foundations",
+      "name": {
+        "hr": "Bočno i 360° disanje rebara",
+        "en": "Lateral / 360-degree rib breathing"
+      },
+      "position": {
+        "hr": "Sjedeći, dlanovi na donjim rebrima",
+        "en": "Seated, hands on lower ribs"
+      },
+      "summary": {
+        "hr": "Osjeti širenje prsnog koša naprijed, bočno i straga.",
+        "en": "Notice chest expansion around the front, sides and back."
+      },
+      "instructions": [
+        {
+          "hr": "Dlanove postavi na bočne strane donjih rebara. Osloni stopala.",
+          "en": "Rest hands on the sides of the lower ribs and support your feet."
+        },
+        {
+          "hr": "Udahni ugodno i pokušaj zamijetiti širenje pod dlanovima, uključujući bočne i stražnje strane rebara.",
+          "en": "Inhale comfortably and notice expansion under the hands, including the sides and back of the ribs."
+        },
+        {
+          "hr": "Dopusti rebrima da se tijekom izdaha prirodno vrate.",
+          "en": "Let the ribs naturally return during exhalation."
+        }
+      ],
+      "effects": {
+        "hr": "Povećava svijest o gibanju prsnog koša. Može biti korisna priprema za pokrete ruku i trupa, bez usmjeravanja zraka izvan pluća.",
+        "en": "Develops awareness of chest-wall motion. It can prepare you to coordinate arm and trunk movements; air remains inside the lungs."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma, vanjski međurebreni mišići i elastičnost prsnog koša zajedno omogućuju širenje.",
+        "en": "The diaphragm, external intercostals and elasticity of the chest work together to permit expansion."
+      },
+      "avoid": {
+        "hr": "Ne guraj rebra u krajnji opseg niti pokušavaj napuhati samo jedan dio pluća.",
+        "en": "Avoid forcing the ribs to end range or trying to inflate only one part of the lungs."
+      },
+      "sources": [
+        "mechanics",
+        "pelvic",
+        "diaphragm"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "ribs",
+      "movement": "none",
+      "preview": "assets/breathing/rib-expansion.webp",
+      "pose": {
+        "id": "breath-rib-expansion",
+        "angle": 35,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "ribHands",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "pursed-lips",
+      "group": "pacing",
+      "name": {
+        "hr": "Disanje kroz skupljene usne",
+        "en": "Pursed-lip breathing"
+      },
+      "position": {
+        "hr": "Sjedeći, opuštena ramena",
+        "en": "Seated, shoulders relaxed"
+      },
+      "summary": {
+        "hr": "Uvježbaj blag, usporen izdah.",
+        "en": "Practise a gentle, slower exhalation."
+      },
+      "instructions": [
+        {
+          "hr": "Sjedni udobno i opusti čeljust, ramena i vrat.",
+          "en": "Sit comfortably and relax your jaw, shoulders and neck."
+        },
+        {
+          "hr": "Udahni kroz nos bez uzimanja velikog prisilnog udaha.",
+          "en": "Inhale through the nose without taking an oversized forced breath."
+        },
+        {
+          "hr": "Lagano skupi usne i izdahni polako kroz mali otvor, koliko je ugodno.",
+          "en": "Gently purse the lips and allow air to flow slowly through the small opening as comfortable."
+        }
+      ],
+      "effects": {
+        "hr": "Mali otpor na izlazu zraka olakšava usporavanje izdaha. To je način uvježbavanja kontrole protoka, bez tvrdnje da povećava kapacitet zdravih pluća.",
+        "en": "Mild outlet resistance helps slow airflow. This practises flow control without claiming increased capacity of healthy lungs."
+      },
+      "muscleRoles": {
+        "hr": "Izdah koordinira elastični povrat prsnog koša i položaj usana; nema potrebe za snažnim stiskanjem trbuha.",
+        "en": "Exhalation combines elastic recoil and lip position; forceful abdominal gripping is unnecessary."
+      },
+      "avoid": {
+        "hr": "Nemoj puhati silom ni nastavljati ako se javlja osjećaj nedostatka zraka. Kod bolesti dišnog sustava slijedi savjet liječnika.",
+        "en": "Avoid blowing forcefully or continuing if air hunger develops. Follow clinical guidance for respiratory conditions."
+      },
+      "sources": [
+        "lips",
+        "controls",
+        "safety"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 2
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/pursed-lips.webp",
+      "pose": {
+        "id": "breath-pursed-lips",
+        "angle": 42,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "hands",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "equal-pace",
+      "group": "pacing",
+      "name": {
+        "hr": "Jednako dugo udisanje i izdisanje",
+        "en": "Equal-count breathing"
+      },
+      "position": {
+        "hr": "Sjedeći ili drugi udoban položaj",
+        "en": "Seated or another comfortable position"
+      },
+      "summary": {
+        "hr": "Usmjeri pažnju na ravnomjeran ritam.",
+        "en": "Direct attention to an even respiratory rhythm."
+      },
+      "instructions": [
+        {
+          "hr": "Pronađi udoban položaj i nekoliko puta diši normalno.",
+          "en": "Find a comfortable position and take a few ordinary breaths."
+        },
+        {
+          "hr": "Udahni nježno brojeći primjerice do četiri, ili skrati brojanje.",
+          "en": "Inhale gently for an example count of four, or use a shorter count."
+        },
+        {
+          "hr": "Izdahni istim ugodnim ritmom, bez dodavanja stanke.",
+          "en": "Exhale at the same comfortable pace without adding a pause."
+        }
+      ],
+      "effects": {
+        "hr": "Može pomoći usmjeravanju pažnje i opuštanju. Cilj je ugodan ritam, a ne najveća moguća dubina udaha.",
+        "en": "May support focused attention and relaxation. The goal is a comfortable rhythm rather than maximum breath depth."
+      },
+      "muscleRoles": {
+        "hr": "Uobičajeni respiratorni mišići rade sporijim voljnim ritmom.",
+        "en": "The usual respiratory muscles work at a voluntarily slower rhythm."
+      },
+      "avoid": {
+        "hr": "Ako brojanje izaziva napor, prijeđi na kraći ili prirodni ritam.",
+        "en": "If counting creates strain, use shorter counts or your ordinary rhythm."
+      },
+      "sources": [
+        "stress",
+        "slow"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 4
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/equal-pace.webp",
+      "pose": {
+        "id": "breath-equal-pace",
+        "angle": 42,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "relaxed",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "longer-exhale",
+      "group": "pacing",
+      "name": {
+        "hr": "Disanje s duljim izdahom",
+        "en": "Gentle longer-exhale breathing"
+      },
+      "position": {
+        "hr": "Sjedeći ili ležeći",
+        "en": "Seated or lying comfortably"
+      },
+      "summary": {
+        "hr": "Istraži nešto dulji izdah bez napora.",
+        "en": "Explore a slightly longer exhale without effort."
+      },
+      "instructions": [
+        {
+          "hr": "Opusti ramena i sjedni ili legni u udoban položaj.",
+          "en": "Relax shoulders and sit or lie comfortably."
+        },
+        {
+          "hr": "Udahni mirno, primjerice tri sekunde.",
+          "en": "Inhale quietly for an example of three seconds."
+        },
+        {
+          "hr": "Dopusti dulji izdah, primjerice pet sekundi, samo ako je ugodno.",
+          "en": "Allow a longer exhale, for example five seconds, only if comfortable."
+        }
+      ],
+      "effects": {
+        "hr": "Sporo brojanje nekima pomaže pri opuštanju. U zdravih odraslih dulji izdah nije pokazao pouzdano bolji učinak na stres od jednakog ritma.",
+        "en": "Slow counting helps some people relax. In healthy adults, longer exhales have not shown a reliable stress advantage over equal-phase breathing."
+      },
+      "muscleRoles": {
+        "hr": "Elastični povrat prsnog koša i blaga kontrola izlaženja zraka; trbuh se ne mora snažno stezati.",
+        "en": "Chest recoil and gentle outflow control; forceful abdominal squeezing is unnecessary."
+      },
+      "avoid": {
+        "hr": "Nemoj nametati dulji izdah ni zadržavati dah nakon njega.",
+        "en": "Avoid imposing a longer exhale or holding the breath afterward."
+      },
+      "sources": [
+        "stress",
+        "slow"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 5
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/longer-exhale.webp",
+      "pose": {
+        "id": "breath-longer-exhale",
+        "angle": 42,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "relaxed",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "box-breathing",
+      "group": "pacing",
+      "name": {
+        "hr": "Kvadratno disanje s kratkim stankama",
+        "en": "Gentle box breathing"
+      },
+      "position": {
+        "hr": "Sjedeći, samo ako su stanke ugodne",
+        "en": "Seated, only if pauses feel comfortable"
+      },
+      "summary": {
+        "hr": "Četiri jednake faze za osvještavanje ritma.",
+        "en": "Four even stages for awareness of rhythm."
+      },
+      "instructions": [
+        {
+          "hr": "Pronađi miran, udoban položaj. Najprije diši normalno.",
+          "en": "Find a quiet comfortable position and first breathe normally."
+        },
+        {
+          "hr": "Lagano udahni uz kratko brojanje, pa napravi kratku, nenapetu stanku samo ako ti odgovara.",
+          "en": "Inhale gently for a short count, then take a brief, comfortable pause only if it feels easy."
+        },
+        {
+          "hr": "Izdahni istim ritmom. Druga kratka stanka je izborna; možeš odmah ponovno udahnuti.",
+          "en": "Exhale for the same count. The second brief pause is optional; you may breathe in immediately."
+        }
+      ],
+      "effects": {
+        "hr": "Može pružiti jasan obrazac za usmjeravanje pažnje. Kratke stanke nisu test izdržljivosti ili kapaciteta pluća.",
+        "en": "Provides a simple pattern for focused attention. Brief pauses are not a test of endurance or lung capacity."
+      },
+      "muscleRoles": {
+        "hr": "Voljna kontrola ritma privremeno mijenja kada mišići dišu; tijekom stanke zrak ne treba forsirano potiskivati.",
+        "en": "Voluntary pacing temporarily changes when respiratory muscles act; do not force air against a closed airway."
+      },
+      "avoid": {
+        "hr": "Preskoči stanke i odaberi jednako dugo disanje ako ti nisu ugodne. Bez dugih ili napornih zadržavanja daha.",
+        "en": "Skip pauses and choose equal-count breathing if they are uncomfortable. Avoid prolonged or strenuous breath holds."
+      },
+      "sources": [
+        "box",
+        "stress",
+        "safety"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 2
+        },
+        {
+          "kind": "pauseIn",
+          "seconds": 2
+        },
+        {
+          "kind": "exhale",
+          "seconds": 2
+        },
+        {
+          "kind": "pauseOut",
+          "seconds": 2
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "overview",
+      "movement": "none",
+      "preview": "assets/breathing/box-breathing.webp",
+      "pose": {
+        "id": "breath-box-breathing",
+        "angle": 42,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "relaxed",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "supported-forward",
+      "group": "pacing",
+      "name": {
+        "hr": "Disanje u oslonjenom pretklonu",
+        "en": "Supported forward-lean breathing"
+      },
+      "position": {
+        "hr": "Sjedeći, podlaktice na bedrima",
+        "en": "Seated with forearms supported on thighs"
+      },
+      "summary": {
+        "hr": "Istraži udoban oslonjen položaj trupa.",
+        "en": "Explore a comfortable supported torso position."
+      },
+      "instructions": [
+        {
+          "hr": "Sjedni na stabilnu stolicu, blago nagni trup naprijed i osloni podlaktice na bedra.",
+          "en": "Sit on a stable chair, lean slightly forward and rest forearms on thighs."
+        },
+        {
+          "hr": "Udahni mirno uz opuštena ramena.",
+          "en": "Inhale gently with relaxed shoulders."
+        },
+        {
+          "hr": "Izdahni prirodno, uz slobodan pokret rebara.",
+          "en": "Exhale naturally and allow the ribs to move."
+        }
+      ],
+      "effects": {
+        "hr": "Oslonac može smanjiti zahtjev za držanjem ruku i trupa te promijeniti osjećaj disanja. Ne liječi uzrok otežanog disanja.",
+        "en": "Support can reduce the demand of holding the arms and torso and change how breathing feels. It does not treat the cause of breathlessness."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i međurebreni mišići ostaju glavni pokretači, a oslonac omogućuje rasterećenje ramenog obruča.",
+        "en": "The diaphragm and intercostals remain key drivers, while support can ease the demand on the shoulder girdle."
+      },
+      "avoid": {
+        "hr": "Ne savijaj se toliko da trbuh ili rebra budu pritisnuti. Potraži procjenu novih smetnji disanja.",
+        "en": "Avoid leaning so far that the belly or ribs feel compressed. Seek assessment for new breathing symptoms."
+      },
+      "sources": [
+        "positions",
+        "diaphragm",
+        "safety"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "diaphragm",
+      "movement": "none",
+      "preview": "assets/breathing/supported-forward.webp",
+      "pose": {
+        "id": "breath-supported-forward",
+        "angle": 65,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "supported",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "ninety-ninety",
+      "group": "posture",
+      "name": {
+        "hr": "Disanje u položaju 90/90",
+        "en": "90/90 supported breathing"
+      },
+      "position": {
+        "hr": "Na leđima, potkoljenice na stolici",
+        "en": "Supine, lower legs supported on a chair"
+      },
+      "summary": {
+        "hr": "Osjeti ribni luk i zdjelicu uz odmor nogu.",
+        "en": "Notice the lower rib cage and pelvis with legs supported."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na leđa i osloni potkoljenice na stabilnu stolicu ili klupu tako da su kukovi i koljena udobno savijeni.",
+          "en": "Lie on your back with shins supported on a stable chair or bench and hips and knees comfortably bent."
+        },
+        {
+          "hr": "Udahni kroz nos i osjeti blago širenje donjih rebara prema podlozi i bokovima.",
+          "en": "Inhale through the nose and notice mild lower-rib expansion toward the support and sides."
+        },
+        {
+          "hr": "Izdahni mirno, zadrži prirodan položaj zdjelice i opuštene noge.",
+          "en": "Exhale gently while leaving the pelvis in a natural position and legs relaxed."
+        }
+      ],
+      "effects": {
+        "hr": "Oslonac nogu mijenja zahtjeve mišića kukova i donjeg dijela leđa. Omogućuje uvježbavanje disanja bez držanja nogu u zraku; nije metoda za korekciju nagiba zdjelice.",
+        "en": "Leg support changes the demands on the hips and lower back. It lets you practise breathing without holding the legs in the air; it does not correct pelvic tilt."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma, međurebreni mišići i trbušna stijenka koordiniraju se dok su noge poduprte.",
+        "en": "The diaphragm, intercostals and abdominal wall coordinate while the legs are supported."
+      },
+      "avoid": {
+        "hr": "Ne pritišći leđa u pod silom i ne povlači koljena prema sebi.",
+        "en": "Do not force the lower back flat or pull the knees toward you."
+      },
+      "sources": [
+        "pelvic",
+        "posture",
+        "diaphragm"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "core",
+      "movement": "none",
+      "preview": "assets/breathing/ninety-ninety.webp",
+      "pose": {
+        "id": "breath-ninety-ninety",
+        "angle": 65,
+        "variant": {
+          "pattern": "breath",
+          "position": "supine",
+          "style": "ninety",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": [
+          "core"
+        ]
+      }
+    },
+    {
+      "id": "side-lying-ribs",
+      "group": "posture",
+      "name": {
+        "hr": "Bočno disanje ležeći na boku",
+        "en": "Side-lying lateral rib breathing"
+      },
+      "position": {
+        "hr": "Na boku, savijena koljena",
+        "en": "Side-lying with knees bent"
+      },
+      "summary": {
+        "hr": "Primijeti gibanje rebara na gornjoj strani tijela.",
+        "en": "Notice rib motion on the upper side of the body."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na bok sa savijenim koljenima. Podupri glavu ako treba i položi gornji dlan na donja rebra.",
+          "en": "Lie on your side with bent knees. Support the head if needed and place the top hand on the lower ribs."
+        },
+        {
+          "hr": "Udahni ugodno i primijeti blago širenje pod dlanom.",
+          "en": "Inhale comfortably and notice gentle expansion beneath your hand."
+        },
+        {
+          "hr": "Izdahni i dopusti da se rebra vrate. Ponovi na drugom boku ako je udobno.",
+          "en": "Exhale and allow the ribs to return. Repeat on the other side if comfortable."
+        }
+      ],
+      "effects": {
+        "hr": "Položaj na boku mijenja oslonac prsnog koša i zdjelice. Može pomoći uočiti razliku u osjećaju gibanja između strana.",
+        "en": "Side-lying changes how the chest and pelvis are supported. It can make differences in the sensation of rib movement easier to notice."
+      },
+      "muscleRoles": {
+        "hr": "Obje strane dijafragme i međurebreni mišići sudjeluju u disanju.",
+        "en": "Both sides of the diaphragm and the intercostals participate in breathing."
+      },
+      "avoid": {
+        "hr": "Nemoj forsirati širenje samo gornje strane niti ostajati u neugodnom položaju.",
+        "en": "Avoid forcing expansion only on the upper side or staying in an uncomfortable position."
+      },
+      "sources": [
+        "pelvic",
+        "diaphragm",
+        "mechanics"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "ribs",
+      "movement": "none",
+      "preview": "assets/breathing/side-lying-ribs.webp",
+      "pose": {
+        "id": "breath-side-lying-ribs",
+        "angle": 18,
+        "variant": {
+          "pattern": "breath",
+          "position": "side",
+          "style": "side",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": [],
+        "tilt": 35
+      }
+    },
+    {
+      "id": "prone-breath",
+      "group": "posture",
+      "name": {
+        "hr": "Disanje potrbuške",
+        "en": "Prone breathing awareness"
+      },
+      "position": {
+        "hr": "Potrbuške, glava poduprta",
+        "en": "Prone with head supported"
+      },
+      "summary": {
+        "hr": "Osjeti blag pritisak trbuha i donjih rebara uz podlogu.",
+        "en": "Notice gentle contact of the abdomen and lower ribs with the floor."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi potrbuške samo ako ti je udobno. Podupri čelo podlakticama ili dlanovima.",
+          "en": "Lie face down only if comfortable. Support your forehead with forearms or hands."
+        },
+        {
+          "hr": "Udahni bez forsiranja te osjeti promjenu kontakta trbuha i donjih rebara s podlogom.",
+          "en": "Inhale without forcing and notice changing contact of the belly and lower ribs with the support."
+        },
+        {
+          "hr": "Izdahni prirodno, omekšaj trbuh i ramena.",
+          "en": "Exhale naturally and let the abdomen and shoulders soften."
+        }
+      ],
+      "effects": {
+        "hr": "Kontakt s podlogom pruža osjetni podražaj, ali ne šalje zrak u leđa. Položaj nije prikladan svakome.",
+        "en": "Floor contact provides sensory feedback; it does not direct air into the back. This position is not comfortable for everyone."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma se pri udahu spušta, a rebra i trbušna stijenka prilagođavaju se položaju.",
+        "en": "The diaphragm descends during inhalation while the ribs and abdominal wall accommodate the position."
+      },
+      "avoid": {
+        "hr": "Preskoči ovaj položaj ako ti otežava disanje, pritišće trbuh ili uzrokuje nelagodu.",
+        "en": "Skip the position if it restricts breathing, compresses the abdomen or causes discomfort."
+      },
+      "sources": [
+        "diaphragm",
+        "mechanics"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "diaphragm",
+      "movement": "none",
+      "preview": "assets/breathing/prone-breath.webp",
+      "pose": {
+        "id": "breath-prone-breath",
+        "angle": 65,
+        "variant": {
+          "pattern": "breath",
+          "position": "prone",
+          "style": "prone",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "quadruped-breath",
+      "group": "posture",
+      "name": {
+        "hr": "Disanje na dlanovima i koljenima",
+        "en": "Quadruped rib breathing"
+      },
+      "position": {
+        "hr": "Četveronožni položaj",
+        "en": "Hands-and-knees position"
+      },
+      "summary": {
+        "hr": "Zadrži stabilan oslonac i mirno disanje.",
+        "en": "Maintain steady support while breathing gently."
+      },
+      "instructions": [
+        {
+          "hr": "Postavi dlanove ispod ramena i koljena ispod kukova. Odaberi ugodan položaj kralježnice.",
+          "en": "Set hands beneath shoulders and knees beneath hips. Choose a comfortable spinal position."
+        },
+        {
+          "hr": "Udahni bez spuštanja glave ili naglog pomicanja trupa.",
+          "en": "Inhale without dropping the head or sharply moving the torso."
+        },
+        {
+          "hr": "Izdahni uz mirnu zdjelicu, ne stišćući trbuh maksimalno.",
+          "en": "Exhale with pelvis steady, without maximally gripping the abdomen."
+        }
+      ],
+      "effects": {
+        "hr": "Četveronožni oslonac zahtijeva koordinaciju ramena, trupa i kukova dok respiratorni mišići rade. Dobar je za osvještavanje gibanja rebara u odnosu na zdjelicu.",
+        "en": "The four-point support asks shoulders, trunk and hips to coordinate while respiratory muscles work. It helps you notice rib movement relative to the pelvis."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i interkostalni mišići pokreću disanje; trbušni mišići, ramena i kukovi sudjeluju u stabilizaciji.",
+        "en": "The diaphragm and intercostals drive breathing; abdominal, shoulder and hip muscles assist stabilization."
+      },
+      "avoid": {
+        "hr": "Ako zapešća ili koljena bole, koristi udobniji sjedeći položaj.",
+        "en": "Use a more comfortable seated position if wrists or knees hurt."
+      },
+      "sources": [
+        "posture",
+        "pelvic",
+        "mechanics"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "core",
+      "movement": "none",
+      "preview": "assets/breathing/quadruped-breath.webp",
+      "pose": {
+        "id": "breath-quadruped-breath",
+        "angle": 72,
+        "variant": {
+          "pattern": "breath",
+          "position": "quad",
+          "style": "quad",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": [
+          "core",
+          "shoulders",
+          "glutes"
+        ]
+      }
+    },
+    {
+      "id": "child-pose-breath",
+      "group": "posture",
+      "name": {
+        "hr": "Disanje s kukovima prema petama",
+        "en": "Child's pose breathing"
+      },
+      "position": {
+        "hr": "Klečeći oslonac, ruke naprijed",
+        "en": "Child's pose, arms reaching forward"
+      },
+      "summary": {
+        "hr": "Mirno disanje u poduprtom savijenom položaju.",
+        "en": "Quiet breathing in a supported flexed position."
+      },
+      "instructions": [
+        {
+          "hr": "Iz četveronožnog položaja pomakni kukove prema petama do udobnog opsega, a ruke pruži naprijed.",
+          "en": "From hands and knees, move hips toward heels through a comfortable range and reach arms forward."
+        },
+        {
+          "hr": "Lagano udahni i primijeti gibanje rebara prema bokovima i leđima.",
+          "en": "Inhale gently and notice rib motion around the sides and back."
+        },
+        {
+          "hr": "Izdahni bez dodatnog pritiskanja kukova prema petama.",
+          "en": "Exhale without forcing the hips farther toward the heels."
+        }
+      ],
+      "effects": {
+        "hr": "Savijen položaj kukova i trupa mijenja kontakt i raspoloživi prostor prsnog koša. Može olakšati opuštanje nekim ljudima, ali drugi će bolje disati sjedeći.",
+        "en": "Flexed hips and trunk change contact and available chest movement. Some people find this relaxing; others breathe more comfortably seated."
+      },
+      "muscleRoles": {
+        "hr": "Respiratorni mišići nastavljaju raditi, dok su leđni i zdjelični mišići u drukčijem položaju.",
+        "en": "Respiratory muscles keep working while back and pelvic muscles are positioned differently."
+      },
+      "avoid": {
+        "hr": "Ne forsiraj savijanje koljena ili kukova i izađi iz položaja ako ograničava disanje.",
+        "en": "Do not force knee or hip flexion; leave the position if it restricts breathing."
+      },
+      "sources": [
+        "pelvic",
+        "positions",
+        "diaphragm"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "core",
+      "movement": "none",
+      "preview": "assets/breathing/child-pose-breath.webp",
+      "pose": {
+        "id": "breath-child-pose-breath",
+        "angle": 70,
+        "variant": {
+          "pattern": "breath",
+          "position": "quad",
+          "style": "child",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "wall-breath",
+      "group": "posture",
+      "name": {
+        "hr": "Disanje uz zid",
+        "en": "Wall-supported rib breathing"
+      },
+      "position": {
+        "hr": "Stajanje uz zid",
+        "en": "Standing with a wall for support"
+      },
+      "summary": {
+        "hr": "Iskoristi zid kao laganu referencu položaja trupa.",
+        "en": "Use a wall as a gentle reference for torso position."
+      },
+      "instructions": [
+        {
+          "hr": "Stani uz zid, stopala blago odmakni i ostavi leđa u ugodnom položaju. Dlanove položi na donja rebra.",
+          "en": "Stand near a wall with feet slightly forward and the back comfortable. Rest hands on the lower ribs."
+        },
+        {
+          "hr": "Udahni bez prisilnog podizanja prsa i osjeti gibanje rebara.",
+          "en": "Inhale without forcing the chest up and notice rib motion."
+        },
+        {
+          "hr": "Izdahni mirno; dopusti da se rebra vrate bez pritiska slabina o zid.",
+          "en": "Exhale gently and let ribs return without forcing the lower back into the wall."
+        }
+      ],
+      "effects": {
+        "hr": "Zid daje taktilnu referencu za položaj trupa. Vježba uvježbava svijest o rebrima i zdjelici, a ne procjenu ili korekciju posture.",
+        "en": "The wall offers a tactile reference for torso position. The drill develops rib and pelvic awareness without assessing or correcting posture."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i međurebreni mišići rade uz mirne posturalne mišiće.",
+        "en": "The diaphragm and intercostals work alongside quiet postural muscle activity."
+      },
+      "avoid": {
+        "hr": "Nemoj pokušavati prilijepiti svaku točku kralježnice uza zid.",
+        "en": "Avoid forcing every part of the spine flat against the wall."
+      },
+      "sources": [
+        "positions",
+        "posture",
+        "pelvic"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "ribs",
+      "movement": "none",
+      "preview": "assets/breathing/wall-breath.webp",
+      "pose": {
+        "id": "breath-wall-breath",
+        "angle": 50,
+        "variant": {
+          "pattern": "breath",
+          "position": "stand",
+          "style": "wall",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "pelvic-floor-release",
+      "group": "coordination",
+      "name": {
+        "hr": "Disanje i opuštanje zdjeličnog dna",
+        "en": "Breathing with pelvic-floor awareness"
+      },
+      "position": {
+        "hr": "Oslonac nogu na stolici",
+        "en": "Legs supported on a chair"
+      },
+      "summary": {
+        "hr": "Poveži miran udah s osjećajem opuštanja zdjeličnog dna.",
+        "en": "Pair a gentle inhale with awareness of pelvic-floor relaxation."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi uz oslonac nogu i bez snažnog stezanja trbuha ili stražnjice.",
+          "en": "Lie with legs supported without gripping the abdomen or glutes."
+        },
+        {
+          "hr": "Udahni ugodno i dopusti mekano širenje donjeg trbuha i rebara. Zamisli opuštanje zdjeličnog dna bez potiskivanja.",
+          "en": "Inhale comfortably and allow gentle lower abdomen and rib expansion. Imagine the pelvic floor relaxing without bearing down."
+        },
+        {
+          "hr": "Izdahni mirno i dopusti prirodan povrat tkiva; ne izvodi namjerno snažan Kegel.",
+          "en": "Exhale gently and allow the tissues to return naturally; avoid deliberately performing a forceful Kegel."
+        }
+      ],
+      "effects": {
+        "hr": "Osvještava odnos disanja, tlaka u trbuhu i mišića zdjeličnog dna. Učinci ovise o osobi i položaju; ovo nije liječenje simptoma zdjeličnog dna.",
+        "en": "Practises awareness of breathing, abdominal pressure and pelvic-floor muscles. Effects vary by person and position; this is not treatment for pelvic-floor symptoms."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma, trbušna stijenka i zdjelično dno sudjeluju u usklađivanju pritiska.",
+        "en": "The diaphragm, abdominal wall and pelvic floor participate in coordinating pressure."
+      },
+      "avoid": {
+        "hr": "Nemoj potiskivati zdjelično dno prema dolje, zadržavati dah ili izazivati bol.",
+        "en": "Avoid bearing down, holding the breath or causing pain."
+      },
+      "sources": [
+        "pelvic",
+        "mri",
+        "muscles"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "relaxed",
+      "view": "core",
+      "movement": "none",
+      "preview": "assets/breathing/pelvic-floor-release.webp",
+      "pose": {
+        "id": "breath-pelvic-floor-release",
+        "angle": 65,
+        "variant": {
+          "pattern": "breath",
+          "position": "supine",
+          "style": "ninety",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "id": "gentle-brace",
+      "group": "coordination",
+      "name": {
+        "hr": "Disanje uz blagu stabilizaciju trupa",
+        "en": "Breathing with a gentle abdominal brace"
+      },
+      "position": {
+        "hr": "Uspravni stav, dlanovi uz rebra",
+        "en": "Standing, hands around lower ribs"
+      },
+      "summary": {
+        "hr": "Održavaj blagu napetost trupa uz neprekinuto disanje.",
+        "en": "Maintain gentle trunk tension while breathing continues."
+      },
+      "instructions": [
+        {
+          "hr": "Zauzmi udoban stav i lagano aktiviraj trbušnu stijenku kao pripremu za lagani pokret.",
+          "en": "Stand comfortably and gently engage your abdominal wall as if preparing for a light movement."
+        },
+        {
+          "hr": "Udahni uz zadržavanje mogućnosti blagog širenja rebara.",
+          "en": "Inhale while allowing some gentle rib movement."
+        },
+        {
+          "hr": "Izdahni bez zadržavanja daha ili maksimalnog stiskanja trupa.",
+          "en": "Exhale without holding the breath or maximally bracing."
+        }
+      ],
+      "effects": {
+        "hr": "Uvježbava koordinaciju posturalnog i respiratornog rada. Korisna je kao priprema za lagane pokrete; ne opisuje tehniku za maksimalno teško dizanje.",
+        "en": "Practises coordination of postural and respiratory functions. It is preparation for light movements, rather than a technique for maximal lifting."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma, trbušna stijenka i drugi stabilizatori trupa zajedno reguliraju tlak.",
+        "en": "The diaphragm, abdominal wall and other trunk stabilizers coordinate pressure."
+      },
+      "avoid": {
+        "hr": "Ako ne možeš disati udobno ili govoriti, smanji napetost.",
+        "en": "Reduce tension if you cannot breathe comfortably or speak."
+      },
+      "sources": [
+        "posture",
+        "demand",
+        "coordination"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "core",
+      "view": "core",
+      "movement": "none",
+      "preview": "assets/breathing/gentle-brace.webp",
+      "pose": {
+        "id": "breath-gentle-brace",
+        "angle": 40,
+        "variant": {
+          "pattern": "breath",
+          "position": "stand",
+          "style": "brace",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [
+          "core"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "id": "pelvic-tilt-breath",
+      "group": "coordination",
+      "name": {
+        "hr": "Disanje uz blagi nagib zdjelice",
+        "en": "Breathing with a gentle pelvic tilt"
+      },
+      "position": {
+        "hr": "Na leđima, stopala na podu",
+        "en": "Supine with feet on the floor"
+      },
+      "summary": {
+        "hr": "Uskladi mali voljni pokret zdjelice s izdahom.",
+        "en": "Coordinate a small voluntary pelvic movement with exhalation."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na leđa sa savijenim koljenima i stopalima na podu.",
+          "en": "Lie on your back with knees bent and feet on the floor."
+        },
+        {
+          "hr": "Udahni u prirodnom položaju zdjelice i slobodno širi donja rebra.",
+          "en": "Inhale in a natural pelvic position and allow lower rib expansion."
+        },
+        {
+          "hr": "Izdahni i blago nagni zdjelicu prema rebrima, pa se vrati pri sljedećem udahu.",
+          "en": "Exhale and gently tilt the pelvis toward the ribs, returning with the next inhale."
+        }
+      ],
+      "effects": {
+        "hr": "Razvija svijest o slobodno odabranom pokretu zdjelice i kontroli trupa. Promjena položaja je privremena, a ne trajno namještanje kukova.",
+        "en": "Develops awareness of a voluntary pelvic movement and trunk control. The change in position is temporary rather than permanent hip realignment."
+      },
+      "muscleRoles": {
+        "hr": "Trbušni mišići sudjeluju u malom nagibu, a dijafragma nastavlja respiratorni ciklus.",
+        "en": "Abdominal muscles assist the small tilt while the diaphragm continues its respiratory cycle."
+      },
+      "avoid": {
+        "hr": "Nemoj snažno pritiskati kralježnicu u pod ili gurati zdjelicu kroz neugodan opseg.",
+        "en": "Avoid forcing the spine against the floor or pushing the pelvis through an uncomfortable range."
+      },
+      "sources": [
+        "coordination",
+        "posture",
+        "mri"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "core",
+      "view": "core",
+      "movement": "exhale",
+      "preview": "assets/breathing/pelvic-tilt-breath.webp",
+      "pose": {
+        "id": "breath-pelvic-tilt-breath",
+        "angle": 70,
+        "variant": {
+          "pattern": "breath",
+          "position": "supine",
+          "style": "pelvicTilt",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [
+          "core"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "id": "bridge-exhale",
+      "group": "coordination",
+      "name": {
+        "hr": "Izdah pri podizanju u most",
+        "en": "Exhale into a glute bridge"
+      },
+      "position": {
+        "hr": "Na leđima, stopala i ramena na podu",
+        "en": "Supine, feet and shoulders supported"
+      },
+      "summary": {
+        "hr": "Uskladi lagani rad mišića kuka s izdahom.",
+        "en": "Coordinate light hip muscle effort with exhalation."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na leđa sa savijenim koljenima i udobnim osloncem stopala.",
+          "en": "Lie supine with knees bent and feet comfortably planted."
+        },
+        {
+          "hr": "Udahni dok su kukovi na podu ili se kontrolirano spuštaju.",
+          "en": "Inhale while hips rest on the ground or lower with control."
+        },
+        {
+          "hr": "Izdahni dok polako podižeš kukove do udobnog mosta.",
+          "en": "Exhale while slowly lifting hips into a comfortable bridge."
+        }
+      ],
+      "effects": {
+        "hr": "Pokret mosta aktivira mišiće opružače kuka, dok ritam disanja pomaže uskladiti napor i stabilizaciju trupa. Samo disanje ne podiže kukove.",
+        "en": "The bridge engages hip extensors while breath timing helps coordinate effort and trunk control. Breathing itself does not lift the hips."
+      },
+      "muscleRoles": {
+        "hr": "Glutealni mišići i stražnja loža pokreću kukove, trbušni mišići pomažu kontroli zdjelice, a dijafragma omogućuje disanje.",
+        "en": "Gluteals and hamstrings move the hips, abdominal muscles help control the pelvis, and the diaphragm enables breathing."
+      },
+      "avoid": {
+        "hr": "Nemoj izvijati slabine ili zadržavati dah tijekom podizanja.",
+        "en": "Avoid arching the lower back or holding the breath during the lift."
+      },
+      "sources": [
+        "coordination",
+        "posture"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "core",
+      "view": "core",
+      "movement": "exhale",
+      "preview": "assets/breathing/bridge-exhale.webp",
+      "pose": {
+        "id": "breath-bridge-exhale",
+        "angle": 70,
+        "variant": {
+          "pattern": "breath",
+          "position": "supine",
+          "style": "bridge",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "core",
+          "hamstrings"
+        ]
+      }
+    },
+    {
+      "id": "deadbug-breath",
+      "group": "coordination",
+      "name": {
+        "hr": "Disanje uz dodir petom",
+        "en": "Dead bug breathing with heel tap"
+      },
+      "position": {
+        "hr": "Na leđima, bedra i ruke podignute",
+        "en": "Supine, thighs and arms raised"
+      },
+      "summary": {
+        "hr": "Uvježbaj stabilan trup uz pokret noge i izdah.",
+        "en": "Practise steady trunk control with leg motion and exhalation."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na leđa, podigni bedra i savij koljena. Ruke drži iznad ramena ili uz tijelo ako je lakše.",
+          "en": "Lie supine with thighs raised and knees bent. Reach arms above shoulders or rest them if easier."
+        },
+        {
+          "hr": "Udahni u početnom položaju uz ugodan trup.",
+          "en": "Inhale in the starting position with a comfortable torso."
+        },
+        {
+          "hr": "Izdahni dok spuštaš jednu petu prema podu. Vrati nogu pri udahu i ponovi drugom stranom.",
+          "en": "Exhale while lowering one heel toward the floor. Return on the inhale and repeat on the other side."
+        }
+      ],
+      "effects": {
+        "hr": "Promjena položaja noge povećava zahtjev za kontrolom trupa i zdjelice. Vježba razvija koordinaciju disanja i laganog pokreta kuka.",
+        "en": "Changing the leg position increases demands on trunk and pelvic control. This drills coordination of breathing with light hip movement."
+      },
+      "muscleRoles": {
+        "hr": "Trbušni mišići pomažu kontroli trupa, pregibači kuka i drugi mišići noge upravljaju pokretom.",
+        "en": "Abdominal muscles assist trunk control, and hip flexors and other leg muscles control the movement."
+      },
+      "avoid": {
+        "hr": "Skrati raspon ako gubiš ugodan položaj slabina ili moraš zadržati dah.",
+        "en": "Shorten the range if the back loses a comfortable position or you need to hold your breath."
+      },
+      "sources": [
+        "coordination",
+        "posture"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "core",
+      "view": "core",
+      "movement": "exhale",
+      "preview": "assets/breathing/deadbug-breath.webp",
+      "pose": {
+        "id": "breath-deadbug-breath",
+        "angle": 70,
+        "variant": {
+          "pattern": "breath",
+          "position": "supine",
+          "style": "heelTap",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [
+          "core"
+        ],
+        "secondary": [
+          "hipFlexors"
+        ]
+      }
+    },
+    {
+      "id": "arm-reach-breath",
+      "group": "coordination",
+      "name": {
+        "hr": "Izdah uz dohvat rukama",
+        "en": "Breath-coordinated arm reach"
+      },
+      "position": {
+        "hr": "Sjedeći, ruke ispred trupa",
+        "en": "Seated, arms in front of torso"
+      },
+      "summary": {
+        "hr": "Uskladi gibanje ruku i prsnog koša.",
+        "en": "Coordinate arm movement with chest motion."
+      },
+      "instructions": [
+        {
+          "hr": "Sjedni udobno i započni s rukama opušteno ispred trupa.",
+          "en": "Sit comfortably and start with hands relaxed in front of the torso."
+        },
+        {
+          "hr": "Udahni dok vraćaš ruke prema tijelu.",
+          "en": "Inhale as the arms return toward the body."
+        },
+        {
+          "hr": "Izdahni dok lagano pružiš obje ruke naprijed, bez slijeganja ramenima.",
+          "en": "Exhale while gently reaching both arms forward without shrugging."
+        }
+      ],
+      "effects": {
+        "hr": "Dohvat mijenja zahtjeve mišića ramenog obruča i trupa. Miran ritam pomaže vježbati istodobno disanje i pokret.",
+        "en": "Reaching changes demands on the shoulder girdle and trunk. A quiet rhythm lets you practise breathing and moving together."
+      },
+      "muscleRoles": {
+        "hr": "Mišići ramena i lopatica izvode dohvat dok dijafragma i međurebreni mišići omogućuju disanje.",
+        "en": "Shoulder and scapular muscles produce the reach while the diaphragm and intercostals enable breathing."
+      },
+      "avoid": {
+        "hr": "Ne guraj glavu naprijed niti forsiraj položaj rebara.",
+        "en": "Avoid pushing the head forward or forcing the rib position."
+      },
+      "sources": [
+        "coordination",
+        "posture",
+        "demand"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "ribs",
+      "movement": "exhale",
+      "preview": "assets/breathing/arm-reach-breath.webp",
+      "pose": {
+        "id": "breath-arm-reach-breath",
+        "angle": 45,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "armReach",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": [
+          "shoulders",
+          "serratus",
+          "core"
+        ]
+      }
+    },
+    {
+      "id": "side-reach-breath",
+      "group": "posture",
+      "name": {
+        "hr": "Bočni dohvat uz udah",
+        "en": "Side reach with inhalation"
+      },
+      "position": {
+        "hr": "Stajanje, jedna ruka iznad glave",
+        "en": "Standing, one arm reaches overhead"
+      },
+      "summary": {
+        "hr": "Uoči promjenu prostora oko bočnih rebara tijekom blagog pokreta.",
+        "en": "Notice changing space around the lateral ribs during a gentle reach."
+      },
+      "instructions": [
+        {
+          "hr": "Stani udobno sa stopalima na podu i rukama uz tijelo.",
+          "en": "Stand comfortably with feet supported and arms beside the body."
+        },
+        {
+          "hr": "Udahni dok lagano pružaš jednu ruku iznad glave i naginješ se u suprotnom smjeru.",
+          "en": "Inhale while reaching one arm overhead and gently inclining away from it."
+        },
+        {
+          "hr": "Izdahni dok se vraćaš u uspravan položaj. Ponovi drugom stranom.",
+          "en": "Exhale as you return upright. Repeat on the other side."
+        }
+      ],
+      "effects": {
+        "hr": "Bočni pokret mijenja položaj rebara i mišića trupa. Vježba može pomoći uočiti gibanje u ugodnom opsegu bez tvrdnje da mijenja oblik prsnog koša.",
+        "en": "Side bending changes the position of ribs and trunk muscles. The drill can help you notice motion through a comfortable range without changing chest shape."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i međurebreni mišići omogućuju udah, a bočni trbušni mišići i ramena usmjeravaju pokret.",
+        "en": "The diaphragm and intercostals enable inhalation while lateral abdominal and shoulder muscles guide the movement."
+      },
+      "avoid": {
+        "hr": "Ne forsiraj bočni nagib ili položaj ramena.",
+        "en": "Avoid forcing side bending or shoulder range."
+      },
+      "sources": [
+        "mechanics",
+        "posture",
+        "pelvic"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "ribs",
+      "movement": "inhale",
+      "preview": "assets/breathing/side-reach-breath.webp",
+      "pose": {
+        "id": "breath-side-reach-breath",
+        "angle": 32,
+        "variant": {
+          "pattern": "breath",
+          "position": "stand",
+          "style": "sideReach",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": [
+          "core",
+          "shoulders"
+        ]
+      }
+    },
+    {
+      "id": "open-book-breath",
+      "group": "posture",
+      "name": {
+        "hr": "Otvorena knjiga uz disanje",
+        "en": "Open-book breathing"
+      },
+      "position": {
+        "hr": "Na boku, koljena savijena",
+        "en": "Side-lying, knees bent"
+      },
+      "summary": {
+        "hr": "Uskladi laganu rotaciju prsnog koša s udahom.",
+        "en": "Coordinate gentle thoracic rotation with inhalation."
+      },
+      "instructions": [
+        {
+          "hr": "Lezi na bok, savij koljena i pruži ruke ispred prsa.",
+          "en": "Lie on your side with knees bent and arms reaching in front of the chest."
+        },
+        {
+          "hr": "Udahni dok polako otvaraš gornju ruku i prsni koš.",
+          "en": "Inhale as you slowly open the top arm and chest."
+        },
+        {
+          "hr": "Izdahni dok vraćaš ruku u početni položaj. Ponovi na drugom boku.",
+          "en": "Exhale while returning the arm. Repeat on the other side."
+        }
+      ],
+      "effects": {
+        "hr": "Rotacija prsnog koša mijenja položaj rebara i raspodjelu pokreta trupa. Koljena i zdjelica imaju lagan oslonac, čime se pažnja usmjerava na gornji trup.",
+        "en": "Thoracic rotation changes rib position and the distribution of trunk movement. Supporting knees and pelvis lets attention focus on upper-trunk motion."
+      },
+      "muscleRoles": {
+        "hr": "Dijafragma i međurebreni mišići rade uz mišiće koji kontroliraju rotaciju trupa i ruke.",
+        "en": "The diaphragm and intercostals work alongside muscles controlling trunk and arm rotation."
+      },
+      "avoid": {
+        "hr": "Ne forsiraj rame do poda ili rotaciju do boli.",
+        "en": "Do not force the shoulder to the ground or rotate into pain."
+      },
+      "sources": [
+        "mechanics",
+        "posture"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "rib",
+      "view": "ribs",
+      "movement": "inhale",
+      "preview": "assets/breathing/open-book-breath.webp",
+      "pose": {
+        "id": "breath-open-book-breath",
+        "angle": 18,
+        "variant": {
+          "pattern": "breath",
+          "position": "side",
+          "style": "openBook",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [],
+        "secondary": [
+          "core",
+          "upperBack",
+          "shoulders"
+        ],
+        "tilt": 35
+      }
+    },
+    {
+      "id": "squat-breath",
+      "group": "coordination",
+      "name": {
+        "hr": "Disanje u laganom čučnju",
+        "en": "Bodyweight squat breathing"
+      },
+      "position": {
+        "hr": "Uspravni stav, lagani čučanj",
+        "en": "Standing, light bodyweight squat"
+      },
+      "summary": {
+        "hr": "Udah pri spuštanju, izdah pri uspravljanju.",
+        "en": "Inhale while lowering, exhale while standing."
+      },
+      "instructions": [
+        {
+          "hr": "Postavi stopala u udoban stav i odaberi plitak čučanj bez dodatnog opterećenja.",
+          "en": "Set feet comfortably and choose a shallow squat without additional load."
+        },
+        {
+          "hr": "Udahni dok kontrolirano savijaš kukove i koljena.",
+          "en": "Inhale while bending hips and knees under control."
+        },
+        {
+          "hr": "Izdahni dok se uspravljaš bez zadržavanja daha.",
+          "en": "Exhale as you stand without breath holding."
+        }
+      ],
+      "effects": {
+        "hr": "Čučanj zahtijeva koordinaciju kukova, koljena i trupa. Učenje ritma može pomoći uskladiti lagani napor i disanje; to nije uputa za teško opterećeni čučanj.",
+        "en": "Squatting requires coordination of hips, knees and trunk. Breath timing can help coordinate light effort; this is not a heavy-squat prescription."
+      },
+      "muscleRoles": {
+        "hr": "Kvadricepsi i gluteusi izvode uspravljanje, trbušna stijenka pomaže stabilizaciji, a respiratorni mišići održavaju disanje.",
+        "en": "Quadriceps and gluteals produce standing, the abdominal wall assists stabilization, and respiratory muscles maintain ventilation."
+      },
+      "avoid": {
+        "hr": "Ne forsiraj dubinu čučnja i skrati brojanje prema svojem ritmu.",
+        "en": "Avoid forcing squat depth and shorten the timing to match your own pace."
+      },
+      "sources": [
+        "coordination",
+        "posture",
+        "demand"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "effort",
+      "view": "core",
+      "movement": "inhale",
+      "preview": "assets/breathing/squat-breath.webp",
+      "pose": {
+        "id": "breath-squat-breath",
+        "angle": 52,
+        "variant": {
+          "pattern": "breath",
+          "position": "stand",
+          "style": "squat",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [
+          "quadriceps",
+          "glutes"
+        ],
+        "secondary": [
+          "core"
+        ]
+      }
+    },
+    {
+      "id": "sit-stand-breath",
+      "group": "coordination",
+      "name": {
+        "hr": "Izdah pri ustajanju sa stolice",
+        "en": "Sit-to-stand breathing"
+      },
+      "position": {
+        "hr": "Stabilna stolica i oslonac stopala",
+        "en": "Stable chair and supported feet"
+      },
+      "summary": {
+        "hr": "Uskladi izdah s funkcionalnim podizanjem tijela.",
+        "en": "Coordinate exhalation with standing up."
+      },
+      "instructions": [
+        {
+          "hr": "Sjedni na stabilnu stolicu i postavi stopala ispod koljena ili malo naprijed.",
+          "en": "Sit on a stable chair with feet under or slightly in front of the knees."
+        },
+        {
+          "hr": "Udahni dok si na sjedalu ili se polako spuštaš natrag.",
+          "en": "Inhale while seated or while lowering back under control."
+        },
+        {
+          "hr": "Izdahni dok se uspravljaš. Koristi oslonac ako ga trebaš.",
+          "en": "Exhale as you stand. Use support if needed."
+        }
+      ],
+      "effects": {
+        "hr": "Povezuje rad mišića kukova i koljena s disanjem u svakodnevnom zadatku. Time se vježba koordinacija, a ne ciljana promjena položaja zdjelice.",
+        "en": "Links hip and knee muscle work with breathing in an everyday task. The focus is coordination rather than targeted pelvic repositioning."
+      },
+      "muscleRoles": {
+        "hr": "Kvadricepsi i glutealni mišići proizvode pokret; trup i respiratorni mišići surađuju tijekom napora.",
+        "en": "Quadriceps and gluteals produce the movement; trunk and respiratory muscles coordinate during effort."
+      },
+      "avoid": {
+        "hr": "Ne forsiraj ustajanje bez oslonca ako ti je potreban.",
+        "en": "Do not force standing without support if you need it."
+      },
+      "sources": [
+        "coordination",
+        "posture"
+      ],
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 3
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4
+        }
+      ],
+      "emphasis": "core",
+      "view": "core",
+      "movement": "exhale",
+      "preview": "assets/breathing/sit-stand-breath.webp",
+      "pose": {
+        "id": "breath-sit-stand-breath",
+        "angle": 65,
+        "variant": {
+          "pattern": "breath",
+          "position": "seat",
+          "style": "sitStand",
+          "load": "N",
+          "mode": "b"
+        },
+        "primary": [
+          "quadriceps",
+          "glutes"
+        ],
+        "secondary": [
+          "core"
+        ]
+      }
+    }
+  ]
+}

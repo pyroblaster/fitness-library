@@ -39,6 +39,12 @@ To expand or revise the generated catalogue, edit the family table and run `pyth
 
 The movement mesh shares the detailed atlas directory's row IDs and uses a 16-byte vertex stride. The first 12 bytes follow the atlas layout. Bytes 12 and 13 are joint indices, byte 14 gives the second joint's normalized weight, and byte 15 is reserved for the runtime region index. The index buffer contains uint32 triangles. Regenerate the movement asset and posters when changing atlas IDs or the rest pose.
 
+## Breathing module
+
+`data/breathing.json` contains a separate `exercises` array, `lessons`, `comparisons`, a bilingual safety statement and keyed `sources`. Each drill has a stable ID, group, bilingual name, position, summary, ordered instructions, effects, muscle roles and reminders. Each source reference resolves to a direct link in the source dictionary. Phase entries contain a kind and example seconds. Optional pause phases can be omitted from the guided loop. The pose configuration uses the existing movement renderer and `breath` motion pattern, plus selected viewing angle and optional muscle colors. The `movement` field synchronizes position changes with inhalation or exhalation; `emphasis` selects illustrative respiratory movement coefficients. The `view` field sets the initial cutaway mode. Every drill references a locally rendered position preview.
+
+The respiratory cutaway is `assets/breathing-anatomy.bin.gz` with `data/breathing-anatomy.json`. Its binary starts with a little-endian uint32 vertex count, followed by 12-byte vertices (three int16 coordinates in 0.1 mm units, three normalized int8 normals, a tissue byte and a uint16 group), and uint32 triangle indices. The manifest contains index ranges and source airway centerline paths used for illustrative airflow particles. Use the verified original Z-Anatomy source and existing atlas files to regenerate the cutaway with `python scripts/build_breathing_anatomy.py --blend path/to/source.blend` (development Blender Python and NumPy required). Run `python scripts/render_breathing_previews.py` with Playwright and Edge to render the position images and home shortcut. The site has no runtime Python requirement.
+
 ## Target architecture
 
 Use stable and unique identifiers for exercises, muscles, equipment, joints and classifications.

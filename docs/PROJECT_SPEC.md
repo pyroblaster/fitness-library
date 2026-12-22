@@ -234,6 +234,10 @@ The global search should eventually support:
 - Joint names.
 - Exercise classifications.
 
+### 3.9 Breathing and respiratory mechanics
+
+The project owner requested a dedicated bilingual breathing module with guided breathing exercises, animated respiratory anatomy and body-position demonstrations. Explain inhalation, exhalation, the diaphragm, lungs and rib cage, abdominal pressure, trunk and pelvic-floor coordination, the role of hip positions, and the distinction between breathing practice and direct muscle or tendon loading. Compare breathing approaches and provide sources, comfortable pacing controls and accessible alternatives to 3D rendering. Keep educational practice separate from individualized treatment and identify illustrative motion and evidence limitations.
+
 ## 4. Exercise Classification System
 
 Exercises should support multiple classifications rather than being restricted to a single category.

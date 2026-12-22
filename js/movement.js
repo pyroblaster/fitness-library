@@ -16,6 +16,7 @@ const movement = (()=>{
     layout(location=5) in float region;
     uniform mat4 bones[16];
     uniform bool grip;
+    uniform float breathAmount;
     uniform mat3 rotation;
     uniform vec4 view;
     uniform int roles[${groups.length}];
@@ -26,6 +27,11 @@ const movement = (()=>{
       mat4 pose=bones[int(pair.x)]*(1.-weight)+bones[int(pair.y)]*weight;
       vec3 rest=point;
       vec3 restNormal=norm;
+      // Used only by the synchronized breathing posture reference.
+      float torso=smoothstep(.88,1.03,point.y)*(1.-smoothstep(1.34,1.43,point.y))*
+        (1.-smoothstep(.13,.21,abs(point.x)));
+      rest.x*=1.+.035*breathAmount*torso;
+      rest.z+=.015*breathAmount*torso*smoothstep(-.05,.08,point.z);
       // Bend the fingers around the light handles, leaving the wrist free.
       if(grip && (pair.y==5. || pair.y==11.) && point.y<.786){
         float arc=min(3.55,(.786-point.y)*42.);
@@ -211,6 +217,7 @@ const movement = (()=>{
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const pose=motionPose(p.id,p.phase,p.variant);
     gl.uniformMatrix4fv(uniform('bones[0]'),false,pose.bones);
+    gl.uniform1f(uniform('breathAmount'),p.preview?p.breathAmount:0);
     gl.uniformMatrix3fv(uniform('rotation'),false,p.camera.rotation);
     gl.uniform4fv(uniform('view'),p.camera.view);
     gl.uniform1i(uniform('mode'),p.layer);
@@ -328,6 +335,45 @@ const movement = (()=>{
       if(p===current) fallback(e);
     }
   }
+  // The breathing page shares the exercise renderer without its dialog player.
+  // Its respiratory clock supplies both lung expansion and the posture phase.
+  async function mountPreview(host, config, caption, image){
+    stop();
+    const p=current={...config,preview:true,host,image,caption,phase:0,breathAmount:0,
+      layer:0,tilt:config.tilt??9,zoom:1,speed:1};
+    try{
+      ready??=load().catch(error=>{ready=null;throw error;});
+      await ready;
+      if(p!==current||!host.isConnected)return false;
+      p.points=bounds(p.id,p.variant);
+      p.loaded=true;
+      gl.uniform1iv(uniform('roles[0]'),groups.map(id=>config.primary?.includes(id)?1:config.secondary?.includes(id)?2:0));
+      gl.uniform1iv(uniform('tendons[0]'),groups.map(()=>0));
+      gl.uniform1i(uniform('grip'),false);
+      canvas.setAttribute('aria-label',caption);
+      canvas.setAttribute('role','img');
+      canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=null;
+      host.replaceChildren(canvas);
+      draw(p);
+      return true;
+    }catch(error){
+      console.warn('Breathing posture:',error);
+      if(p===current)previewFallback(p);
+      return false;
+    }
+  }
+  function previewFrame(volume, amount){
+    if(!current?.preview)return;
+    current.breathAmount=volume;
+    current.phase=Math.acos(1-2*Math.max(0,Math.min(1,amount)))/(2*Math.PI);
+    draw(current);
+  }
+  function stopPreview(){if(current?.preview)stop();}
+  function previewFallback(p){
+    stop();
+    if(p.host?.isConnected)p.host.innerHTML=`<img src="${safe(p.image)}" alt="${safe(p.caption)}">
+      <span class="breath-fallback-note">${label('fallback')}</span>`;
+  }
   new ResizeObserver(()=>draw(current)).observe(canvas);
   function fallback(e){
     stop();
@@ -337,7 +383,8 @@ const movement = (()=>{
   canvas.onwebglcontextlost=event=>{
     event.preventDefault();
     ready=null;
-    if(current) fallback(data.find(e=>e.id===current.id));
+    if(current?.preview) previewFallback(current);
+    else if(current) fallback(data.find(e=>e.id===current.id));
   };
-  return {html,mount,stop};
+  return {html,mount,stop,mountPreview,previewFrame,stopPreview};
 })();

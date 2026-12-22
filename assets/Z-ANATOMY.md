@@ -10,6 +10,8 @@ Fitness Library distributes these adapted atlas assets under [CC BY-SA 4.0](CC-B
 
 For the exercise model in `movement.bin.gz`, the project reduced the atlas mesh within each tissue surface, added joint weights, posed the figure, added equipment and rendered 836 WebP exercise previews with color overlays. These adaptations are also distributed under CC BY-SA 4.0.
 
+The respiratory cutaway in `breathing-anatomy.bin.gz` and `data/breathing-anatomy.json` also adapts the verified source's five lung lobes, trachea, bronchial curves, torso bones and selected muscle and tendon surfaces. It adds illustrative deformation and airflow markers, plus 25 position previews and a respiratory overview image in `assets/breathing/`. The respiratory and position animations, meshes and rendered previews are distributed under CC BY-SA 4.0. The visualization is not a physiological simulation.
+
 Selected muscular and skeletal geometry from the source Blender file. Separated material groups, omitted unrelated tissues, triangulated surfaces, converted axes, recomputed normals, quantized coordinates, compressed geometry and indexed parts by name, side, region and tissue. The viewer applies its own colors, lighting and visibility rules.
 
 The model is an educational illustration. Its tendon material can include sheet-like connective tissue. A selectable surface is not necessarily a distinct anatomical tendon. This is not a complete or clinically validated inventory.

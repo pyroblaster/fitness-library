@@ -10,6 +10,7 @@ const icons = {
   hypertrophy:'M3 18 5 7 9 3 12 5 10 8 8 7 8 13Q12 9 15 13Q20 9 22 16Q17 24 3 18Z',
   isometric:'M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17',
   endurance:'M3 14a9 9 0 1 0 18 0 9 9 0 1 0-18 0M10 1H14M12 5V1M12 14 16 10M19 7 21 5',
+  breathing:'M12 2V12M12 8 9 10M12 8 15 10M10 6Q8 4 6 8L3 15Q1 21 8 21Q10 20 10 16V10M14 6Q16 4 18 8L21 15Q23 21 16 21Q14 20 14 16V10',
   search:'M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15 21 21',
   chevron:'M6 9 12 15 18 9',
   menu:'M3 5H21M3 12H21M3 19H21',
@@ -25,13 +26,14 @@ const query = $('#query');
 const dialog = $('dialog');
 const modules = ['groups','library','stability','mobility'];
 const trainingModules = ['stability','mobility','endurance','isometric'];
-const navModules = ['groups','library',...trainingModules];
+const navModules = ['groups','library',...trainingModules,'breathing'];
 const descriptions = ['groupInfo','libraryInfo','stableInfo','mobileInfo'];
 const filters = ['muscle','category','equipment','level'];
 const mobile = matchMedia('(max-width: 760px)');
 let data = [];
 let page = 'home';
 let active = 'home';
+let breathingSelection = '';
 let browseSection = '';
 let browseFamily = '';
 let libraryMenuOpen = false;
@@ -114,6 +116,8 @@ function translate() {
   all('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
   all('button[lang]').forEach(el => el.setAttribute('aria-pressed',el.lang === language));
   query.placeholder = t('search');
+  $('#breathShortcutTitle').textContent=t('respirationUi').shortcut;
+  $('#breathShortcutInfo').textContent=t('respirationUi').shortcutInfo;
   renderNavigation();
   $('#modules').innerHTML = modules.map((id,i) =>
     `<a href="#${id}"><span class="art"></span><div><strong>${t(id)}</strong>
@@ -170,6 +174,9 @@ function matches(e) {
 
 function results() {
   const list = data.filter(matches);
+  const breathingLinks=breathing.searchLinks(query.value);
+  $('#breathingMatches').hidden=!breathingLinks;
+  $('#breathingMatches').innerHTML=breathingLinks;
   const pages = Math.ceil(list.length/pageSize);
   resultPage = Math.max(0, Math.min(resultPage, pages-1));
   $('#count').textContent = list.length ? t('results')+' · '+list.length : t('empty');
@@ -215,12 +222,18 @@ function render() {
   document.body.classList.toggle('home',home);
   $('#overview').hidden = !home;
   $('#groups').hidden = page !== 'groups';
+  $('#breathingPage').hidden = page !== 'breathing';
   $('#library').hidden = page !== 'library';
+  query.placeholder = page==='breathing'?t('respirationUi').search:t('search');
+  query.setAttribute('aria-label',query.placeholder);
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
+    page==='breathing'?t('respirationTitle'):
     trainingModules.includes(active) ? t('trainingTitles')[active] : t(page);
   document.title = (browseFamily ? t('exerciseFamilies')[browseFamily]+' · ' :
     browseSection ? t('exerciseSections')[browseSection]+' · ' : '')+t(active)+' | Fitness Library';
   syncNavigation();
+  if(page==='breathing')breathing.render(breathingSelection);
+  else breathing.suspend();
   if (page === 'library') {
     renderBrowse();
     results();
@@ -238,7 +251,8 @@ function navigate(hash, preserveFilters=false) {
   const route = path === 'anatomy' ? 'groups' : path;
   if (route === 'about' || route === 'banner') return;
   active = navModules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
-  page = ['groups','home'].includes(active) ? active : 'library';
+  page = ['groups','home','breathing'].includes(active) ? active : 'library';
+  breathingSelection = route==='breathing'?value||'':'';
   browseSection = route==='library' && Object.hasOwn(exerciseSections,value) && menuCounts.sections[value] ? value : '';
   browseFamily = browseSection && exerciseSections[browseSection].includes(family) && menuCounts.families[family] ? family : '';
   libraryMenuOpen = active === 'library';
@@ -259,6 +273,10 @@ function navigateBrowse(hash) {
 }
 
 function search() {
+  if(page==='breathing'){
+    breathing.filter();
+    return;
+  }
   if (page !== 'library') {
     history.pushState(null,'','#library');
     active = page = 'library';
@@ -328,11 +346,11 @@ window.onhashchange = () => {
   navigate(location.hash);
   if (!['#about','#banner'].includes(location.hash)) $('h1').focus({preventScroll:true});
 };
-query.oninput = () => { resultPage=0; if (page === 'library') results(); };
+query.oninput = () => { resultPage=0; if (page === 'library') results(); else if(page==='breathing')breathing.filter(); };
 $('form').onsubmit = event => {
   event.preventDefault();
   search();
-  $('#count').scrollIntoView({block:'nearest'});
+  $(page==='breathing'?'#breathExercises':'#count')?.scrollIntoView({block:'nearest'});
 };
 $('.filters').onchange = () => {
   resultPage = 0;
@@ -364,7 +382,7 @@ function changePage(delta){
 }
 $('#previousPage').onclick = () => changePage(-1);
 $('#nextPage').onclick = () => changePage(1);
-dialog.onclose = () => {if(!dialog.open) movement.stop();};
+dialog.onclose = () => {if(!dialog.open&&page!=='breathing') movement.stop();};
 dialog.onclick = event => {
   const box = dialog.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right ||
@@ -394,3 +412,7 @@ loadJSON('exercises').then(payload => {
   console.error(error);
   $('#error').hidden = false;
 });
+// Lightweight breathing text is searchable globally; 3D assets load on entry.
+breathing.load().then(()=>{
+  if(page==='library'&&query.value)results();
+}).catch(()=>{});

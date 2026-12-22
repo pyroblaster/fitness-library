@@ -73,6 +73,8 @@ Group overview covers 17 muscle regions and four tendon profiles, including the 
 
 ### Phase 4 — Joint, Tendon and Mobility Modules
 
+Breathing and respiratory mechanics are implemented as a dedicated module with 25 bilingual drills, synchronized respiratory and body-position animation, five anatomical viewing modes, adjustable demonstration pacing, searchable cards and a sourced comparison and learning guide. The cutaway uses the verified Z-Anatomy lung lobes, airways, torso bones and respiratory muscles. A schematic animated fallback remains available. Independent clinical and movement review remains open.
+
 - Establish the classification system.
 - Research reliable educational sources.
 - Create structured joint and tendon content.
