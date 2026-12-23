@@ -25,18 +25,21 @@ const planner=(()=>{
     return string;
   }
   function validate(value){
-    if(!value||![1,2].includes(value.v)||!Array.isArray(value.ex))fail('invalidCode');
+    if(!value||![1,2,3].includes(value.v)||!Array.isArray(value.ex))fail('invalidCode');
     if(value.ex.length>maxExercises)fail('tooLarge');
     const name=Object.hasOwn(value,'n')?value.n:'',notes=Object.hasOwn(value,'notes')?value.notes:'';
     if(typeof name!=='string'||typeof notes!=='string'||name.length>80||notes.length>300||/[\r\n]/.test(name))fail('invalidCode');
+    const defs=value.v===3?plannerSequences.validateDefinitions(value.defs??[],byId,numberValue):[];
+    const instanceIds=new Set();
     const normalized={v:1,n:name,notes,ex:value.ex.map(entry=>{
+      if(value.v===3&&plannerSequences.isInstance(entry))return plannerSequences.validateInstance(entry,defs,byId,numberValue,instanceIds);
       if(!entry||!byId.has(entry.i))fail('unknownExercise');
       if(!Array.isArray(entry.sets))fail('invalidCode');
       if(entry.sets.length>maxSets)fail('tooLarge');
       return {i:entry.i,sets:entry.sets.map(set=>{
         if(!set||!Object.hasOwn(set,'r')||!Object.hasOwn(set,'w'))fail('invalidValues');
         const result={r:numberValue(set.r,'r'),w:numberValue(set.w,'w'),t:numberValue(Object.hasOwn(set,'t')?set.t:'','t')};
-        if(value.v===2)for(const key of ['d','dist','rir','side']){
+        if(value.v>=2)for(const key of ['d','dist','rir','side']){
           if(!Object.hasOwn(set,key))continue;
           const val=key==='side'?set[key]:numberValue(set[key],key);
           if(key==='side'&&!['','left','right','both'].includes(val))fail('invalidValues');
@@ -45,11 +48,13 @@ const planner=(()=>{
         return result;
       })};
     })};
-    normalized.v=normalized.ex.some(e=>e.sets.some(set=>plannerSets.keys.slice(3).some(key=>plannerSets.entered(set,key))))?2:1;
+    if(defs.length)normalized.defs=defs;
+    if(plannerSequences.executionCount(normalized)>plannerSequences.maxExecutions)fail('tooLarge');
+    normalized.v=plannerSequences.version(normalized);
     return normalized;
   }
   function encode(){
-    const validated=validate(state);
+    const validated=validate(plannerSequences.shareDraft(state));
     const bytes=new TextEncoder().encode(JSON.stringify(validated));
     let binary='';
     for(const byte of bytes)binary+=String.fromCharCode(byte);
@@ -64,7 +69,7 @@ const planner=(()=>{
     if(code.startsWith('planner/import/'))code=code.slice(15);
     else if(code.startsWith('workout='))code=code.slice(8);
     if(code.length>maxCode)fail('tooLarge');
-    if(!/^FL[12]\.[A-Za-z0-9_-]+$/.test(code))fail('invalidCode');
+    if(!/^FL[123]\.[A-Za-z0-9_-]+$/.test(code))fail('invalidCode');
     let value;
     try{
       let payload=code.slice(4).replace(/-/g,'+').replace(/_/g,'/');
@@ -73,7 +78,7 @@ const planner=(()=>{
       value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
     }catch{fail('invalidCode');}
     if(value?.v!==Number(code[2]))fail('invalidCode');
-    return validate(value);
+    return plannerSequences.mergeImported(state,validate(value));
   }
   function setCatalogue(records){
     catalogue=records;
@@ -86,14 +91,20 @@ const planner=(()=>{
     }catch{storageStatus='draftInvalid';}
   }
   function metrics(){
-    const sets=state.ex.flatMap(entry=>entry.sets.map(set=>({set,e:byId.get(entry.i)})));
+    const resolved=plannerSequences.resolve(state);
+    const sets=resolved.ex.flatMap(entry=>entry.sets.map(set=>({set,e:byId.get(entry.i)})));
     const eligible=sets.filter(({e,set})=>workoutAnalysis.externalLoad(e,set));
     const entered=eligible.filter(({set})=>set.r!==''&&set.w!=='');
     const incomplete=sets.filter(({e,set})=>plannerSets.missing(e,set));
-    $('#plannerExerciseCount').textContent=state.ex.length;
+    $('#plannerExerciseCount').textContent=resolved.ex.length;
     $('#plannerSetCount').textContent=sets.length;
     $('#plannerVolume').textContent=entered.length?new Intl.NumberFormat(language==='hr'?'hr-HR':'en',{maximumFractionDigits:6}).format(entered.reduce((sum,{set})=>sum+Number(set.r)*Number(set.w),0))+' kg·rep':'–';
     $('#plannerVolumeCoverage').textContent=ui('volumeCoverage').replace('{n}',entered.length).replace('{total}',eligible.length);
+    const time=plannerSequences.knownTime(state);
+    $('#plannerSequenceTime').hidden=!state.ex.some(plannerSequences.isInstance);
+    $('#plannerSequenceTime').textContent=t('sequenceUi').knownTime.replace('{n}',time.entered?new Intl.NumberFormat(language).format(time.seconds):'–')+(time.missing?' · '+t('sequenceUi').partialTime:'');
+    $('#plannerSequenceExecutions').hidden=!state.ex.some(plannerSequences.isInstance);
+    $('#plannerSequenceExecutions').textContent=t('sequenceUi').executions.replace('{n}',sets.length);
     $('#plannerIncomplete').textContent=incomplete.length?ui('incompleteSets')+' · '+incomplete.length:'';
     for(const node of root().querySelectorAll('[data-set-status]')){
       const entry=state.ex[Number(node.dataset.entry)],set=entry?.sets[Number(node.dataset.set)];
@@ -104,7 +115,7 @@ const planner=(()=>{
     workoutAnatomy.update(state,catalogue);
   }
   function persist(){
-    state.v=state.ex.some(e=>e.sets.some(set=>plannerSets.keys.slice(3).some(key=>plannerSets.entered(set,key))))?2:1;
+    state.v=plannerSequences.version(state);
     try{localStorage.setItem(storageKey,JSON.stringify(state));storageStatus='saved';}
     catch{storageStatus='storageUnavailable';}
     if(mounted){$('#plannerSaved').textContent=ui(storageStatus);metrics();}
@@ -130,14 +141,18 @@ const planner=(()=>{
     $('#plannerMuscle').value=pickerMuscle;
     $('#plannerEquipment').value=pickerEquipment;
   }
+  function matchesWords(e,words){
+      const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,e.categories.includes('hypertrophy')?'bodybuilding body building bodibilding izgradnja mišića hypertrophy hipertrofija':'',...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
+      return words.every(word=>text.includes(word));
+
+  }
   function pickerResults(resetScroll=false){
     closePreview();
     const words=normalizeSearch(pickerQuery).split(' ').filter(Boolean);
     const matches=catalogue.filter(e=>{
       if(pickerMuscle&&!muscleIds(e).includes(pickerMuscle))return false;
       if(pickerEquipment&&!equipmentFilterEntries(e,language).some(([key])=>key===pickerEquipment))return false;
-      const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,e.categories.includes('hypertrophy')?'bodybuilding body building bodibilding izgradnja mišića hypertrophy hipertrofija':'',...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
-      return words.every(word=>text.includes(word));
+      return matchesWords(e,words);
     });
     $('#plannerPickerCount').textContent=t('results')+' · '+matches.length;
     $('#plannerPickerList').innerHTML=matches.slice(0,visible).map(e=>`<article class="planner-picker-row">
@@ -173,6 +188,7 @@ const planner=(()=>{
   }
   function renderWorkout(){
     $('#plannerExercises').innerHTML=state.ex.length?state.ex.map((entry,k)=>{
+      if(plannerSequences.isInstance(entry))return sequenceUI.card(entry,k);
       const e=byId.get(entry.i);
       return `<article class="planner-exercise" data-workout-entry="${k}">
         <div class="planner-exercise-heading">${thumb(e)}<div class="planner-exercise-name">
@@ -188,6 +204,7 @@ const planner=(()=>{
     }).join(''):`<div class="planner-empty"><div class="planner-empty-icon">${icon('planner')}</div>
       <h3>${ui('emptyTitle')}</h3><p>${ui('emptyText')}</p>
       <button type="button" class="planner-secondary" data-picker-toggle aria-controls="plannerPicker">${ui('choose')} ${icon('arrow')}</button></div>`;
+    sequenceUI.bindDetails();
   }
   function applyDraft(next){
     closePreview();
@@ -195,7 +212,7 @@ const planner=(()=>{
     if(mounted){
       $('#plannerName').value=state.n;
       $('#plannerNotes').value=state.notes;
-      renderWorkout();
+      renderWorkout();sequenceUI.renderPanel();
     }
     persist();
   }
@@ -216,20 +233,20 @@ const planner=(()=>{
     }else if(action==='exercise-up'||action==='exercise-down'){
       nextEntry=k+(action==='exercise-up'?-1:1);reorder(state.ex,k,nextEntry);
     }else if(action==='set-add'){
-      if(workout.sets.length>=maxSets){announce('limitSets');return;}
+      if(workout.sets.length>=maxSets||plannerSequences.executionCount(state)>=plannerSequences.maxExecutions){announce('limitSets');return;}
       workout.sets.push(workout.sets.length?{...workout.sets.at(-1)}:blankSet());
     }else if(action==='set-remove'){
       workout.sets.splice(j,1);nextAction='set-add';
     }else if(action==='set-up'||action==='set-down'){
       nextSet=j+(action==='set-up'?-1:1);reorder(workout.sets,j,nextSet);
     }
-    renderWorkout();persist();
+    renderWorkout();sequenceUI.refreshLibrary();persist();
     const setSelector=nextAction.startsWith('set-')&&nextAction!=='set-add'? `[data-set="${nextSet}"]`:'';
     const focus=root().querySelector(`[data-action="${nextAction}"][data-entry="${nextEntry}"]${setSelector}`);
-    (focus&&!focus.disabled?focus:root().querySelector(`[data-action="set-add"][data-entry="${nextEntry}"]`)||$('#plannerWorkoutTitle'))?.focus({preventScroll:true});
+    (focus&&!focus.disabled?focus:root().querySelector(`[data-action="set-add"][data-entry="${nextEntry}"]`)||root().querySelector(`[data-workout-entry="${nextEntry}"] summary`)||$('#plannerWorkoutTitle'))?.focus({preventScroll:true});
   }
   function addExercise(id){
-    if(state.ex.length>=maxExercises){announce('limitExercises');return;}
+    if(state.ex.length>=maxExercises||plannerSequences.executionCount(state)>=plannerSequences.maxExecutions){announce('limitExercises');return;}
     if(!byId.has(id))return;
     closePreview();
     state.ex.push({i:id,sets:[blankSet()]});
@@ -292,13 +309,17 @@ const planner=(()=>{
               <div title="${ui('volumeHelp')}"><span>${ui('volume')}</span><strong id="plannerVolume">–</strong></div>
             </div>
             <p id="plannerVolumeCoverage" class="planner-volume-help"></p><p class="planner-volume-help">${ui('volumeHelp')}</p><p id="plannerIncomplete" role="status"></p>
+            <p id="plannerSequenceTime" class="planner-volume-help" hidden></p>
+            <p id="plannerSequenceExecutions" class="planner-volume-help" hidden></p>
+            <div class="sequence-toolbar"><button type="button" class="planner-secondary" data-seq-action="create">${t('sequenceUi').create}</button><button type="button" class="planner-secondary" data-seq-action="library">${t('sequenceUi').add}</button></div>
+            <section id="sequencePanel" class="sequence-panel" hidden></section>
             <p id="plannerStatus" role="status" aria-live="polite"></p>
             <div id="plannerExercises"></div>
             <label for="plannerNotes">${ui('notes')}</label><textarea id="plannerNotes" rows="3" maxlength="300" placeholder="${ui('notesPlaceholder')}">${safe(state.notes)}</textarea>
           </div>
         </section>
       <section id="workoutAnatomy" class="planner-panel" aria-label="${t('analysisUi').title}"></section></div>`;
-    fillPickerFilters();pickerResults();renderWorkout();metrics();pickerVisibility();
+    fillPickerFilters();pickerResults();renderWorkout();sequenceUI.renderPanel();metrics();pickerVisibility();
     $('#plannerNotes').value=state.notes;
     $('#plannerName').oninput=e=>{state.n=e.target.value;persist();};
     $('#plannerNotes').oninput=e=>{state.notes=e.target.value;persist();};
@@ -316,6 +337,7 @@ const planner=(()=>{
       if(!button)return;
       if(button.dataset.previewId){openPreview(button,true);return;}
       if(button.dataset.addId){addExercise(button.dataset.addId);return;}
+      if(button.dataset.seqAction){sequenceUI.click(button);return;}
       if(button.dataset.action){modify(button);return;}
       if(button.hasAttribute('data-picker-toggle'))openPicker();
     };
@@ -332,6 +354,8 @@ const planner=(()=>{
         $('#plannerStatus').textContent='';
       }catch{input.value=set[key]??'';announce('invalidValues');}
     };
+    root().oninput=event=>sequenceUI.input(event);
+    root().onchange=event=>sequenceUI.change(event);
     root().onpointerover=event=>{
       const button=event.target.closest('[data-preview-id]');
       if(button&&event.pointerType==='mouse'&&hover.matches&&!compact.matches&&!button.contains(event.relatedTarget))queuePreview(button);
@@ -386,7 +410,7 @@ const planner=(()=>{
     }else $('#plannerConfirmImport').onclick=()=>{
       try{
         const next=decode($('#plannerCodeField').value);
-        applyDraft(next);dlg.close();announce('imported');
+        sequenceUI.close();applyDraft(next);dlg.close();announce('imported');
       }catch(err){$('#plannerCodeStatus').textContent=ui(err.message)||ui('invalidCode');}
     };
     if(!dlg.open)dlg.showModal();
@@ -398,7 +422,7 @@ const planner=(()=>{
     if(action==='import'||action==='share'){
       history.replaceState(null,'','#planner');
       if(action==='import'&&code){
-        try{applyDraft(decode(code));announce('imported');}
+        try{const next=decode(code);sequenceUI.close();applyDraft(next);announce('imported');}
         catch(error){openCode('import',code,error.message);}
       }else openCode(action);
     }
@@ -478,7 +502,7 @@ const planner=(()=>{
   }
   function suspend(){
     if(!mounted)return;
-    mounted=false;
+    mounted=false;sequenceUI.close();
     workoutAnatomy.stop3d();
     closePreview();if(codeDialog().open)codeDialog().close();if($('#plannerReplaceDialog').open)$('#plannerReplaceDialog').close();
   }
@@ -503,6 +527,10 @@ const planner=(()=>{
   window.addEventListener('resize',positionPreview);
   document.addEventListener('scroll',positionPreview,true);
   function confirmReplacement(index,id,describe){
+    const origin=plannerSequences.resolve(state).ex[index]?.origin;
+    if(!origin)return;
+    if(origin.stepId){focusSet(index,0);return;}
+    index=origin.workoutIndex;
     const source=state.ex[index],target=byId.get(id);
     if(!source||!target)return;
     const original=byId.get(source.i),next={...state,ex:state.ex.map((entry,i)=>i===index?{i:id,sets:plannerSets.replacementSets(original,target,entry.sets)}:entry)};
@@ -516,9 +544,24 @@ const planner=(()=>{
   }
   function focusSet(index,set){
     analysisMode=false;pickerVisibility();
-    const row=root().querySelector(`[data-set-status][data-entry="${index}"][data-set="${set}"]`)?.closest('.planner-set-row');
+    const origin=plannerSequences.resolve(state).ex[index]?.origin;
+    if(!origin)return;
+    if(origin.stepId){sequenceUI.focusStep(origin);return;}
+    const row=root().querySelector(`[data-set-status][data-entry="${origin.workoutIndex}"][data-set="${set}"]`)?.closest('.planner-set-row');
     row?.scrollIntoView({block:'center'});
     row?.querySelector('input,select')?.focus({preventScroll:true});
   }
+  function sequenceCommit(next,render=true){
+    try{
+      const normalized=validate(next);
+      if(render)applyDraft(normalized);else{state=normalized;persist();}
+      return true;
+    }catch(error){announce(error.message);return false;}
+  }
+  const sequenceUI=plannerSequenceUI.create({
+    getState:()=>state,records:()=>catalogue,exercise:id=>byId.get(id),
+    matchesWords,thumb,control,commit:sequenceCommit,closePreview,
+    showWorkspace:()=>{analysisMode=false;pickerVisibility();}
+  });
   return {setCatalogue,render,route,suspend,confirmReplacement,focusSet,closePreview};
 })();

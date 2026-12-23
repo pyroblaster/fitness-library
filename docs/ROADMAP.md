@@ -131,3 +131,7 @@ These remaining features are future scope.
 ## Workout Anatomy (implemented)
 
 The Planner now includes a sticky desktop analysis panel and mobile Workout/Analysis switch, relative and target heatmaps, exercise-specific set parameters, duplication, optional direct-set targets, explicit weekly projections, movement-overlap feedback, goal-dependent coverage checks and confirmed replacement previews. Existing FL1 links remain supported and extended parameters use FL2. It reuses existing anatomy and exercise metadata. Future work can evaluate finer anatomical mapping and physical-device accessibility. See [rules and limitations](WORKOUT_ANALYSIS.md).
+
+## Reusable sequences (implemented)
+
+The Planner supports saved shared definitions, independent instances, mixed workout ordering, per-step defaults and overrides, side/round/rest execution preview, a known-time estimate, FL3 self-contained sharing and sequence-aware muscle analysis. The exercise database and FL1/FL2 formats remain compatible. Further catalogue expansion can add additional yoga, circuit and sport-specific exercises using the existing movement pipeline.

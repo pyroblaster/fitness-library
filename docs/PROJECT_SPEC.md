@@ -381,3 +381,7 @@ Avoid loading the entire media library when opening the home page.
 ## Workout Anatomy
 
 The approved Planner extension provides a live view of planned muscle-group coverage and separate primary/secondary working-set counts, user-configurable targets, explicit weekly projections, and deterministic movement-overlap and goal-coverage feedback. The compact sticky desktop analysis and mobile switch support a relative heatmap by default, guided personal-target setup, exercise-specific set inputs and set duplication. The analysis may suggest existing exercise alternatives based on equipment and difficulty. It shows a replacement impact preview and changes the draft only after explicit confirmation. FL2 stores new optional parameters and FL1 remains importable and exportable for legacy fields. See [Workout Anatomy](WORKOUT_ANALYSIS.md).
+
+## Reusable sequences
+
+The approved planner extension provides locally reusable named sequence definitions with stable ordered exercise steps and optional defaults and independent instances with side, rounds, rest and step-specific parameters. The mixed workout list supports individual exercises and collapsed instances, shared definition editing, duplication and ordering. Both-side sequences complete every round right then left. FL3 exports each referenced definition once and preserves existing FL1/FL2 import/export. Resolve all executions for analysis using existing catalogue classification. No nested sequences, accounts or backend are required.

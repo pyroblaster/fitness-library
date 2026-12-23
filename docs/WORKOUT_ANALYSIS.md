@@ -1,6 +1,6 @@
 # Workout Anatomy
 
-The Planner analysis reads the current FL1/FL2 draft and existing exercise records. It updates when the draft changes. Analysis preferences are saved separately in `fitness.analysis.v1` and do not change shared workout codes.
+The Planner analysis reads the current FL1/FL2/FL3 draft and existing exercise records. It updates when the draft changes. Analysis preferences are saved separately in `fitness.analysis.v1` and do not change shared workout codes.
 
 ## Calculation rules
 
@@ -10,6 +10,12 @@ The Planner analysis reads the current FL1/FL2 draft and existing exercise recor
 - A muscle's exercise count counts distinct exercise IDs. Global working sets count set rows without duplicating them across muscle groups.
 - Recorded reps accumulate entered values. External-load volume in kg-reps uses entered reps multiplied by entered kg for external weighted equipment or explicitly entered added weight on a bodyweight resistance exercise. Weight means combined external kg across all implements, with legacy entered weights retained as recorded. Zero is a valid entry and blank is unavailable. Body mass and band resistance are not estimated. Other activity repetitions, entered duration and conditioning distance are reported separately when appropriate. The rest field is never interpreted as exercise duration.
 - Unknown exercise IDs, missing muscle metadata, unsupported activity or load classification, and missing set arrays are flagged. Known partial counts may still be useful. Missing muscle coverage prevents confident target comparisons and missing movement classification prevents coverage-gap inference.
+
+## Sequence execution
+
+The resolver converts each referenced sequence instance to one analysis entry per stable step, with a set for every planned side and round. It counts separate instances independently and ignores unused definitions. Repeated rounds increase set counts and entered volume without being treated as extra exercise selections for overlap detection. Individual exercises and instances are resolved in workout order; the separate execution preview lists every side, round and step in actual order. A sequence step uses the existing exercise classification, so timed holds, mobility and conditioning remain other activities. Direct-set and secondary-set totals follow the same rules as individual exercises.
+
+The workout's exercise count counts individual rows plus resolved steps per instance. The total execution count includes every individual set and repeated sequence step. The known duration estimate sums entered activity duration and applicable inter-step or inter-round rest, including side transitions; standalone inter-set rest is included. Missing durations/rest make the estimate partial, and repetitions are not converted to seconds. Sequence incomplete-input links open the corresponding instance and step. Overlap feedback identifies the source sequence instance. A recommendation for a sequence step opens its settings; shared exercise substitutions require deliberate editing of the definition. Standalone replacement behavior is unchanged.
 
 ## Targets and feedback
 

@@ -92,3 +92,7 @@ On 2026-12-23 the project owner requested the compact sticky analysis and mobile
 ## Sports Science Journal homepage
 
 On 2026-12-23 the project owner approved a homepage-only editorial redesign based on the provided desktop light and phone dark references. This supersedes the earlier illustrated Overview dashboard and light-theme decorative-art masking. Use the existing licensed neutral anatomical figures, locally hosted open-source type, a three-column responsive grid, and the cream/charcoal palette. The existing contextual banner search submits through the established global search on the homepage. Preserve navigation menus and all other route designs.
+
+## Shared sequence definitions and independent instances
+
+The project owner requested reusable sequences in the Workout Planner. Store one library of stable definitions inside the existing local draft record, with logical references from each instance and no copied step list. Use FL3 when exporting instances, include only referenced definitions once, and merge validated imports atomically with collision remapping. Resolve full right-side rounds followed by full left-side rounds for Both. Analyze each planned execution while preserving exercise-specific activity classification and stable step overrides. The existing exercise catalogue is unchanged.

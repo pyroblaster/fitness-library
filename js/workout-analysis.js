@@ -173,6 +173,7 @@ const workoutAnalysis=(()=>{
     return {key:'within',count};
   }
   function analyze(draft,catalogue,options){
+    if(draft?.ex?.some(entry=>plannerSequences.isInstance(entry)))draft=plannerSequences.resolve(draft);
     const ids=new Set(options.ids),resolve=options.resolve,familyOf=options.familyOf;
     const settings=normalizeSettings(options.settings,[...ids]);
     const factor=settings.scope==='week'?nonNegative(settings.frequency):1;
@@ -184,7 +185,7 @@ const workoutAnalysis=(()=>{
       const roles=rolesFor(e,ids,resolve);
       let family=e?familyOf(e):null;
       if(family==='other')family=null;
-      const item={id:entry?.i,index,exercise:e,family,pattern:patterns[family]||family,...summary,primary:[...roles.primary],secondary:[...roles.secondary],incomplete:roles.incomplete};
+      const item={id:entry?.i,index,origin:entry.origin,exercise:e,family,pattern:patterns[family]||family,...summary,primary:[...roles.primary],secondary:[...roles.secondary],incomplete:roles.incomplete};
       entries.push(item);merge(total,item.counts);
       if(roles.incomplete||summary.kind==='unknown'||summary.missingSets||!e||(summary.kind==='working'&&(summary.load==='unknown'||!family)))unknown.push(item);
       for(const role of ['primary','secondary']){
@@ -224,7 +225,7 @@ const workoutAnalysis=(()=>{
       for(const [pattern,list] of grouped){
         const direct=list.filter(item=>item.role==='primary');
         if(list.length<2||!direct.length)continue;
-        const source=direct.at(-1),sourceEquipment=equipmentOf(source.exercise);
+        const source=direct.filter(item=>!item.origin?.stepId).at(-1)||direct.at(-1),sourceEquipment=equipmentOf(source.exercise);
         const candidates=[...byId.values()].filter(e=>{
           if(selected.has(e.id)||kindOf(e)!=='working')return false;
           const family=familyOf(e),candidate=patterns[family]||family;
@@ -251,7 +252,7 @@ const workoutAnalysis=(()=>{
     const expectedMuscles=settings.goal==='full'?[...muscleGroups.upper,...muscleGroups.lower]:muscleGroups[settings.goal]||[];
     const muscleGaps=canAssess?expectedMuscles.filter(group=>group.every(id=>ids.has(id))&&!group.some(id=>muscles[id].primary.working>0||muscles[id].secondary.working>0)):[];
     const above=Object.values(muscles).filter(m=>m.status.key==='above');
-    const incompleteSets=entries.flatMap(item=>item.exercise&&Array.isArray(draft.ex[item.index].sets)?draft.ex[item.index].sets.flatMap((set,index)=>incompleteSet(item.exercise,set)?[{entry:item.index,set:index,exercise:item.exercise}]:[]):[]);
+    const incompleteSets=entries.flatMap(item=>item.exercise&&Array.isArray(draft.ex[item.index].sets)?draft.ex[item.index].sets.flatMap((set,index)=>incompleteSet(item.exercise,set)?[{entry:item.index,set:index,exercise:item.exercise,origin:item.origin}]:[]):[]);
     return {settings,factor,peak,incompleteSets,muscles,entries,total,unknown,coverageUnknown,overlaps,above,gaps,muscleGaps};
   }
   return {defaults,normalizeSettings,targetFor,kindOf,loadOf,externalLoad,incompleteSet,analyze};

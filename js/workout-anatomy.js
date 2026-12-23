@@ -14,6 +14,8 @@ const workoutAnatomy=(()=>{
   const fmt=n=>n===null||n===undefined?'–':new Intl.NumberFormat(language==='hr'?'hr-HR':'en',{maximumFractionDigits:2}).format(n);
   const name=id=>anatomy?.muscles?.[id]?.[language]||t('muscles')[id]||id;
   const exerciseName=e=>e?.name?.[language]||ui('unknownExercise');
+  const sequenceOrigin=origin=>origin?.sequenceName?
+    safe(origin.sequenceName)+' · #'+(origin.workoutIndex+1)+' · '+safe(t('sequenceUi')[origin.sequenceSide]):'';
   const patternName=pattern=>ui('patterns')[pattern]||t('exerciseFamilies')[pattern]||ui('unknownPattern');
   let settings=workoutAnalysis.defaults(),report,records=[],draft,selected='chest',pinned=false,editorTarget='default';
   let initialized=false,view3d=false,mountToken=0,expanded=true,detailOpen=false,mapSignature='';
@@ -253,7 +255,7 @@ const workoutAnatomy=(()=>{
       ${ui('externalLoad')} <strong>${volume}</strong>${role.loadEligible?` <small>(${role.loadSets}/${role.loadEligible} ${ui('entered')})</small>`:''}</p>`;
   }
   function exerciseRows(entries){
-    return entries.length?entries.map(e=>`<li><button type="button" data-analysis-exercise="${safe(e.id)}">${safe(exerciseName(e.exercise))}</button>
+    return entries.length?entries.map(e=>`<li><button type="button" data-analysis-exercise="${safe(e.id)}">${safe(exerciseName(e.exercise))}</button>${e.origin?.sequenceName?`<small>${sequenceOrigin(e.origin)}</small>`:''}
       <small>${safe(patternName(e.pattern))} · ${fmt(e.counts.working)} ${ui('workingSets')}${e.counts.other?' · '+fmt(e.counts.other)+' '+ui('otherSets'):''}${e.counts.unknown?' · '+ui('unknownMetadata'):''}</small></li>`).join(''):`<li class="analysis-muted">${ui('none')}</li>`;
   }
   function roleCount(m,role){
@@ -286,7 +288,7 @@ const workoutAnatomy=(()=>{
     if(report.settings.scope==='week'){
       items.push(`<p>${report.factor===null?ui('weeklyMissing'):ui('weeklyProjection').replace('{n}',report.factor)}</p>`);
     }
-    if(report.incompleteSets.length)items.push(`<details class="analysis-notice"><summary>${ui('incompleteSets')} · ${report.incompleteSets.length}</summary><ul>${report.incompleteSets.map(item=>`<li><button type="button" data-incomplete-entry="${item.entry}" data-incomplete-set="${item.set}">${safe(exerciseName(item.exercise))} · ${ui('set')} ${item.set+1}</button></li>`).join('')}</ul></details>`);
+    if(report.incompleteSets.length)items.push(`<details class="analysis-notice"><summary>${ui('incompleteSets')} · ${report.incompleteSets.length}</summary><ul>${report.incompleteSets.map(item=>`<li><button type="button" data-incomplete-entry="${item.entry}" data-incomplete-set="${item.set}">${safe(exerciseName(item.exercise))}${item.origin?.sequenceName?' · '+sequenceOrigin(item.origin):''} · ${item.origin?.stepId?t('sequenceUi').execution:ui('set')} ${item.set+1}</button></li>`).join('')}</ul></details>`);
     if(report.unknown.length)items.push(`<p class="analysis-notice">${ui('metadataNotice').replace('{n}',report.unknown.length)}</p>`);
     for(const item of report.above){
       items.push(`<article class="analysis-message above"><strong>${safe(name(item.id))}</strong><p>${ui('aboveReason').replace('{n}',fmt(item.status.count)).replace('{max}',fmt(item.target.max))}</p>
@@ -296,8 +298,8 @@ const workoutAnatomy=(()=>{
     for(const item of report.overlaps){
       const reason=ui('overlapReason').replace('{n}',item.entries.length).replace('{pattern}',safe(patternName(item.pattern))).replace('{muscle}',safe(name(item.muscle))).replace('{sets}',fmt(item.sets)).replace('{secondary}',fmt(item.secondarySets));
       items.push(`<article class="analysis-message"><strong>${safe(patternName(item.pattern))} · ${safe(name(item.muscle))}</strong>
-        <p>${reason}</p><small>${item.entries.map(entry=>safe(exerciseName(entry.exercise))+' ('+ui(entry.role)+')').join(' · ')}</small>
-        ${item.replacement?`<p>${ui('alternativeReason')}</p><button class="planner-secondary" type="button" data-analysis-exercise="${safe(item.replacement.id)}">${ui('viewExercise')} · ${safe(exerciseName(item.replacement))} ${icon('arrow')}</button><small>${safe(item.replacement.equipment?.[language]||'')} · ${safe(t('levels')[item.replacement.difficulty]||'')}</small> <button type="button" class="planner-primary" data-analysis-replace="${safe(item.replacement.id)}" data-analysis-index="${item.replaceIndex}">${ui('replaceExercise')} · ${safe(exerciseName(item.source.exercise))}</button>`:`<p>${ui('noAlternative')}</p>`}</article>`);
+        <p>${reason}</p><small>${item.entries.map(entry=>safe(exerciseName(entry.exercise))+(entry.origin?.sequenceName?' · '+sequenceOrigin(entry.origin):'')+' ('+ui(entry.role)+')').join(' · ')}</small>
+        ${item.replacement?`<p>${ui('alternativeReason')}</p><button class="planner-secondary" type="button" data-analysis-exercise="${safe(item.replacement.id)}">${ui('viewExercise')} · ${safe(exerciseName(item.replacement))} ${icon('arrow')}</button><small>${safe(item.replacement.equipment?.[language]||'')} · ${safe(t('levels')[item.replacement.difficulty]||'')}</small> <button type="button" class="planner-primary" data-analysis-replace="${safe(item.replacement.id)}" data-analysis-index="${item.replaceIndex}">${item.source.origin?.stepId?t('sequenceUi').sequenceInspect:ui('replaceExercise')} · ${safe(exerciseName(item.source.exercise))}</button>`:`<p>${ui('noAlternative')}</p>`}</article>`);
     }
     if(report.gaps.length)items.push(`<article class="analysis-message"><strong>${ui('goalCoverage')}</strong><p>${ui('gapReason')} ${report.gaps.map(pattern=>safe(patternName(pattern))).join(' · ')}.</p></article>`);
     if(report.muscleGaps.length)items.push(`<article class="analysis-message"><strong>${ui('muscleCoverage')}</strong><p>${ui('muscleGapReason')} ${report.muscleGaps.map(group=>group.map(id=>safe(name(id))).join(' / ')).join(' · ')}.</p></article>`);
