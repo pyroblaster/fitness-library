@@ -16,7 +16,7 @@ const body3D = (() => {
   canvas.id = 'body3d';
   canvas.tabIndex = 0;
   let gl, ready, program, count, angle = 0, center = .86, offset = 0, frame;
-  let drag;
+  let drag,painMode=null;
   const vertex = `#version 300 es
     layout(location=0) in vec3 position;
     layout(location=1) in vec3 normal;
@@ -135,19 +135,29 @@ const body3D = (() => {
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const u = key => gl.getUniformLocation(program,key);
-    const scale=1.1*explore.zoom;
+    const scale=1.1*(painMode?1:explore.zoom);
     gl.uniform4f(u('camera'),Math.cos(angle),Math.sin(angle),scale*h/w,scale);
     gl.uniform2f(u('pan'),offset,center);
     gl.uniform1i(u('picking'),pick);
-    gl.uniform1i(u('tendons'),explore.tendons);
+    gl.uniform1i(u('tendons'),!painMode&&explore.tendons);
     const e=explore.exercise;
     const states=names.map(id => {
+      if(painMode)return 0;
       if(e) return regions(e,'primary').includes(id)?1:regions(e,'secondary').includes(id)?2:0;
       if(explore.tendons) return id===explore.muscle?3:0;
       return id===explore.muscle?1:0;
     });
     gl.uniform1iv(u('state[0]'),states);
     gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
+    if(painMode&&!pick)painMode.project((region)=>{
+      const rear=region.side==='rear',sign=rear?-1:1;
+      const x=sign*(region.x/100-.5)*2/1.1*360/640;
+      const y=.86+(.5-region.y/100)*2/1.1;
+      const z=sign*(Math.abs(x)<.16?.12:.045);
+      const screenX=(Math.cos(angle)*x+Math.sin(angle)*z-offset)*scale*h/w;
+      return {x:(screenX+1)*50,y:(1-(y-center)*scale)*50,
+        visible:sign*Math.cos(angle)>.10};
+    },angle);
   }
   function refresh(){
     cancelAnimationFrame(frame);
@@ -182,6 +192,7 @@ const body3D = (() => {
     const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
     if(Math.hypot(dx,dy)<4 && !drag.moved) return;
     drag.moved=true;
+    if(painMode){angle=drag.angle+dx*.012;refresh();return;}
     explore.view='both';
     all('[data-view]').forEach(button=>button.setAttribute('aria-pressed','false'));
     if(event.shiftKey) offset=Math.max(-.35,Math.min(.35,drag.offset-dx*.002));
@@ -193,7 +204,7 @@ const body3D = (() => {
   canvas.onpointerup = event => {
     const click=drag && !drag.moved;
     drag=null;
-    if(!click || !program) return;
+    if(!click || !program || painMode) return;
     const rect=canvas.getBoundingClientRect(),pixel=new Uint8Array(4);
     draw(true);
     gl.readPixels(Math.floor((event.clientX-rect.left)*canvas.width/rect.width),
@@ -204,6 +215,12 @@ const body3D = (() => {
     refresh();
   };
   canvas.onkeydown = event => {
+    if(painMode){
+      if(!['ArrowLeft','ArrowRight','Home'].includes(event.key))return;
+      event.preventDefault();
+      if(event.key==='Home')face('front');else{angle+=event.key==='ArrowLeft'?-.2:.2;refresh();}
+      return;
+    }
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
     event.preventDefault();
     explore.view='both';
@@ -215,8 +232,9 @@ const body3D = (() => {
     refresh();
   };
   new ResizeObserver(refresh).observe(canvas);
-  async function mount(host){
-    canvas.setAttribute('aria-label',t('rotate'));
+  async function mount(host,mode=null){
+    painMode=mode;
+    canvas.setAttribute('aria-label',mode?mode.label:t('rotate'));
     host.append(canvas);
     gl=canvas.getContext('webgl2',{antialias:false});
     if(!gl) throw Error('WebGL2 unavailable');
@@ -235,12 +253,15 @@ const body3D = (() => {
     event.preventDefault();
     program=null;
     ready=null;
-    if(explore.three) fallbackToMap();
+    if(painMode)painMode.fallback();else if(explore.three) fallbackToMap();
   };
   function zoom(){
     const current=angle;
     focus();
     angle=current;
   }
-  return {mount,refresh,face,focus,zoom};
+  async function mountPain(host,side,mode){
+    const pending=mount(host,mode);face(side);await pending;
+  }
+  return {mount,mountPain,refresh,face,focus,zoom};
 })();

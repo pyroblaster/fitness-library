@@ -14,6 +14,8 @@ The catalogue now includes 47 machine variations from 32 movement families and 3
 
 A Sports collection is implemented with Pole Dance as the first discipline. It includes 19 new pole-specific demonstrations and 18 existing conditioning and flexibility exercises with reusable metadata and stable IDs. The new pole model and fixed-grip motion use the shared renderer. Additional disciplines and independently reviewed higher-level skills remain future work.
 
+The Pain Map now covers 19 regions and 29 pain presentations with 53 source entries. Interactive 3D rotation and markers reuse the anatomical model, with a 2D fallback. The detailed atlas supports pan and reset controls. Independent clinical review remains pending.
+
 ## Pre-redesign baseline
 
 These observations describe the original source files before the Phase 1 changes. The inspected workspace had no Git metadata.

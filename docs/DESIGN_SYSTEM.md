@@ -106,3 +106,5 @@ Do not simply embed the mockup images as website backgrounds. Implement actual r
 - Check contrast and focus visibility on every surface. Respect reduced motion, including programmatic scrolling. Test desktop, tablet and phone layouts in HR and EN.
 
 The Sports menu lists available disciplines. A sport opens a collection with the familiar library filters and sport-specific movement groups. Display dedicated sport techniques before related conditioning exercises; use the existing cards, transparent previews and localized labels.
+
+The detailed atlas provides an explicit pan mode (✥), shift-drag and camera reset. The Pain Map defaults to rotatable 3D anatomy and retains an accessible region list and 2D front/back alternative.

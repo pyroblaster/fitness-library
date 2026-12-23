@@ -90,3 +90,5 @@ figcaption,#legend,.info label {font-size:13px;color:var(--muted)}
 #atlasList button[aria-pressed=true] {background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent);color:var(--accent)}
 #atlasList button.tissue-gold[aria-pressed=true] {background:#392e1b;box-shadow:inset 3px 0 #ffc658;color:#ffd47a}
 .directory small:last-child {margin-bottom:0}
+
+#atlasStage canvas.atlas-panning {cursor:move}

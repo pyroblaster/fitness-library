@@ -1,7 +1,7 @@
 // Educational region map. Topics describe researched presentations; selection
 // does not infer a diagnosis from a pain location or symptom.
 const painMap = (() => {
-  let payload, loading, failed=false, chosen, side='front';
+  let payload, loading, failed=false, chosen, side='front', use3D=true;
   const ui=key=>t('painUi')[key];
   const local=value=>safe(value?.[language]||'');
   const regionFor=topic=>payload.regions.find(region=>region.id===topic.region);
@@ -46,10 +46,34 @@ const painMap = (() => {
       title="${local(region.name)}">${number}</button>`;
   }
   function paintMap(){
-    $('#painBody').innerHTML=`<img src="assets/pain/${side}.webp" alt="${ui(side)}">
-      ${payload.regions.filter(region=>region.side===side).map(marker).join('')}`;
+    const host=$('#painBody');
+    host.classList.remove('pain-3d-ready');
+    host.innerHTML=`<img src="assets/pain/${side}.webp" alt="${ui(side)}">
+      ${payload.regions.filter(region=>use3D||region.side===side).map(marker).join('')}`;
+    const buttons=[...host.querySelectorAll('.pain-marker')];
+    for(const button of buttons)button.hidden=payload.regions.find(region=>region.id===button.dataset.painRegion).side!==side;
     all('[data-pain-side]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.painSide===side));
+    $('#painViewToggle').textContent=ui(use3D?'view2d':'view3d');
+    $('#painViewToggle').setAttribute('aria-pressed',use3D);
     filter();
+    if(!use3D)return;
+    const fallback=()=>{
+      if(!host.isConnected||page!=='pain')return;
+      use3D=false;paintMap();
+    };
+    const mode={label:ui('rotate3d'),fallback,project:(project,angle)=>{
+      if(!host.isConnected||page!=='pain'||!use3D)return;
+      host.classList.add('pain-3d-ready');
+      const facing=Math.cos(angle);
+      if(Math.abs(facing)>.10)side=facing>0?'front':'rear';
+      all('[data-pain-side]').forEach(button=>button.setAttribute('aria-pressed',Math.abs(facing)>.10&&button.dataset.painSide===side));
+      for(const button of buttons){
+        const region=payload.regions.find(item=>item.id===button.dataset.painRegion),point=project(region);
+        button.hidden=!point.visible;
+        button.style.setProperty('--x',point.x+'%');button.style.setProperty('--y',point.y+'%');
+      }
+    }};
+    body3D.mountPain(host,side,mode).catch(fallback);
   }
   function filter(){
     if(!payload||!$('#painRegions'))return;
@@ -141,6 +165,7 @@ const painMap = (() => {
           <div class="pain-side-controls" role="group" aria-label="${ui('view')}">
             ${['front','rear'].map(view=>`<button data-pain-side="${view}" aria-pressed="${view===side}">${ui(view)}</button>`).join('')}
           </div>
+          <button id="painViewToggle" class="pain-back-map" aria-pressed="true"></button>
           <div id="painBody" class="pain-body"></div>
           <p class="pain-map-credit">${ui('placement')} <a href="assets/ECORCHE-ATTRIBUTION.md" target="_blank" rel="noopener">Écorché · CC BY-SA 4.0 ↗</a></p>
           <p id="painCount" role="status"></p><div id="painRegions"></div>
@@ -158,6 +183,7 @@ const painMap = (() => {
     root.onclick=event=>{
       const button=event.target.closest('button');
       if(!button)return;
+      if(button.id==='painViewToggle'){use3D=!use3D;paintMap();return;}
       if(button.dataset.painSide){
         side=button.dataset.painSide;paintMap();return;
       }

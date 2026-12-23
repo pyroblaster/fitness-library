@@ -54,7 +54,7 @@ Open the first Overview tile or visit `#anatomy`. Drag horizontally to turn the 
 
 In **Group overview**, select a region on the figure or use the dropdown. Muscle profiles link to exercise instructions and previews. The overview's Tendons layer covers the Achilles, quadriceps, distal biceps and distal triceps tendons. Only the Achilles has its own mesh in this overview. The other three highlights show approximate attachment regions. Choose the connected muscle to explore related exercises.
 
-Open **Detailed atlas** for the [Z-Anatomy model](assets/Z-ANATOMY.md). It loads a separate compressed asset of about 20 MB on demand. Search by source name, filter by tissue, region or side, and click a structure to highlight it. Choose **Focus selection** for a close-up, **Isolate** to hide surrounding tissue or **Full body** to restore the figure. Use the arrow keys to rotate and tilt, + and − to zoom and Home to reset the camera.
+Open **Detailed atlas** for the [Z-Anatomy model](assets/Z-ANATOMY.md). It loads a separate compressed asset of about 20 MB on demand. Search by source name, filter by tissue, region or side, and click a structure to highlight it. Choose **Focus selection** for a close-up, **Isolate** to hide surrounding tissue or **Full body** to restore the figure. Use the arrow keys to rotate and tilt, + and − to zoom and Home to reset the camera. Select the pan button (✥) or hold Shift while dragging to move the body across the viewport; the reset button restores the original camera.
 
 The directory includes 462 muscle pieces and 237 tendon surfaces. These counts include sides and individual heads. They do not represent unique muscles or tendons. The source labels remain in English and anatomical terminology. Only existing group profiles provide localized explanations and exercise links. Deep selections are drawn over surrounding tissue.
 
@@ -62,7 +62,7 @@ The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://g
 
 ## Pain map
 
-Open **Pain map** from Guides, Overview or search results. The front and back anatomical views cover 16 approximate body regions and 20 pain presentations, including neck and back pain, tendon-related pain, osteoarthritis, muscle strains, ankle instability and plantar heel pain. Select a region or search for a condition; some regions offer multiple presentations. Each entry describes common symptoms, affected structures and function, relevant exercise approaches, research findings and evidence limitations. It includes local assessment reminders and links to the original papers, guidelines and clinical resources. The 40 exercise examples include 25 distinct existing animated exercise records and four written movement examples.
+Open **Pain map** from Guides, Overview or search results. The rotatable 3D anatomical map and front/back 2D fallback cover 19 approximate body regions and 29 pain presentations, including neck and back pain, tendon-related pain, osteoarthritis, muscle strains, ankle instability, plantar heel pain, frozen shoulder, carpal tunnel symptoms, jaw pain, headache and forefoot pain. Select a region or search for a condition; some regions offer multiple presentations. Each entry describes common symptoms, affected structures and function, relevant exercise approaches, research findings and evidence limitations. It includes local assessment reminders and links to the original papers, guidelines and clinical resources. The examples link to existing animated exercises and written movement examples where appropriate.
 
 The map describes educational examples, not individual diagnoses or guaranteed cures. It identifies symptoms requiring assessment and includes entries such as unexplained chest pain and suspected sciatica where a generic exercise list is inappropriate. The cited studies apply to their specific populations and programs. The original bilingual summaries and exercise associations need independent clinical and translation review.
 
@@ -84,7 +84,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 - `scripts/check_motion_clearance.py` checks sampled anatomy vertices against solid weights and chest-support benches, verifies shared barbell grips and arm lengths, and verifies the decline push-up support position. The optional `--all-weights` flag includes the generated free-weight catalogue.
 - `scripts/check_workout_planner.py` tests the real planner and existing routes under a repository subpath using Playwright and Edge. Pass `--screenshots docs/screenshots` to capture the test draft at desktop and mobile sizes.
 - `data/breathing.json`, `js/breathing.js`, `js/breathing-anatomy.js` and `css/breathing.css` provide the respiratory learning module. `scripts/build_breathing_anatomy.py` and `scripts/render_breathing_previews.py` generate its model and images.
-- `data/pain.json`, `js/pain.js` and `css/pain.css` provide the pain-area reference and research-linked exercise examples. The map uses front and back views in `assets/pain/`.
+- `data/pain.json`, `js/pain.js` and `css/pain.css` provide the pain-area reference and research-linked exercise examples. The map reuses the 3D anatomical model, with front and back views in `assets/pain/` as fallback.
 
 ## Documentation
 

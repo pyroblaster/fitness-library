@@ -110,3 +110,11 @@
   .pain-exercise small {font-size:11px}
   .pain-marker {width:30px;height:30px}
 }
+
+#painViewToggle {width:100%;margin-bottom:10px}
+.pain-body canvas {position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;opacity:0}
+.pain-body.pain-3d-ready canvas {opacity:1}
+.pain-body.pain-3d-ready img {visibility:hidden}
+.pain-body .pain-marker {z-index:1}
+.pain-body .pain-marker[aria-pressed=true] {z-index:2}
+.pain-body .pain-marker[hidden] {display:none}

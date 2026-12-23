@@ -121,3 +121,5 @@ Plan for:
 - Support localized starting position, technique and safety notes, training objectives, laterality and resistance type. Represent multiple media items with individual paths, types, accessible descriptions and rights records.
 - Before migration, check unique IDs and slugs, potential duplicates across aliases, unresolved references, overlapping primary and secondary IDs, missing translations and damaged characters. Verify local paths and [source records](DATA_SOURCES.md). Flag gaps for review and omit absent content from display.
 - Preserve exercise IDs used for favorites. Check filters, details and search against the migrated dataset before retiring the previous format.
+
+The pain map projects front/rear marker coordinates onto the existing rotatable Écorché view. Marker placement remains approximate. The same region list and 2D images remain usable when WebGL is unavailable.

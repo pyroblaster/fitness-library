@@ -112,7 +112,7 @@ async function renderAtlas(root){
     <div id="atlasStage"><span role="status">${t('loading3d')}</span>
       <div id="atlasTag"></div>
       <div class="tools camera"><button data-turn="-1" aria-label="${at('left')}">↶</button><button data-turn="1" aria-label="${at('right')}">↷</button>
-      <button id="out" aria-label="${t('zoomOut')}">−</button><button id="in" aria-label="${t('zoomIn')}">+</button></div>
+      <button id="atlasPan" aria-label="${at('pan')}" title="${at('pan')}" aria-pressed="false">✥</button><button id="atlasReset" aria-label="${at('resetView')}" title="${at('resetView')}">↺</button><button id="out" aria-label="${t('zoomOut')}">−</button><button id="in" aria-label="${t('zoomIn')}">+</button></div>
     </div>
     <div id="atlasSelection" aria-live="polite"></div>
     <small>${at('rotate')} ${at('xray')}</small>
@@ -164,6 +164,8 @@ async function renderAtlas(root){
       $('#isolate').setAttribute('aria-pressed',atlas.isolate);
       atlasScene.select(atlas.chosen,true);
     };
+    $('#atlasPan').onclick=()=>{const enabled=$('#atlasPan').getAttribute('aria-pressed')!=='true';atlasScene.panMode(enabled);$('#atlasPan').setAttribute('aria-pressed',enabled);};
+    $('#atlasReset').onclick=()=>atlasScene.full();
     $('#out').onclick=()=>atlasScene.zoom(.75);
     $('#in').onclick=()=>atlasScene.zoom(1.35);
     all('[data-turn]').forEach(btn=>btn.onclick=()=>atlasScene.turn(+btn.dataset.turn*.35));
@@ -190,7 +192,7 @@ const atlasScene=(()=>{
   const canvas=document.createElement('canvas');
   canvas.tabIndex=0;
   let gl,program,loading,total,pending,drag;
-  let angle=0,tilt=0,scale=1.1,pivot=[0,.86,0];
+  let angle=0,tilt=0,scale=1.1,pivot=[0,.86,0],shift=[0,0],panning=false;
   const vertex=`#version 300 es
     layout(location=0) in vec3 position;
     layout(location=1) in vec3 normal;
@@ -198,6 +200,7 @@ const atlasScene=(()=>{
     layout(location=3) in float code;
     uniform vec3 pivot;
     uniform vec2 zoom;
+    uniform vec2 shift;
     uniform vec4 spin;
     flat out int tissue;
     flat out int id;
@@ -206,7 +209,7 @@ const atlasScene=(()=>{
       float c=spin.x,s=spin.y,a=spin.z,b=spin.w;
       mat3 rot=mat3(1.,0.,0.,0.,a,b,0.,-b,a)*mat3(c,0.,-s,0.,1.,0.,s,0.,c);
       vec3 p=rot*(position*.0001-pivot);
-      gl_Position=vec4(p.xy*zoom,-p.z*.45,1.);
+      gl_Position=vec4(p.xy*zoom+shift,-p.z*.45,1.);
       n=rot*normal;
       id=int(code);
       tissue=int(kind);
@@ -275,6 +278,7 @@ const atlasScene=(()=>{
     const u=name=>gl.getUniformLocation(program,name);
     gl.uniform3fv(u('pivot'),pivot);
     gl.uniform2f(u('zoom'),scale*h/w,scale);
+    gl.uniform2fv(u('shift'),shift);
     gl.uniform4f(u('spin'),Math.cos(angle),Math.sin(angle),Math.cos(tilt),Math.sin(tilt));
     gl.uniform1i(u('tendonMode'),atlas.tissue==='tendon');
     gl.uniform1i(u('picking'),pick);
@@ -294,13 +298,13 @@ const atlasScene=(()=>{
   function full(){
     angle=tilt=0;
     pivot=[0,.86,0];
-    scale=1.1;
+    scale=1.1;shift=[0,0];
     refresh();
   }
   function select(item,fit){
     if(fit && item){
       const [x,y,z,extent]=item.center;
-      pivot=[x,y,z];
+      pivot=[x,y,z];shift=[0,0];
       angle=z<-.035?Math.PI:0;
       tilt=0;
       const aspect=canvas.clientWidth/canvas.clientHeight || .75;
@@ -310,17 +314,18 @@ const atlasScene=(()=>{
   }
   function zoom(factor){scale=Math.max(.65,Math.min(160,scale*factor));refresh();}
   function turn(delta){angle+=delta;refresh();}
+  function panMode(enabled){panning=enabled;canvas.classList.toggle('atlas-panning',enabled);}
   canvas.onpointerdown=e=>{
     canvas.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,angle,tilt};
+    drag={x:e.clientX,y:e.clientY,angle,tilt,shift:[...shift],pan:panning||e.shiftKey};
   };
   canvas.onpointermove=e=>{
     if(!drag) return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved && Math.hypot(dx,dy)<4) return;
     drag.moved=true;
-    angle=drag.angle+dx*.012;
-    tilt=Math.max(-1.55,Math.min(1.55,drag.tilt+dy*.01));
+    if(drag.pan){shift=[drag.shift[0]+2*dx/canvas.clientWidth,drag.shift[1]-2*dy/canvas.clientHeight].map(v=>Math.max(-2,Math.min(2,v)));}
+    else{angle=drag.angle+dx*.012;tilt=Math.max(-1.55,Math.min(1.55,drag.tilt+dy*.01));}
     refresh();
   };
   canvas.onpointercancel=()=>drag=null;
@@ -342,8 +347,13 @@ const atlasScene=(()=>{
     e.preventDefault();
     if(e.key==='Home') full();
     if(e.key==='+' || e.key==='-') zoom(e.key==='+'?1.3:.77);
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight') turn(e.key==='ArrowLeft'?-.18:.18);
-    if(e.key==='ArrowUp'||e.key==='ArrowDown') tilt+=e.key==='ArrowUp'?-.15:.15;
+    if((panning||e.shiftKey)&&e.key.startsWith('Arrow')){
+      const axis=['ArrowLeft','ArrowRight'].includes(e.key)?0:1;
+      shift[axis]=Math.max(-2,Math.min(2,shift[axis]+(['ArrowLeft','ArrowDown'].includes(e.key)?-.12:.12)));
+    }else{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight')turn(e.key==='ArrowLeft'?-.18:.18);
+      if(e.key==='ArrowUp'||e.key==='ArrowDown')tilt=Math.max(-1.55,Math.min(1.55,tilt+(e.key==='ArrowUp'?-.15:.15)));
+    }
     refresh();
   };
   new ResizeObserver(refresh).observe(canvas);
@@ -351,12 +361,12 @@ const atlasScene=(()=>{
   canvas.onwebglcontextrestored=()=>{if(explore.detailed)renderAnatomy();};
   async function mount(host){
     canvas.setAttribute('aria-label',at('rotate'));
-    host.prepend(canvas);
+    host.prepend(canvas);panMode(false);
     gl=canvas.getContext('webgl2',{antialias:false});
     if(!gl) throw Error('WebGL 2');
     loading??=load().catch(error=>{program=loading=null;throw error;});
     await loading;
     refresh();
   }
-  return {mount,select,zoom,turn,full};
+  return {mount,select,zoom,turn,full,panMode};
 })();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "researchedOn": "2026-12-22",
+  "researchedOn": "2026-12-23",
   "sources": {
     "neck": {
       "title": "Gross et al. — Exercises for mechanical neck disorders (2015)",
@@ -206,6 +206,66 @@
       "title": "Sherwood Forest Hospitals NHS — Heel pain and exercise guidance",
       "type": "practice",
       "url": "https://www.sfh-tr.nhs.uk/patients-and-visiting/patient-information-leaflets/musculoskeletal-msk/heel-pain-plantar-fasciitis/"
+    },
+    "frostTrial": {
+      "title": "UK FROST Study Group — Primary frozen shoulder trial (2020)",
+      "type": "trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33010843/"
+    },
+    "frostPractice": {
+      "title": "Berkshire Healthcare NHS — Frozen shoulder physiotherapy",
+      "type": "practice",
+      "url": "https://www.berkshirehealthcare.nhs.uk/advice/frozen-shoulder"
+    },
+    "medialElbow": {
+      "title": "Royal Orthopaedic Hospital NHS — Golfer’s elbow",
+      "type": "practice",
+      "url": "https://roh.nhs.uk/services-information/therapy/golfers-elbow"
+    },
+    "cts": {
+      "title": "NHS — Carpal tunnel syndrome",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/"
+    },
+    "deQuervain": {
+      "title": "Gloucestershire Hospitals NHS — De Quervain’s syndrome",
+      "type": "practice",
+      "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/de-quervains-syndrome-of-the-wrist/"
+    },
+    "insertionTrial": {
+      "title": "Reducing tendon compression in insertional Achilles tendinopathy (2025)",
+      "type": "trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40011018/"
+    },
+    "itbReview": {
+      "title": "Conservative treatment for iliotibial band syndrome in runners (2024)",
+      "type": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39247485/"
+    },
+    "headacheReview": {
+      "title": "Physiotherapy for cervicogenic headache — systematic review (2022)",
+      "type": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35596553/"
+    },
+    "headacheUrgent": {
+      "title": "NHS — Headaches",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/headaches/"
+    },
+    "tmdGuide": {
+      "title": "Chronic pain associated with temporomandibular disorders — guideline (2023)",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38101929/"
+    },
+    "tmdPractice": {
+      "title": "NHS — Temporomandibular disorder",
+      "type": "practice",
+      "url": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/"
+    },
+    "forefoot": {
+      "title": "NHS — Pain in the ball of the foot",
+      "type": "practice",
+      "url": "https://www.nhs.uk/symptoms/foot-pain/pain-in-the-ball-of-the-foot/"
     }
   },
   "regions": [
@@ -368,6 +428,36 @@
       "side": "front",
       "x": 50,
       "y": 25
+    },
+    {
+      "id": "head",
+      "name": {
+        "en": "Head",
+        "hr": "Glava"
+      },
+      "side": "front",
+      "x": 50,
+      "y": 5
+    },
+    {
+      "id": "jaw",
+      "name": {
+        "en": "Jaw",
+        "hr": "Čeljust"
+      },
+      "side": "front",
+      "x": 58,
+      "y": 12
+    },
+    {
+      "id": "forefoot",
+      "name": {
+        "en": "Forefoot",
+        "hr": "Prednji dio stopala"
+      },
+      "side": "front",
+      "x": 41,
+      "y": 97
     }
   ],
   "topics": [
@@ -1470,6 +1560,413 @@
       },
       "sources": [
         "urgentChest"
+      ],
+      "exercises": []
+    },
+    {
+      "id": "frozen-shoulder",
+      "region": "shoulder",
+      "name": {
+        "en": "Frozen shoulder (adhesive capsulitis)",
+        "hr": "Smrznuto rame (adhezivni kapsulitis)"
+      },
+      "kind": "joint",
+      "pattern": {
+        "en": "Gradually increasing shoulder stiffness and aching, often disturbing sleep.",
+        "hr": "Postupno jačanje ukočenosti i boli ramena, često uz smetnje sna."
+      },
+      "impact": {
+        "en": "The shoulder capsule limits reaching, dressing and personal care.",
+        "hr": "Zglobna čahura ramena ograničava dohvaćanje, odijevanje i osobnu njegu."
+      },
+      "approach": {
+        "en": "Use gentle, individually adjusted mobility work within comfortable ranges.",
+        "hr": "Primjenjuju se blage, individualno prilagođene vježbe pokretljivosti u ugodnom rasponu."
+      },
+      "evidence": {
+        "en": "UK FROST found no clinically important difference at 12 months among structured physiotherapy and two procedural options in referred patients.",
+        "hr": "U ispitivanju UK FROST nakon 12 mjeseci nije bilo klinički važne razlike između strukturirane fizioterapije i dvaju zahvata."
+      },
+      "limits": {
+        "en": "Physiotherapy was a structured intervention; exercise intensity depends on symptom irritability.",
+        "hr": "Fizioterapija je bila strukturirana intervencija; intenzitet ovisi o osjetljivosti simptoma."
+      },
+      "alert": {
+        "en": "Assessment is appropriate for persistent restriction or severe pain, especially sudden symptoms after injury.",
+        "hr": "Kod trajno ograničenog pokreta ili jake boli potreban je pregled, osobito nakon ozljede."
+      },
+      "sources": [
+        "frostTrial",
+        "frostPractice"
+      ],
+      "exercises": [
+        {
+          "name": {
+            "en": "Supported shoulder flexion",
+            "hr": "Potpomognuto podizanje ruke"
+          },
+          "how": {
+            "en": "Use the other arm to assist a small comfortable reach forward, then lower slowly.",
+            "hr": "Drugom rukom pomozi pri blagom podizanju ruke naprijed pa je polako spusti."
+          },
+          "why": {
+            "en": "Practises shoulder mobility with assistance.",
+            "hr": "Vježba pokretljivost ramena uz pomoć."
+          },
+          "source": "frostPractice"
+        }
+      ]
+    },
+    {
+      "id": "medial-elbow",
+      "region": "elbow",
+      "name": {
+        "en": "Medial elbow tendinopathy (golfer’s elbow)",
+        "hr": "Medijalna tendinopatija lakta (golferski lakat)"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Pain on the inner elbow during gripping, wrist flexion or repeated forearm work.",
+        "hr": "Bol s unutarnje strane lakta pri hvatanju, pregibanju zapešća ili ponavljanom radu podlaktice."
+      },
+      "impact": {
+        "en": "The wrist flexor and pronator tendon attachment can limit gripping and lifting.",
+        "hr": "Hvatište pregibača zapešća i pronatora može ograničiti hvatanje i podizanje."
+      },
+      "approach": {
+        "en": "Modify provoking loads and progressively restore forearm strength.",
+        "hr": "Prilagodi opterećenja koja izazivaju tegobe i postupno vrati snagu podlaktice."
+      },
+      "evidence": {
+        "en": "Orthopaedic NHS physiotherapy guidance includes gradual forearm strengthening.",
+        "hr": "Ortopedske smjernice NHS-a uključuju postupno jačanje podlaktice."
+      },
+      "limits": {
+        "en": "This is clinical guidance; the precise optimum loading schedule is uncertain.",
+        "hr": "Riječ je o kliničkim uputama; optimalan raspored opterećenja nije siguran."
+      },
+      "alert": {
+        "en": "Seek assessment for weakness, tingling, trauma or persistent symptoms.",
+        "hr": "Potraži pregled kod slabosti, trnaca, ozljede ili trajnih tegoba."
+      },
+      "sources": [
+        "medialElbow"
+      ],
+      "exercises": [
+        {
+          "exercise": "wrist-flexion-seat-d-s",
+          "why": {
+            "en": "A light, controlled wrist flexion task can train the involved muscles once tolerated.",
+            "hr": "Lagani kontrolirani pregib zapešća može jačati zahvaćene mišiće kada se podnosi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "carpal-tunnel",
+      "region": "hand",
+      "name": {
+        "en": "Carpal tunnel syndrome",
+        "hr": "Sindrom karpalnog tunela"
+      },
+      "kind": "nerve",
+      "pattern": {
+        "en": "Tingling, numbness or aching in the thumb and adjacent fingers, frequently at night.",
+        "hr": "Trnci, utrnulost ili bol u palcu i susjednim prstima, često noću."
+      },
+      "impact": {
+        "en": "Median nerve compression at the wrist can impair grip and fine hand function.",
+        "hr": "Pritisak na srednji živac (n. medianus) u zapešću može otežati hvat i finu motoriku."
+      },
+      "approach": {
+        "en": "Assessment and reducing aggravating wrist positions are important; some people benefit from splinting and gentle movement.",
+        "hr": "Važni su pregled i smanjenje provocirajućih položaja zapešća; nekima pomažu udlaga i blago gibanje."
+      },
+      "evidence": {
+        "en": "NHS guidance describes limited evidence for hand exercises for symptom relief and discusses splinting.",
+        "hr": "NHS opisuje ograničene dokaze za ublažavanje simptoma vježbama šake te primjenu udlage."
+      },
+      "limits": {
+        "en": "Exercise alone has uncertain effects on nerve compression.",
+        "hr": "Učinak samih vježbi na pritisak živca nije siguran."
+      },
+      "alert": {
+        "en": "Arrange assessment for increasing numbness, dropping objects or weakness.",
+        "hr": "Dogovori pregled kod rastuće utrnulosti, ispadanja predmeta ili slabosti."
+      },
+      "sources": [
+        "cts"
+      ],
+      "exercises": []
+    },
+    {
+      "id": "de-quervain",
+      "region": "hand",
+      "name": {
+        "en": "De Quervain’s tenosynovitis",
+        "hr": "De Quervainov tenosinovitis"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Pain near the thumb side of the wrist, often provoked by pinching or lifting.",
+        "hr": "Bol uz palčanu stranu zapešća, često pri hvatanju ili podizanju."
+      },
+      "impact": {
+        "en": "The thumb tendon sheath and tendons can limit everyday hand use.",
+        "hr": "Tetivna ovojnica i tetive palca mogu ograničiti svakodnevnu uporabu šake."
+      },
+      "approach": {
+        "en": "Reduce irritating tasks and gradually restore thumb and wrist function with appropriate hand therapy.",
+        "hr": "Smanji aktivnosti koje pogoršavaju bol te postupno vraćaj funkciju palca i zapešća uz odgovarajuću terapiju šake."
+      },
+      "evidence": {
+        "en": "NHS hand therapy guidance recommends staged strengthening when symptoms settle.",
+        "hr": "Upute NHS-a za terapiju šake preporučuju postupno jačanje nakon smirivanja tegoba."
+      },
+      "limits": {
+        "en": "Other treatments may be needed; exercises and loads depend on assessment.",
+        "hr": "Mogu biti potrebni drugi postupci; vježbe i opterećenja ovise o procjeni."
+      },
+      "alert": {
+        "en": "Seek assessment after injury or with persistent swelling, pain or loss of function.",
+        "hr": "Potraži pregled nakon ozljede ili kod trajne otekline, boli ili gubitka funkcije."
+      },
+      "sources": [
+        "deQuervain"
+      ],
+      "exercises": [
+        {
+          "name": {
+            "en": "Gentle thumb movement",
+            "hr": "Blago gibanje palca"
+          },
+          "how": {
+            "en": "With your forearm supported, move the thumb gently away from and back toward the fingers as tolerated.",
+            "hr": "Uz oslonac podlaktice blago odmakni palac od prstiju pa ga vrati prema toleranciji."
+          },
+          "why": {
+            "en": "Maintains controlled tendon movement after symptoms settle.",
+            "hr": "Održava kontrolirano gibanje tetiva nakon smirenja simptoma."
+          },
+          "source": "deQuervain"
+        }
+      ]
+    },
+    {
+      "id": "insertional-achilles",
+      "region": "achilles",
+      "name": {
+        "en": "Insertional Achilles tendinopathy",
+        "hr": "Insercijska tendinopatija Ahilove tetive"
+      },
+      "kind": "tendon",
+      "pattern": {
+        "en": "Pain where the Achilles tendon meets the heel bone, often with walking uphill or climbing stairs.",
+        "hr": "Bol na hvatištu Ahilove tetive na petnoj kosti, često pri uzbrdici ili penjanju stepenicama."
+      },
+      "impact": {
+        "en": "The tendon insertion can be sensitive to load and compression.",
+        "hr": "Hvatište tetive može biti osjetljivo na opterećenje i kompresiju."
+      },
+      "approach": {
+        "en": "Progress calf loading while limiting painful compression at the insertion.",
+        "hr": "Postupno opterećuj list uz ograničavanje bolne kompresije hvatišta."
+      },
+      "evidence": {
+        "en": "A 2025 trial of 42 active people found greater pain and function improvement with a low-compression rehabilitation programme than a higher-compression programme.",
+        "hr": "Ispitivanje iz 2025. na 42 aktivne osobe utvrdilo je veće poboljšanje boli i funkcije uz program s manjom kompresijom."
+      },
+      "limits": {
+        "en": "The trial compared whole programmes in chronic insertional cases; findings do not establish an individual exercise prescription.",
+        "hr": "Uspoređeni su cijeli programi kod kroničnih insercijskih tegoba; rezultati ne daju individualni recept vježbanja."
+      },
+      "alert": {
+        "en": "A sudden snap, inability to push off or marked swelling requires prompt assessment.",
+        "hr": "Nagli prasak, nemogućnost odraza stopalom ili velika oteklina zahtijevaju brz pregled."
+      },
+      "sources": [
+        "insertionTrial"
+      ],
+      "exercises": [
+        {
+          "exercise": "calf-raise",
+          "why": {
+            "en": "A floor-level raise illustrates calf loading without dropping the heel below the floor; adapt after assessment.",
+            "hr": "Podizanje peta s poda ilustrira opterećenje lista bez spuštanja pete ispod razine poda; prilagodi nakon procjene."
+          }
+        }
+      ]
+    },
+    {
+      "id": "iliotibial-band",
+      "region": "knee",
+      "name": {
+        "en": "Iliotibial band-related lateral knee pain",
+        "hr": "Bol vanjske strane koljena povezana s iliotibijalnom trakom"
+      },
+      "kind": "movement",
+      "pattern": {
+        "en": "Activity-related lateral knee pain, often in runners during repeated bending.",
+        "hr": "Bol vanjske strane koljena pri aktivnosti, često kod trkača tijekom ponavljanog pregibanja."
+      },
+      "impact": {
+        "en": "Symptoms near the lateral knee can interfere with running and descending stairs.",
+        "hr": "Tegobe uz vanjsku stranu koljena mogu otežati trčanje i silazak stepenicama."
+      },
+      "approach": {
+        "en": "Adjust running load and work on hip strength and gradual return to activity.",
+        "hr": "Prilagodi opterećenje trčanja, jačaj kuk i postupno se vraćaj aktivnosti."
+      },
+      "evidence": {
+        "en": "A 2024 systematic review of conservative treatment in runners identified hip abductor strengthening as a common beneficial component.",
+        "hr": "Sustavni pregled iz 2024. konzervativnog liječenja trkača navodi jačanje odmicača kuka kao čestu korisnu komponentu."
+      },
+      "limits": {
+        "en": "The studies were heterogeneous and did not establish one best programme.",
+        "hr": "Istraživanja su bila različita i nisu utvrdila jedan najbolji program."
+      },
+      "alert": {
+        "en": "Persistent lateral knee pain, swelling, locking or trauma warrants assessment.",
+        "hr": "Trajna bol vanjske strane koljena, oteklina, blokada ili ozljeda zahtijevaju pregled."
+      },
+      "sources": [
+        "itbReview"
+      ],
+      "exercises": [
+        {
+          "exercise": "hip-abduction-side-n-s",
+          "why": {
+            "en": "Builds hip abductor capacity.",
+            "hr": "Jača odmicače kuka."
+          }
+        },
+        {
+          "exercise": "hip-abduction-stand-n-s",
+          "why": {
+            "en": "Practises hip control in standing.",
+            "hr": "Vježba kontrolu kuka u stajanju."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cervicogenic-headache",
+      "region": "head",
+      "name": {
+        "en": "Cervicogenic headache",
+        "hr": "Cervikogena glavobolja"
+      },
+      "kind": "movement",
+      "pattern": {
+        "en": "Head pain that may be associated with neck movement or sustained neck positions.",
+        "hr": "Glavobolja koja može biti povezana s gibanjem vrata ili duljim zadržavanjem položaja."
+      },
+      "impact": {
+        "en": "Cervical structures and muscle function can affect head and neck movement.",
+        "hr": "Vratne strukture i funkcija mišića mogu utjecati na pokret glave i vrata."
+      },
+      "approach": {
+        "en": "After diagnosis, a tailored neck exercise or physiotherapy programme may help.",
+        "hr": "Nakon dijagnoze može pomoći prilagođen program vježbi vrata ili fizioterapija."
+      },
+      "evidence": {
+        "en": "A 2022 review found evidence of possible long-term benefit from neck exercise in adults diagnosed with cervicogenic headache.",
+        "hr": "Pregled iz 2022. nalazi moguću dugoročnu korist vježbi vrata kod odraslih s dijagnosticiranom cervikogenom glavoboljom."
+      },
+      "limits": {
+        "en": "Many headache types share symptoms; these findings apply to a specific diagnosed group.",
+        "hr": "Mnoge vrste glavobolje imaju slične simptome; nalazi se odnose na određenu dijagnosticiranu skupinu."
+      },
+      "alert": {
+        "en": "Sudden severe headache, new neurological symptoms or headache with fever and stiff neck require emergency assessment.",
+        "hr": "Nagla jaka glavobolja, novi neurološki simptomi ili glavobolja uz vrućicu i ukočen vrat zahtijevaju hitan pregled."
+      },
+      "sources": [
+        "headacheReview",
+        "headacheUrgent"
+      ],
+      "exercises": [
+        {
+          "exercise": "flex-neck-turn-n-a",
+          "why": {
+            "en": "Illustrates comfortable neck range of motion after appropriate assessment.",
+            "hr": "Ilustrira ugodan raspon pokreta vrata nakon odgovarajuće procjene."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jaw-tmd",
+      "region": "jaw",
+      "name": {
+        "en": "Temporomandibular disorder-related pain",
+        "hr": "Bol povezana s temporomandibularnim poremećajem"
+      },
+      "kind": "joint",
+      "pattern": {
+        "en": "Aching around the jaw, ear or temple, sometimes associated with chewing or limited opening.",
+        "hr": "Bol oko čeljusti, uha ili sljepoočnice, ponekad pri žvakanju ili ograničenom otvaranju usta."
+      },
+      "impact": {
+        "en": "Jaw joints and chewing muscles can affect eating, speaking and sleep.",
+        "hr": "Čeljusni zglobovi i žvačni mišići mogu utjecati na jelo, govor i san."
+      },
+      "approach": {
+        "en": "Education and supervised jaw or postural exercise may help selected chronic cases.",
+        "hr": "Edukacija i nadzirane vježbe čeljusti ili držanja mogu pomoći odabranim kroničnim slučajevima."
+      },
+      "evidence": {
+        "en": "A 2023 clinical guideline supports supervised jaw exercise and stretching for chronic TMD pain.",
+        "hr": "Kliničke smjernice iz 2023. podržavaju nadzirane vježbe čeljusti i istezanje kod kronične boli povezane s TMD-om."
+      },
+      "limits": {
+        "en": "Jaw pain has multiple possible causes and tailored examination is important.",
+        "hr": "Bol čeljusti ima više mogućih uzroka te je važan individualni pregled."
+      },
+      "alert": {
+        "en": "Seek dental or medical assessment for persistent symptoms or locking; urgent care if unable to eat or drink.",
+        "hr": "Potraži stomatološki ili liječnički pregled kod trajnih tegoba ili blokade; hitno ako ne možeš jesti ili piti."
+      },
+      "sources": [
+        "tmdGuide",
+        "tmdPractice"
+      ],
+      "exercises": []
+    },
+    {
+      "id": "forefoot-pain",
+      "region": "forefoot",
+      "name": {
+        "en": "Forefoot pain (metatarsalgia)",
+        "hr": "Bol prednjeg dijela stopala (metatarzalgija)"
+      },
+      "kind": "assessment",
+      "pattern": {
+        "en": "Aching or burning beneath the forefoot during standing or walking.",
+        "hr": "Tupa ili žareća bol ispod prednjeg dijela stopala pri stajanju ili hodu."
+      },
+      "impact": {
+        "en": "Several structures including the metatarsal joints and soft tissues may contribute.",
+        "hr": "Mogu sudjelovati različite strukture, uključujući metatarzalne zglobove i meka tkiva."
+      },
+      "approach": {
+        "en": "Reduce provoking activity and consider footwear and appropriate clinical assessment.",
+        "hr": "Smanji provocirajuće aktivnosti te razmotri obuću i odgovarajući klinički pregled."
+      },
+      "evidence": {
+        "en": "NHS guidance identifies several potential causes and recommends activity and footwear adjustments.",
+        "hr": "NHS navodi više mogućih uzroka te preporučuje prilagodbu aktivnosti i obuće."
+      },
+      "limits": {
+        "en": "A location alone cannot identify the cause or determine the right exercise.",
+        "hr": "Sama lokacija ne određuje uzrok ni prikladnu vježbu."
+      },
+      "alert": {
+        "en": "Seek urgent assessment for severe pain, inability to walk or injury with deformity.",
+        "hr": "Potraži hitan pregled kod jake boli, nemogućnosti hoda ili ozljede s deformacijom."
+      },
+      "sources": [
+        "forefoot"
       ],
       "exercises": []
     }
