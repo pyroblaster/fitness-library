@@ -762,5 +762,936 @@
     ],
     "reviewed": "2026-12-23",
     "status": "verified-abstract"
+  },
+  {
+    "id": "43155272",
+    "pmid": "43155272",
+    "doi": "10.1007/s40279-026-02590-6",
+    "title": "Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review.",
+    "authors": "Remmert JF, Pelland JC, Robinson ZP, Hinson SR, Zourdos MC",
+    "year": 2026,
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43155272/",
+    "design": {
+      "en": "Systematic review and meta-regression",
+      "hr": "Sustavni pregled i metaregresija"
+    },
+    "population": {
+      "en": "Resistance-training studies",
+      "hr": "Studije treninga s otporom"
+    },
+    "sample": {
+      "en": "Sample details in publication",
+      "hr": "Detalji uzorka u radu"
+    },
+    "findings": {
+      "en": "Additional sets were associated with smaller marginal gains as session volume rose. Model-dependent detection points were about two direct sets for strength and eleven fractional sets for hypertrophy.",
+      "hr": "Dodatne serije povezane su s manjim prirastom kako raste volumen treninga. Modelirani pragovi detekcije iznosili su oko dvije izravne serije za snagu i jedanaest frakcijskih za hipertrofiju."
+    },
+    "implications": {
+      "en": "Track direct and indirect work separately.",
+      "hr": "Odvojeno pratite primarni i sekundarni rad."
+    },
+    "limitations": {
+      "en": "Sparse high-volume data; half-weighted indirect sets are a modeling convention. Detection points are neither safety ceilings nor individual recommendations.",
+      "hr": "Malo podataka za visoke volumene; polovica vrijednosti neizravne serije je pretpostavka modela. Pragovi detekcije nisu sigurnosne granice ni individualne preporuke."
+    },
+    "topics": [
+      "volume",
+      "strength"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "41343037",
+    "pmid": "41343037",
+    "doi": "10.1007/s40279-025-02344-w",
+    "title": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains.",
+    "authors": "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC",
+    "year": 2026,
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+    "design": {
+      "en": "Systematic review and meta-regression",
+      "hr": "Sustavni pregled i metaregresija"
+    },
+    "population": {
+      "en": "Mostly male young adults in training studies",
+      "hr": "Pretežno mladi muškarci u studijama treninga"
+    },
+    "sample": {
+      "en": "67 studies, 2,058 participants",
+      "hr": "67 studija, 2058 sudionika"
+    },
+    "findings": {
+      "en": "Weekly volume related positively to strength and hypertrophy, with decreasing marginal returns. Frequency showed a clearer independent relation to strength.",
+      "hr": "Tjedni volumen pozitivno je povezan sa snagom i hipertrofijom uz opadajući prirast. Učestalost je pokazala jasniju neovisnu povezanost sa snagom."
+    },
+    "implications": {
+      "en": "Use weekly totals to monitor workload across sessions.",
+      "hr": "Tjednim zbrojevima pratite rad kroz treninge."
+    },
+    "limitations": {
+      "en": "Study-level models and fractional counting cannot identify individual optimal doses.",
+      "hr": "Modeli na razini studija i frakcijsko brojanje ne određuju individualnu optimalnu dozu."
+    },
+    "topics": [
+      "volume",
+      "strength"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "38970765",
+    "pmid": "38970765",
+    "doi": "10.1007/s40279-024-02069-2",
+    "title": "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions.",
+    "authors": "Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC",
+    "year": 2024,
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+    "design": {
+      "en": "Exploratory meta-regressions",
+      "hr": "Eksploratorne metaregresije"
+    },
+    "population": {
+      "en": "Resistance-training studies",
+      "hr": "Studije treninga s otporom"
+    },
+    "sample": {
+      "en": "Sample details in publication",
+      "hr": "Detalji uzorka u radu"
+    },
+    "findings": {
+      "en": "Hypertrophy increased as estimated repetitions in reserve decreased; strength had a less evident association.",
+      "hr": "Hipertrofija je rasla kako se smanjivao procijenjeni broj ponavljanja u rezervi; povezanost sa snagom bila je manje jasna."
+    },
+    "implications": {
+      "en": "Log RIR to contextualize effort.",
+      "hr": "Bilježite RIR za kontekst napora."
+    },
+    "limitations": {
+      "en": "RIR was reconstructed from protocols; exact individual thresholds cannot be inferred.",
+      "hr": "RIR je rekonstruiran iz protokola; točni individualni pragovi ne mogu se zaključiti."
+    },
+    "topics": [
+      "effort",
+      "strength"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "37582807",
+    "pmid": "37582807",
+    "doi": "10.1186/s13102-023-00713-4",
+    "title": "Effect of free-weight vs. machine-based strength training on maximal strength, hypertrophy and jump performance - a systematic review and meta-analysis.",
+    "authors": "Haugen ME, Vårvik FT, Larsen S, Haugen AS, van den Tillaar R, Bjørnsen T",
+    "year": 2023,
+    "journal": "BMC sports science, medicine & rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37582807/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Adults aged 18–60",
+      "hr": "Odrasli od 18 do 60 godina"
+    },
+    "sample": {
+      "en": "13 studies; 1,016 participants",
+      "hr": "13 studija; 1016 sudionika"
+    },
+    "findings": {
+      "en": "No clear hypertrophy difference between machine and free-weight training; strength changes tended to favor the practiced modality.",
+      "hr": "Nije utvrđena jasna razlika u hipertrofiji između sprava i slobodnih utega; promjene snage ovisile su o treniranom modalitetu."
+    },
+    "implications": {
+      "en": "Select equipment for goals and access.",
+      "hr": "Odaberite opremu prema cilju i dostupnosti."
+    },
+    "limitations": {
+      "en": "Only five studies measured hypertrophy; exercises and protocols differed.",
+      "hr": "Samo pet studija mjerilo je hipertrofiju; vježbe i protokoli razlikovali su se."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "39794667",
+    "pmid": "39794667",
+    "doi": "10.1007/s40279-024-02169-z",
+    "title": "Comparison of Muscle Growth and Dynamic Strength Adaptations Induced by Unilateral and Bilateral Resistance Training: A Systematic Review and Meta-analysis.",
+    "authors": "Kassiano W, Nunes JP, Costa B, Ribeiro AS, Loenneke JP, Cyrino ES",
+    "year": 2025,
+    "journal": "Sports medicine (Auckland, N.Z.)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39794667/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Resistance-training study participants",
+      "hr": "Sudionici studija treninga s otporom"
+    },
+    "sample": {
+      "en": "9 studies",
+      "hr": "9 studija"
+    },
+    "findings": {
+      "en": "No clear growth difference between one-limb and two-limb training. Strength gains favored the tested limb configuration.",
+      "hr": "Nije utvrđena jasna razlika u rastu između jednostranog i obostranog treninga. Snaga je više napredovala u treniranoj konfiguraciji."
+    },
+    "implications": {
+      "en": "Choose unilateral or bilateral work for the desired skill and strength test.",
+      "hr": "Odaberite jednostrani ili obostrani rad prema željenoj vještini i testu snage."
+    },
+    "limitations": {
+      "en": "Limited evidence, moderate bias risk and wide uncertainty for hypertrophy.",
+      "hr": "Ograničeni dokazi, umjeren rizik pristranosti i široka nesigurnost za hipertrofiju."
+    },
+    "topics": [
+      "strength"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [
+      "split-squat-stand-b-s",
+      "squat-stand-b-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "24983847",
+    "pmid": "24983847",
+    "doi": "10.1519/jsc.0000000000000589",
+    "title": "Bench press and push-up at comparable levels of muscle activity results in similar strength gains.",
+    "authors": "Calatayud J, Borreani S, Colado JC, Martin F, Tella V, Andersen LL",
+    "year": 2015,
+    "journal": "Journal of strength and conditioning research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24983847/",
+    "design": {
+      "en": "Randomized strength training trial, five weeks",
+      "hr": "Randomizirana studija snage, pet tjedana"
+    },
+    "population": {
+      "en": "Resistance-trained university students",
+      "hr": "Studenti s iskustvom treninga s otporom"
+    },
+    "sample": {
+      "en": "30 participants",
+      "hr": "30 sudionika"
+    },
+    "findings": {
+      "en": "Bench press and elastic-band push-ups at comparable six-repetition maximum loads improved strength similarly.",
+      "hr": "Potisak s klupe i sklek s elastičnom trakom pri usporedivom opterećenju od šest maksimalnih ponavljanja slično su poboljšali snagu."
+    },
+    "implications": {
+      "en": "Matched resistance can support similar short-term strength adaptations.",
+      "hr": "Usklađeni otpor može poduprijeti slične kratkoročne prilagodbe snage."
+    },
+    "limitations": {
+      "en": "Band-resisted push-ups, short intervention; muscle growth was not compared.",
+      "hr": "Sklekovi s trakom, kratka intervencija; rast mišića nije uspoređivan."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "chest",
+      "triceps"
+    ],
+    "direct": [
+      "chest-press-bench-b-b"
+    ],
+    "indirect": [
+      "demo-push-up"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "32922646",
+    "pmid": "32922646",
+    "doi": "10.70252/fdnb1158",
+    "title": "Effects of Horizontal and Incline Bench Press on Neuromuscular Adaptations in Untrained Young Men.",
+    "authors": "Chaves SFN, Rocha-JÚnior VA, EncarnaÇÃo IGA, Martins-Costa HC, Freitas EDS, Coelho DB, Franco FSC, Loenneke JP, Bottaro M, Ferreira-JÚnior JB",
+    "year": 2020,
+    "journal": "International journal of exercise science",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32922646/",
+    "design": {
+      "en": "Randomized training study, eight weeks",
+      "hr": "Randomizirana studija treninga, osam tjedana"
+    },
+    "population": {
+      "en": "Untrained young men",
+      "hr": "Mladi netrenirani muškarci"
+    },
+    "sample": {
+      "en": "47 men",
+      "hr": "47 muškaraca"
+    },
+    "findings": {
+      "en": "Incline pressing increased thickness more at one upper-chest site; isometric strength changes were similar across groups.",
+      "hr": "Kosi potisak više je povećao debljinu na jednom mjernom mjestu gornjeg dijela prsa; promjene izometrijske snage bile su slične."
+    },
+    "implications": {
+      "en": "Bench angle can alter the regional training stimulus.",
+      "hr": "Nagib klupe može mijenjati regionalni podražaj."
+    },
+    "limitations": {
+      "en": "One of three thickness sites differed; once-weekly protocol in untrained men.",
+      "hr": "Razlika na jednom od tri mjerna mjesta; trening jednom tjedno u netreniranih muškaraca."
+    },
+    "topics": [
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "chest"
+    ],
+    "direct": [
+      "chest-press-bench-b-b",
+      "chest-press-incline-b-b"
+    ],
+    "indirect": [],
+    "comparison": [
+      "chest-press-bench-b-b",
+      "chest-press-incline-b-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "23096062",
+    "pmid": "23096062",
+    "doi": "10.1519/jsc.0b013e318276b873",
+    "title": "Effects of body position and loading modality on muscle activity and strength in shoulder presses.",
+    "authors": "Saeterbakken AH, Fimland MS",
+    "year": 2013,
+    "journal": "Journal of strength and conditioning research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
+    "design": {
+      "en": "Acute EMG and maximal-load comparison",
+      "hr": "Akutna usporedba EMG-a i maksimalnog opterećenja"
+    },
+    "population": {
+      "en": "Healthy men",
+      "hr": "Zdravi muškarci"
+    },
+    "sample": {
+      "en": "15 men",
+      "hr": "15 muškaraca"
+    },
+    "findings": {
+      "en": "Standing dumbbell pressing generally elicited greater deltoid EMG excitation despite lower maximum loads than some variants.",
+      "hr": "Stojeći potisak bučicama uglavnom je izazvao veću EMG ekscitaciju deltoida unatoč manjem maksimalnom opterećenju od nekih varijanti."
+    },
+    "implications": {
+      "en": "Posture and implement influence stability demands.",
+      "hr": "Položaj i oprema utječu na stabilizacijske zahtjeve."
+    },
+    "limitations": {
+      "en": "Acute electrical activity does not establish long-term growth.",
+      "hr": "Akutna električna aktivnost ne utvrđuje dugoročni rast."
+    },
+    "topics": [
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "shoulders"
+    ],
+    "direct": [
+      "standard-press-stand-b-b",
+      "standard-press-seat-b-b",
+      "standard-press-seat-d-b"
+    ],
+    "indirect": [
+      "standard-press-stand-d-a"
+    ],
+    "comparison": [
+      "standard-press-stand-b-b",
+      "standard-press-seat-d-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "24662157",
+    "pmid": "24662157",
+    "doi": "10.1097/jsc.0000000000000232",
+    "title": "Effects of grip width on muscle strength and activation in the lat pull-down.",
+    "authors": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH",
+    "year": 2014,
+    "journal": "Journal of strength and conditioning research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+    "design": {
+      "en": "Acute EMG and 6RM comparison",
+      "hr": "Akutna usporedba EMG-a i 6RM"
+    },
+    "population": {
+      "en": "Men",
+      "hr": "Muškarci"
+    },
+    "sample": {
+      "en": "15 men",
+      "hr": "15 muškaraca"
+    },
+    "findings": {
+      "en": "Overall latissimus EMG was similar across three pronated grip widths; narrower grips supported somewhat greater six-repetition loads.",
+      "hr": "Ukupni EMG latissimusa bio je sličan pri tri širine proniranog hvata; uži hvatovi omogućili su nešto veće opterećenje za šest ponavljanja."
+    },
+    "implications": {
+      "en": "Choose a comfortable pronated grip and suitable load.",
+      "hr": "Odaberite ugodan pronirani hvat i odgovarajuće opterećenje."
+    },
+    "limitations": {
+      "en": "Acute study of particular grip widths; no growth outcomes.",
+      "hr": "Akutna studija određenih širina hvata; bez ishoda rasta."
+    },
+    "topics": [
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "back",
+      "biceps"
+    ],
+    "direct": [
+      "pulldown-wide-seat-c-b"
+    ],
+    "indirect": [
+      "machine-lat-pulldown-wide-m-b",
+      "machine-lat-pulldown-close-m-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "19620925",
+    "pmid": "19620925",
+    "doi": "10.1519/jsc.0b013e3181b07334",
+    "title": "Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness.",
+    "authors": "Fenwick CM, Brown SH, McGill SM",
+    "year": 2009,
+    "journal": "Journal of strength and conditioning research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19620925/",
+    "design": {
+      "en": "Acute biomechanical study",
+      "hr": "Akutna biomehanička studija"
+    },
+    "population": {
+      "en": "Healthy male university subjects",
+      "hr": "Zdravi muškarci iz sveučilišne populacije"
+    },
+    "sample": {
+      "en": "7 men",
+      "hr": "7 muškaraca"
+    },
+    "findings": {
+      "en": "Inverted rows had lower estimated lumbar loading than bent-over rows; one-arm cable rows challenged trunk torsional control.",
+      "hr": "Obrnuto veslanje imalo je manje procijenjeno opterećenje slabinskog dijela od veslanja u pretklonu; jednoručno veslanje sajlom izazvalo je kontrolu rotacije trupa."
+    },
+    "implications": {
+      "en": "Row setups differ in trunk demands.",
+      "hr": "Postavi veslanja razlikuju se prema zahtjevima za trup."
+    },
+    "limitations": {
+      "en": "Very small sample and model-based loads; no injury or long-term outcomes.",
+      "hr": "Vrlo mali uzorak i modelirana opterećenja; bez ishoda ozljeda ili dugoročnih prilagodbi."
+    },
+    "topics": [
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "back",
+      "upperBack",
+      "core"
+    ],
+    "direct": [],
+    "indirect": [
+      "row-close-hinge-b-b",
+      "row-wide-hinge-b-b",
+      "row-close-stand-c-s",
+      "row-wide-stand-c-s"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "21659894",
+    "pmid": "21659894",
+    "doi": "10.1519/jsc.0b013e3181e73f87",
+    "title": "A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads.",
+    "authors": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R",
+    "year": 2011,
+    "journal": "Journal of strength and conditioning research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/",
+    "design": {
+      "en": "Acute biomechanical study",
+      "hr": "Akutna biomehanička studija"
+    },
+    "population": {
+      "en": "Male powerlifters",
+      "hr": "Muškarci powerlifteri"
+    },
+    "sample": {
+      "en": "19 participants",
+      "hr": "19 sudionika"
+    },
+    "findings": {
+      "en": "The hexagonal bar shifted peak external moments toward the knee and away from lumbar spine, hip and ankle compared with a straight bar.",
+      "hr": "Heksagonalna šipka pomaknula je vršne vanjske momente prema koljenu, a smanjila ih u slabinskom dijelu, kuku i gležnju u odnosu na ravnu šipku."
+    },
+    "implications": {
+      "en": "Bar design changes external mechanics.",
+      "hr": "Oblik šipke mijenja vanjsku mehaniku."
+    },
+    "limitations": {
+      "en": "Inverse-dynamics estimates under specified loads cannot establish injury prevention or muscle growth.",
+      "hr": "Procjene inverzne dinamike pri određenim teretima ne utvrđuju prevenciju ozljeda ni rast mišića."
+    },
+    "topics": [
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "glutes",
+      "quadriceps",
+      "hamstrings"
+    ],
+    "direct": [
+      "deadlift-stand-b-b"
+    ],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "37877099",
+    "pmid": "37877099",
+    "doi": "10.3389/fphys.2023.1279170",
+    "title": "Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift.",
+    "authors": "Plotkin DL, Rodas MA, Vigotsky AD, McIntosh MC, Breeze E, Ubrik R, Robitzsch C, Agyin-Birikorang A, Mattingly ML, Michel JM, Kontos NJ, Lennon S, Frugé AD, Wilburn CM, Weimar WH, Bashir A, Beyers RJ, Henselmans M, Contreras BM, Roberts MD",
+    "year": 2023,
+    "journal": "Frontiers in physiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37877099/",
+    "design": {
+      "en": "Randomized training study, nine weeks, MRI",
+      "hr": "Randomizirana studija treninga, devet tjedana, MR"
+    },
+    "population": {
+      "en": "Untrained college-aged adults",
+      "hr": "Netrenirane odrasle osobe studentske dobi"
+    },
+    "sample": {
+      "en": "34 participants",
+      "hr": "34 sudionika"
+    },
+    "findings": {
+      "en": "Gluteal size changes were similar within uncertainty; squats increased thigh quadriceps and adductor size more. Strength gains favored the trained movement.",
+      "hr": "Promjene veličine gluteusa bile su slične uz nesigurnost; čučnjevi su više povećali kvadriceps i aduktore. Snaga je više napredovala u treniranom pokretu."
+    },
+    "implications": {
+      "en": "Both can target glutes, with distinct thigh demands.",
+      "hr": "Obje vježbe mogu ciljati gluteus uz različite zahtjeve za natkoljenicu."
+    },
+    "limitations": {
+      "en": "Small sample and uncertain group differences; no universal equivalence.",
+      "hr": "Mali uzorak i nesigurne razlike skupina; bez univerzalne jednakovrijednosti."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "glutes",
+      "quadriceps",
+      "adductors"
+    ],
+    "direct": [
+      "squat-stand-b-b",
+      "hip-thrust-bench-b-b"
+    ],
+    "indirect": [],
+    "comparison": [
+      "squat-stand-b-b",
+      "hip-thrust-bench-b-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "40276368",
+    "pmid": "40276368",
+    "doi": "10.3389/fphys.2025.1542334",
+    "title": "The impact of resistance training on gluteus maximus hypertrophy: a systematic review and meta-analysis.",
+    "authors": "Krause Neto W, Krause TLV, Gama EF",
+    "year": 2025,
+    "journal": "Frontiers in physiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40276368/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "External resistance hip-extension studies",
+      "hr": "Studije ekstenzije kuka s vanjskim otporom"
+    },
+    "sample": {
+      "en": "12 articles; 11 pooled studies",
+      "hr": "12 članaka; 11 združenih studija"
+    },
+    "findings": {
+      "en": "Several resisted hip-extension tasks, including squats, hip thrusts and leg press, supported gluteus maximus growth.",
+      "hr": "Više zadataka ekstenzije kuka s otporom, uključujući čučanj, potisak kukovima i potisak nogama, poduprlo je rast gluteusa maximusa."
+    },
+    "implications": {
+      "en": "Choose exercises according to whole-program requirements.",
+      "hr": "Odaberite vježbe prema zahtjevima cijelog programa."
+    },
+    "limitations": {
+      "en": "Varied protocols preclude a definitive exercise ranking.",
+      "hr": "Različiti protokoli onemogućuju konačno rangiranje vježbi."
+    },
+    "topics": [
+      "strength"
+    ],
+    "categories": [],
+    "muscles": [
+      "glutes"
+    ],
+    "direct": [],
+    "indirect": [
+      "squat-stand-b-b",
+      "hip-thrust-bench-b-b",
+      "machine-leg-press-horizontal-m-b",
+      "machine-leg-press-incline-m-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "41630124",
+    "pmid": "41630124",
+    "doi": "10.1249/mss.0000000000003957",
+    "title": "Hypertrophic Effects of Single- versus Multi-Joint Exercise: A Direct Comparison between Knee Extension and Leg Press.",
+    "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Nishizawa N, Kusagawa Y, Sugiyama T, Wakahara T, Kanehisa H, Isaka T",
+    "year": 2026,
+    "journal": "Medicine and science in sports and exercise",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41630124/",
+    "design": {
+      "en": "Within-person training study, 12 weeks",
+      "hr": "Studija unutar ispitanika, 12 tjedana"
+    },
+    "population": {
+      "en": "Untrained adults",
+      "hr": "Netrenirane odrasle osobe"
+    },
+    "sample": {
+      "en": "17 participants",
+      "hr": "17 sudionika"
+    },
+    "findings": {
+      "en": "Knee extension grew rectus femoris more; vasti growth was comparable, while leg press also grew gluteus maximus and adductor magnus.",
+      "hr": "Opružanje koljena više je povećalo rectus femoris; rast vastusa bio je usporediv, a potisak nogama povećao je i gluteus maximus te adductor magnus."
+    },
+    "implications": {
+      "en": "The exercises target different muscle combinations.",
+      "hr": "Vježbe ciljaju različite kombinacije mišića."
+    },
+    "limitations": {
+      "en": "Specific unilateral machine protocols in a small untrained sample.",
+      "hr": "Specifični jednostrani protokoli na spravama u malom netreniranom uzorku."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "quadriceps",
+      "glutes",
+      "adductors"
+    ],
+    "direct": [
+      "machine-leg-extension-m-s"
+    ],
+    "indirect": [
+      "machine-leg-extension-m-b",
+      "machine-leg-press-horizontal-m-b",
+      "machine-leg-press-incline-m-b",
+      "machine-leg-press-horizontal-m-s"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract",
+    "comparison": [
+      "machine-leg-extension-m-b",
+      "machine-leg-press-horizontal-m-b"
+    ],
+    "comparisonScope": "indirect"
+  },
+  {
+    "id": "33009197",
+    "pmid": "33009197",
+    "doi": "10.1249/mss.0000000000002523",
+    "title": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths.",
+    "authors": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T",
+    "year": 2021,
+    "journal": "Medicine and science in sports and exercise",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33009197/",
+    "design": {
+      "en": "Within-person training study, 12 weeks",
+      "hr": "Studija unutar ispitanika, 12 tjedana"
+    },
+    "population": {
+      "en": "Healthy adults",
+      "hr": "Zdrave odrasle osobe"
+    },
+    "sample": {
+      "en": "20 training participants",
+      "hr": "20 sudionika treninga"
+    },
+    "findings": {
+      "en": "Seated leg curls increased total hamstring volume more than prone curls, especially muscles spanning both hip and knee.",
+      "hr": "Sjedeći pregibi koljena povećali su ukupni volumen stražnje lože više od ležećih, osobito mišića koji prelaze kuk i koljeno."
+    },
+    "implications": {
+      "en": "Hip angle changes muscle length during knee flexion.",
+      "hr": "Kut kuka mijenja duljinu mišića tijekom fleksije koljena."
+    },
+    "limitations": {
+      "en": "Specific protocol; no difference in protection against subsequent muscle damage.",
+      "hr": "Specifičan protokol; bez razlike u zaštiti od naknadnog mišićnog oštećenja."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "hamstrings"
+    ],
+    "direct": [
+      "machine-seated-leg-curl-m-s",
+      "machine-lying-leg-curl-m-s"
+    ],
+    "indirect": [
+      "machine-seated-leg-curl-m-b",
+      "machine-lying-leg-curl-m-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract",
+    "comparison": [
+      "machine-seated-leg-curl-m-b",
+      "machine-lying-leg-curl-m-b"
+    ],
+    "comparisonScope": "indirect"
+  },
+  {
+    "id": "38156065",
+    "pmid": "38156065",
+    "doi": "10.3389/fphys.2023.1272106",
+    "title": "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training.",
+    "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T",
+    "year": 2023,
+    "journal": "Frontiers in physiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/",
+    "design": {
+      "en": "Within-person training study, 12 weeks",
+      "hr": "Studija unutar ispitanika, 12 tjedana"
+    },
+    "population": {
+      "en": "Untrained adults",
+      "hr": "Netrenirane odrasle osobe"
+    },
+    "sample": {
+      "en": "14 participants",
+      "hr": "14 sudionika"
+    },
+    "findings": {
+      "en": "Standing knee-extended calf raises produced larger gastrocnemius changes; soleus growth was similar.",
+      "hr": "Stojeća podizanja peta s opruženim koljenom izazvala su veće promjene gastrocnemiusa; rast soleusa bio je sličan."
+    },
+    "implications": {
+      "en": "Knee position changes the calf training stimulus.",
+      "hr": "Položaj koljena mijenja podražaj za listove."
+    },
+    "limitations": {
+      "en": "Small sample and unilateral protocol; seated raises can still train soleus.",
+      "hr": "Mali uzorak i jednostrani protokol; sjedeće podizanje peta i dalje trenira soleus."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "calves"
+    ],
+    "direct": [],
+    "indirect": [
+      "machine-standing-calf-m-b",
+      "machine-seated-calf-m-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract",
+    "comparison": [
+      "machine-standing-calf-m-b",
+      "machine-seated-calf-m-b"
+    ],
+    "comparisonScope": "indirect"
+  },
+  {
+    "id": "35819335",
+    "pmid": "35819335",
+    "doi": "10.1080/17461391.2022.2100279",
+    "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position.",
+    "authors": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T",
+    "year": 2023,
+    "journal": "European journal of sport science",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
+    "design": {
+      "en": "Within-person training study, 12 weeks",
+      "hr": "Studija unutar ispitanika, 12 tjedana"
+    },
+    "population": {
+      "en": "Adults",
+      "hr": "Odrasli"
+    },
+    "sample": {
+      "en": "21 participants",
+      "hr": "21 sudionik"
+    },
+    "findings": {
+      "en": "Overhead cable extension yielded greater triceps growth than neutral-arm cable extension despite lower loads.",
+      "hr": "Opružanje lakta sajlom iznad glave dovelo je do većeg rasta tricepsa od opružanja uz neutralan položaj nadlaktice unatoč manjim teretima."
+    },
+    "implications": {
+      "en": "Shoulder position changes triceps length.",
+      "hr": "Položaj ramena mijenja duljinu tricepsa."
+    },
+    "limitations": {
+      "en": "Unilateral cable protocol; findings do not establish superiority across all implements or variants.",
+      "hr": "Jednostrani protokol sa sajlom; rezultati ne utvrđuju prednost svih sprava ili varijanti."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "triceps"
+    ],
+    "direct": [
+      "overhead-extension-stand-c-s",
+      "pushdown-stand-c-s"
+    ],
+    "indirect": [
+      "pushdown-stand-c-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract",
+    "comparison": [
+      "overhead-extension-stand-c-s",
+      "pushdown-stand-c-s"
+    ]
+  },
+  {
+    "id": "40082069",
+    "pmid": "40082069",
+    "doi": "10.1002/ejsc.12279",
+    "title": "Comparison Between Shoulder Flexed and Extended Positions in Elbow Flexion Resistance Training on Regional Hypertrophy and Maximum Strength: Preacher versus Bayesian Cable Curls.",
+    "authors": "Attarieh P, Nunes JP, Khani S, Negahdar S, Goli A, Nazarirad H, Nazarirad S, Mojtahedi S, Nosaka K, Soori R",
+    "year": 2025,
+    "journal": "European journal of sport science",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40082069/",
+    "design": {
+      "en": "Within-person training study, ten weeks",
+      "hr": "Studija unutar ispitanika, deset tjedana"
+    },
+    "population": {
+      "en": "Young men",
+      "hr": "Mladi muškarci"
+    },
+    "sample": {
+      "en": "15 participants",
+      "hr": "15 sudionika"
+    },
+    "findings": {
+      "en": "Preacher and Bayesian unilateral cable curls with matched resistance profiles increased elbow-flexor size without clear group differences.",
+      "hr": "Jednoručni preacher i Bayesian pregibi sajlom s usklađenim profilima otpora povećali su veličinu fleksora lakta bez jasnih razlika."
+    },
+    "implications": {
+      "en": "Choose shoulder position and resistance profile for the task.",
+      "hr": "Odaberite položaj ramena i profil otpora prema zadatku."
+    },
+    "limitations": {
+      "en": "Small sample, matched cable resistance profiles; other implements were not tested.",
+      "hr": "Mali uzorak, usklađeni profili otpora sajle; druga oprema nije testirana."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "biceps"
+    ],
+    "direct": [
+      "bb-bayesian-curl-c-s",
+      "bb-preacher-curl-free-c-s"
+    ],
+    "indirect": [],
+    "comparison": [
+      "bb-bayesian-curl-c-s",
+      "bb-preacher-curl-free-c-s"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
   }
 ]

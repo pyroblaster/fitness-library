@@ -154,6 +154,14 @@ function relevance(names,body,value){
   if(!terms.every(term=>words.some(word=>word===term||(term.length>=4&&word.startsWith(term)))))return -1;
   return titles.includes(q)?100:titles.some(title=>(' '+title+' ').includes(' '+q+' '))?80:terms.every(term=>titles.some(title=>title.split(' ').includes(term)))?60:terms.every(term=>words.includes(term))?20:5;
 }
+const commonExerciseAliases={
+  'chest-press-bench-b-b':['bench press','barbell bench press','flat bench press','potisak s klupe','ravni potisak','potisak s ravne klupe'],
+  'demo-push-up':['push up','sklek'],
+  'squat-stand-b-b':['barbell squat','back squat','cucanj sa sipkom'],
+  'deadlift-stand-b-b':['deadlift','conventional deadlift','mrtvo dizanje']
+};
+function exerciseSearchNames(e){return [...Object.values(e.name),...(commonExerciseAliases[e.id]||[])];}
+function exerciseSearchRank(e,q){return relevance(exerciseSearchNames(e),'',q);}
 function matches(e) {
   if(active==='sports'){
     if(!e.sports?.some(entry=>(!browseSection||entry.sport===browseSection)&&(!browseFamily||entry.group===browseFamily)))return false;
@@ -180,12 +188,12 @@ function matches(e) {
   const search = normalizeSearch(query.value);
   if (!search) return true;
   const haystack = normalizeSearch(terms.join(' '));
-  return relevance(Object.values(e.name),haystack,search)>=0;
+  return relevance(exerciseSearchNames(e),haystack,search)>=0;
 }
 
 function results() {
   const list=data.filter(matches);
-  if(query.value.trim())list.sort((a,b)=>relevance(Object.values(b.name),'',query.value)-relevance(Object.values(a.name),'',query.value));
+  if(query.value.trim())list.sort((a,b)=>exerciseSearchRank(b,query.value)-exerciseSearchRank(a,query.value));
   if(active==='sports'){
     // Show sport-specific technique before the supporting gym exercises.
     const dedicated=exercise=>exercise.sports?.some(entry=>entry.specific&&(!browseSection||entry.sport===browseSection));

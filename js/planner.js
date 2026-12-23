@@ -142,7 +142,7 @@ const planner=(()=>{
     $('#plannerEquipment').value=pickerEquipment;
   }
   function matchesWords(e,words){
-      const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,e.categories.includes('hypertrophy')?'bodybuilding body building bodibilding izgradnja mišića hypertrophy hipertrofija':'',...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
+      const text=normalizeSearch([...exerciseSearchNames(e),e.equipment.hr,e.equipment.en,e.categories.includes('hypertrophy')?'bodybuilding body building bodibilding izgradnja mišića hypertrophy hipertrofija':'',...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
       return words.every(word=>text.includes(word));
 
   }
@@ -154,6 +154,7 @@ const planner=(()=>{
       if(pickerEquipment&&!equipmentFilterEntries(e,language).some(([key])=>key===pickerEquipment))return false;
       return matchesWords(e,words);
     });
+    if(words.length)matches.sort((a,b)=>exerciseSearchRank(b,pickerQuery)-exerciseSearchRank(a,pickerQuery));
     $('#plannerPickerCount').textContent=t('results')+' · '+matches.length;
     $('#plannerPickerList').innerHTML=matches.slice(0,visible).map(e=>`<article class="planner-picker-row">
       ${thumb(e)}<div class="picker-copy"><strong>${safe(e.name[language])}</strong>

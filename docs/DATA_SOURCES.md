@@ -134,7 +134,7 @@ On 2026-12-23, 168 original bilingual bodybuilding exercise variations were adde
 
 ## Movement Science evidence catalogue
 
-On 2026-12-23, bibliographic metadata was checked against Europe PMC and the linked PubMed records. Public abstract findings were summarized in original HR/EN wording. The curated catalogue contains sixteen records with DOI, PMID, scope, limitations and dates. Independent scientific and translation review is pending. Scientific claims remain educational and illustrative anatomy is sourced separately.
+On 2026-12-23, bibliographic metadata was checked against Europe PMC and the linked PubMed records. Public abstract findings were summarized in original HR/EN wording. The curated catalogue contains thirty-four records with DOI, PMID, scope, limitations and dates. Independent scientific and translation review is pending. Scientific claims remain educational and illustrative anatomy is sourced separately.
 
 - [ACSM position stand (2026)](https://pubmed.ncbi.nlm.nih.gov/41843416/), [Currier et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/37414459/), [Schoenfeld et al. (2017)](https://pubmed.ncbi.nlm.nih.gov/27433992/) for resistance training and volume.
 - [Kubo et al. (2019)](https://pubmed.ncbi.nlm.nih.gov/31230110/) and [Lauver et al. (2016)](https://pubmed.ncbi.nlm.nih.gov/25799093/) for squat depth and bench angle. Acute EMG findings do not establish growth or muscle force.
@@ -147,3 +147,13 @@ On 2026-12-23, bibliographic metadata was checked against Europe PMC and the lin
 The other muscle profiles use NCBI Bookshelf references linked individually in `data/movement-science.json`, including deltoid, forearm, rectus sheath, iliopsoas, extrinsic back muscle, femur, Achilles tendon, foot muscle, and serratus anatomy. Group profiles identify representative structures where the atlas combines multiple muscles.
 
 - [Kikuchi and Nakazato (2017)](https://pubmed.ncbi.nlm.nih.gov/29541130/) compares bench pressing at low load with adjusted push-up positions over eight weeks in 18 young men. The comparison summary avoids inconsistent numerical values and distinguishes the studied protocol from other variations.
+
+## Supplied evidence expansion
+
+The 18 supplied PMID/DOI pairs were matched to Europe PMC original publication metadata and abstracts on 2026-12-23. The existing 16 records were retained. No additional literature search or independent full-text editorial review was performed. Direct links refer to studied movements; variants and protocol mismatches use indirect links. Acute EMG and modeled joint mechanics are distinguished from longitudinal adaptations. All 18 additions and their bilingual limitations are in `data/research.json`.
+
+- Volume and effort: [Remmert](https://pubmed.ncbi.nlm.nih.gov/43155272/), [Pelland](https://pubmed.ncbi.nlm.nih.gov/41343037/), [Robinson](https://pubmed.ncbi.nlm.nih.gov/38970765/).
+- Equipment and limb configuration: [Haugen](https://pubmed.ncbi.nlm.nih.gov/37582807/), [Kassiano](https://pubmed.ncbi.nlm.nih.gov/39794667/).
+- Pressing and pulling: [Calatayud](https://pubmed.ncbi.nlm.nih.gov/24983847/), [Chaves](https://pubmed.ncbi.nlm.nih.gov/32922646/), [Saeterbakken and Fimland](https://pubmed.ncbi.nlm.nih.gov/23096062/), [Andersen](https://pubmed.ncbi.nlm.nih.gov/24662157/), [Fenwick](https://pubmed.ncbi.nlm.nih.gov/19620925/).
+- Lower body: [Swinton](https://pubmed.ncbi.nlm.nih.gov/21659894/), [Plotkin](https://pubmed.ncbi.nlm.nih.gov/37877099/), [Krause Neto](https://pubmed.ncbi.nlm.nih.gov/40276368/), [Kinoshita knee extension](https://pubmed.ncbi.nlm.nih.gov/41630124/), [Maeo hamstrings](https://pubmed.ncbi.nlm.nih.gov/33009197/), [Kinoshita calf raises](https://pubmed.ncbi.nlm.nih.gov/38156065/).
+- Arms: [Maeo triceps](https://pubmed.ncbi.nlm.nih.gov/35819335/), [Attarieh](https://pubmed.ncbi.nlm.nih.gov/40082069/).

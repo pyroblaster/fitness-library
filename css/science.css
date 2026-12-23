@@ -92,3 +92,92 @@
 
 .anatomy-role-filter {display:grid;gap:6px;margin-block:12px;color:var(--muted);font-size:.875rem}
 .anatomy-role-filter select {width:100%;min-height:44px}
+/* Weekly planning and gym-session controls: one-handed, compact and responsive. */
+#sciencePage .weekly-calendar {margin-top:12px}
+#sciencePage .weekly-week-nav {align-items:center;margin-block:12px}
+.science-week {grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekly-day {min-height:110px;background:var(--card)}
+.weekly-day h3 {margin:0 0 8px;font-size:.875rem;line-height:1.3}
+.weekly-event {padding:8px 0;border-top:1px solid var(--line);display:grid;gap:6px;overflow-wrap:anywhere}
+.weekly-event strong {font-size:.875rem}
+.weekly-event .science-kicker,.weekly-event span {font-size:.75rem}
+.weekly-event-actions {display:flex;flex-wrap:wrap;align-items:end;gap:6px}
+#sciencePage .weekly-event-actions button {padding:6px 9px;min-height:42px}
+.weekly-completed {border-left:3px solid var(--accent);padding-left:8px}
+.weekly-library {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+#sciencePage .weekly-saved {border:1px solid var(--line);padding:12px;background:var(--card);display:grid;gap:10px}
+.weekly-saved small {display:block;color:var(--muted)}
+.weekly-totals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.weekly-totals>div {border:1px solid var(--line);padding:12px;background:var(--card)}
+.weekly-map {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px;border:1px solid var(--line);padding:12px;margin-block:12px}
+.weekly-map-figures {display:flex;max-height:300px;gap:8px;justify-content:center}
+.weekly-map-figures svg {width:48%;max-width:145px;max-height:300px}
+.weekly-map [data-analysis-muscle] {cursor:pointer}
+.weekly-map [data-analysis-muscle]:focus-visible,.weekly-map [data-analysis-muscle].selected {stroke:var(--accent);stroke-width:2px;outline:none}
+.weekly-map [data-analysis-muscle].secondary-involvement {stroke-dasharray:3 2}
+#sciencePage .workout-active {max-width:760px;margin:auto;padding-bottom:90px}
+#sciencePage .workout-timer {display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px;margin-block:12px}
+#sciencePage .workout-timer .science-toolbar {margin:0;align-items:end;flex:1}
+#sciencePage .workout-timer h3 {margin:0}
+#sciencePage .workout-timer #trainingTimer {font-size:clamp(2rem,7vw,3.8rem);line-height:1.2}
+.workout-next {border-left:3px solid var(--accent);padding:8px 12px;background:var(--card)}
+#sciencePage .science-actual {margin-block:12px}
+#sciencePage .science-actual input {min-height:52px;font-size:1.2rem}
+.workout-sticky {position:sticky;bottom:0;z-index:5;padding:12px;background:var(--bg);border-top:1px solid var(--line);margin-block:12px}
+#sciencePage .workout-sticky button {width:100%;min-height:54px;font-size:1rem}
+#sciencePage .science-study-detail {margin-block:12px}
+#compareSummary,#compareTable {scroll-margin-top:100px}
+#comparePickerPanel summary {min-height:44px}
+@media(max-width:900px){.science-week {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){
+  .science-week {grid-template-columns:1fr}
+  .weekly-day {min-height:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start}
+  .weekly-day h3 {grid-row:1;margin-top:8px}
+  .weekly-event {grid-column:2}
+  .weekly-map {grid-template-columns:1fr}
+  .weekly-map-figures svg {max-height:220px}
+  .workout-sticky {position:fixed;inset:auto 0 0;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:none}
+  #sciencePage .workout-active {padding-bottom:100px}
+  #sciencePage .workout-timer {gap:8px}
+  #sciencePage .workout-timer .science-toolbar {flex-basis:100%}
+}
+#sciencePage:has(.weekly-calendar) > .science-block {margin-block:14px;padding-block:12px}
+.weekly-calendar {scroll-margin-top:92px}
+.weekly-library {grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+#sciencePage .weekly-saved details {margin:0;padding:0;border-bottom:0}
+#sciencePage .weekly-saved details summary {padding-block:8px}
+@media(max-width:600px){
+  body:has(#sciencePage:not([hidden]) .workout-active) #banner {padding:10px 0 8px;margin-bottom:0}
+  body:has(#sciencePage:not([hidden]) .workout-active) #banner h1 {font-size:clamp(25px,7vw,32px)}
+  #sciencePage:has(.workout-active) {margin-block:6px}
+  #sciencePage:has(.workout-active) .science-tabs {margin-block:4px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #sciencePage:has(.workout-active) .science-tabs a {min-height:32px;padding:5px 8px;font-size:.82rem}
+  #sciencePage .workout-active h2 {font-size:1.25rem}
+  #sciencePage .workout-active p[role=status] {font-size:.875rem}
+  #sciencePage .workout-active .science-progress {margin-bottom:4px;height:7px}
+  #sciencePage .workout-active .science-session {padding:8px;margin-block:8px;align-items:center}
+  #sciencePage .workout-active .science-session img {width:31%;max-height:90px}
+  #sciencePage .workout-active .science-session h3 {margin:2px 0}
+  #sciencePage .workout-active .science-session p {margin:0}
+  #sciencePage .workout-active .science-session button {min-height:40px;padding:6px 10px}
+  .workout-next {font-size:.875rem;padding:6px 8px;margin-block:6px}
+  #sciencePage .workout-timer {display:block;margin-block:8px;padding:8px}
+  #sciencePage .workout-timer>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #sciencePage .workout-timer #trainingTimer {font-size:1.8rem}
+  #sciencePage .workout-timer .science-toolbar {gap:5px;flex-wrap:wrap}
+  #sciencePage .workout-timer .science-toolbar label {flex:0 1 70px}
+  #sciencePage .workout-timer .science-toolbar button {min-height:40px;flex:1 1 80px;padding:5px;font-size:.78rem}
+  #sciencePage .workout-timer .science-toolbar input {padding:6px;min-height:40px}
+  #sciencePage .science-actual {gap:8px;margin:8px 0}
+  #sciencePage .science-actual label {gap:3px}
+  #sciencePage .workout-active h3 {font-size:1rem}
+  #sciencePage .workout-active .science-kicker {font-size:.75rem}
+}
+
+.science-selection {display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:10px;background:var(--card);margin-block:12px}
+.science-selection img {width:64px;height:64px;object-fit:contain}
+.science-selection>div {flex:1;min-width:0}
+#sciencePage .science-actual small,.weekly-saved small {margin:0}
+#sciencePage .workout-active h2 {margin:8px 0 6px}
+.workout-next strong {display:inline;font-size:inherit}
+#sciencePage .weekly-calendar h2,#sciencePage:has(.weekly-calendar)>.science-block>h2 {margin:8px 0 12px}

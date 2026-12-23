@@ -337,8 +337,8 @@
       "id": "split-squat",
       "status": "reviewed-sample",
       "name": {
-        "hr": "Split squat",
-        "en": "Iskoračni čučanj"
+        "hr": "Iskoračni čučanj",
+        "en": "Split squat"
       },
       "summary": {
         "hr": "Kontrolirano savijanje koljena i kuka u raskoračnom stavu.",
@@ -357,7 +357,7 @@
         "names": {
           "quadriceps": {
             "en": "Quadriceps femoris",
-            "hr": "četveroglavi bedreni mišić",
+            "hr": "Četveroglavi bedreni mišić",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -498,7 +498,7 @@
           },
           "back": {
             "en": "Latissimus dorsi",
-            "hr": "široki leđni mišić",
+            "hr": "Široki leđni mišić",
             "latin": "Musculus latissimus dorsi"
           }
         }
@@ -709,7 +709,7 @@
         "names": {
           "back": {
             "en": "Latissimus dorsi",
-            "hr": "široki leđni mišić",
+            "hr": "Široki leđni mišić",
             "latin": "Musculus latissimus dorsi"
           },
           "upperBack": {
@@ -1252,7 +1252,7 @@
         "names": {
           "quadriceps": {
             "en": "Quadriceps femoris",
-            "hr": "četveroglavi bedreni mišić",
+            "hr": "Četveroglavi bedreni mišić",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -1476,7 +1476,7 @@
           },
           "quadriceps": {
             "en": "Quadriceps femoris",
-            "hr": "četveroglavi bedreni mišić",
+            "hr": "Četveroglavi bedreni mišić",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -1677,7 +1677,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -1777,7 +1777,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -2103,7 +2103,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -2210,7 +2210,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -2317,7 +2317,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -2432,7 +2432,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -2872,7 +2872,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "hipFlexors": {
@@ -2987,7 +2987,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -3302,7 +3302,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -3402,7 +3402,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -3605,7 +3605,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -3709,7 +3709,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -3820,7 +3820,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -4111,7 +4111,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -4329,7 +4329,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -4444,7 +4444,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -4558,7 +4558,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -4667,7 +4667,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -4781,7 +4781,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -4890,7 +4890,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5004,7 +5004,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5112,7 +5112,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5220,7 +5220,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5328,7 +5328,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5436,7 +5436,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5544,7 +5544,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5652,7 +5652,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5761,7 +5761,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5876,7 +5876,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -5990,7 +5990,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6099,7 +6099,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6213,7 +6213,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6322,7 +6322,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6436,7 +6436,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6545,7 +6545,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6659,7 +6659,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6767,7 +6767,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6875,7 +6875,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -6983,7 +6983,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -7091,7 +7091,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -7203,7 +7203,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -7312,7 +7312,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -7425,7 +7425,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -7534,7 +7534,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -7647,7 +7647,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -7756,7 +7756,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -7869,7 +7869,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -7978,7 +7978,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8093,7 +8093,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8208,7 +8208,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8323,7 +8323,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8438,7 +8438,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8553,7 +8553,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8668,7 +8668,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8783,7 +8783,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -8898,7 +8898,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9013,7 +9013,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9128,7 +9128,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9243,7 +9243,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9358,7 +9358,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9473,7 +9473,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9588,7 +9588,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9703,7 +9703,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9818,7 +9818,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -9933,7 +9933,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -10048,7 +10048,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -10163,7 +10163,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -10278,7 +10278,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -10393,7 +10393,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -10508,7 +10508,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -14368,7 +14368,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -14476,7 +14476,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -14589,7 +14589,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -14697,7 +14697,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -14810,7 +14810,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -14918,7 +14918,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15031,7 +15031,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15138,7 +15138,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15245,7 +15245,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15352,7 +15352,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15459,7 +15459,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15566,7 +15566,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15673,7 +15673,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15780,7 +15780,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15887,7 +15887,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -15994,7 +15994,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -16101,7 +16101,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -16208,7 +16208,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -16317,7 +16317,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -16431,7 +16431,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -16540,7 +16540,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -16654,7 +16654,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -16762,7 +16762,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -16871,7 +16871,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -16985,7 +16985,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17099,7 +17099,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17213,7 +17213,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17327,7 +17327,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17441,7 +17441,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17555,7 +17555,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17674,7 +17674,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17789,7 +17789,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -17904,7 +17904,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18019,7 +18019,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18134,7 +18134,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18249,7 +18249,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18364,7 +18364,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18479,7 +18479,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18594,7 +18594,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18709,7 +18709,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18824,7 +18824,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -18939,7 +18939,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19054,7 +19054,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19169,7 +19169,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19284,7 +19284,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19399,7 +19399,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19514,7 +19514,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19630,7 +19630,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19751,7 +19751,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19867,7 +19867,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -19988,7 +19988,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20103,7 +20103,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20218,7 +20218,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20333,7 +20333,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20448,7 +20448,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20563,7 +20563,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20678,7 +20678,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20793,7 +20793,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -20908,7 +20908,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -21023,7 +21023,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -21138,7 +21138,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -21254,7 +21254,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -21375,7 +21375,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -21491,7 +21491,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -22916,7 +22916,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23039,7 +23039,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23162,7 +23162,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23285,7 +23285,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23408,7 +23408,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23532,7 +23532,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23661,7 +23661,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23785,7 +23785,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -23914,7 +23914,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -24037,7 +24037,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -24160,7 +24160,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -24283,7 +24283,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -24406,7 +24406,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -24529,7 +24529,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -24651,7 +24651,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -24767,7 +24767,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -24883,7 +24883,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -24999,7 +24999,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -25116,7 +25116,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -25238,7 +25238,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -25355,7 +25355,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -25477,7 +25477,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -25593,7 +25593,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -25709,7 +25709,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -25825,7 +25825,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -25941,7 +25941,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26057,7 +26057,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26173,7 +26173,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26289,7 +26289,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -26410,7 +26410,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26526,7 +26526,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -26647,7 +26647,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26762,7 +26762,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26877,7 +26877,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -26987,7 +26987,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27102,7 +27102,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27217,7 +27217,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27332,7 +27332,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27447,7 +27447,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27562,7 +27562,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27678,7 +27678,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27799,7 +27799,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -27915,7 +27915,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28036,7 +28036,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28151,7 +28151,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28266,7 +28266,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28381,7 +28381,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28496,7 +28496,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28611,7 +28611,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28726,7 +28726,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -28841,7 +28841,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -32828,7 +32828,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -32950,7 +32950,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33072,7 +33072,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33194,7 +33194,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33316,7 +33316,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33438,7 +33438,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33560,7 +33560,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33682,7 +33682,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33803,7 +33803,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -33917,7 +33917,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34031,7 +34031,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34145,7 +34145,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34259,7 +34259,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34373,7 +34373,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34487,7 +34487,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34601,7 +34601,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34716,7 +34716,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34837,7 +34837,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -34958,7 +34958,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35078,7 +35078,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35192,7 +35192,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35306,7 +35306,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35420,7 +35420,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35535,7 +35535,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35657,7 +35657,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35779,7 +35779,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -35901,7 +35901,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36023,7 +36023,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36145,7 +36145,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36267,7 +36267,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36389,7 +36389,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36511,7 +36511,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36633,7 +36633,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36755,7 +36755,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36877,7 +36877,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -36999,7 +36999,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37121,7 +37121,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37243,7 +37243,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37365,7 +37365,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37487,7 +37487,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37609,7 +37609,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37731,7 +37731,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37853,7 +37853,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -37975,7 +37975,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38097,7 +38097,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38219,7 +38219,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38341,7 +38341,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38463,7 +38463,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38585,7 +38585,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38707,7 +38707,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38829,7 +38829,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -38951,7 +38951,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -39073,7 +39073,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -39195,7 +39195,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -39317,7 +39317,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -39439,7 +39439,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -39561,7 +39561,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -40816,7 +40816,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -40953,7 +40953,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -41090,7 +41090,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -41227,7 +41227,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -41358,7 +41358,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "hamstrings": {
@@ -41487,7 +41487,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "hamstrings": {
@@ -41616,7 +41616,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "hamstrings": {
@@ -41745,7 +41745,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "hamstrings": {
@@ -43583,7 +43583,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -43691,7 +43691,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -43804,7 +43804,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -43912,7 +43912,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -44025,7 +44025,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -44133,7 +44133,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -45230,7 +45230,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45329,7 +45329,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45428,7 +45428,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45527,7 +45527,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45626,7 +45626,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45725,7 +45725,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45824,7 +45824,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -45923,7 +45923,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -48480,7 +48480,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -48594,7 +48594,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -48708,7 +48708,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -48822,7 +48822,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -48936,7 +48936,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -49050,7 +49050,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -49164,7 +49164,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -49278,7 +49278,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -49392,7 +49392,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -49506,7 +49506,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -50766,7 +50766,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -50895,7 +50895,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -51018,7 +51018,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -51140,7 +51140,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -51238,7 +51238,7 @@
       "id": "incline-pushup-step-n-b",
       "status": "sample",
       "name": {
-        "hr": "Sklek na povišenju na povišenju – vlastita težina",
+        "hr": "Sklek na povišenju – vlastita težina",
         "en": "On a step bodyweight incline push-up"
       },
       "summary": {
@@ -51262,7 +51262,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -51389,7 +51389,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -52039,7 +52039,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -52153,7 +52153,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -52267,7 +52267,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -52381,7 +52381,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -52495,7 +52495,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -52609,7 +52609,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -53366,7 +53366,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -53600,7 +53600,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -53692,7 +53692,7 @@
       "id": "mountain-climber-plank-n-a",
       "status": "sample",
       "name": {
-        "hr": "Privlačenje koljena u izdržaju u izdržaju – vlastita težina, naizmjenično",
+        "hr": "Privlačenje koljena u izdržaju – vlastita težina, naizmjenično",
         "en": "Plank bodyweight mountain climber (alternating)"
       },
       "summary": {
@@ -53726,7 +53726,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -56544,7 +56544,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -56659,7 +56659,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -56774,7 +56774,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -56889,7 +56889,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57004,7 +57004,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57119,7 +57119,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57234,7 +57234,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57349,7 +57349,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57464,7 +57464,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57579,7 +57579,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57694,7 +57694,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57809,7 +57809,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -57924,7 +57924,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58039,7 +58039,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58154,7 +58154,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58269,7 +58269,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58386,7 +58386,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58509,7 +58509,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58632,7 +58632,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58755,7 +58755,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -58878,7 +58878,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -59001,7 +59001,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -59123,7 +59123,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -59245,7 +59245,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -60882,7 +60882,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -60990,7 +60990,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -62367,7 +62367,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -62467,7 +62467,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -62567,7 +62567,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -62667,7 +62667,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -62767,7 +62767,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -64912,7 +64912,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -65028,7 +65028,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -65144,7 +65144,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -65260,7 +65260,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -65376,7 +65376,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -65492,7 +65492,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -65597,7 +65597,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -65707,7 +65707,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -65822,7 +65822,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -65931,7 +65931,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66041,7 +66041,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66156,7 +66156,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66266,7 +66266,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66381,7 +66381,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66490,7 +66490,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66598,7 +66598,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66708,7 +66708,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66822,7 +66822,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -66932,7 +66932,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -68148,7 +68148,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -68258,7 +68258,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -68373,7 +68373,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -68483,7 +68483,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -68610,7 +68610,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -68733,7 +68733,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -68856,7 +68856,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -68979,7 +68979,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -69102,7 +69102,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -69225,7 +69225,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -70292,7 +70292,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -70416,7 +70416,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -72279,7 +72279,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -72395,7 +72395,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -73682,7 +73682,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -73789,7 +73789,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -73890,7 +73890,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -74422,7 +74422,7 @@
       "id": "lower-trunk-roll-supine-n-a",
       "status": "sample",
       "name": {
-        "hr": "Rotacija zdjelice na leđima na leđima – vlastita težina, naizmjenično",
+        "hr": "Rotacija zdjelice na leđima – vlastita težina, naizmjenično",
         "en": "Supine bodyweight supine lower trunk rotation (alternating)"
       },
       "summary": {
@@ -76785,7 +76785,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -76906,7 +76906,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77027,7 +77027,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77148,7 +77148,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77269,7 +77269,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77390,7 +77390,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77511,7 +77511,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77632,7 +77632,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -77753,7 +77753,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -78489,7 +78489,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -78610,7 +78610,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -78731,7 +78731,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -78852,7 +78852,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -78973,7 +78973,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79094,7 +79094,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79215,7 +79215,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79337,7 +79337,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79459,7 +79459,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79581,7 +79581,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79703,7 +79703,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79825,7 +79825,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -79928,7 +79928,7 @@
       "id": "hip-hike-step-n-s",
       "status": "sample",
       "name": {
-        "hr": "Podizanje zdjelice na povišenju na povišenju – vlastita težina, jednostrano",
+        "hr": "Podizanje zdjelice na povišenju – vlastita težina, jednostrano",
         "en": "On a step bodyweight hip hike (single-side)"
       },
       "summary": {
@@ -80034,7 +80034,7 @@
       "id": "hip-hike-step-d-s",
       "status": "sample",
       "name": {
-        "hr": "Podizanje zdjelice na povišenju na povišenju – bučice, jednostrano",
+        "hr": "Podizanje zdjelice na povišenju – bučice, jednostrano",
         "en": "On a step dumbbell hip hike (single-side)"
       },
       "summary": {
@@ -80169,7 +80169,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -80289,7 +80289,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -80409,7 +80409,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -80529,7 +80529,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -80649,7 +80649,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -80769,7 +80769,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -80889,7 +80889,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81009,7 +81009,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81129,7 +81129,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81251,7 +81251,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81373,7 +81373,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81495,7 +81495,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81617,7 +81617,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81739,7 +81739,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81861,7 +81861,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -81983,7 +81983,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -82105,7 +82105,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -82225,7 +82225,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -82345,7 +82345,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -82465,7 +82465,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -83008,7 +83008,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -83121,7 +83121,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -83240,7 +83240,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -83361,7 +83361,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -84315,7 +84315,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -84325,7 +84325,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -84443,12 +84443,12 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -84560,7 +84560,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -84570,7 +84570,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "hipFlexors": {
@@ -84698,7 +84698,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -84819,7 +84819,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -84935,7 +84935,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -85143,7 +85143,7 @@
       "id": "plank-incline-step-n-b",
       "status": "sample",
       "name": {
-        "hr": "Izdržaj na povišenju na povišenju – vlastita težina",
+        "hr": "Izdržaj na povišenju – vlastita težina",
         "en": "On a step bodyweight incline plank hold"
       },
       "summary": {
@@ -85172,7 +85172,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -85295,7 +85295,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "glutes": {
@@ -86474,7 +86474,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -86602,7 +86602,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -86723,7 +86723,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -87819,7 +87819,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -87942,7 +87942,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -88065,7 +88065,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -88188,7 +88188,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -88306,7 +88306,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -88429,7 +88429,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -88552,7 +88552,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -89668,7 +89668,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -89792,7 +89792,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -89916,7 +89916,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -90040,7 +90040,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -90159,7 +90159,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -90283,7 +90283,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -90407,7 +90407,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -90532,7 +90532,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -90661,7 +90661,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -90790,7 +90790,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "hipFlexors": {
@@ -90918,7 +90918,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "calves": {
@@ -91045,7 +91045,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -91167,7 +91167,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -91289,7 +91289,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -91406,7 +91406,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -91533,7 +91533,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -91655,7 +91655,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -91778,7 +91778,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "calves": {
@@ -91902,7 +91902,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "adductors": {
@@ -92032,7 +92032,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "adductors": {
@@ -92161,7 +92161,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -92295,7 +92295,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -92417,7 +92417,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -92536,7 +92536,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "shoulders": {
@@ -92669,7 +92669,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -92779,7 +92779,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -92901,7 +92901,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -93024,7 +93024,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -93039,7 +93039,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -93154,7 +93154,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -93169,7 +93169,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -93293,7 +93293,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -93415,7 +93415,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -93532,7 +93532,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "calves": {
@@ -93654,7 +93654,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "forearms": {
@@ -93758,7 +93758,7 @@
       "id": "plank-cross-climber-plank-n-a",
       "status": "sample",
       "name": {
-        "hr": "Dijagonalno privlačenje koljena u izdržaju u izdržaju – vlastita težina, naizmjenično",
+        "hr": "Dijagonalno privlačenje koljena u izdržaju – vlastita težina, naizmjenično",
         "en": "Plank bodyweight cross-body mountain climber (alternating)"
       },
       "summary": {
@@ -93792,7 +93792,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -93881,7 +93881,7 @@
       "id": "plank-step-out-plank-n-a",
       "status": "sample",
       "name": {
-        "hr": "Bočni koraci stopalima u izdržaju u izdržaju – vlastita težina, naizmjenično",
+        "hr": "Bočni koraci stopalima u izdržaju – vlastita težina, naizmjenično",
         "en": "Plank bodyweight plank side steps (alternating)"
       },
       "summary": {
@@ -93915,7 +93915,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -94004,7 +94004,7 @@
       "id": "plank-jacks-plank-n-b",
       "status": "sample",
       "name": {
-        "hr": "Skokovi stopalima u izdržaju u izdržaju – vlastita težina",
+        "hr": "Skokovi stopalima u izdržaju – vlastita težina",
         "en": "Plank bodyweight plank jacks"
       },
       "summary": {
@@ -94039,7 +94039,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "calves": {
@@ -95557,7 +95557,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -95679,7 +95679,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -95801,7 +95801,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -95923,7 +95923,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -96050,7 +96050,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -96172,7 +96172,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -96645,7 +96645,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -96766,7 +96766,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -96886,7 +96886,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -97000,7 +97000,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -97347,7 +97347,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -97475,7 +97475,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -97608,7 +97608,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -97736,7 +97736,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -97853,7 +97853,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -97974,7 +97974,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -98095,7 +98095,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -98210,7 +98210,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -98323,7 +98323,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -98437,7 +98437,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -98557,7 +98557,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -98674,7 +98674,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -98779,7 +98779,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           }
         }
@@ -99324,7 +99324,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -99452,7 +99452,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -99580,7 +99580,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -99708,7 +99708,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -99835,7 +99835,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -100984,7 +100984,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -101531,7 +101531,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -103062,7 +103062,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -103180,7 +103180,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -103298,7 +103298,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -103422,7 +103422,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -103541,7 +103541,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "adductors": {
@@ -103672,7 +103672,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "adductors": {
@@ -104601,7 +104601,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -105065,7 +105065,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -105209,7 +105209,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -105480,7 +105480,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -105640,7 +105640,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -105784,7 +105784,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -106050,7 +106050,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -106466,7 +106466,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -106616,7 +106616,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -106788,12 +106788,12 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -107228,7 +107228,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "forearms": {
@@ -107368,7 +107368,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -107522,7 +107522,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "back": {
@@ -107789,7 +107789,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -107910,7 +107910,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108031,7 +108031,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108152,7 +108152,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108271,7 +108271,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108384,7 +108384,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108497,7 +108497,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108612,7 +108612,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108733,7 +108733,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108852,7 +108852,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -108965,7 +108965,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109080,7 +109080,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109183,7 +109183,7 @@
       "id": "bb-bayesian-curl-r-s",
       "status": "sample",
       "name": {
-        "hr": "Biceps pregib sa sajlom iza tijela u stajanju – traka, jednostrano",
+        "hr": "Biceps pregib s trakom iza tijela u stajanju – traka, jednostrano",
         "en": "Standing band Bayesian curl (single-side)"
       },
       "summary": {
@@ -109201,7 +109201,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109321,7 +109321,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109435,7 +109435,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109549,7 +109549,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109663,7 +109663,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109777,7 +109777,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -109891,7 +109891,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110005,7 +110005,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110119,7 +110119,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110232,7 +110232,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110345,7 +110345,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110458,7 +110458,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110572,7 +110572,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110686,7 +110686,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -110801,7 +110801,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -110923,7 +110923,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -111050,7 +111050,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -111172,7 +111172,7 @@
         "names": {
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "shoulders": {
@@ -111302,7 +111302,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -111415,7 +111415,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -111525,7 +111525,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -111647,7 +111647,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -111769,7 +111769,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -111890,7 +111890,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -112011,7 +112011,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -112132,7 +112132,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -112254,7 +112254,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -112376,7 +112376,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -112498,7 +112498,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -114026,7 +114026,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -114149,7 +114149,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -114249,7 +114249,7 @@
       "id": "bb-press-upward-cable-r-b",
       "status": "sample",
       "name": {
-        "hr": "Potisak sajlom prema gore u stajanju – traka",
+        "hr": "Potisak trakom prema gore u stajanju – traka",
         "en": "Standing band upward chest press"
       },
       "summary": {
@@ -114277,7 +114277,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -114371,7 +114371,7 @@
       "id": "bb-press-upward-cable-r-s",
       "status": "sample",
       "name": {
-        "hr": "Potisak sajlom prema gore u stajanju – traka, jednostrano",
+        "hr": "Potisak trakom prema gore u stajanju – traka, jednostrano",
         "en": "Standing band upward chest press (single-side)"
       },
       "summary": {
@@ -114400,7 +114400,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -114523,7 +114523,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -114646,7 +114646,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -114751,7 +114751,7 @@
       "id": "bb-press-downward-cable-r-b",
       "status": "sample",
       "name": {
-        "hr": "Potisak sajlom prema dolje u stajanju – traka",
+        "hr": "Potisak trakom prema dolje u stajanju – traka",
         "en": "Standing band downward chest press"
       },
       "summary": {
@@ -114774,7 +114774,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -114873,7 +114873,7 @@
       "id": "bb-press-downward-cable-r-s",
       "status": "sample",
       "name": {
-        "hr": "Potisak sajlom prema dolje u stajanju – traka, jednostrano",
+        "hr": "Potisak trakom prema dolje u stajanju – traka, jednostrano",
         "en": "Standing band downward chest press (single-side)"
       },
       "summary": {
@@ -114897,7 +114897,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -115024,7 +115024,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -115139,7 +115139,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -115260,7 +115260,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "core": {
@@ -115380,7 +115380,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -115494,7 +115494,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -115608,7 +115608,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           }
         }
@@ -116218,7 +116218,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -116347,7 +116347,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -116481,7 +116481,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -116610,7 +116610,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -116744,7 +116744,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -116872,7 +116872,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -117000,7 +117000,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -117128,7 +117128,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -117256,7 +117256,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -117385,7 +117385,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -117519,7 +117519,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -117648,7 +117648,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "core": {
@@ -117782,7 +117782,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -117910,7 +117910,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -118038,7 +118038,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -118166,7 +118166,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           }
         }
@@ -118289,7 +118289,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -118417,7 +118417,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -118545,7 +118545,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -118673,7 +118673,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -118801,7 +118801,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -118929,7 +118929,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -119057,7 +119057,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -119185,7 +119185,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -119314,7 +119314,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -119448,7 +119448,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -119577,7 +119577,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "forearms": {
@@ -119705,7 +119705,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -119826,7 +119826,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -119947,7 +119947,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -120068,7 +120068,7 @@
           },
           "biceps": {
             "hr": "Dvoglavi nadlaktični mišić",
-            "en": "Biceps",
+            "en": "Biceps brachii",
             "latin": "Musculus biceps brachii"
           },
           "upperBack": {
@@ -120195,7 +120195,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -120324,7 +120324,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -120441,7 +120441,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -120555,7 +120555,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -120674,7 +120674,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -120788,7 +120788,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "forearms": {
@@ -120908,7 +120908,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -121028,7 +121028,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -121147,7 +121147,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -121260,7 +121260,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -121373,7 +121373,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -121486,7 +121486,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -121601,7 +121601,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -121728,7 +121728,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -121855,7 +121855,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -121982,7 +121982,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -122109,7 +122109,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -122236,7 +122236,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -122362,7 +122362,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -122483,7 +122483,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -122604,7 +122604,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -122725,7 +122725,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "glutes": {
@@ -123523,7 +123523,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -123636,7 +123636,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -123749,7 +123749,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -123862,7 +123862,7 @@
         "names": {
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "core": {
@@ -124558,7 +124558,7 @@
       "id": "bb-fire-hydrant-n-s",
       "status": "sample",
       "name": {
-        "hr": "Odmicanje savijene noge četveronožno četveronožno – vlastita težina, jednostrano",
+        "hr": "Odmicanje savijene noge četveronožno – vlastita težina, jednostrano",
         "en": "Quadruped bodyweight fire hydrant (single-side)"
       },
       "summary": {
@@ -124676,7 +124676,7 @@
       "id": "bb-fire-hydrant-n-a",
       "status": "sample",
       "name": {
-        "hr": "Odmicanje savijene noge četveronožno četveronožno – vlastita težina, naizmjenično",
+        "hr": "Odmicanje savijene noge četveronožno – vlastita težina, naizmjenično",
         "en": "Quadruped bodyweight fire hydrant (alternating)"
       },
       "summary": {
@@ -124794,7 +124794,7 @@
       "id": "bb-fire-hydrant-a-s",
       "status": "sample",
       "name": {
-        "hr": "Odmicanje savijene noge četveronožno četveronožno – utezi za gležnjeve, jednostrano",
+        "hr": "Odmicanje savijene noge četveronožno – utezi za gležnjeve, jednostrano",
         "en": "Quadruped ankle weight fire hydrant (single-side)"
       },
       "summary": {
@@ -124912,7 +124912,7 @@
       "id": "bb-fire-hydrant-a-a",
       "status": "sample",
       "name": {
-        "hr": "Odmicanje savijene noge četveronožno četveronožno – utezi za gležnjeve, naizmjenično",
+        "hr": "Odmicanje savijene noge četveronožno – utezi za gležnjeve, naizmjenično",
         "en": "Quadruped ankle weight fire hydrant (alternating)"
       },
       "summary": {
@@ -126023,8 +126023,8 @@
       "id": "bb-decline-press-d-b",
       "status": "sample",
       "name": {
-        "hr": "Potisak na negativno kosoj klupi na negativno kosoj klupi – bučice",
-        "en": "Decline bench dumbbell decline chest press"
+        "hr": "Potisak na negativno kosoj klupi – bučice",
+        "en": "Decline bench dumbbell chest press"
       },
       "summary": {
         "hr": "Potisni teret iznad prsa i spusti kontrolirano.",
@@ -126046,7 +126046,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -126145,8 +126145,8 @@
       "id": "bb-decline-press-d-s",
       "status": "sample",
       "name": {
-        "hr": "Potisak na negativno kosoj klupi na negativno kosoj klupi – bučice, jednostrano",
-        "en": "Decline bench dumbbell decline chest press (single-side)"
+        "hr": "Potisak na negativno kosoj klupi – bučice, jednostrano",
+        "en": "Decline bench dumbbell chest press (single-side)"
       },
       "summary": {
         "hr": "Potisni teret iznad prsa i spusti kontrolirano.",
@@ -126168,7 +126168,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -126267,8 +126267,8 @@
       "id": "bb-decline-press-d-a",
       "status": "sample",
       "name": {
-        "hr": "Potisak na negativno kosoj klupi na negativno kosoj klupi – bučice, naizmjenično",
-        "en": "Decline bench dumbbell decline chest press (alternating)"
+        "hr": "Potisak na negativno kosoj klupi – bučice, naizmjenično",
+        "en": "Decline bench dumbbell chest press (alternating)"
       },
       "summary": {
         "hr": "Potisni teret iznad prsa i spusti kontrolirano.",
@@ -126290,7 +126290,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -126389,8 +126389,8 @@
       "id": "bb-decline-press-b-b",
       "status": "sample",
       "name": {
-        "hr": "Potisak na negativno kosoj klupi na negativno kosoj klupi – šipka",
-        "en": "Decline bench barbell decline chest press"
+        "hr": "Potisak na negativno kosoj klupi – šipka",
+        "en": "Decline bench barbell chest press"
       },
       "summary": {
         "hr": "Potisni teret iznad prsa i spusti kontrolirano.",
@@ -126412,7 +126412,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -126534,7 +126534,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -126656,7 +126656,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -126755,8 +126755,8 @@
       "id": "bb-decline-fly-d-b",
       "status": "sample",
       "name": {
-        "hr": "Letenje na negativno kosoj klupi na negativno kosoj klupi – bučice",
-        "en": "Decline bench dumbbell decline chest fly"
+        "hr": "Letenje na negativno kosoj klupi – bučice",
+        "en": "Decline bench dumbbell chest fly"
       },
       "summary": {
         "hr": "Primiči nadlaktice u kontroliranom luku iznad prsa.",
@@ -126869,8 +126869,8 @@
       "id": "bb-decline-fly-d-s",
       "status": "sample",
       "name": {
-        "hr": "Letenje na negativno kosoj klupi na negativno kosoj klupi – bučice, jednostrano",
-        "en": "Decline bench dumbbell decline chest fly (single-side)"
+        "hr": "Letenje na negativno kosoj klupi – bučice, jednostrano",
+        "en": "Decline bench dumbbell chest fly (single-side)"
       },
       "summary": {
         "hr": "Primiči nadlaktice u kontroliranom luku iznad prsa.",
@@ -127007,7 +127007,7 @@
           },
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "shoulders": {
@@ -127131,7 +127131,7 @@
         "names": {
           "triceps": {
             "hr": "Troglavi nadlaktični mišić",
-            "en": "Triceps",
+            "en": "Triceps brachii",
             "latin": "Musculus triceps brachii"
           },
           "chest": {
@@ -127497,7 +127497,7 @@
       "id": "bb-kneeling-crunch-c-b",
       "status": "sample",
       "name": {
-        "hr": "Trbušni pregib sa sajlom u kleku klečeći – sajla",
+        "hr": "Trbušni pregib sa sajlom klečeći – sajla",
         "en": "Kneeling cable kneeling crunch"
       },
       "summary": {
@@ -127610,7 +127610,7 @@
       "id": "bb-kneeling-crunch-r-b",
       "status": "sample",
       "name": {
-        "hr": "Trbušni pregib sa sajlom u kleku klečeći – traka",
+        "hr": "Trbušni pregib s trakom klečeći – traka",
         "en": "Kneeling band kneeling crunch"
       },
       "summary": {
@@ -127723,7 +127723,7 @@
       "id": "bb-hanging-knee-raise-t-b",
       "status": "sample",
       "name": {
-        "hr": "Podizanje savijenih nogu u visu u visu – vratilo",
+        "hr": "Podizanje savijenih nogu u visu – vratilo",
         "en": "Hanging pull-up bar knee raise"
       },
       "summary": {
@@ -127850,7 +127850,7 @@
       "id": "bb-hanging-leg-raise-t-b",
       "status": "sample",
       "name": {
-        "hr": "Podizanje opruženih nogu u visu u visu – vratilo",
+        "hr": "Podizanje opruženih nogu u visu – vratilo",
         "en": "Hanging pull-up bar straight-leg raise"
       },
       "summary": {
@@ -127880,7 +127880,7 @@
           },
           "quadriceps": {
             "hr": "Četveroglavi bedreni mišić",
-            "en": "Quadriceps",
+            "en": "Quadriceps femoris",
             "latin": "Musculus quadriceps femoris"
           },
           "forearms": {

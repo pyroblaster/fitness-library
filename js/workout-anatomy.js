@@ -96,7 +96,7 @@ const workoutAnatomy=(()=>{
             <p id="analysis3dStatus" class="analysis-muted" role="status"></p>
             <div class="analysis-legend" id="analysisLegend"></div>
             <p id="analysisSelectedCompact" class="analysis-muted" aria-live="polite"></p>
-            <details class="analysis-legend-details"><summary>${ui('legendDetails')}</summary><p class="analysis-muted" id="analysisInvolvement"></p><p class="analysis-muted">${ui('mapHelp')}</p></details>
+            <details class="analysis-legend-details"><summary>${ui('legendDetails')}</summary><p class="analysis-muted" id="analysisInvolvement"></p><p class="analysis-muted">${ui('mapHelp')}</p><p><a href="#evidence/43155272">Remmert et al. (2026)</a> · <a href="#evidence/41343037">Pelland et al. (2026)</a></p></details>
           </section>
           <button type="button" class="planner-secondary" id="analysisExpand" aria-expanded="${detailOpen}">${ui('detailsToggle')}</button>
           <div class="analysis-expanded" ${detailOpen?'':'hidden'}>
@@ -354,5 +354,29 @@ const workoutAnatomy=(()=>{
   function beforePreview(){
     if(view3d)stop3d(ui('preview2d'));
   }
-  return {update,open,stop3d,beforePreview};
+  function weeklyMap(){
+    const l=science.l;
+    return '<div class="weekly-map"><div class="weekly-map-figures">'+body('front')+body('rear')+'</div><div><div class="science-toolbar"><label>'+l("Coverage display")+'<select id="weeklyMapPeriod"><option value="planned">'+l("Planned")+'</option><option value="completed">'+l("Completed")+'</option></select></label><label>'+l("Muscle role")+'<select id="weeklyMapRole"><option value="primary">'+l("Primary working sets")+'</option><option value="secondary">'+l("Secondary working sets")+'</option></select></label></div><label>'+l("Muscle group")+'<select id="weeklyMuscle">'+ids.map(id=>'<option value="'+safe(id)+'">'+safe(name(id))+'</option>').join('')+'</select></label><p id="weeklyMuscleDetail" role="status"></p><p class="science-kicker">'+l("Map colors represent selected working-set counts. Completed counts are logged executions, never measured activation or recovery.")+'</p></div></div>';
+  }
+  function bindWeeklyMap(planned,completed){
+    const map=$('.weekly-map');if(!map)return;
+    const select=$('#weeklyMuscle'),period=$('#weeklyMapPeriod'),role=$('#weeklyMapRole');
+    function paint(id){
+      select.value=id;
+      const p=planned[id]||{primary:0,secondary:0},c=completed[id]||{primary:0,secondary:0};
+      $('#weeklyMuscleDetail').textContent=name(id)+' · '+science.l("Planned")+' '+p.primary+' / '+p.secondary+' · '+science.l("Completed")+' '+c.primary+' / '+c.secondary+' ('+science.l("Primary / secondary working sets")+')';
+      const counts=period.value==='planned'?planned:completed,field=role.value,max=Math.max(1,...Object.values(counts).map(c=>c[field]));
+      map.querySelectorAll('[data-analysis-muscle]').forEach(node=>{
+        const mid=node.dataset.analysisMuscle,m=counts[mid]||{primary:0,secondary:0};
+        const ratio=m[field]/max,status=!m[field]?'untargeted':ratio<=.33?'relativeLow':ratio<=.66?'relativeMid':'relativeHigh';
+        node.setAttribute('fill',colors[status]);node.classList.toggle('selected',mid===id);node.classList.toggle('secondary-involvement',m.secondary>0);node.setAttribute('aria-pressed',String(mid===id));
+        node.setAttribute('aria-label',name(mid)+' · '+m.primary+' / '+m.secondary);
+      });
+    }
+    select.onchange=period.onchange=role.onchange=()=>paint(select.value);
+    map.addEventListener('click',event=>{const node=event.target.closest('[data-analysis-muscle]');if(node)paint(node.dataset.analysisMuscle);});
+    map.addEventListener('keydown',event=>{const node=event.target.closest('[data-analysis-muscle]');if(node&&['Enter',' '].includes(event.key)){event.preventDefault();paint(node.dataset.analysisMuscle);}});
+    paint(ids.find(id=>planned[id]?.primary)||ids[0]);
+  }
+  return {update,open,stop3d,beforePreview,weeklyMap,bindWeeklyMap};
 })();

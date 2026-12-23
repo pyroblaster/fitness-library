@@ -118,9 +118,18 @@ def make_record(f, load, mode):
     hr_load, en_load = load_names[load]
     hr_mode, en_mode = mode_names[mode]
     hr_pos, en_pos, support_hr, support_en = positions[position]
+    hr_title = f["name_hr"]
+    if not hr_title.endswith(hr_pos):
+        hr_title += " " + hr_pos
+    hr_title = hr_title.replace("u kleku klečeći", "klečeći")
+    if load == "R":
+        hr_title = hr_title.replace("sa sajlom", "s trakom").replace("sajlom", "trakom")
+    en_title = f["name_en"]
+    if position == "decline" and en_title.startswith("decline "):
+        en_title = en_title.removeprefix("decline ")
     name = localized(
-        f'{f["name_hr"]} {hr_pos} – {hr_load}' + (f", {hr_mode}" if hr_mode else ""),
-        f'{en_pos.capitalize()} {en_load} {f["name_en"]}' + (f" ({en_mode})" if en_mode else ""),
+        f'{hr_title} – {hr_load}' + (f", {hr_mode}" if hr_mode else ""),
+        f'{en_pos.capitalize()} {en_load} {en_title}' + (f" ({en_mode})" if en_mode else ""),
     )
     if pattern == "machine":
         title = f["name_en"]
@@ -273,7 +282,19 @@ stretch_styles = {"calfStretch", "soleusStretch", "hipFlexorStretch", "hipFlexor
 active_range_styles = {"thoracic", "catcow", "openBook", "trunkRoll", "rockback", "hipcircle",
     "hipRotation", "ankle", "ankleCircle", "armcircle", "shoulderroll", "wallSlide",
     "overheadReach", "wristCircle"}
+canonical_muscle_names = {
+    "Musculus triceps brachii": ("Troglavi nadlaktični mišić", "Triceps brachii"),
+    "Musculus quadriceps femoris": ("Četveroglavi bedreni mišić", "Quadriceps femoris"),
+    "Musculus latissimus dorsi": ("Široki leđni mišić", "Latissimus dorsi"),
+    "Musculus biceps brachii": ("Dvoglavi nadlaktični mišić", "Biceps brachii"),
+}
 for exercise in records:
+    if exercise["id"] == "split-squat":
+        exercise["name"] = localized("Iskoračni čučanj", "Split squat")
+    for muscle in exercise["muscles"]["names"].values():
+        canonical = canonical_muscle_names.get(muscle["latin"])
+        if canonical:
+            muscle["hr"], muscle["en"] = canonical
     variant = exercise["media"]["animation"].get("variant", {})
     categories = exercise["categories"]
     if variant.get("pattern") == "mobility" and variant.get("style") in stretch_styles | active_range_styles:

@@ -76,6 +76,7 @@ const plannerSequenceUI=(()=>{
     function renderResults(){
       const words=normalizeSearch(search).split(' ').filter(Boolean);
       const matches=ctx.records().filter(e=>ctx.matchesWords(e,words));
+      if(words.length)matches.sort((a,b)=>exerciseSearchRank(b,search)-exerciseSearchRank(a,search));
       $('#sequenceSearchResults').innerHTML=matches.slice(0,visible).map(e=>`<article class="planner-picker-row">${ctx.thumb(e)}<div class="picker-copy"><strong>${safe(e.name[language])}</strong><small>${safe(e.equipment[language])}</small></div>${button('step-add',pu('add'),`data-exercise="${safe(e.id)}" aria-label="${safe(pu('add')+' · '+e.name[language])}"`,'planner-add')}</article>`).join('')||`<p class="sequence-muted">${pu('emptyResults')}</p>`;
       $('#sequenceMore').hidden=matches.length<=visible;
     }

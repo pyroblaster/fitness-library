@@ -9,12 +9,20 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 research = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
 science = json.loads((ROOT / "data/movement-science.json").read_text(encoding="utf-8"))
-exercises = {e["id"] for e in json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))["exercises"]}
+catalogue = json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))["exercises"]
+exercises = {e["id"] for e in catalogue}
+assert len(exercises) == len(catalogue) == 1104
+for lang in ("hr", "en"):
+    assert len({e["name"][lang].casefold() for e in catalogue}) == len(catalogue)
+assert next(e for e in catalogue if e["id"] == "split-squat")["name"]["en"] == "Split squat"
+assert all("na povišenju na povišenju" not in e["name"]["hr"] for e in catalogue)
+assert len(research) == 34
+assert len({r["doi"].casefold() for r in research}) == len(research)
 assert len({r["id"] for r in research}) == len(research)
 for record in research:
     assert record["url"] == f"https://pubmed.ncbi.nlm.nih.gov/{record['pmid']}/"
     assert record["status"] == "verified-abstract"
-    assert set(record["direct"] + record["indirect"]) <= exercises
+    assert set(record["direct"] + record["indirect"] + record.get("comparison", [])) <= exercises
     for field in ("design", "population", "sample", "findings", "implications", "limitations"):
         assert all(record[field][lang] for lang in ("en", "hr"))
 assert set(science["biomechanics"]) <= exercises
@@ -47,6 +55,9 @@ try:
         page.goto(base + "#evidence")
         page.wait_for_selector("#research-37414459")
         page.locator('button[lang="en"]').click()
+        page.evaluate("globalSearch('bench press')")
+        page.wait_for_selector("#cards .card")
+        assert page.locator("#cards .card").first.get_attribute("data-id") == "chest-press-bench-b-b"
         page.evaluate("globalSearch('RIR')")
         page.wait_for_selector('#researchMatches a[href="#knowledge/effort"]')
         assert page.locator('#researchMatches a[href="#evidence/27531969"]').count() == 1
@@ -72,6 +83,7 @@ try:
         page.wait_for_selector("#compareQuery")
         page.fill("#compareQuery", "push-up")
         page.click('[data-compare-add="demo-push-up"]')
+        assert not page.locator("#comparePickerPanel").evaluate("el=>el.open")
         assert page.locator("#compareTable table thead th").count() == 3
         assert page.locator(".science-differences").get_by_text("Key differences").count() == 1
         assert page.locator('.science-differences a[href="#evidence/29541130"]').count() == 1
@@ -86,11 +98,23 @@ try:
         page.goto(base + "#weekly")
         page.wait_for_selector("#savedName")
         page.click('[data-training="schedule"]')
+        assert page.locator(".weekly-day").count() == 7
+        page.select_option("#weeklyMuscle", "chest")
+        assert "Planned 1 / 0" in page.locator("#weeklyMuscleDetail").inner_text()
+        page.locator(".weekly-event details summary").first.click()
+        move=page.locator("[data-move-day]").first
+        dates=move.locator("option").evaluate_all("(nodes)=>nodes.map(n=>n.value)")
+        move.select_option(dates[1])
+        page.click('[data-training="moveScheduled"]')
+        assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).schedule[0].date") == dates[1]
         assert "Resistance: 1" in page.locator("#sciencePage").inner_text()
+        page.locator('.weekly-saved details summary').first.click()
         page.click('[data-training="duplicate"]')
         assert page.locator('[data-training="start"]').count() == 2
-        page.locator('[data-training="start"]').first.click()
+        page.locator('[data-training="startScheduled"]').first.click()
         page.wait_for_selector('[data-actual="r"]')
+        assert "No previous performance logged." in page.locator(".workout-active").inner_text()
+        assert page.locator(".workout-sticky").count() == 1
         page.fill('[data-actual="r"]', "9")
         page.fill('[data-actual="w"]', "0")
         page.fill('[data-actual="rir"]', "2")
@@ -106,8 +130,22 @@ try:
         assert stored["history"][0]["done"][0]["actual"]["r"] == "9"
         assert stored["history"][0]["done"][0]["actual"]["w"] == "0"
         assert stored["session"] is None
+        assert stored["history"][0]["scheduleId"] == stored["schedule"][0]["id"]
         page.select_option("#historyMetric", "r")
         assert page.locator("#historyChart meter").get_attribute("value") == "9"
+        page.goto(base + "#weekly")
+        page.wait_for_selector("#weeklyMapPeriod")
+        page.select_option("#weeklyMapPeriod", "completed")
+        page.select_option("#weeklyMapRole", "secondary")
+        page.select_option("#weeklyMuscle", "chest")
+        assert "Completed 1 / 0" in page.locator("#weeklyMuscleDetail").inner_text()
+        assert page.locator(".weekly-completed").count() == 1
+        page.locator('[data-training="start"]').first.click()
+        page.wait_for_selector("[data-actual]")
+        assert "Previous · 9" in page.locator(".science-actual").inner_text()
+        assert page.locator('[data-actual="r"]').input_value() == ""
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click('[data-training="discard"]')
         page.goto(base + "#groups/muscles/biceps")
         page.wait_for_selector('#profile a[href="#groups/tendons/distalBiceps"]')
         page.locator('#profile .anatomy-section summary').nth(1).click()
@@ -120,6 +158,7 @@ try:
         page.goto(base + "#compare")
         page.wait_for_selector("#compareQuery")
         if not page.locator('[data-compare-replace="chest-press-bench-b-b"]').count():
+            page.locator('#comparePickerPanel').evaluate('el=>el.open=true')
             page.fill("#compareQuery", "Flat bench barbell chest press")
             page.click('[data-compare-add="chest-press-bench-b-b"]')
         page.select_option('[data-comparison-replacement="chest-press-bench-b-b"]', "0")
@@ -153,10 +192,18 @@ try:
         assert [x["i"] for x in active["tasks"]] == ["demo-push-up", "demo-bodyweight-squat"] * 4
         assert [x["side"] for x in active["tasks"]] == ["right"] * 4 + ["left"] * 4
         assert [x["plan"]["t"] for x in active["tasks"]] == ["3", "5", "3", "5", "3", "5", "3", ""]
+        assert "No previous performance logged." in page.locator(".workout-active").inner_text()
+        page.fill("#timerSeconds", "45")
         page.click('[data-training="timerStart"]')
         assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session.timer.end") is not None
         page.click('[data-training="timerPause"]')
         assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session.timer.end") is None
+        page.reload()
+        page.wait_for_selector("#timerSeconds")
+        assert page.locator("#timerSeconds").input_value() == "45"
+        assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session.timer.end") is None
+        page.click('[data-training="timerClear"]')
+        assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session.timer") is None
         page.goto(base + "#history")
         page.wait_for_selector("#trainingBackup")
         with page.expect_download() as downloaded:
@@ -181,6 +228,8 @@ try:
                         page.evaluate("(route)=>location.hash=route", route)
                         page.wait_for_function("(route)=>page===route", arg=route)
                         assert page.locator("#sciencePage").is_visible()
+                        if route == "workout" and width == 390:
+                            assert page.locator(".workout-sticky").evaluate("el=>getComputedStyle(el).position") == "fixed"
                         assert page.evaluate("document.documentElement.scrollWidth") <= width, (width, lang, theme, route)
         assert not errors, errors
         print("Research links, comparison, planner handoff, scheduling, duplicate, actual log vs plan, storage reload, sequence execution, timers, backup, all muscle profiles, six routes in both languages/themes and desktop/tablet/mobile passed.")
