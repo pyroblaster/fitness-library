@@ -2,7 +2,7 @@
 
 ## Phase 1 progress
 
-The responsive shell and Sports Science Journal editorial homepage are implemented. The approved desktop and mobile references guide the hero, search, anatomical figure, text links and category shortcuts. The second guided the bilingual library cards and filters. The shortcuts include Anatomy Explorer and stability results. Dedicated joint content remains planned.
+The responsive shell and shared Sports Science Journal visual identity are implemented across all routes, with the approved editorial homepage preserved. The approved desktop and mobile references guide the hero, search, anatomical figure, text links and category shortcuts. The second guided the bilingual library cards and filters. The shortcuts include Anatomy Explorer and stability results. Dedicated joint content remains planned.
 
 The library supports combined group, category, equipment and difficulty filters, bilingual search, keyboard selection and a detail dialog. Language preference persists when local storage is available. Damaged Croatian characters were restored. The schema remains at 0.1.0.
 
@@ -135,3 +135,7 @@ The Planner now includes a sticky desktop analysis panel and mobile Workout/Anal
 ## Reusable sequences (implemented)
 
 The Planner supports saved shared definitions, independent instances, mixed workout ordering, per-step defaults and overrides, side/round/rest execution preview, a known-time estimate, FL3 self-contained sharing and sequence-aware muscle analysis. The exercise database and FL1/FL2 formats remain compatible. Further catalogue expansion can add additional yoga, circuit and sport-specific exercises using the existing movement pipeline.
+
+## Shared design system (implemented)
+
+The reference library, anatomical atlas, sports, breathing, pain map, planner, analysis and sequence components share the approved warm themes and local typography. Navigation, form controls, selected states, media and alerts use common tokens. The browser design regression verifies the same header and palette across 18 routes at desktop, tablet and phone widths in HR/EN and both themes.

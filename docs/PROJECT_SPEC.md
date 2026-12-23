@@ -45,7 +45,7 @@ The application should be accessible to beginners without oversimplifying inform
 
 The approved editorial homepage uses a Swiss-grid hierarchy, locally hosted type, thin rules, burgundy accents and dedicated cream/charcoal palettes. Its hero presents the movement-science headline, concise explanatory copy and a library link. The full-width search uses existing global results in Croatian and English.
 
-The anatomy column includes the licensed existing front and rear anatomical renders and an atlas link. Movement and practice columns provide editorial text links to exercise categories, sports, the workout planner, breathing and pain map. Preserve access to every populated category in the compact goal shortcuts, alongside project information, educational guidance and asset attribution. Reflow the three columns to two on tablet and one on mobile. The homepage-only changes preserve shared navigation behavior and all other module designs.
+The anatomy column includes the licensed existing front and rear anatomical renders and an atlas link. Movement and practice columns provide editorial text links to exercise categories, sports, the workout planner, breathing and pain map. Preserve access to every populated category in the compact goal shortcuts, alongside project information, educational guidance and asset attribution. Reflow the three columns to two on tablet and one on mobile. Every route uses the approved homepage palette, local typography, border and spacing tokens with the same navigation and footer. Preserve the approved homepage composition and adapt other module layouts to their reference or tool purpose without changing behavior.
 
 ### 3.2 Anatomy Explorer
 

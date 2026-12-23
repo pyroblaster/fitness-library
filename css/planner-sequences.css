@@ -1,8 +1,8 @@
 /* Sequence definitions and execution instances use existing planner surfaces. */
 .sequence-toolbar,.sequence-actions {display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .sequence-toolbar {margin:12px 0}
-.sequence-panel {padding:13px;border:1px solid var(--accent-border);border-radius:9px;background:var(--panel);margin:12px 0;min-width:0}
-.sequence-panel-heading,.sequence-card-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sequence-panel {padding:13px;border:1px solid var(--accent-border);border-radius:var(--radius-panel);background:var(--panel);margin:12px 0;min-width:0}
+.sequence-panel-heading,.sequence-card-heading {display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);flex-wrap:wrap}
 .sequence-panel-heading h3 {font-size:16px}
 .sequence-card-heading strong,.sequence-library-row strong {font-size:15px;overflow-wrap:anywhere}
 .sequence-card-heading small,.sequence-library-row small,.sequence-step-heading small {font-size:11px;margin:4px 0;color:var(--muted)}
@@ -14,7 +14,7 @@
 .sequence-actions button:disabled {opacity:.55;cursor:default}
 .sequence-field {display:block;min-width:0;font-size:12px;color:var(--muted);font-weight:600}
 .sequence-field span {display:block;margin:4px 0}
-.sequence-field input,.sequence-field select {width:100%;max-width:100%;min-width:0;border:1px solid var(--input-border);border-radius:7px;background:var(--input-bg);color:var(--text);min-height:42px;padding:8px;font-size:15px;font-weight:400}
+.sequence-field input,.sequence-field select {width:100%;max-width:100%;min-width:0;border:1px solid var(--input-border);border-radius:var(--radius-control);background:var(--input-bg);color:var(--text);min-height:42px;padding:var(--space-sm);font-size:15px;font-weight:400}
 .sequence-field input::placeholder {font-size:12px}
 .sequence-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:7px;margin:7px 0}
 .sequence-instance-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -25,13 +25,13 @@
 .sequence-results {max-height:330px;overflow:auto;overscroll-behavior:contain;margin:8px 0}
 .sequence-results .planner-add {min-width:44px}
 .sequence-card {border-left:3px solid var(--accent-border)}
-.sequence-card details {border:1px solid var(--line);padding:9px;margin:8px 0;border-radius:7px}
+.sequence-card details {border:1px solid var(--line);padding:9px;margin:8px 0;border-radius:var(--radius-control)}
 .sequence-card summary {cursor:pointer;font-size:13px;font-weight:650;min-height:34px;padding:6px 0}
 .sequence-card details[open] summary {margin-bottom:6px}
 .sequence-bulk {display:flex;align-items:end;gap:6px;flex-wrap:wrap}
 .sequence-bulk label {flex:1;min-width:125px}
-.sequence-override-heading {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px}
-.sequence-preview-round {border-top:1px solid var(--line);padding:8px 0}
+.sequence-override-heading {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:var(--space-sm)}
+.sequence-preview-round {border-top:1px solid var(--line);padding:var(--space-sm) 0}
 .sequence-preview-round h4 {font-size:13px;margin:0 0 4px;color:var(--accent)}
 .sequence-preview-round ol {padding-left:22px;margin:5px 0}
 .sequence-preview-round li {font-size:13px;line-height:1.55;margin:5px 0;overflow-wrap:anywhere}

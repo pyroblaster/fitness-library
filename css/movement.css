@@ -1,42 +1,43 @@
 .card img {filter:none;background:var(--media-bg);object-fit:contain;height:clamp(170px,14vw,245px)}
-.motion {border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.motion {border:1px solid var(--line);border-radius:var(--radius-panel);overflow:hidden;background:var(--bg)}
 .screen {position:relative;background:var(--media-bg)}
 .screen img,#movement {display:block;width:100%;height:clamp(250px,46vh,470px);margin:0;filter:none;background:none;object-fit:contain}
 #movement {cursor:grab;touch-action:none}
 #movement:active {cursor:grabbing}
 .screen span {position:absolute;inset:auto 0 0;background:var(--panel);padding:10px;font-size:13px;text-align:center}
 .track,.layers {display:flex;align-items:center;gap:7px;margin:10px 12px;font-size:13px}
-.track button,.track select,.layers button {min-height:36px;border-radius:7px;padding:6px 10px;background:var(--card);font-weight:600;flex:none}
+.track button,.track select,.layers button {min-height:36px;border-radius:var(--radius-control);padding:6px 10px;background:var(--control-bg);border:1px solid var(--control-border);font-weight:600;flex:none}
 .track input {accent-color:var(--accent);flex:1;cursor:pointer}
-.track input:focus-visible {outline:2px solid var(--blue)!important}
+.track input:focus-visible {outline:2px solid var(--focus)!important}
 .layers {flex-wrap:wrap}
 .layers button {flex:1 1 auto}
-#play,.layers button[aria-pressed=true] {color:var(--text);background:var(--accent-fill)}
-.layers button[data-mode-index="2"][aria-pressed=true] {background:#ffc658;color:var(--bg)}
+#play {color:var(--on-accent);background:var(--accent-fill);border-color:var(--accent-fill)}
+.layers button[aria-pressed=true] {color:var(--accent);background:var(--accent-soft);border-color:var(--accent-border)}
+.layers button[data-mode-index="2"][aria-pressed=true] {background:var(--anatomy-gold);color:var(--on-anatomy-gold);border-color:var(--anatomy-gold)}
 .tissue-key {border-top:1px solid var(--line);padding:10px 14px}
 .tissue-key p {font-size:13px;margin:3px 0}
 .tissue-key b {margin-right:5px}
-.motion small {margin:0 14px 14px;font-size:12px;color:var(--muted)}
+.motion small {font-family:var(--journal-mono);margin:0 14px 14px;font-size:12px;color:var(--muted)}
 .motion a {text-decoration:underline}
 @media(max-width:540px){
- dialog {padding:12px}
- .layers,.track {margin:8px;gap:4px;font-size:12px}
+ dialog {padding:var(--space-md)}
+ .layers,.track {margin:8px;gap:var(--space-xs);font-size:12px}
  .track button,.track select,.layers button {padding:6px}
  .track select {max-width:70px}
  .track label {max-width:72px}
 }
 .card {position:relative}
-.card .motion-badge {position:absolute;top:10px;right:10px;border:1px solid #ffffff20;background:#10171ee6;padding:3px 7px;border-radius:6px;letter-spacing:.04em;font-size:11px;font-weight:600}
+.card .motion-badge {position:absolute;top:10px;right:10px;border:1px solid var(--media-border);background:var(--media-overlay);color:var(--on-media);padding:3px 7px;border-radius:var(--radius-control);letter-spacing:.04em;font-size:11px;font-weight:600}
 
-.exercise-guidance {margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.exercise-guidance h3 {margin-top:0}
+.exercise-guidance {margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--card)}
+.exercise-guidance h3 {margin-top:0;font:400 23px/1.2 var(--journal-serif)}
 .exercise-guidance h4 {margin-top:14px}
 .exercise-guidance-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.exercise-guidance-grid>div {padding:10px;background:var(--panel);border-radius:8px}
+.exercise-guidance-grid>div {padding:10px;background:var(--panel);border-radius:var(--radius-control)}
 .exercise-guidance-grid strong {font-size:13px;color:var(--muted)}
 .exercise-guidance small {color:var(--muted);display:block;line-height:1.5}
 .exercise-guidance a {color:var(--accent);text-decoration:underline}
 .exercise-guidance-links {display:grid;gap:6px;margin-top:8px}
-.exercise-guidance-links button {display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.exercise-guidance-links button {display:flex;justify-content:space-between;align-items:center;text-align:left;gap:var(--space-sm);padding:9px 10px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--panel)}
 .exercise-guidance-links svg {width:15px;flex-shrink:0}
 @media(max-width:540px){.exercise-guidance-grid {grid-template-columns:1fr}}

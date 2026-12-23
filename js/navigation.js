@@ -39,7 +39,12 @@ const navigation=(()=>{
     $('#globalQuery').placeholder=page==='home'?t('journalSearch'):t('search');
     const group=active==='groups'?'anatomy':active==='sports'?'sports':page==='library'?'exercises':
       ['pain','breathing'].includes(active)?'guides':active==='planner'?'planner':'';
-    all('[data-nav-menu]').forEach(button=>button.classList.toggle('nav-current',button.dataset.navMenu===group));
+    all('[data-nav-menu]').forEach(button=>{
+      const current=button.dataset.navMenu===group;
+      button.classList.toggle('nav-current',current);
+      if(current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+    });
+    if(page==='home')$('.brand').setAttribute('aria-current','page');else $('.brand').removeAttribute('aria-current');
     all('#primaryNav a').forEach(a=>{
       const current=a.hash===location.hash||a.hash==='#library'&&active==='library'&&!browseSection||
         active==='sports'&&browseFamily&&a.hash===sportHash(browseSection);
@@ -74,7 +79,7 @@ const navigation=(()=>{
     $('#themeToggle').setAttribute('aria-label',ui(dark?'light':'dark'));
     $('#themeToggle').title=ui(dark?'light':'dark');
     $('#themeToggle').setAttribute('aria-pressed',!dark);
-    $('meta[name="theme-color"]').content=page==='home'?(dark?'#171715':'#F9F6F0'):(dark?'#0b0d10':'#f6f7f9');
+    $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   }
   function init(){
     $('#menu').onclick=()=>{

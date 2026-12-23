@@ -1,35 +1,35 @@
 .breath-lead {display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 20px}
-.breath-lead>p {max-width:68ch;color:#d9e1e9;font-size:15px}
-.breath-jumps {display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.breath-lead>p {max-width:68ch;color:var(--body-copy);font-size:15px}
+.breath-jumps {display:flex;flex-wrap:wrap;gap:var(--space-sm);flex:none}
 .breath-jumps button,.breath-filters button,.breath-layer-controls button,.breath-angle button,
 .breath-controls button,.breath-controls select {
-  min-height:38px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;
+  min-height:var(--control-height);padding:var(--space-sm) 13px;border:1px solid var(--control-border);border-radius:var(--radius-control);
   background:var(--card);font-size:13px;font-weight:600;
 }
 .breath-jumps button:hover,.breath-filters button:hover,.breath-layer-controls button:hover {
   border-color:var(--accent-border)
 }
-.breath-studio {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.82fr);gap:18px;align-items:start}
+.breath-studio {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.82fr);gap:var(--space-lg);align-items:start}
 .breath-panel,.breath-comparison,.breath-lessons article {
-  min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px
+  min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-panel);padding:var(--space-lg)
 }
 .breath-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .breath-heading h2,.breath-guide h2 {margin:3px 0 6px;font-size:clamp(21px,1.8vw,30px);line-height:1.15}
-.breath-category {color:var(--accent);font-size:12px;font-weight:600}
+.breath-category {color:var(--accent);font:400 12px/1.5 var(--journal-mono)}
 .breath-heading p,.breath-position-label {color:var(--muted);font-size:14px}
-.breath-clock {margin:16px 0 10px;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.breath-clock {margin:16px 0 10px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--bg)}
 .breath-phase-heading {display:flex;align-items:center;justify-content:space-between;gap:10px}
 #breathCycle {display:block;font-size:12px;color:var(--muted)}
 #breathPhaseLabel {font-size:25px;color:var(--accent);font-weight:700}
 #breathSeconds {font-size:25px;font-variant-numeric:tabular-nums;font-weight:600}
-.breath-progress {height:5px;border-radius:4px;background:var(--line);margin:8px 0 9px;overflow:hidden}
-#breathPhaseProgress {display:block;width:0;height:100%;background:var(--accent);border-radius:4px}
+.breath-progress {height:5px;border-radius:var(--radius-small);background:var(--line);margin:8px 0 9px;overflow:hidden}
+#breathPhaseProgress {display:block;width:0;height:100%;background:var(--accent);border-radius:var(--radius-small)}
 #breathPace {display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:12px}
-#breathPace span {border:1px solid transparent;padding:3px 7px;border-radius:5px}
+#breathPace span {border:1px solid transparent;padding:3px 7px;border-radius:var(--radius-control)}
 #breathPace .is-current {border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
 .respiratory-model,.breath-position {
   position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;
-  background:var(--media-bg);border-radius:11px
+  background:var(--media-bg);border-radius:var(--radius-panel)
 }
 .respiratory-model {height:clamp(300px,38vh,420px);margin-top:12px}
 #respiratoryCanvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -39,24 +39,25 @@
 .respiratory-fallback[data-mode="core"] .fallback-lung {opacity:.33}
 .respiratory-fallback:not([data-mode="core"]):not([data-mode="pelvis"]) .fallback-core {opacity:.35}
 .respiratory-fallback[data-mode="pelvis"] .fallback-lung {opacity:.2}
-.breath-fallback-note {position:absolute;bottom:5px;left:8px;right:8px;color:var(--muted);font-size:11px;background:var(--panel);padding:4px;text-align:center}
-.breath-controls,.breath-angle {display:flex;align-items:center;gap:8px;margin-top:12px;min-width:0}
+.breath-fallback-note {position:absolute;bottom:5px;left:8px;right:8px;color:var(--muted);font-size:11px;background:var(--panel);padding:var(--space-xs);text-align:center}
+.breath-controls,.breath-angle {display:flex;align-items:center;gap:var(--space-sm);margin-top:12px;min-width:0}
 .breath-controls button,.breath-controls select {flex:none}
 .breath-controls input,.breath-angle input {width:100%;min-width:0;accent-color:var(--accent);cursor:pointer}
-.breath-controls input:focus-visible,.breath-angle input:focus-visible {outline:2px solid var(--blue)!important}
-#breathPlay,.breath-layer-controls [aria-pressed=true],.breath-filters [aria-pressed=true] {
-  background:var(--accent-fill);border-color:var(--accent-border);color:var(--text)
+.breath-controls input:focus-visible,.breath-angle input:focus-visible {outline:2px solid var(--focus)!important}
+#breathPlay {background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.breath-layer-controls [aria-pressed=true],.breath-filters [aria-pressed=true] {
+  background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)
 }
 .breath-timing-note,.breath-model-note {color:var(--muted);font-size:12px;line-height:1.45;margin:8px 0 0}
 .breath-skip-pauses {display:flex;align-items:center;gap:7px;margin:9px 0 0;color:var(--muted);font-size:13px}
 .breath-skip-pauses input {flex:none;width:17px;height:17px;accent-color:var(--accent)}
 .breath-layer-controls {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:15px}
-.breath-layer-controls button {padding:8px 6px;white-space:normal;line-height:1.25}
+.breath-layer-controls button {padding:var(--space-sm) 6px;white-space:normal;line-height:1.25}
 .breath-angle label {font-size:12px;color:var(--muted);flex:none}
 .breath-angle button:disabled,.breath-angle input:disabled {opacity:.5;cursor:default}
 .breath-legend {display:flex;gap:7px 12px;flex-wrap:wrap;margin:15px 0 4px;font-size:11px;color:var(--muted)}
 .breath-legend span {display:flex;align-items:center;gap:5px}
-.breath-swatch {width:9px;height:9px;border-radius:3px;border:0;transform:none;background:var(--swatch);flex:none}
+.breath-swatch {width:9px;height:9px;border-radius:var(--radius-small);border:0;transform:none;background:var(--swatch);flex:none}
 .breath-swatch.lungs {--swatch:#d88b96}
 .breath-swatch.diaphragm {--swatch:#b6f23b}
 .breath-swatch.tendon {--swatch:#f6cb59}
@@ -65,13 +66,14 @@
 .breath-swatch.abdominals {--swatch:#287f9e}
 .breath-swatch.hips {--swatch:#a86a54}
 .breath-swatch.accessory {--swatch:#c28d86}
+.breath-model-note {font-family:var(--journal-mono)}
 .breath-model-note a,.breath-sources a {text-decoration:underline}
 .breath-model-note svg {width:13px;height:13px}
 .breath-guide h2 {font-size:21px}
 .breath-position {height:clamp(170px,24vh,250px);margin-top:12px}
 .breath-position img,.breath-position #movement {display:block;width:100%;height:100%;object-fit:contain;filter:none;background:transparent;cursor:default;margin:0}
 .breath-guide h3 {font-size:16px;margin:16px 0 6px}
-.breath-guide p,.breath-guide li,.breath-lessons p,.comparison-grid p,.comparison-grid dd {font-size:14px;line-height:1.55;color:#d4dde5}
+.breath-guide p,.breath-guide li,.breath-lessons p,.comparison-grid p,.comparison-grid dd {font-size:14px;line-height:1.55;color:var(--body-copy)}
 .breath-guide ol {margin:6px 0 10px;padding-left:22px}
 .breath-guide li {margin:7px 0}
 .breath-guide li::marker {color:var(--accent)}
@@ -79,50 +81,46 @@
 .breath-sources span {font-weight:700}
 .breath-sources a {color:var(--muted)}
 .breath-sources a:hover {color:var(--accent)}
-.breath-safety {padding:14px 18px;margin:20px 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent-border);border-radius:10px}
-.breath-safety strong {font-size:15px;margin-bottom:5px;color:var(--accent)}
+.breath-safety {padding:14px 18px;margin:20px 0;background:var(--warning-bg);border:1px solid var(--warning-border);border-left:3px solid var(--warning-border);border-radius:var(--radius-panel)}
+.breath-safety strong {font-size:15px;margin-bottom:5px;color:var(--warning-text)}
 .breath-safety p {font-size:13px;color:var(--muted)}
 .breath-exercises,.breath-learn {scroll-margin-top:15px}
 .breath-exercises h2,.breath-learn h2 {margin:30px 0 14px}
-.breath-filters {display:flex;gap:8px;flex-wrap:wrap}
+.breath-filters {display:flex;gap:var(--space-sm);flex-wrap:wrap}
 #breathCount {margin:14px 0 9px;color:var(--muted);font-size:13px}
 #breathCards {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
-.breath-card {display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);color:var(--text)}
+.breath-card {display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--radius-panel);overflow:hidden;background:var(--panel);color:var(--text)}
 .breath-card:hover,.breath-card[aria-current] {border-color:var(--accent-border)}
-.breath-card[aria-current] {box-shadow:inset 0 0 0 1px var(--accent-border)}
+.breath-card[aria-current] {outline:1px solid var(--accent-border);outline-offset:-2px}
 .breath-card-art {position:relative;height:155px;background:var(--media-bg)}
 .breath-card-art img {width:100%;height:100%;object-fit:contain;display:block}
-.breath-card-tag {position:absolute;top:8px;left:8px;padding:4px 7px;background:#131a22eb;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:11px}
+.breath-card-tag {position:absolute;top:8px;left:8px;padding:var(--space-xs) 7px;background:var(--media-overlay);border:1px solid var(--media-border);border-radius:var(--radius-control);color:var(--on-media);font-size:11px}
 .breath-card-copy {padding:13px;display:flex;flex-direction:column;flex:1}
 .breath-card-copy strong {font-size:17px}
 .breath-card-copy small {margin:4px 0 8px;font-size:12px}
-.breath-card-copy p {font-size:13px;color:#d4dde5;margin-bottom:13px}
+.breath-card-copy p {font-size:13px;color:var(--body-copy);margin-bottom:13px}
 .breath-card-pace {margin-top:auto;color:var(--accent);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:5px}
 .breath-card-pace svg {width:17px;height:17px}
-.breath-comparison h3 {font-size:19px;margin:0 0 6px}
+.breath-comparison h3 {font:400 23px/1.25 var(--journal-serif);margin:0 0 6px}
 .breath-comparison>p {font-size:14px;color:var(--muted);margin-bottom:14px}
 .comparison-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
-.comparison-grid article {padding:13px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.comparison-grid article {padding:13px;background:var(--bg);border-radius:var(--radius-panel);border:1px solid var(--line)}
 .comparison-grid article strong {font-size:16px;color:var(--accent);margin-bottom:7px}
 .comparison-grid dl {margin:10px 0 0}
 .comparison-grid dt {font-size:12px;font-weight:700;color:var(--muted);margin:9px 0 2px}
 .comparison-grid dd {margin:0}
 .breath-lessons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
-.breath-lessons article h3 {font-size:18px;margin:0 0 9px}
+.breath-lessons article h3 {font:400 22px/1.25 var(--journal-serif);margin:0 0 9px}
 .breath-lessons article p+p {margin-top:9px}
-#breathingMatches {padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+#breathingMatches {padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-panel);margin-bottom:16px}
 #breathingMatches h3 {font-size:16px;margin-bottom:10px}
-.breath-search-links {display:flex;flex-wrap:wrap;gap:8px}
-.breath-search-links a {background:var(--bg);padding:8px 10px;border-radius:7px;border:1px solid var(--line);font-size:13px}
+.breath-search-links {display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+.breath-search-links a {background:var(--bg);padding:var(--space-sm) 10px;border-radius:var(--radius-control);border:1px solid var(--line);font-size:13px}
 .breath-search-links svg {width:16px;color:var(--accent)}
 @media(max-width:1100px){
   .breath-studio {grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
   .breath-layer-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
   .breath-lead {display:block}.breath-jumps {margin-top:12px}
-}
-@media(min-width:1051px){
-  body:has(#breathingPage:not([hidden])) #banner {display:flex;align-items:center;justify-content:space-between;gap:20px}
-  body:has(#breathingPage:not([hidden])) #banner form {width:42%;margin:0}
 }
 @media(max-width:900px){
   .breath-studio {grid-template-columns:1fr}
@@ -131,7 +129,7 @@
   .breath-lessons {grid-template-columns:1fr}
 }
 @media(max-width:540px){
-  .breath-panel,.breath-comparison,.breath-lessons article {padding:12px}
+  .breath-panel,.breath-comparison,.breath-lessons article {padding:var(--space-md)}
   .breath-layer-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
   .respiratory-model {height:300px}
   .breath-guide .breath-position {height:210px}

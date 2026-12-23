@@ -1,84 +1,48 @@
 # Fitness Library design system
 
-The approved visual direction is a combination of:
+The approved Sports Science Journal is the single visual identity for Fitness Library. The application uses an editorial grid, scientific anatomy figures, locally hosted type, calm warm surfaces and compact functional controls.
 
-PREMIUM ATHLETIC + ANATOMY & SCIENCE
+## Shared color and typography tokens
 
-The application should feel like a professional sports science platform with a premium athletic identity.
+`css/theme.css` is the canonical theme source across all routes. The sole persisted theme is `document.documentElement.dataset.theme`.
 
-## Color Palette
+| Token | Light | Dark |
+| --- | --- | --- |
+| Background and panel | #F9F6F0 | #171715 |
+| Primary text | #1F2429 | #F2EEE4 |
+| Secondary text | #665F56 | #B9B2A7 |
+| Divider and panel borders | #CFC8BD | #45423B |
+| Accent and primary action | #862442 | #F18AAB |
+| Card and interactive surface | #F0EBE3 | #211F1C |
+| Selected surface | #F4E7EC | #33232D |
+| Input/control border | #8B8174 | #797165 |
 
-- Main background: #0B0D10
-- Secondary background: #12161C
-- Card background: #191E25
-- Primary interface accent: #F06472 for readable text, links and icons.
-- Burgundy action fill: #8D2446 with light text, #AD3456 on hover.
-- Selected surface: #351D29 with #A34C67 border.
-- Primary anatomical highlight: #B6F23B.
+Use the approved Playfair Display regular for page titles and major reference headings, Inter for body, navigation, controls and compact planner headings, and DM Mono for figure captions and editorial labels. The original fonts and SIL OFL 1.1 notices are bundled in `assets/fonts/`.
 
-Educational model highlights retain their established tissue colors. The editorial homepage uses the existing neutral anatomical renders on a single dark scientific figure plate.
-- Secondary accent: #38BDF8
-- Primary text: #F5F5F5
-- Secondary text: #94A3B8
+Keep anatomical tissue highlights independent of burgundy brand colors: lime primary, blue secondary, gold tendon, and the existing respiratory and workout heatmap palettes. Use separate warning and danger tokens for safety information and excessive configured volume. Transparent model previews use the shared warm media surface in each theme; overlay labels have a dark surface and high-contrast text. The approved homepage figure plate retains its dark background. Use the accent focus outline, explicit text labels and selected-state borders.
 
-The light theme uses #F4F6F8 for the page, #FFFFFF for panels, #F0F2F5 for cards, #19212A for text, #516170 for secondary text and #8D2446 for readable burgundy accents and action fills. Shared CSS tokens define both themes. Preserve anatomical tissue colors in both themes. Render anatomy and exercise WebP previews with alpha transparency and use the shared media surface token for canvas and thumbnail backgrounds. The light theme uses #E9EDF1 for media surfaces. Provide readable light-theme alternatives for tissue labels, selected controls and alert surfaces.
+## Component styling
 
-## Typography
-
-- Headings: Space Grotesk.
-- Body text: Inter.
-- Clear visual hierarchy.
-- Readable typography across all screen sizes.
-
-## Visual Style
-
-- Dark and light modes, with the selected preference stored locally.
-- Premium and professional.
-- Subtle borders.
-- Moderately rounded corners.
-- Clean spacing.
-- High-quality anatomical visuals.
-- High-quality exercise imagery.
-- Consistent iconography.
-- Restrained use of accent colors.
-- Subtle, functional animations.
-
-Avoid:
-
-- Excessive gradients.
-- Excessive neon glow.
-- Glassmorphism overuse.
-- Generic AI-generated website aesthetics.
-- Oversized marketing headlines.
-- Excessively rounded cards.
-- Unnecessary decorative badges.
-- Excessive emoji usage.
+- Use thin borders, flat surfaces, restrained 4px control/panel radii and shared spacing tokens.
+- Primary actions use the accent fill with the contrasting on-accent text. Secondary controls use warm card surfaces. Selected tabs and filters use the selected surface, accent text and an accent border. Semantic tissue selections retain their own colors.
+- Search, selects, text fields, dialog surfaces, exercise cards, planner panels and sequence cards reuse the same tokens. Reference pages use a common title/context-search grid on desktop and a stacked layout at smaller widths. The approved homepage hero and compact planner retain their particular compositions.
+- Use purposeful whitespace and readable text. Keep tools dense and comfortable to operate; use serif section headings for educational articles and sans-serif headings for dense controls. Avoid gradients, decorative shadows and unnecessary animation. Preserve visible focus, native keyboard controls and reduced-motion behavior.
 
 ## Navigation
 
-The sticky header places the existing wordmark on the left, the Anatomy, Exercises, Sports, Guides and Workout Planner disclosure buttons centrally, and global search, HR/EN and theme toggles on the right. Mega menus contain real destinations, grouped by function. The planner menu has Create Workout, Import Workout and Share Workout actions. Escape restores the trigger, Arrow Down enters a menu, and clicking outside closes it. At smaller widths the menu is expandable. The exercise library retains contextual group and movement navigation alongside results on desktop and compact dropdowns on phones.
+The same sticky header on every route places the existing wordmark on the left, the Anatomy, Exercises, Sports, Guides and Workout Planner disclosure buttons centrally, and global search, HR/EN and theme toggles on the right. Mega menus contain real destinations, grouped by function. The current module is marked by accent text, a selected surface, an underline and aria-current. The planner menu has Create Workout, Import Workout and Share Workout actions. Escape restores the trigger, Arrow Down enters a menu, and clicking outside closes it. At smaller widths the menu is expandable. The exercise library retains contextual group and movement navigation alongside results on desktop and compact dropdowns on phones.
 
 The workout planner uses a searchable, filterable exercise picker on the left, a draft workspace in the center and a sticky analysis panel on the right at large desktop widths. At intermediate widths the picker is expandable and the workspace and map remain side by side. At tablet and phone sizes the workspace is first, with an explicit button to expand the picker. Actual exercise images serve as focusable preview buttons, separate from Add actions. Desktop hover previews are nonmodal and delayed. Click, tap or keyboard activation opens the shared player with close and playback controls. Maintain input focus and scroll position when dismissing a preview. Show empty fields and metrics without invented workouts or training values.
 
-## Category Colors
+## Semantic color use
 
-- Strength: Burgundy/red.
-- Hypertrophy: Burgundy/red.
-- Mobility: Blue.
-- Stability: Orange.
-- Isometric: Purple.
-- Proprioception: Turquoise.
-- Endurance: Yellow.
-
-Flexibility uses teal and stretching uses soft violet, with darker shades in light mode. Gym machines are a movement browser section with equipment-specific filters.
-
-Colors must not be the only way of communicating categories or states.
+Training categories are identified by their translated text. Muscle role, tendon and respiratory colors, warning colors and the workout analysis heatmap retain their established meanings and visible text cues.
 
 ## Design References
 
 Two AI-generated visual mockups have been created during the project planning discussion.
 
-Both mockups were supplied during Phase 1. The approved Sports Science Journal references supersede the first Overview mockup for the homepage while retaining the double-slash wordmark and prominent search field. Use the second reference for library filters, bilingual cards and exercise detail hierarchy. The later Workout Planner HTML prototype informs the centered header and picker/workspace layout. Show only destinations supported by current data. On phones, collapse navigation and stack the editorial columns; let category shortcuts wrap.
+Both mockups were supplied during Phase 1. The approved Sports Science Journal references supersede the earlier Overview visual identity across all routes while retaining the double-slash wordmark and prominent search field. Existing library filters, bilingual cards and exercise detail hierarchy remain functional. The later Workout Planner HTML prototype informs the centered header and picker/workspace layout. Show only destinations supported by current data. On phones, collapse navigation and stack the editorial columns; let category shortcuts wrap.
 
 Use these mockups as the primary visual direction for:
 
@@ -119,7 +83,7 @@ Use the existing planner surfaces, typography and theme tokens. The sticky, comp
 
 ## Sports Science Journal homepage
 
-The homepage palette is scoped to `body.home` in `css/home.css`. Other routes retain the shared application design. Light background #F9F6F0, primary text #1F2429, secondary #665F56, borders #CFC8BD and burgundy #862442. Dark background #171715, primary #F2EEE4, secondary #B9B2A7, borders #45423B and accent #F18AAB. Use Playfair Display regular for headings, Inter for body and navigation, DM Mono for editorial labels and figure captions. Original fonts and their SIL OFL 1.1 notices are bundled in `assets/fonts/`.
+The approved homepage composition remains in `css/home.css`, using shared palette, type and radius tokens. Its header, footer and theme are shared with every module. The original light desktop and dark phone reference screenshots were pixel-identical after extraction. Compare the [desktop](screenshots/journal-desktop-comparison.png) and [mobile](screenshots/journal-mobile-comparison.png) captures of the shared design across all major modules in both themes.
 
 Use separated text links rather than illustrated promotional cards, generous whitespace, simple rectangular CTA and full-width search. Keep the anatomy figure neutral and show its source and license. At 1000px and below, move to a two-column grid with application content spanning the width; at 640px and below, stack all columns. Keep the existing centered disclosure navigation, language, global search and theme controls. All available category shortcuts remain visible by wrapping.
 

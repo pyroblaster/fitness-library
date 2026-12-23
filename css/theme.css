@@ -1,38 +1,49 @@
-/* Shared theme surfaces for transparent rendered anatomy and previews. */
+/* The approved Sports Science Journal palette and locally hosted type.
+   Shared by every route; specialized semantic colors are independent. */
+@font-face {
+  font-family: "Journal Playfair"; src: url("../assets/fonts/PlayfairDisplay.ttf") format("truetype");
+  font-style: normal; font-weight: 400 900; font-display: swap;
+}
+@font-face {
+  font-family: "Journal Inter"; src: url("../assets/fonts/Inter.ttf") format("truetype");
+  font-style: normal; font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: "Journal Mono"; src: url("../assets/fonts/DMMono-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+:root {
+  color-scheme:dark;
+  --bg:#171715;--text:#F2EEE4;--muted:#B9B2A7;--line:#45423B;--accent:#F18AAB;
+  --panel:var(--bg);--card:#211F1C;--body-copy:var(--muted);--input-bg:var(--bg);
+  --input-border:#797165;--placeholder:var(--muted);--accent-fill:var(--accent);
+  --accent-hover:#F5A3BD;--on-accent:#171715;--accent-soft:#33232D;--accent-border:var(--accent);
+  --focus:var(--accent);--control-bg:var(--card);--control-border:var(--input-border);
+  --figure-plate:#12161C;--figure-label:#B9C1C9;--media-bg:#211F1C;--media-text:var(--text);--media-overlay:#171715ED;--on-media:#F2EEE4;--media-border:#F2EEE440;
+  --overlay:#17171599;--dialog-backdrop:#171715C9;
+  --anatomy-primary:#b6f23b;--anatomy-primary-text:#b6f23b;--anatomy-gold-text:#ffd47a;
+  --anatomy-gold:#ffc658;--anatomy-gold-on-media:#ffd47a;--on-anatomy-gold:#171715;--anatomy-gold-soft:#392e1b;--blue:#38bdf8;
+  --analysis-selected:var(--accent);--warning-text:#f0bb85;--warning-border:#b98351;--warning-bg:#2c231b;
+  --danger-text:#ff8c9a;--danger-bg:#38222a;--danger-border:#e45362;
+  --marker-bg:#862442;--marker-text:#fff;--marker-border:#ffc0d0;--marker-active:#F18AAB;--marker-active-text:#171715;
+  --display:"Journal Inter",Inter,Arial,sans-serif;
+  --journal-serif:"Journal Playfair",Georgia,"Times New Roman",serif;
+  --journal-mono:"Journal Mono",Consolas,monospace;
+  --radius-control:4px;--radius-panel:4px;--radius-small:3px;--radius-media:2px;
+  --space-xs:4px;--space-sm:8px;--space-md:12px;--space-lg:18px;--space-xl:24px;
+  --control-height:40px;--pad:clamp(24px,3vw,60px);--nav-pad:clamp(16px,3.8vw,82px);
+}
 :root[data-theme=light] {
   color-scheme:light;
-  --bg:#f4f6f8;--panel:#fff;--card:#f0f2f5;--line:#d5dbe2;
-  --text:#19212a;--muted:#516170;--accent:#8d2446;--accent-fill:#8d2446;
-  --accent-hover:#ad3456;--accent-soft:#f6e5ec;--accent-border:#aa5573;
-  --blue:#096e9c;--body-copy:#384655;--input-bg:#fff;--input-border:#9ba9b6;
-  --media-bg:#e9edf1;--media-text:#19212a;--placeholder:#65717d;--anatomy-primary-text:#497300;--anatomy-gold-text:#815400;
+  --bg:#F9F6F0;--text:#1F2429;--muted:#665F56;--line:#CFC8BD;--accent:#862442;
+  --card:#F0EBE3;--accent-soft:#F4E7EC;--accent-hover:#70203A;--on-accent:#FFF;
+  --input-border:#8B8174;--media-bg:#F0EBE3;
+  --anatomy-primary-text:#497300;--anatomy-gold-text:#815400;--anatomy-gold-soft:#FFF0D6;--blue:#096e9c;
+  --analysis-selected:#541f3b;--warning-text:#824719;--warning-border:#bc8a55;--warning-bg:#fff5e9;
+  --danger-text:#9b2940;--danger-bg:#FAE8EC;--danger-border:#a94252;
 }
-:root[data-theme=light] .tools button,:root[data-theme=light] .related button[data-map] {background:var(--card)}
-:root[data-theme=light] .tools [aria-pressed=true],:root[data-theme=light] .related button[aria-pressed=true] {background:var(--accent-fill);color:var(--on-accent)}
-:root[data-theme=light] .tools [data-layer=tendon][aria-pressed=true],:root[data-theme=light] .directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658;color:#0b0d10}
-:root[data-theme=light] #atlasQuery {background:var(--input-bg);border-color:var(--input-border)}
-:root[data-theme=light] #atlasList button:hover {background:var(--card)}
-:root[data-theme=light] #atlasList button.tissue-gold[aria-pressed=true] {background:#fff0d6;color:var(--anatomy-gold-text)}
-:root[data-theme=light] .pain-alert {background:#fff5e9;border-color:#bc8a55}
-:root[data-theme=light] .pain-alert h3 {color:#824719}
-:root[data-theme=light] .pain-research {background:var(--card)}
-:root[data-theme=light] .pain-region-number {background:var(--accent-soft);color:var(--accent)}
-:root[data-theme=light] .breath-card-tag,:root[data-theme=light] .motion-badge,
-:root[data-theme=light] #atlasTag {color:#f5f5f5}
-:root[data-theme=light] .camera button {background:#202b36eb;color:#f5f5f5}
-:root[data-theme=light] #atlasTag .primary {color:#b6f23b}
-:root[data-theme=light] #atlasTag .gold {color:#ffd47a}
-:root[data-theme=light] .viewport figcaption,:root[data-theme=light] #stage>span,
-:root[data-theme=light] #atlasStage>span,:root[data-theme=light] .respiratory-model>span {color:var(--media-text)}
-:root[data-theme=light] .strength,:root[data-theme=light] .hypertrophy {--color:var(--accent)}
-:root[data-theme=light] .stability {--color:#9e4a06}
-:root[data-theme=light] .isometric {--color:#71359e}
-:root[data-theme=light] .endurance {--color:#846600}
-#profile p,.breath-lead>p,.breath-guide p,.breath-guide li,.breath-lessons p,.comparison-grid p,.comparison-grid dd,.breath-card-copy p {color:var(--body-copy)}
-.gold {color:var(--anatomy-gold-text)}
-.primary {color:var(--anatomy-primary-text)}
-.secondary {color:var(--blue)}
-.screen,.screen span {color:var(--media-text)}
-#play,.layers button[aria-pressed=true],#breathPlay,.breath-layer-controls button[aria-pressed=true],.breath-filters button[aria-pressed=true] {color:var(--on-accent)}
-.layers button[data-mode-index="2"][aria-pressed=true] {color:#0b0d10}
-.card .motion-badge,.breath-card-tag {color:#f5f5f5}
+@media(max-width:1020px){:root {--pad:18px}}
+@media(min-width:1001px) and (max-width:1250px){:root {--nav-pad:20px}}
+@media(max-width:1000px){:root {--nav-pad:clamp(16px,4vw,36px)}}
+@media(max-width:640px){:root {--nav-pad:16px}}
+@media(max-width:540px){:root {--pad:14px}}

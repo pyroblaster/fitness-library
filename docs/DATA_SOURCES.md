@@ -34,7 +34,7 @@ For the bilingual attachment summaries the coding agent consulted AAOS OrthoInfo
 
 ## Homepage fonts
 
-Original Playfair Display, Inter and DM Mono TTF files are locally hosted in `assets/fonts/`. They were obtained from the official Google Fonts open-source repository directories [Playfair Display](https://github.com/google/fonts/tree/main/ofl/playfairdisplay), [Inter](https://github.com/google/fonts/tree/main/ofl/inter) and [DM Mono](https://github.com/google/fonts/tree/main/ofl/dmmono), with their accompanying SIL Open Font License 1.1 text files. The files are used unmodified and load on the homepage.
+Original Playfair Display, Inter and DM Mono TTF files are locally hosted in `assets/fonts/`. They were obtained from the official Google Fonts open-source repository directories [Playfair Display](https://github.com/google/fonts/tree/main/ofl/playfairdisplay), [Inter](https://github.com/google/fonts/tree/main/ofl/inter) and [DM Mono](https://github.com/google/fonts/tree/main/ofl/dmmono), with their accompanying SIL Open Font License 1.1 text files. The files are used unmodified and loaded locally across all routes of the shared design system.
 
 ## Anatomy Explorer
 

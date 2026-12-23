@@ -102,7 +102,7 @@ try:
         assert page.locator("#cards .card").count()>0
         assert page.input_value("#query")=="čučanj"
         assert page.evaluate("document.activeElement.id")== "query"
-        assert page.evaluate("getComputedStyle(document.body).backgroundColor")=="rgb(11, 13, 16)"
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor")=="rgb(23, 23, 21)"
         home(page)
         page.locator('button[lang="en"]').click()
         page.fill("#query","diaphragm")

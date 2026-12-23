@@ -96,3 +96,7 @@ On 2026-12-23 the project owner approved a homepage-only editorial redesign base
 ## Shared sequence definitions and independent instances
 
 The project owner requested reusable sequences in the Workout Planner. Store one library of stable definitions inside the existing local draft record, with logical references from each instance and no copied step list. Use FL3 when exporting instances, include only referenced definitions once, and merge validated imports atomically with collision remapping. Resolve full right-side rounds followed by full left-side rounds for Both. Analyze each planned execution while preserving exercise-specific activity classification and stable step overrides. The existing exercise catalogue is unchanged.
+
+## Unified Sports Science Journal design system
+
+The project owner requested the approved homepage visual identity across all routes. Promote its exact cream/charcoal palette, original local fonts and shared header into `css/theme.css`, shared styles and navigation. This supersedes the earlier homepage-only styling decision and the former navy/gray athletic palette. Preserve homepage appearance, existing module layouts and functionality; use common editorial page title and contextual search layout, compact planner controls, restrained borders, consistent media surfaces and semantic anatomical, heatmap and warning colors.
