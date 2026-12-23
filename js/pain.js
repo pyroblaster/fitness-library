@@ -121,7 +121,7 @@ const painMap = (() => {
       <section class="pain-research">
         <h3>${ui('research')}</h3><p>${local(chosen.evidence)}</p>
         <h4>${ui('limitations')}</h4><p>${local(chosen.limits)}</p>
-        <div class="pain-source-list">${sourceLinks(chosen.sources)}</div>
+        <div class="pain-source-list">${sourceLinks(chosen.sources)}</div>${chosen.sources.includes('back')?'<p><a href="#evidence/34580864">'+science.l("Evidence Library · Hayden et al. (2021)")+' ↗</a></p>':''}
       </section>
       <section class="pain-examples">
         <h3>${ui('exerciseExamples')}</h3>

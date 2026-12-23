@@ -90,3 +90,7 @@ Use separated text links rather than illustrated promotional cards, generous whi
 ## Reusable sequence cards
 
 The planner workspace adds compact Create sequence and Add sequence controls beside the existing individual-exercise workflow. The saved library and definition editor are inline expandable panels using the existing search and thumbnail preview components. Distinguish shared definitions from instance execution with localized headings and explanatory copy. Each instance has a burgundy-bordered collapsed card with name, step count, side, rounds, execution count and reorder/remove actions. Expand for parameters, individual overrides, duplication and chronological preview. Keep the existing light/dark tokens, responsive layout and native keyboard-operable controls.
+
+## Movement science modules
+
+`css/science.css` extends the journal tokens for research records, compact form toolbars, responsive comparison tables, weekly schedule, execution cards and accessible native progress meters. Publication records use editorial headings and thin dividers; planner controls retain compact sans-serif form fields. Tables scroll within their container on narrow screens. Anatomy and exercise demonstrations reuse the existing media and semantic colors.

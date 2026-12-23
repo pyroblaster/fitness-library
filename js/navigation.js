@@ -16,14 +16,14 @@ const navigation=(()=>{
           link(browseHash(id),t('exerciseSections')[id],'data-browse'))),
         column(ui('trainingCategories'),Object.keys(t('categoriesMap')).filter(id=>data.some(e=>e.categories.includes(id))).map(id=>
           link(categoryHash(id),t('categoriesMap')[id]))),
-        `<div class="mega-library-all">${link('#library',t('allExercises'),'data-browse')}</div>`
+        `<div class="mega-library-all">${link('#library',t('allExercises'),'data-browse')+link('#compare',science.title('compare'))}</div>`
       ],
       sports:[column(ui('sports'),[
         ...Object.keys(sportSections).filter(id=>sportsCounts.sections[id]).map(id=>link(sportHash(id),t('sportNames')[id])),
         link(sportHash(),t('allSports'))
       ])],
-      guides:[column(ui('guides'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#about',t('about'))])],
-      planner:[column(ui('planner'),[link('#planner',ui('create')),link('#planner/import',ui('import')),link('#planner/share',ui('share'))])]
+      guides:[column(ui('guides'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#evidence',science.title('evidence')),link('#knowledge',science.title('knowledge')),link('#about',t('about'))])],
+      planner:[column(ui('planner'),[link('#planner',ui('create')),link('#planner/import',ui('import')),link('#planner/share',ui('share')),link('#weekly',science.title('weekly')),link('#workout',science.title('workout')),link('#history',science.title('history'))])]
     };
   }
   function render(){
@@ -37,8 +37,8 @@ const navigation=(()=>{
   }
   function sync(){
     $('#globalQuery').placeholder=page==='home'?t('journalSearch'):t('search');
-    const group=active==='groups'?'anatomy':active==='sports'?'sports':page==='library'?'exercises':
-      ['pain','breathing'].includes(active)?'guides':active==='planner'?'planner':'';
+    const group=active==='groups'?'anatomy':active==='sports'?'sports':(page==='library'||active==='compare')?'exercises':
+      ['pain','breathing','evidence','knowledge'].includes(active)?'guides':['planner','weekly','workout','history'].includes(active)?'planner':'';
     all('[data-nav-menu]').forEach(button=>{
       const current=button.dataset.navMenu===group;
       button.classList.toggle('nav-current',current);

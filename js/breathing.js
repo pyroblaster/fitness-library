@@ -216,7 +216,7 @@ const breathing = (() => {
         </aside>
       </div>
       <div class="breath-safety"><strong>${ui('safety')}</strong><p>${local(payload.safety)}</p>
-        ${sourceLinks(['safety','stress'])}</div>
+        ${sourceLinks(['safety','stress'])}<p><a href="#evidence/30245619">${science.l("Research on slow breathing · Zaccaro et al. (2018)")} ↗</a></p></div>
       <section id="breathExercises" class="breath-exercises" aria-labelledby="breathExercisesTitle">
         <h2 id="breathExercisesTitle">${ui('browse')} · ${payload.exercises.length}</h2>
         <div class="breath-filters" role="group" aria-label="${ui('browse')}">

@@ -36,7 +36,7 @@ const plannerSequenceUI=(()=>{
       return `<div class="sequence-panel-heading"><h3>${ui('library')}</h3>${button('close',pu('close'))}</div>
         <p class="sequence-muted">${ui('libraryHelp')}</p>
         ${defs.length?defs.map(def=>{
-          const refs=state().ex.filter(e=>model.isInstance(e)&&e.ref===def.id).length;
+          const refs=state().ex.filter(e=>model.isInstance(e)&&e.ref===def.id).length+training.references(def.id);
           return `<article class="sequence-library-row"><div><strong>${safe(def.name)}</strong><small>${ui('stepCount').replace('{n}',def.steps.length)} · ${ui('instances').replace('{n}',refs)}</small></div>
           <div class="sequence-actions">${button('insert',ui('add'),`data-ref="${def.id}"`,'planner-primary')}${button('edit',ui('editDefinition'),`data-ref="${def.id}"`)}${button('delete',ui('deleteDefinition'),`data-ref="${def.id}" ${refs?'disabled title="'+safe(ui('referenced'))+'"':''}`)}</div></article>`;
         }).join(''):`<p class="sequence-muted">${ui('emptyLibrary')}</p>`}
@@ -183,7 +183,7 @@ const plannerSequenceUI=(()=>{
         return;
       }
       if(action==='delete'){
-        if(state().ex.some(e=>model.isInstance(e)&&e.ref===ref))return;
+        if(state().ex.some(e=>model.isInstance(e)&&e.ref===ref)||training.references(ref))return;
         if(!confirm(ui('deleteConfirm')))return;
         ctx.commit({...state(),defs:model.definitions(state()).filter(d=>d.id!==ref)});return;
       }

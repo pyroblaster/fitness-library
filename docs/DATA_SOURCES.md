@@ -131,3 +131,17 @@ Nine original bilingual presentations were added using 12 additional sources, in
 ### Bodybuilding and training guidance expansion
 
 On 2026-12-23, 168 original bilingual bodybuilding exercise variations were added using the [ACE Exercise Library](https://www.acefitness.org/resources/everyone/exercise-library/) and [Muscle & Strength cable directory](https://www.muscleandstrength.com/exercises/cable) for movement terminology and reference. General resistance training examples are informed by the [2026 ACSM position stand](https://pubmed.ncbi.nlm.nih.gov/41843416/) and the [2023 Bayesian network meta-analysis](https://pubmed.ncbi.nlm.nih.gov/37414459/). The example set, repetition and rest ranges are illustrative practical applications for healthy adults and require individual adaptation. Original cues, motion geometry and transparent previews are local implementations. Independent technique, joint contact and anatomical review remain pending.
+
+## Movement Science evidence catalogue
+
+On 2026-12-23, bibliographic metadata was checked against Europe PMC and the linked PubMed records. Public abstract findings were summarized in original HR/EN wording. The curated catalogue contains fifteen records with DOI, PMID, scope, limitations and dates. Independent scientific and translation review is pending. Scientific claims remain educational and illustrative anatomy is sourced separately.
+
+- [ACSM position stand (2026)](https://pubmed.ncbi.nlm.nih.gov/41843416/), [Currier et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/37414459/), [Schoenfeld et al. (2017)](https://pubmed.ncbi.nlm.nih.gov/27433992/) for resistance training and volume.
+- [Kubo et al. (2019)](https://pubmed.ncbi.nlm.nih.gov/31230110/) and [Lauver et al. (2016)](https://pubmed.ncbi.nlm.nih.gov/25799093/) for squat depth and bench angle. Acute EMG findings do not establish growth or muscle force.
+- [Konrad et al. (2024)](https://pubmed.ncbi.nlm.nih.gov/37301370/), [Pallarés et al. (2021)](https://pubmed.ncbi.nlm.nih.gov/34170576/), [Afonso et al. (2021)](https://pubmed.ncbi.nlm.nih.gov/33917036/) for range of motion and stretching.
+- [Refalo et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/36334240/), [Walsh et al. (2021)](https://pubmed.ncbi.nlm.nih.gov/33144349/) and [Gastin (2001)](https://pubmed.ncbi.nlm.nih.gov/11547894/) for effort, recovery and energy systems.
+- Anatomical references: [upper limb](https://www.ncbi.nlm.nih.gov/books/NBK482410/), [pectoralis major](https://www.ncbi.nlm.nih.gov/books/NBK525991/), [femoral region](https://www.ncbi.nlm.nih.gov/books/NBK538501/) and [gluteus maximus](https://www.ncbi.nlm.nih.gov/books/NBK538193/). [OpenStax torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) supports the original schematic moment-arm illustration.
+
+- [Lesinski et al. (2015)](https://pubmed.ncbi.nlm.nih.gov/25430598/) for balance, [Helms et al. (2016)](https://pubmed.ncbi.nlm.nih.gov/27531969/) for RIR-based effort ratings, [Zaccaro et al. (2018)](https://pubmed.ncbi.nlm.nih.gov/30245619/) for slow breathing, and [Hayden et al. (2021)](https://pubmed.ncbi.nlm.nih.gov/34580864/) for chronic nonspecific low back pain.
+
+The other muscle profiles use NCBI Bookshelf references linked individually in `data/movement-science.json`, including deltoid, forearm, rectus sheath, iliopsoas, extrinsic back muscle, femur, Achilles tendon, foot muscle, and serratus anatomy. Group profiles identify representative structures where the atlas combines multiple muscles.

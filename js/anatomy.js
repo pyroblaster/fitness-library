@@ -151,6 +151,7 @@ function renderMuscle() {
         <button data-map="${safe(e.id)}" aria-pressed="false" aria-label="${t('showMap')} · ${safe(e.name[language])}" title="${t('showMap')}">${icon('groups')}</button></div>`;
     }).join('')}
     ${related.length ? `<a class="libraryLink" href="#muscle/${id}">${t('viewLibrary')} ${icon('arrow')}</a>` : ''}`}`;
+  if(!explore.tendons)$('#profile').insertAdjacentHTML('beforeend',science.muscleHTML(id));
   updateLegend();
 }
 

@@ -100,3 +100,9 @@ The project owner requested reusable sequences in the Workout Planner. Store one
 ## Unified Sports Science Journal design system
 
 The project owner requested the approved homepage visual identity across all routes. Promote its exact cream/charcoal palette, original local fonts and shared header into `css/theme.css`, shared styles and navigation. This supersedes the earlier homepage-only styling decision and the former navy/gray athletic palette. Preserve homepage appearance, existing module layouts and functionality; use common editorial page title and contextual search layout, compact planner controls, restrained borders, consistent media surfaces and semantic anatomical, heatmap and warning colors.
+
+## Movement science and local training history
+
+The project owner requested an evidence-informed movement science platform. Store curated research and qualitative profiles separately from existing exercise records and atlas meshes. Distinguish direct, indirect and general evidence, display bibliographic verification and editorial review status, and leave absent exercise-specific content pending review. Use the existing exercise dialog and shared palette for comparison and demonstrations.
+
+Keep saved workouts, dated schedules, active session and history in a separate versioned local record. Retain the FL1–FL3 contract, sequence definitions and independent analysis preferences. Resolve shared definitions for planning and freeze execution parameters when starting a session. Weekly primary and secondary set totals count dated scheduled executions, while completed logs store independently entered actual values. Backups are explicit and validated.

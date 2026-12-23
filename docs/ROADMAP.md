@@ -139,3 +139,7 @@ The Planner supports saved shared definitions, independent instances, mixed work
 ## Shared design system (implemented)
 
 The reference library, anatomical atlas, sports, breathing, pain map, planner, analysis and sequence components share the approved warm themes and local typography. Navigation, form controls, selected states, media and alerts use common tokens. The browser design regression verifies the same header and palette across 18 routes at desktop, tablet and phone widths in HR/EN and both themes.
+
+## Movement science foundation
+
+Implemented the initial evidence library, comparison, 17 functional muscle-group profiles and curated biomechanics, weekly saved-workout scheduling, execution mode, local history and seven knowledge articles. Further editorial review and broader exercise-specific and anatomical coverage are incremental content work. Future improvements include additional direct studies, advanced quantitative biomechanical visualizations supported by measured data, richer progress metrics and per-muscle weekly target overrides.

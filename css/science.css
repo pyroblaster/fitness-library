@@ -1,0 +1,43 @@
+/* Movement science modules share the approved journal theme. */
+#sciencePage {min-width:0;max-width:100%;margin-block:var(--space-lg)}
+#sciencePage h2,.science-block h3 {font-family:var(--journal-serif);font-weight:400}
+.science-block,.science-paper {border-top:1px solid var(--line);padding-block:var(--space-lg);margin-block:var(--space-lg)}
+.science-paper {scroll-margin-top:100px}
+.science-paper h2 {font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.3;overflow-wrap:anywhere}
+.science-kicker {font: .85rem var(--journal-mono);color:var(--muted);overflow-wrap:anywhere}
+.science-toolbar {display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:end;margin-block:var(--space-md)}
+#sciencePage label {display:grid;gap:var(--space-xs);max-width:100%;color:var(--muted);font-size:.875rem}
+#sciencePage input,#sciencePage select {min-width:0;max-width:100%;font:inherit}
+#sciencePage input[type=number] {width:9rem}
+.science-toolbar button,.science-row button,.science-block button {min-height:var(--control-height)}
+.science-fields {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:var(--space-sm) var(--space-md);margin:var(--space-lg) 0}
+.science-fields dt {font-weight:600;color:var(--text)}
+.science-fields dd {margin:0;color:var(--body-copy);overflow-wrap:anywhere}
+.science-link {color:var(--accent);text-align:left;overflow-wrap:anywhere}
+.science-refs {padding-left:1.25rem}
+.science-refs li {margin-block:var(--space-sm)}
+.science-refs small {display:block;color:var(--muted)}
+.science-moment {margin:var(--space-lg) 0;padding:var(--space-md);border:1px solid var(--line)}
+.science-moment svg {max-width:280px;width:100%;height:auto;display:block}
+.science-moment figcaption {color:var(--muted);font-size:.85rem}
+.science-picker {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-sm);margin-block:var(--space-md)}
+.science-picker button {display:flex;gap:var(--space-sm);align-items:center;text-align:left;min-width:0;white-space:normal}
+.science-picker img {width:56px;height:56px;object-fit:contain;background:var(--media-bg)}
+.science-table {max-width:100%;overflow-x:auto;margin-block:var(--space-lg)}
+.science-table table {width:100%;border-collapse:collapse;min-width:480px}
+.science-table th,.science-table td {text-align:left;vertical-align:top;padding:var(--space-md);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#compareTable table {table-layout:fixed;min-width:620px}
+#compareTable th:first-child {width:18%}
+#compareTable th img {width:100%;max-height:140px;object-fit:contain;background:var(--media-bg)}
+#compareTable th button,#compareTable td button {display:block;margin-block:var(--space-xs);white-space:normal}
+.science-row {border-bottom:1px solid var(--line);padding-block:var(--space-md)}
+.science-row>span {display:block;color:var(--muted)}
+.science-week {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:var(--space-sm)}
+.science-week section {border:1px solid var(--line);padding:var(--space-sm);min-width:0;overflow-wrap:anywhere}
+.science-week h3 {font-size:1rem}
+.science-session {display:flex;gap:var(--space-lg);align-items:center}
+.science-session img {width:min(35%,180px);object-fit:contain;background:var(--media-bg)}
+.science-chart {display:grid;grid-template-columns:90px minmax(0,1fr) 80px;gap:var(--space-md);align-items:center;margin-block:var(--space-sm)}
+.science-chart meter {width:100%;accent-color:var(--accent)}
+#researchMatches {border-bottom:1px solid var(--line);margin-block:var(--space-md)}
+@media(max-width:600px){.science-fields {grid-template-columns:1fr;gap:var(--space-xs)}.science-fields dd {margin-bottom:var(--space-md)}.science-toolbar>label {flex:1 1 140px}.science-toolbar input[type=number] {width:100%}.science-chart {grid-template-columns:80px minmax(0,1fr) 60px}}

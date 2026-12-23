@@ -35,7 +35,7 @@ const t = key => translations[language][key];
 const query = $('#query');
 const dialog = $('#exerciseDialog');
 const trainingModules = ['stability','mobility','endurance','isometric','flexibility','stretching'];
-const navModules = ['groups','library',...trainingModules,'breathing','pain','planner','sports'];
+const navModules = ['groups','library',...trainingModules,'breathing','pain','planner','sports',...science.routes];
 const filters = ['muscle','category','equipment','level'];
 const mobile = matchMedia('(max-width: 760px)');
 let data = [];
@@ -188,6 +188,8 @@ function results() {
   const painLinks=active==='sports'?'':painMap.searchLinks(query.value);
   $('#painMatches').hidden=!painLinks;
   $('#painMatches').innerHTML=painLinks;
+  const researchLinks=active==='sports'?'':science.searchLinks(query.value);
+  $('#researchMatches').hidden=!researchLinks;$('#researchMatches').innerHTML=researchLinks;
   const pages = Math.ceil(list.length/pageSize);
   resultPage = Math.max(0, Math.min(resultPage, pages-1));
   $('#count').textContent = list.length ? t('results')+' · '+list.length : t('empty');
@@ -225,6 +227,7 @@ function details(e) {
     ${['primary','secondary'].map(key => `<h3>${t(key==='primary'&&e.categories.includes('stretching')?'stretchTarget':key)}</h3><ul>${muscles(key)}</ul>`).join('')}
     <h3>${t('activation')}</h3><p>${local('muscleActivation')}</p>
     ${exerciseGuidance.html(e)}
+    ${science.exerciseHTML(e)}
     ${e.sources?.length?'<h3>'+t('source')+'</h3><ul>'+e.sources.map(source=>'<li><a href="'+safe(source.url)+'" target="_blank" rel="noopener noreferrer">'+safe(source.label)+'</a></li>').join('')+'</ul>':''}
     <small>${t('aboutLead')}</small>`;
   dialog.querySelector('.close').onclick = () => dialog.close();
@@ -248,18 +251,19 @@ function render() {
   $('#library').hidden = page !== 'library';
   $('#plannerPage').hidden = page !== 'planner';
   document.body.classList.toggle('planner-page',page==='planner');
-  $('#contextSearch').hidden = page==='planner';
+  $('#sciencePage').hidden=!science.routes.includes(page);
+  $('#contextSearch').hidden = page==='planner'||science.routes.includes(page);
   query.placeholder = home?t('journalSearch'):page==='breathing'?t('respirationUi').search:page==='pain'?t('painUi').search:t('search');
   query.setAttribute('aria-label',query.placeholder);
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
     page==='breathing'?t('respirationTitle'):
     active==='sports'?safe(t('sportNames')[browseSection]||t('sports')):
-    trainingModules.includes(active) ? t('trainingTitles')[active] : t(page);
+    trainingModules.includes(active) ? t('trainingTitles')[active] : science.title(page)||t(page);
   $('#trainingInfo').hidden = !['flexibility','stretching','sports'].includes(active);
   $('#trainingInfo').textContent=active==='sports'?t('sportIntro')[browseSection]||t('sportIntro').all:t('categoryDescriptions')[active]||'';
   const context=browseContext();
   document.title=(browseFamily?context.familyLabels[browseFamily]+' · ':
-    browseSection?context.sectionLabels[browseSection]+' · ':'')+t(active)+' | Fitness Library';
+    browseSection?context.sectionLabels[browseSection]+' · ':'')+(science.title(active)||t(active))+' | Fitness Library';
   navigation.themeLabel();
   syncNavigation();
   if(page==='breathing')breathing.render(breathingSelection);
@@ -267,6 +271,8 @@ function render() {
   if(page==='planner')planner.render();
   else planner.suspend();
   if(page==='pain')painMap.render(painSelection);
+  training.suspend();
+  if(science.routes.includes(page))science.render(page,location.hash.split('/')[1]);
   if (page === 'library') {
     renderBrowse();
     results();
@@ -285,11 +291,11 @@ function navigate(hash, preserveFilters=false) {
   const route = legacyCode?'planner':path === 'anatomy' ? 'groups' : path;
   if (route === 'about' || route === 'banner') return;
   active = navModules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
-  page = ['groups','home','breathing','pain','planner'].includes(active) ? active : 'library';
+  page = ['groups','home','breathing','pain','planner',...science.routes].includes(active) ? active : 'library';
   if(route==='groups'&&['muscles','atlas','tendons'].includes(value)){
     explore.detailed=value==='atlas';
     explore.tendons=value==='tendons';
-    explore.muscle=value==='tendons'?'achilles':value==='muscles'&&family&&(faces.front[family]||faces.rear[family])&&family!=='neutral'&&!['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'chest';
+    explore.muscle=value==='tendons'?(['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'achilles'):value==='muscles'&&family&&(faces.front[family]||faces.rear[family])&&family!=='neutral'&&!['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'chest';
     explore.exercise=null;
     explore.zoom=1;
     if(value==='atlas')atlas.tissue='all';
@@ -431,6 +437,7 @@ dialog.onclick = event => {
 };
 
 translate();
+science.load();
 async function loadJSON(file) {
   const response = await fetch('./data/'+file+'.json');
   if (!response.ok) throw Error(response.status);
@@ -448,6 +455,7 @@ loadJSON('exercises').then(payload => {
   menuCounts = exerciseMenuCounts(data);
   sportsCounts = sportMenuCounts(data);
   planner.setCatalogue(data);
+  training.load();
   translate();
   navigate(location.hash);
 }).catch(error => {

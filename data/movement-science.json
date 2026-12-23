@@ -1,0 +1,981 @@
+{
+  "biomechanics": {
+    "demo-push-up": {
+      "pattern": {
+        "en": "Horizontal push",
+        "hr": "Horizontalni potisak"
+      },
+      "joints": {
+        "en": "Shoulder horizontal adduction and elbow extension; scapula protraction at the top.",
+        "hr": "Horizontalna adukcija ramena i ekstenzija lakta; protrakcija lopatica na vrhu."
+      },
+      "phases": {
+        "en": "Lower under control (eccentric); press up (concentric); hold the trunk position isometrically.",
+        "hr": "Kontrolirano spuštanje (ekscentrično); potisak (koncentrično); izometrijsko održavanje trupa."
+      },
+      "planes": {
+        "en": "Transverse shoulder movement; elbow flexion/extension.",
+        "hr": "Transverzalni pokret ramena; fleksija/ekstenzija lakta."
+      },
+      "roles": {
+        "en": "Pectoralis major and triceps produce the push; anterior deltoid assists, trunk and scapular muscles stabilize.",
+        "hr": "Veliki prsni mišić i triceps proizvode potisak; prednji deltoid pomaže, trup i lopatice stabiliziraju."
+      },
+      "resistance": {
+        "en": "Gravity acts on the body; hands and feet transfer reaction forces.",
+        "hr": "Gravitacija djeluje na tijelo; šake i stopala prenose reakcijske sile."
+      },
+      "rom": {
+        "en": "Shoulder and elbow range depend on hand position; suspended trunk requires control.",
+        "hr": "Opseg ramena i lakta ovisi o položaju šaka; trup traži kontrolu."
+      },
+      "variation": {
+        "en": "Elevated hands reduce the body load supported by the arms.",
+        "hr": "Povišene šake smanjuju opterećenje koje nose ruke."
+      },
+      "regression": "incline-pushup-step-n-b",
+      "progression": "decline-pushup-step-n-b",
+      "alternative": "chest-press-bench-b-b",
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482410/"
+    },
+    "chest-press-bench-b-b": {
+      "pattern": {
+        "en": "Horizontal push",
+        "hr": "Horizontalni potisak"
+      },
+      "joints": {
+        "en": "Shoulder horizontal adduction; elbow extension.",
+        "hr": "Horizontalna adukcija ramena; ekstenzija lakta."
+      },
+      "phases": {
+        "en": "Lower the bar eccentrically, press concentrically, support the bar in a static position during pauses.",
+        "hr": "Ekscentrično spustiti šipku, koncentrično potisnuti, statički držati tijekom pauze."
+      },
+      "planes": {
+        "en": "Transverse shoulder plane; elbow flexion/extension.",
+        "hr": "Transverzalna ravnina ramena; fleksija/ekstenzija lakta."
+      },
+      "roles": {
+        "en": "Pectoralis major, triceps and anterior deltoid contribute; shoulder girdle and trunk provide support.",
+        "hr": "Veliki prsni mišić, triceps i prednji deltoid sudjeluju; rameni obruč i trup daju oslonac."
+      },
+      "resistance": {
+        "en": "Gravity acts vertically on the bar; the perpendicular distance to the joint changes during the lift.",
+        "hr": "Gravitacija djeluje vertikalno na šipku; okomita udaljenost do zgloba mijenja se tijekom dizanja."
+      },
+      "rom": {
+        "en": "Bench supports trunk; bar path and grip influence shoulder and elbow excursion.",
+        "hr": "Klupa podupire trup; putanja šipke i hvat utječu na opseg ramena i lakta."
+      },
+      "variation": {
+        "en": "Inclining the bench changes the orientation of the shoulder relative to gravity.",
+        "hr": "Nagib klupe mijenja orijentaciju ramena u odnosu na gravitaciju."
+      },
+      "regression": null,
+      "progression": null,
+      "alternative": "bb-close-press-bench-b-b",
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482410/"
+    },
+    "demo-bodyweight-squat": {
+      "pattern": {
+        "en": "Squat",
+        "hr": "Čučanj"
+      },
+      "joints": {
+        "en": "Hip and knee extension on ascent; ankle moves through dorsiflexion and plantarflexion.",
+        "hr": "Ekstenzija kuka i koljena pri usponu; gležanj prolazi kroz dorzalnu i plantarnu fleksiju."
+      },
+      "phases": {
+        "en": "Descend with eccentric control; rise concentrically; maintain trunk tension.",
+        "hr": "Spuštanje uz ekscentričnu kontrolu; koncentrični uspon; održavanje napetosti trupa."
+      },
+      "planes": {
+        "en": "Predominantly sagittal, with frontal and transverse control.",
+        "hr": "Pretežito sagitalna ravnina, uz frontalnu i transverzalnu kontrolu."
+      },
+      "roles": {
+        "en": "Quadriceps extend knees, gluteus maximus and adductor magnus contribute to hip extension; trunk and hip musculature stabilize.",
+        "hr": "Kvadriceps opruža koljena, veliki gluteus i veliki aduktor sudjeluju u ekstenziji kuka; trup i kuk stabiliziraju."
+      },
+      "resistance": {
+        "en": "Gravity acts on body and any external load; joint moment arms vary with posture.",
+        "hr": "Gravitacija djeluje na tijelo i vanjski teret; krakovi momenta mijenjaju se s položajem."
+      },
+      "rom": {
+        "en": "Depth depends on available hip, knee and ankle motion; balance over the feet is required.",
+        "hr": "Dubina ovisi o dostupnom opsegu kuka, koljena i gležnja; potrebna je ravnoteža nad stopalima."
+      },
+      "variation": {
+        "en": "Different depth and stance change joint angles; the depth study is linked below.",
+        "hr": "Različite dubine i širine stava mijenjaju kutove zglobova; studija dubine povezana je niže."
+      },
+      "regression": null,
+      "progression": "squat-stand-b-b",
+      "alternative": "front-squat-stand-b-b",
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK538501/"
+    },
+    "squat-stand-b-b": {
+      "pattern": {
+        "en": "Squat",
+        "hr": "Čučanj"
+      },
+      "joints": {
+        "en": "Hip and knee extension on ascent; ankle moves through dorsiflexion and plantarflexion.",
+        "hr": "Ekstenzija kuka i koljena pri usponu; gležanj prolazi kroz dorzalnu i plantarnu fleksiju."
+      },
+      "phases": {
+        "en": "Descend with eccentric control; rise concentrically; maintain trunk tension.",
+        "hr": "Spuštanje uz ekscentričnu kontrolu; koncentrični uspon; održavanje napetosti trupa."
+      },
+      "planes": {
+        "en": "Predominantly sagittal, with frontal and transverse control.",
+        "hr": "Pretežito sagitalna ravnina, uz frontalnu i transverzalnu kontrolu."
+      },
+      "roles": {
+        "en": "Quadriceps extend knees, gluteus maximus and adductor magnus contribute to hip extension; trunk and hip musculature stabilize.",
+        "hr": "Kvadriceps opruža koljena, veliki gluteus i veliki aduktor sudjeluju u ekstenziji kuka; trup i kuk stabiliziraju."
+      },
+      "resistance": {
+        "en": "Gravity acts on body and any external load; joint moment arms vary with posture.",
+        "hr": "Gravitacija djeluje na tijelo i vanjski teret; krakovi momenta mijenjaju se s položajem."
+      },
+      "rom": {
+        "en": "Depth depends on available hip, knee and ankle motion; balance over the feet is required.",
+        "hr": "Dubina ovisi o dostupnom opsegu kuka, koljena i gležnja; potrebna je ravnoteža nad stopalima."
+      },
+      "variation": {
+        "en": "Different depth and stance change joint angles; the depth study is linked below.",
+        "hr": "Različite dubine i širine stava mijenjaju kutove zglobova; studija dubine povezana je niže."
+      },
+      "regression": "demo-bodyweight-squat",
+      "progression": null,
+      "alternative": "front-squat-stand-b-b",
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK538501/"
+    },
+    "dumbbell-curl": {
+      "pattern": {
+        "en": "Elbow flexion",
+        "hr": "Fleksija lakta"
+      },
+      "joints": {
+        "en": "Elbow flexion, with forearm supination when performed with palms up.",
+        "hr": "Fleksija lakta uz supinaciju podlaktice kada su dlanovi prema gore."
+      },
+      "phases": {
+        "en": "Lift concentrically; lower eccentrically; steady the upper arm.",
+        "hr": "Koncentrično podizanje; ekscentrično spuštanje; stabilna nadlaktica."
+      },
+      "planes": {
+        "en": "Sagittal elbow plane; forearm rotation around its long axis.",
+        "hr": "Sagitalna ravnina lakta; rotacija podlaktice oko uzdužne osi."
+      },
+      "roles": {
+        "en": "Biceps, brachialis and brachioradialis flex the elbow; shoulder and trunk maintain position.",
+        "hr": "Biceps, brachialis i brachioradialis savijaju lakat; rame i trup održavaju položaj."
+      },
+      "resistance": {
+        "en": "Gravity acts vertically; external elbow moment arm is larger when the forearm approaches horizontal.",
+        "hr": "Gravitacija djeluje vertikalno; vanjski krak momenta lakta veći je kada je podlaktica približno vodoravna."
+      },
+      "rom": {
+        "en": "Elbow excursion varies with setup; standing requires postural control.",
+        "hr": "Opseg lakta ovisi o postavu; stajanje zahtijeva posturalnu kontrolu."
+      },
+      "variation": {
+        "en": "Neutral grip changes forearm position and the role of elbow flexors.",
+        "hr": "Neutralni hvat mijenja položaj podlaktice i ulogu fleksora lakta."
+      },
+      "regression": null,
+      "progression": null,
+      "alternative": "hammer-curl",
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482410/"
+    }
+  },
+  "muscles": {
+    "chest": {
+      "origin": {
+        "en": "Medial clavicle, sternum, upper costal cartilages and external oblique aponeurosis.",
+        "hr": "Medijalna ključna kost, prsna kost, gornje rebrene hrskavice i aponeuroza vanjskog kosog mišića."
+      },
+      "insertion": {
+        "en": "Lateral lip of intertubercular groove of humerus.",
+        "hr": "Lateralni rub intertuberkularnog žlijeba humerusa."
+      },
+      "innervation": {
+        "en": "Medial and lateral pectoral nerves.",
+        "hr": "Medijalni i lateralni pektoralni živac."
+      },
+      "functions": {
+        "en": "Adduction and internal rotation; clavicular fibers assist flexion.",
+        "hr": "Adukcija i unutarnja rotacija; klavikularna vlakna pomažu fleksiji."
+      },
+      "synergists": {
+        "en": "Anterior deltoid during horizontal adduction.",
+        "hr": "Prednji deltoid pri horizontalnoj adukciji."
+      },
+      "antagonists": {
+        "en": "Posterior deltoid during horizontal abduction.",
+        "hr": "Stražnji deltoid pri horizontalnoj abdukciji."
+      },
+      "patterns": {
+        "en": "Horizontal pushing and adduction.",
+        "hr": "Horizontalni potisak i adukcija."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK525991/",
+      "related": [
+        "shoulders",
+        "triceps",
+        "serratus"
+      ],
+      "tendons": []
+    },
+    "biceps": {
+      "origin": {
+        "en": "Supraglenoid tubercle and coracoid process of scapula.",
+        "hr": "Supraglenoidni tuberkul i korakoidni nastavak lopatice."
+      },
+      "insertion": {
+        "en": "Radial tuberosity and bicipital aponeurosis.",
+        "hr": "Tuberozitet radijusa i bicipitalna aponeuroza."
+      },
+      "innervation": {
+        "en": "Musculocutaneous nerve.",
+        "hr": "Muskulokutani živac."
+      },
+      "functions": {
+        "en": "Elbow flexion and forearm supination; assists shoulder flexion.",
+        "hr": "Fleksija lakta i supinacija podlaktice; pomaže fleksiji ramena."
+      },
+      "synergists": {
+        "en": "Brachialis and brachioradialis for flexion.",
+        "hr": "Brachialis i brachioradialis pri fleksiji."
+      },
+      "antagonists": {
+        "en": "Triceps brachii for elbow extension.",
+        "hr": "Triceps brachii pri ekstenziji lakta."
+      },
+      "patterns": {
+        "en": "Curling and pulling.",
+        "hr": "Pregibi i povlačenja."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482410/",
+      "related": [
+        "triceps",
+        "forearms",
+        "back"
+      ],
+      "tendons": [
+        "distalBiceps"
+      ]
+    },
+    "triceps": {
+      "origin": {
+        "en": "Infraglenoid tubercle and posterior humerus.",
+        "hr": "Infraglenoidni tuberkul i stražnji humerus."
+      },
+      "insertion": {
+        "en": "Olecranon of ulna.",
+        "hr": "Olekranon ulne."
+      },
+      "innervation": {
+        "en": "Radial nerve.",
+        "hr": "Radijalni živac."
+      },
+      "functions": {
+        "en": "Elbow extension; long head assists shoulder extension and adduction.",
+        "hr": "Ekstenzija lakta; duga glava pomaže ekstenziji i adukciji ramena."
+      },
+      "synergists": {
+        "en": "Anconeus during elbow extension.",
+        "hr": "Anconeus pri ekstenziji lakta."
+      },
+      "antagonists": {
+        "en": "Biceps and brachialis during elbow flexion.",
+        "hr": "Biceps i brachialis pri fleksiji lakta."
+      },
+      "patterns": {
+        "en": "Pressing and elbow extension.",
+        "hr": "Potisci i ekstenzija lakta."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK482410/",
+      "related": [
+        "biceps",
+        "chest",
+        "shoulders"
+      ],
+      "tendons": [
+        "distalTriceps"
+      ]
+    },
+    "glutes": {
+      "origin": {
+        "en": "Gluteus maximus: posterior ilium, sacrum and nearby fascia.",
+        "hr": "Gluteus maximus: stražnji ilium, sakrum i okolna fascija."
+      },
+      "insertion": {
+        "en": "Gluteal tuberosity and iliotibial tract.",
+        "hr": "Glutealni tuberozitet i iliotibijalni trakt."
+      },
+      "innervation": {
+        "en": "Inferior gluteal nerve (gluteus maximus).",
+        "hr": "Donji glutealni živac (gluteus maximus)."
+      },
+      "functions": {
+        "en": "Hip extension and external rotation; fiber groups also affect abduction/adduction.",
+        "hr": "Ekstenzija kuka i vanjska rotacija; skupine vlakana utječu i na abdukciju/adukciju."
+      },
+      "synergists": {
+        "en": "Hamstrings and adductor magnus in hip extension.",
+        "hr": "Stražnja loža i adductor magnus u ekstenziji kuka."
+      },
+      "antagonists": {
+        "en": "Iliopsoas during hip flexion.",
+        "hr": "Iliopsoas pri fleksiji kuka."
+      },
+      "patterns": {
+        "en": "Squat, hip hinge and rising from sitting.",
+        "hr": "Čučanj, pregib u kuku i ustajanje."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK538193/",
+      "related": [
+        "hamstrings",
+        "hipFlexors",
+        "adductors"
+      ],
+      "tendons": []
+    },
+    "quadriceps": {
+      "origin": {
+        "en": "Rectus femoris from ilium; three vasti from femur.",
+        "hr": "Rectus femoris s iliuma; tri vastusa s femura."
+      },
+      "insertion": {
+        "en": "Patella via quadriceps tendon, tibial tuberosity via patellar ligament.",
+        "hr": "Patela putem tetive kvadricepsa, tuberozitet tibije putem patelarnog ligamenta."
+      },
+      "innervation": {
+        "en": "Femoral nerve.",
+        "hr": "Femoralni živac."
+      },
+      "functions": {
+        "en": "Knee extension; rectus femoris also flexes hip.",
+        "hr": "Ekstenzija koljena; rectus femoris također savija kuk."
+      },
+      "synergists": {
+        "en": "Four heads act together in knee extension.",
+        "hr": "Četiri glave zajedno djeluju u ekstenziji koljena."
+      },
+      "antagonists": {
+        "en": "Hamstrings during knee flexion.",
+        "hr": "Stražnja loža pri fleksiji koljena."
+      },
+      "patterns": {
+        "en": "Squat, knee extension and stair ascent.",
+        "hr": "Čučanj, ekstenzija koljena i uspon stepenicama."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK538501/",
+      "related": [
+        "hamstrings",
+        "glutes",
+        "hipFlexors"
+      ],
+      "tendons": [
+        "quadTendon"
+      ]
+    },
+    "shoulders": {
+      "origin": {
+        "en": "Lateral clavicle, acromion and scapular spine.",
+        "hr": "Lateralna ključna kost, akromion i greben lopatice."
+      },
+      "insertion": {
+        "en": "Deltoid tuberosity of humerus.",
+        "hr": "Deltoidni tuberozitet humerusa."
+      },
+      "innervation": {
+        "en": "Axillary nerve.",
+        "hr": "Aksilarni živac."
+      },
+      "functions": {
+        "en": "Abduction; anterior fibers flex and internally rotate the shoulder, posterior fibers extend and externally rotate.",
+        "hr": "Abdukcija; prednja vlakna savijaju i rotiraju rame prema unutra, stražnja opružaju i rotiraju prema van."
+      },
+      "synergists": {
+        "en": "Supraspinatus during abduction; rotator cuff stabilizes humeral head.",
+        "hr": "Supraspinatus pri abdukciji; rotatorna manšeta stabilizira glavu humerusa."
+      },
+      "antagonists": {
+        "en": "Latissimus dorsi and pectoralis major during adduction.",
+        "hr": "Latissimus dorsi i pectoralis major pri adukciji."
+      },
+      "patterns": {
+        "en": "Overhead press, lateral raise and shoulder control.",
+        "hr": "Potisak iznad glave, odručenje i kontrola ramena."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+      "related": [
+        "chest",
+        "back",
+        "upperBack"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "forearms": {
+      "origin": {
+        "en": "Wrist flexor group: flexor carpi radialis and humeral head of flexor carpi ulnaris arise from the medial epicondyle; the latter also attaches to ulna.",
+        "hr": "Fleksori šake: flexor carpi radialis i humeralna glava flexor carpi ulnaris polaze s medijalnog epikondila; potonji i s ulne."
+      },
+      "insertion": {
+        "en": "Radial flexor inserts near bases of second and third metacarpals; ulnar flexor via pisiform and associated ligaments to fifth metacarpal.",
+        "hr": "Radijalni fleksor hvata se blizu baza druge i treće metakarpalne kosti; ulnarni preko pisiformne kosti i ligamenata do pete."
+      },
+      "innervation": {
+        "en": "Median nerve for radial flexor, ulnar nerve for ulnar flexor.",
+        "hr": "Medijani živac za radijalni, ulnarni živac za ulnarni fleksor."
+      },
+      "functions": {
+        "en": "Wrist flexion; radial flexor assists radial deviation, ulnar flexor assists ulnar deviation.",
+        "hr": "Fleksija šake; radijalni fleksor pomaže radijalnoj, ulnarni ulnarnoj devijaciji."
+      },
+      "synergists": {
+        "en": "Finger flexors assist wrist flexion.",
+        "hr": "Fleksori prstiju pomažu fleksiji šake."
+      },
+      "antagonists": {
+        "en": "Wrist extensor group during extension.",
+        "hr": "Ekstenzori šake pri ekstenziji."
+      },
+      "patterns": {
+        "en": "Wrist curls, gripping and wrist control.",
+        "hr": "Pregibi šake, hvat i kontrola ručnog zgloba."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK536975/",
+      "related": [
+        "wristExtensors",
+        "biceps"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "core": {
+      "origin": {
+        "en": "Rectus abdominis: pubic crest and symphysis. Other abdominal muscles have separate attachments.",
+        "hr": "Rectus abdominis: pubični greben i simfiza. Ostali trbušni mišići imaju zasebna hvatišta."
+      },
+      "insertion": {
+        "en": "Xiphoid process and fifth to seventh costal cartilages.",
+        "hr": "Ksifoidni nastavak i peta do sedma rebrena hrskavica."
+      },
+      "innervation": {
+        "en": "Thoracoabdominal and subcostal nerves (T7–T12) for rectus abdominis.",
+        "hr": "Torakoabdominalni i subkostalni živci (T7–T12) za rectus abdominis."
+      },
+      "functions": {
+        "en": "Trunk flexion and compression of abdominal contents; obliques contribute to rotation and lateral flexion.",
+        "hr": "Fleksija trupa i kompresija trbušnog sadržaja; kosi mišići sudjeluju u rotaciji i bočnoj fleksiji."
+      },
+      "synergists": {
+        "en": "Oblique abdominal muscles during trunk flexion.",
+        "hr": "Kosi trbušni mišići pri fleksiji trupa."
+      },
+      "antagonists": {
+        "en": "Spinal extensors during trunk extension.",
+        "hr": "Ekstenzori kralježnice pri ekstenziji trupa."
+      },
+      "patterns": {
+        "en": "Crunch, trunk control, bracing and active expiration.",
+        "hr": "Trbušnjaci, kontrola trupa, stabilizacija i aktivni izdisaj."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK537153/",
+      "related": [
+        "hipFlexors",
+        "serratus"
+      ],
+      "tendons": [],
+      "additionalSources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK538328/"
+      ]
+    },
+    "hipFlexors": {
+      "origin": {
+        "en": "Psoas major from lower thoracic and lumbar vertebrae; iliacus from iliac fossa.",
+        "hr": "Psoas major s donjih prsnih i slabinskih kralježaka; iliacus iz ilijačne jame."
+      },
+      "insertion": {
+        "en": "Lesser trochanter of femur via joined tendon.",
+        "hr": "Mali trohanter femura putem spojene tetive."
+      },
+      "innervation": {
+        "en": "Lumbar plexus branches to psoas; femoral nerve to iliacus.",
+        "hr": "Grane slabinskog pleksusa za psoas; femoralni živac za iliacus."
+      },
+      "functions": {
+        "en": "Hip flexion; contributes to trunk and hip control and can assist external rotation.",
+        "hr": "Fleksija kuka; pridonosi kontroli trupa i kuka te može pomagati vanjskoj rotaciji."
+      },
+      "synergists": {
+        "en": "Rectus femoris and sartorius during hip flexion.",
+        "hr": "Rectus femoris i sartorius pri fleksiji kuka."
+      },
+      "antagonists": {
+        "en": "Gluteus maximus and hamstrings during hip extension.",
+        "hr": "Gluteus maximus i stražnja loža pri ekstenziji kuka."
+      },
+      "patterns": {
+        "en": "Leg lifts, marching and thigh recovery during locomotion.",
+        "hr": "Podizanje nogu, marširanje i zamah natkoljenice pri kretanju."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK531508/",
+      "related": [
+        "quadriceps",
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "upperBack": {
+      "origin": {
+        "en": "Occipital region, nuchal ligament and spinous processes from lower cervical through thoracic spine.",
+        "hr": "Okcipitalno područje, nuhalni ligament i trnasti nastavci od donjeg vratnog do prsnog dijela kralježnice."
+      },
+      "insertion": {
+        "en": "Lateral clavicle, acromion and scapular spine.",
+        "hr": "Lateralna ključna kost, akromion i greben lopatice."
+      },
+      "innervation": {
+        "en": "Spinal accessory nerve (CN XI) for motor function; cervical contributions for sensation/proprioception.",
+        "hr": "Dodatni živac (CN XI) za motoriku; vratne grane za osjet/propriocepciju."
+      },
+      "functions": {
+        "en": "Fiber-dependent elevation, retraction, depression and upward rotation of scapula.",
+        "hr": "Ovisno o vlaknima, elevacija, retrakcija, depresija i rotacija lopatice prema gore."
+      },
+      "synergists": {
+        "en": "Serratus anterior for upward rotation, rhomboids in retraction.",
+        "hr": "Serratus anterior pri rotaciji prema gore, romboidni mišići pri retrakciji."
+      },
+      "antagonists": {
+        "en": "Opposing scapular actions vary with fiber region and movement.",
+        "hr": "Suprotne akcije lopatice ovise o području vlakana i pokretu."
+      },
+      "patterns": {
+        "en": "Shrugs, scapular rows and overhead arm elevation.",
+        "hr": "Podizanje ramena, povlačenje lopatica i elevacija ruku iznad glave."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK537216/",
+      "related": [
+        "serratus",
+        "back",
+        "shoulders"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "back": {
+      "origin": {
+        "en": "Lower thoracic spinous processes, thoracolumbar fascia, posterior iliac crest and lower ribs.",
+        "hr": "Donji prsni trnasti nastavci, torakolumbalna fascija, stražnji ilijačni greben i donja rebra."
+      },
+      "insertion": {
+        "en": "Floor of humeral intertubercular groove.",
+        "hr": "Dno intertuberkularnog žlijeba humerusa."
+      },
+      "innervation": {
+        "en": "Thoracodorsal nerve.",
+        "hr": "Torakodorzalni živac."
+      },
+      "functions": {
+        "en": "Shoulder extension, adduction and internal rotation; assists pulling the body toward fixed arms.",
+        "hr": "Ekstenzija, adukcija i unutarnja rotacija ramena; pomaže povlačenju tijela prema fiksnim rukama."
+      },
+      "synergists": {
+        "en": "Teres major and posterior deltoid during extension.",
+        "hr": "Teres major i stražnji deltoid pri ekstenziji."
+      },
+      "antagonists": {
+        "en": "Anterior deltoid during flexion, lateral deltoid during abduction.",
+        "hr": "Prednji deltoid pri fleksiji, lateralni deltoid pri abdukciji."
+      },
+      "patterns": {
+        "en": "Pulldowns, pull-ups, rows and climbing.",
+        "hr": "Povlačenja odozgo, zgibovi, veslanja i penjanje."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK537216/",
+      "related": [
+        "shoulders",
+        "upperBack",
+        "biceps"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "hamstrings": {
+      "origin": {
+        "en": "Long biceps femoris head, semitendinosus and semimembranosus from ischial tuberosity; short biceps head from femur.",
+        "hr": "Duga glava biceps femoris, semitendinosus i semimembranosus sa sjedne kvrge; kratka glava bicepsa s femura."
+      },
+      "insertion": {
+        "en": "Biceps femoris to fibular head; semitendinosus and semimembranosus to medial tibia.",
+        "hr": "Biceps femoris na glavu fibule; semitendinosus i semimembranosus na medijalnu tibiju."
+      },
+      "innervation": {
+        "en": "Tibial division of sciatic nerve except short biceps head, supplied by common fibular division.",
+        "hr": "Tibijalni dio ishijadičnog živca osim kratke glave bicepsa, koju inervira zajednički fibularni dio."
+      },
+      "functions": {
+        "en": "Knee flexion; long heads crossing hip extend the hip and contribute to rotation at the flexed knee.",
+        "hr": "Fleksija koljena; dijelovi koji prelaze kuk opružaju kuk i sudjeluju u rotaciji savijenog koljena."
+      },
+      "synergists": {
+        "en": "Gluteus maximus in hip extension, gastrocnemius in knee flexion.",
+        "hr": "Gluteus maximus pri ekstenziji kuka, gastrocnemius pri fleksiji koljena."
+      },
+      "antagonists": {
+        "en": "Quadriceps during knee extension; iliopsoas during hip flexion.",
+        "hr": "Kvadriceps pri ekstenziji koljena; iliopsoas pri fleksiji kuka."
+      },
+      "patterns": {
+        "en": "Hip hinges, knee curls and running.",
+        "hr": "Pregibi u kuku, pregibi koljena i trčanje."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK532982/",
+      "related": [
+        "glutes",
+        "quadriceps",
+        "hipFlexors",
+        "calves"
+      ],
+      "tendons": [],
+      "additionalSources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294189/"
+      ]
+    },
+    "calves": {
+      "origin": {
+        "en": "Gastrocnemius from femoral condyles; soleus from posterior tibia and fibula.",
+        "hr": "Gastrocnemius s kondila femura; soleus sa stražnje tibije i fibule."
+      },
+      "insertion": {
+        "en": "Calcaneus through Achilles tendon.",
+        "hr": "Kalkaneus preko Ahilove tetive."
+      },
+      "innervation": {
+        "en": "Tibial nerve.",
+        "hr": "Tibijalni živac."
+      },
+      "functions": {
+        "en": "Ankle plantarflexion; gastrocnemius also assists knee flexion.",
+        "hr": "Plantarna fleksija gležnja; gastrocnemius također pomaže fleksiji koljena."
+      },
+      "synergists": {
+        "en": "Deep posterior compartment muscles assist plantarflexion.",
+        "hr": "Mišići dubokog stražnjeg odjeljka pomažu plantarnoj fleksiji."
+      },
+      "antagonists": {
+        "en": "Tibialis anterior during dorsiflexion.",
+        "hr": "Tibialis anterior pri dorzalnoj fleksiji."
+      },
+      "patterns": {
+        "en": "Calf raises, walking, running and jumping.",
+        "hr": "Podizanje peta, hodanje, trčanje i skakanje."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK499917/",
+      "related": [
+        "tibialis",
+        "hamstrings"
+      ],
+      "tendons": [
+        "achilles"
+      ],
+      "additionalSources": []
+    },
+    "adductors": {
+      "origin": {
+        "en": "Adductor longus and brevis from pubis; attachments vary among adductors.",
+        "hr": "Adductor longus i brevis s pubične kosti; hvatišta se razlikuju među aduktorima."
+      },
+      "insertion": {
+        "en": "Linea aspera of femur for longus and brevis; adductor magnus has broader femoral attachments.",
+        "hr": "Linea aspera femura za longus i brevis; adductor magnus ima šira femoralna hvatišta."
+      },
+      "innervation": {
+        "en": "Obturator nerve for longus and brevis; magnus also receives tibial division of sciatic nerve.",
+        "hr": "Obturatorni živac za longus i brevis; magnus prima i tibijalni dio ishijadičnog živca."
+      },
+      "functions": {
+        "en": "Hip adduction; muscle regions may also assist hip flexion or extension.",
+        "hr": "Adukcija kuka; pojedini dijelovi mogu pomagati fleksiji ili ekstenziji kuka."
+      },
+      "synergists": {
+        "en": "Other medial thigh adductors.",
+        "hr": "Ostali aduktori medijalne natkoljenice."
+      },
+      "antagonists": {
+        "en": "Gluteus medius and minimus during hip abduction.",
+        "hr": "Gluteus medius i minimus pri abdukciji kuka."
+      },
+      "patterns": {
+        "en": "Hip adduction, squat and lateral movement control.",
+        "hr": "Adukcija kuka, čučanj i bočna kontrola pokreta."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK532982/",
+      "related": [
+        "glutes",
+        "quadriceps",
+        "hamstrings"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "tibialis": {
+      "origin": {
+        "en": "Lateral proximal tibia and nearby interosseous membrane.",
+        "hr": "Lateralna proksimalna tibija i okolna međukoštana membrana."
+      },
+      "insertion": {
+        "en": "Medial cuneiform and base of first metatarsal.",
+        "hr": "Medijalna klinasta kost i baza prve metatarzalne kosti."
+      },
+      "innervation": {
+        "en": "Deep fibular nerve.",
+        "hr": "Duboki fibularni živac."
+      },
+      "functions": {
+        "en": "Ankle dorsiflexion and foot inversion.",
+        "hr": "Dorzalna fleksija gležnja i inverzija stopala."
+      },
+      "synergists": {
+        "en": "Extensor hallucis longus and extensor digitorum longus assist dorsiflexion.",
+        "hr": "Extensor hallucis longus i extensor digitorum longus pomažu dorzalnoj fleksiji."
+      },
+      "antagonists": {
+        "en": "Gastrocnemius and soleus during plantarflexion.",
+        "hr": "Gastrocnemius i soleus pri plantarnoj fleksiji."
+      },
+      "patterns": {
+        "en": "Toe raises and control of foot during gait.",
+        "hr": "Podizanje prednjeg dijela stopala i kontrola stopala pri hodu."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK539705/",
+      "related": [
+        "calves"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "serratus": {
+      "origin": {
+        "en": "Upper eight or nine ribs on the lateral thorax.",
+        "hr": "Gornjih osam ili devet rebara na bočnoj strani prsnog koša."
+      },
+      "insertion": {
+        "en": "Anterior surface of medial scapular border, including angles.",
+        "hr": "Prednja površina medijalnog ruba lopatice, uključujući kutove."
+      },
+      "innervation": {
+        "en": "Long thoracic nerve.",
+        "hr": "Dugi torakalni živac."
+      },
+      "functions": {
+        "en": "Scapular protraction and upward rotation; maintains scapula against thorax.",
+        "hr": "Protrakcija i rotacija lopatice prema gore; održava lopaticu uz prsni koš."
+      },
+      "synergists": {
+        "en": "Upper and lower trapezius in upward rotation.",
+        "hr": "Gornji i donji trapezius pri rotaciji prema gore."
+      },
+      "antagonists": {
+        "en": "Rhomboids during retraction.",
+        "hr": "Romboidni mišići pri retrakciji."
+      },
+      "patterns": {
+        "en": "Push-up, reaching and overhead arm elevation.",
+        "hr": "Sklek, dosezanje i elevacija ruku iznad glave."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK531457/",
+      "related": [
+        "upperBack",
+        "chest",
+        "shoulders"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    },
+    "wristExtensors": {
+      "origin": {
+        "en": "Extensor carpi radialis longus from lateral supracondylar ridge; brevis and ulnaris primarily from lateral epicondyle; ulnaris also from ulna.",
+        "hr": "Extensor carpi radialis longus s lateralnog suprakondilarnog grebena; brevis i ulnaris uglavnom s lateralnog epikondila; ulnaris i s ulne."
+      },
+      "insertion": {
+        "en": "Radial extensors to second and third metacarpal bases; ulnar extensor to fifth metacarpal base.",
+        "hr": "Radijalni ekstenzori na bazu druge i treće metakarpalne kosti; ulnarni na bazu pete."
+      },
+      "innervation": {
+        "en": "Radial nerve and its deep branches.",
+        "hr": "Radijalni živac i njegove duboke grane."
+      },
+      "functions": {
+        "en": "Wrist extension; radial extensors assist radial deviation and ulnar extensor assists ulnar deviation.",
+        "hr": "Ekstenzija šake; radijalni ekstenzori pomažu radijalnoj devijaciji, ulnarni ulnarnoj devijaciji."
+      },
+      "synergists": {
+        "en": "Finger extensors contribute to wrist extension.",
+        "hr": "Ekstenzori prstiju sudjeluju u ekstenziji šake."
+      },
+      "antagonists": {
+        "en": "Wrist flexors during flexion.",
+        "hr": "Fleksori šake pri fleksiji."
+      },
+      "patterns": {
+        "en": "Wrist extension and stable grip positioning.",
+        "hr": "Ekstenzija šake i stabilan položaj hvata."
+      },
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK534805/",
+      "related": [
+        "forearms"
+      ],
+      "tendons": [],
+      "additionalSources": []
+    }
+  },
+  "knowledge": [
+    {
+      "id": "strength",
+      "title": {
+        "en": "Strength and hypertrophy",
+        "hr": "Snaga i hipertrofija"
+      },
+      "intro": {
+        "en": "Strength is the ability to produce force. Hypertrophy is muscle growth. Resistance training can develop both.",
+        "hr": "Snaga je sposobnost stvaranja sile. Hipertrofija je rast mišića. Trening s otporom razvija oboje."
+      },
+      "detail": {
+        "en": "Heavier loads favor strength outcomes, while multiple-set approaches support muscle growth. Choose a manageable load and track changes over time.",
+        "hr": "Veća opterećenja pogoduju snazi, a višestruke serije rastu mišića. Odaberite održivo opterećenje i pratite promjene."
+      },
+      "refs": [
+        "41843416",
+        "37414459"
+      ]
+    },
+    {
+      "id": "progression",
+      "title": {
+        "en": "Progressive overload",
+        "hr": "Progresivno opterećenje"
+      },
+      "intro": {
+        "en": "Increase the training challenge gradually as your ability changes.",
+        "hr": "Postupno povećavajte izazov treninga kako se sposobnosti mijenjaju."
+      },
+      "detail": {
+        "en": "Change load, repetitions or sets while monitoring performance and recovery. Progress is individual and need not occur every session.",
+        "hr": "Mijenjajte opterećenje, ponavljanja ili serije uz praćenje izvedbe i oporavka. Napredak je individualan i ne mora nastupiti svaki trening."
+      },
+      "refs": [
+        "41843416"
+      ]
+    },
+    {
+      "id": "volume",
+      "title": {
+        "en": "Volume, intensity and frequency",
+        "hr": "Volumen, intenzitet i učestalost"
+      },
+      "intro": {
+        "en": "Volume describes work performed, intensity can describe load or effort, and frequency describes how often training occurs.",
+        "hr": "Volumen opisuje rad, intenzitet može opisivati opterećenje ili napor, a učestalost koliko često trenirate."
+      },
+      "detail": {
+        "en": "Weekly working sets are a practical volume measure, but set counts and external tonnage capture different aspects of training.",
+        "hr": "Tjedne radne serije praktična su mjera volumena, ali broj serija i vanjska tonaža mjere različite aspekte treninga."
+      },
+      "refs": [
+        "27433992",
+        "37414459"
+      ]
+    },
+    {
+      "id": "effort",
+      "title": {
+        "en": "RIR, RPE and recovery",
+        "hr": "RIR, RPE i oporavak"
+      },
+      "intro": {
+        "en": "RIR estimates how many repetitions remain. RPE describes perceived effort. Rest and sleep affect readiness.",
+        "hr": "RIR procjenjuje koliko ponavljanja preostaje. RPE opisuje subjektivni napor. Odmor i san utječu na spremnost."
+      },
+      "detail": {
+        "en": "Record effort as an estimate; definitions and accuracy vary. Training to failure is not required in every set. Consider recovery and individual sleep needs. A resistance-specific RPE scale may be anchored to estimated repetitions in reserve.",
+        "hr": "Bilježite napor kao procjenu; definicije i točnost variraju. Otkaz nije potreban u svakoj seriji. Razmotrite oporavak i individualne potrebe sna. Skala RPE specifična za trening s otporom može se temeljiti na procjeni preostalih ponavljanja."
+      },
+      "refs": [
+        "36334240",
+        "33144349",
+        "27531969"
+      ]
+    },
+    {
+      "id": "mobility",
+      "title": {
+        "en": "Mobility, flexibility and stability",
+        "hr": "Mobilnost, fleksibilnost i stabilnost"
+      },
+      "intro": {
+        "en": "Flexibility concerns available range; mobility includes active movement through that range; stability concerns control under demands.",
+        "hr": "Fleksibilnost se odnosi na dostupan opseg; mobilnost uključuje aktivan pokret kroz opseg; stabilnost se odnosi na kontrolu pod zahtjevima."
+      },
+      "detail": {
+        "en": "Both stretching and strength training can develop range. Active control is task-specific; these range studies do not establish injury prevention. Balance practice can improve balance performance in healthy young adults.",
+        "hr": "Istezanje i trening snage mogu razvijati opseg. Aktivna kontrola specifična je zadatku; ove studije opsega ne potvrđuju prevenciju ozljeda. Vježbanje ravnoteže može poboljšati ravnotežu zdravih mladih odraslih osoba."
+      },
+      "refs": [
+        "37301370",
+        "33917036",
+        "34170576",
+        "25430598"
+      ]
+    },
+    {
+      "id": "biomechanics",
+      "title": {
+        "en": "Biomechanics and moment arms",
+        "hr": "Biomehanika i krakovi momenta"
+      },
+      "intro": {
+        "en": "A joint moment depends on the force and its perpendicular distance from the axis of rotation.",
+        "hr": "Moment oko zgloba ovisi o sili i njezinoj okomitoj udaljenosti od osi rotacije."
+      },
+      "detail": {
+        "en": "Joint angles and resistance direction change the external moment. Illustrative motion models do not measure internal muscle force.",
+        "hr": "Kutovi zglobova i smjer otpora mijenjaju vanjski moment. Ilustrativni modeli pokreta ne mjere unutarnju mišićnu silu."
+      },
+      "refs": [
+        "31230110",
+        "25799093",
+        "34170576"
+      ]
+    },
+    {
+      "id": "energy",
+      "title": {
+        "en": "Energy systems",
+        "hr": "Energetski sustavi"
+      },
+      "intro": {
+        "en": "Muscle activity uses ATP; aerobic and anaerobic pathways replenish it together.",
+        "hr": "Mišićna aktivnost koristi ATP; aerobni i anaerobni putevi zajedno ga obnavljaju."
+      },
+      "detail": {
+        "en": "The relative contribution depends on duration, intensity and the task. Avoid treating the systems as mutually exclusive switches.",
+        "hr": "Relativni doprinos ovisi o trajanju, intenzitetu i zadatku. Sustavi ne djeluju kao međusobno isključivi prekidači."
+      },
+      "refs": [
+        "11547894"
+      ]
+    }
+  ]
+}

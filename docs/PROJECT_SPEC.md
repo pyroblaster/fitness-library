@@ -385,3 +385,7 @@ The approved Planner extension provides a live view of planned muscle-group cove
 ## Reusable sequences
 
 The approved planner extension provides locally reusable named sequence definitions with stable ordered exercise steps and optional defaults and independent instances with side, rounds, rest and step-specific parameters. The mixed workout list supports individual exercises and collapsed instances, shared definition editing, duplication and ordering. Both-side sequences complete every round right then left. FL3 exports each referenced definition once and preserves existing FL1/FL2 import/export. Resolve all executions for analysis using existing catalogue classification. No nested sequences, accounts or backend are required.
+
+## Movement science extension
+
+The initial evidence catalogue, comparison, functional anatomy and biomechanics profiles, weekly planner, workout execution/history and Knowledge Center are implemented as static routes with bilingual content. Research is curated and sourced, with absent scientific profiles explicitly pending review. Training state stays local and completed sessions remain distinct from planned drafts. Existing sharing and anatomical rendering contracts are preserved.

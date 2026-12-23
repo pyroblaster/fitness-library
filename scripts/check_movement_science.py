@@ -1,0 +1,159 @@
+"""Movement science and local training workflow browser regression."""
+import functools
+import http.server
+import json
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+research = json.loads((ROOT / "data/research.json").read_text(encoding="utf-8"))
+science = json.loads((ROOT / "data/movement-science.json").read_text(encoding="utf-8"))
+exercises = {e["id"] for e in json.loads((ROOT / "data/exercises.json").read_text(encoding="utf-8"))["exercises"]}
+assert len({r["id"] for r in research}) == len(research)
+for record in research:
+    assert record["url"] == f"https://pubmed.ncbi.nlm.nih.gov/{record['pmid']}/"
+    assert record["status"] == "verified-abstract"
+    assert set(record["direct"] + record["indirect"]) <= exercises
+    for field in ("design", "population", "sample", "findings", "implications", "limitations"):
+        assert all(record[field][lang] for lang in ("en", "hr"))
+assert set(science["biomechanics"]) <= exercises
+anatomy = json.loads((ROOT / "data/anatomy.json").read_text(encoding="utf-8"))
+assert set(science["muscles"]) == set(anatomy["muscles"])
+for profile in science["muscles"].values():
+    assert set(profile.get("related", [])) <= set(anatomy["muscles"])
+    assert set(profile.get("tendons", [])) <= set(anatomy["tendons"])
+    for field in ("origin", "insertion", "innervation", "functions", "synergists", "antagonists", "patterns"):
+        assert all(profile[field][lang] for lang in ("en", "hr"))
+for article in science["knowledge"]:
+    assert set(article["refs"]) <= {r["id"] for r in research}
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        return super().translate_path(path.removeprefix("/fitness-library") if path.startswith("/fitness-library/") else path)
+
+    def log_message(self, *_):
+        pass
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=ROOT))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}/fitness-library/"
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="msedge", headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base + "#evidence")
+        page.wait_for_selector("#research-37414459")
+        page.locator('button[lang="en"]').click()
+        page.fill("#evidenceQuery", "Lauver")
+        assert page.locator(".science-paper").count() == 1
+        page.locator('[data-science-exercise="chest-press-bench-b-b"]').click()
+        page.wait_for_selector("#exerciseDialog[open]")
+        assert "Exercise biomechanics" in page.locator("#exerciseDialog").inner_text()
+        assert page.locator("[data-moment-angle]").count() == 1
+        page.locator("[data-moment-angle]").fill("90")
+        assert float(page.locator("[data-moment-limb]").get_attribute("x2")) < 31
+        page.click('[data-compare-add="chest-press-bench-b-b"]')
+        page.wait_for_selector("#compareQuery")
+        page.fill("#compareQuery", "push-up")
+        page.click('[data-compare-add="demo-push-up"]')
+        assert page.locator("#compareTable table thead th").count() == 3
+        page.click('[data-compare-plan="demo-push-up"]')
+        page.wait_for_selector("#plannerWorkspace")
+        assert page.evaluate("planner.snapshot().ex[0].i") == "demo-push-up"
+        page.locator('[data-value="r"][data-entry="0"][data-set="0"]').fill("8")
+        page.locator('[data-value="w"][data-entry="0"][data-set="0"]').fill("2.5")
+        page.goto(base + "#weekly")
+        page.wait_for_selector("#savedName")
+        page.fill("#savedName", "Test session")
+        page.click('[data-training="save"]')
+        page.click('[data-training="schedule"]')
+        assert "Resistance: 1" in page.locator("#sciencePage").inner_text()
+        page.click('[data-training="duplicate"]')
+        assert page.locator('[data-training="start"]').count() == 2
+        page.locator('[data-training="start"]').first.click()
+        page.wait_for_selector('[data-actual="r"]')
+        page.fill('[data-actual="r"]', "9")
+        page.fill('[data-actual="w"]', "0")
+        page.fill('[data-actual="rir"]', "2")
+        page.fill('[data-actual="rpe"]', "8")
+        page.reload()
+        page.wait_for_selector('[data-actual="r"]')
+        assert page.locator('[data-actual="w"]').input_value() == "0"
+        page.click('[data-training="complete"]')
+        page.click('[data-training="finish"]')
+        page.wait_for_selector(".science-chart")
+        stored = page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1'))")
+        assert stored["history"][0]["tasks"][0]["plan"]["r"] == "8"
+        assert stored["history"][0]["done"][0]["actual"]["r"] == "9"
+        assert stored["history"][0]["done"][0]["actual"]["w"] == "0"
+        assert stored["session"] is None
+        page.select_option("#historyMetric", "r")
+        assert page.locator("#historyChart meter").get_attribute("value") == "9"
+        page.goto(base + "#groups/muscles/biceps")
+        page.wait_for_selector('#profile a[href="#groups/tendons/distalBiceps"]')
+        page.click('#profile a[href="#groups/tendons/distalBiceps"]')
+        page.wait_for_function("explore.tendons && explore.muscle === 'distalBiceps'")
+        page.goto(base + "#compare")
+        page.wait_for_selector("#compareQuery")
+        if not page.locator('[data-compare-replace="chest-press-bench-b-b"]').count():
+            page.fill("#compareQuery", "Flat bench barbell chest press")
+            page.click('[data-compare-add="chest-press-bench-b-b"]')
+        page.select_option('[data-comparison-replacement="chest-press-bench-b-b"]', "0")
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click('[data-compare-replace="chest-press-bench-b-b"]')
+        assert page.evaluate("planner.snapshot().ex[0].i") == "chest-press-bench-b-b"
+        # A reusable sequence retains its side/round/step execution order.
+        page.evaluate("""() => planner.openSaved({
+            v:3,n:'Sequence session',notes:'',
+            defs:[{id:'review-sequence',name:'Review sequence',steps:[
+                {id:'first',i:'demo-push-up',p:{r:'6',w:'0'}},
+                {id:'second',i:'demo-bodyweight-squat',p:{r:'8',w:'0'}}
+            ]}],
+            ex:[{sid:'instance-1',ref:'review-sequence',side:'both',rounds:2,between:'3',roundRest:'5',overrides:{}}]
+        })""")
+        page.goto(base + "#weekly")
+        page.wait_for_selector("#savedName")
+        page.click('[data-training="save"]')
+        page.locator('[data-training="start"]').last.click()
+        page.wait_for_selector('[data-actual="r"]')
+        active = page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session")
+        assert [x["i"] for x in active["tasks"]] == ["demo-push-up", "demo-bodyweight-squat"] * 4
+        assert [x["side"] for x in active["tasks"]] == ["right"] * 4 + ["left"] * 4
+        assert [x["plan"]["t"] for x in active["tasks"]] == ["3", "5", "3", "5", "3", "5", "3", ""]
+        page.click('[data-training="timerStart"]')
+        assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session.timer.end") is not None
+        page.click('[data-training="timerPause"]')
+        assert page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session.timer.end") is None
+        page.goto(base + "#history")
+        page.wait_for_selector("#trainingBackup")
+        with page.expect_download() as downloaded:
+            page.click('[data-training="backup"]')
+        assert downloaded.value.suggested_filename == "fitness-training-backup.json"
+        previous = page.evaluate("localStorage.getItem('fitness.training.v1')")
+        page.locator("#trainingBackup").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"v":99}'})
+        page.wait_for_function("document.querySelector('#trainingStatus').textContent.includes('Invalid backup')")
+        assert page.evaluate("localStorage.getItem('fitness.training.v1')") == previous
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.locator("#trainingBackup").set_input_files({"name":"valid.json","mimeType":"application/json","buffer":previous.encode()})
+        page.wait_for_selector("#trainingBackup")
+        assert json.loads(page.evaluate("localStorage.getItem('fitness.training.v1')")) == json.loads(previous)
+        for width in (1440, 768, 390):
+            page.set_viewport_size({"width": width, "height": 900})
+            for lang in ("hr", "en"):
+                page.locator(f'button[lang="{lang}"]').click()
+                for theme in ("light", "dark"):
+                    if page.evaluate("document.documentElement.dataset.theme") != theme:
+                        page.click("#themeToggle")
+                    for route in ("evidence", "compare", "knowledge", "weekly", "workout", "history"):
+                        page.evaluate("(route)=>location.hash=route", route)
+                        page.wait_for_function("(route)=>page===route", arg=route)
+                        assert page.locator("#sciencePage").is_visible()
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width, (width, lang, theme, route)
+        assert not errors, errors
+        print("Research links, comparison, planner handoff, scheduling, duplicate, actual log vs plan, storage reload, sequence execution, timers, backup, all muscle profiles, six routes in both languages/themes and desktop/tablet/mobile passed.")
+        browser.close()
+finally:
+    server.shutdown()

@@ -563,5 +563,16 @@ const planner=(()=>{
     matchesWords,thumb,control,commit:sequenceCommit,closePreview,
     showWorkspace:()=>{analysisMode=false;pickerVisibility();}
   });
-  return {setCatalogue,render,route,suspend,confirmReplacement,focusSet,closePreview};
+  function addFromComparison(id){
+    if(!byId.has(id)||state.ex.length>=maxExercises||plannerSequences.executionCount(state)>=plannerSequences.maxExecutions)return false;
+    applyDraft({...state,ex:state.ex.concat({i:id,sets:[blankSet()]})});return true;
+  }
+  function replaceFromComparison(index,id){
+    const source=state.ex[index],target=byId.get(id);
+    if(!source?.i||!target)return false;
+    if(!confirm((language==='en'?'Replace ':'Zamijeni ')+byId.get(source.i).name[language]+' → '+target.name[language]+'?'))return false;
+    applyDraft({...state,ex:state.ex.map((entry,i)=>i===index?{i:id,sets:plannerSets.replacementSets(byId.get(entry.i),target,entry.sets)}:entry)});return true;
+  }
+  function openSaved(draft){applyDraft(validate(plannerSequences.mergeImported(state,validate(draft))));}
+  return {setCatalogue,render,route,suspend,confirmReplacement,focusSet,closePreview,snapshot:()=>structuredClone(state),validateDraft:validate,openSaved,addFromComparison,replaceFromComparison};
 })();

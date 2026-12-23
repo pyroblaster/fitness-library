@@ -1,0 +1,711 @@
+[
+  {
+    "id": "41843416",
+    "pmid": "41843416",
+    "doi": "10.1249/mss.0000000000003897",
+    "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews.",
+    "authors": "Currier BS, D’Souza AC, Singh MAF, Lowisz CV, Rawson ES, Schoenfeld BJ, Smith-Ryan AE, Steen JP, Thomas GA, Triplett NT, Washington TA, Werner TJ, Phillips SM",
+    "year": 2026,
+    "journal": "Medicine & Science in Sports & Exercise",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+    "design": {
+      "en": "Overview of systematic reviews; position stand",
+      "hr": "Pregled sustavnih pregleda; smjernice"
+    },
+    "population": {
+      "en": "Healthy adults",
+      "hr": "Zdrave odrasle osobe"
+    },
+    "sample": {
+      "en": "137 reviews; over 30,000 participants",
+      "hr": "137 pregleda; više od 30.000 sudionika"
+    },
+    "findings": {
+      "en": "Progressive resistance training improved strength, muscle size and physical performance. Load and volume affect outcomes differently.",
+      "hr": "Progresivni trening s otporom poboljšao je snagu, veličinu mišića i tjelesnu funkciju. Opterećenje i volumen različito utječu na ishode."
+    },
+    "implications": {
+      "en": "Choose load and volume for your goal and capacity.",
+      "hr": "Odaberite opterećenje i volumen prema cilju i sposobnostima."
+    },
+    "limitations": {
+      "en": "Review methods and training protocols vary; findings concern healthy adults.",
+      "hr": "Metode pregleda i protokoli variraju; rezultati se odnose na zdrave odrasle osobe."
+    },
+    "topics": [
+      "strength",
+      "volume",
+      "progression"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "37414459",
+    "pmid": "37414459",
+    "doi": "10.1136/bjsports-2023-106807",
+    "title": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis.",
+    "authors": "Currier BS, Mcleod JC, Banfield L, Beyene J, Welton NJ, D’Souza AC, Keogh JAJ, Lin L, Coletta G, Yang A, Colenso-Semple L, Lau KJ, Verboom A, Phillips SM",
+    "year": 2023,
+    "journal": "British Journal of Sports Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37414459/",
+    "design": {
+      "en": "Systematic review and network meta-analysis",
+      "hr": "Sustavni pregled i mrežna metaanaliza"
+    },
+    "population": {
+      "en": "Healthy adults",
+      "hr": "Zdrave odrasle osobe"
+    },
+    "sample": {
+      "en": "Strength: 178 studies, 5,097 participants; hypertrophy: 119 studies, 3,364 participants",
+      "hr": "Snaga: 178 studija, 5.097 sudionika; hipertrofija: 119 studija, 3.364 sudionika"
+    },
+    "findings": {
+      "en": "Many prescriptions improved both outcomes. Heavier loads ranked highly for strength; multiple sets ranked highly for hypertrophy.",
+      "hr": "Razni protokoli poboljšali su oba ishoda. Veća opterećenja imala su visoki rang za snagu, više serija za hipertrofiju."
+    },
+    "implications": {
+      "en": "Select a sustainable prescription suited to your goal.",
+      "hr": "Odaberite održiv protokol prilagođen cilju."
+    },
+    "limitations": {
+      "en": "Network rankings include indirect comparisons and are group-level estimates.",
+      "hr": "Mrežni rangovi uključuju neizravne usporedbe i procjene na razini skupine."
+    },
+    "topics": [
+      "strength",
+      "volume"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "27433992",
+    "pmid": "27433992",
+    "doi": "10.1080/02640414.2016.1210197",
+    "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis.",
+    "authors": "Schoenfeld BJ, Ogborn D, Krieger JW",
+    "year": 2017,
+    "journal": "Journal of Sports Sciences",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Resistance-training studies in humans",
+      "hr": "Studije treninga s otporom na ljudima"
+    },
+    "sample": {
+      "en": "15 studies; 34 treatment arms",
+      "hr": "15 studija; 34 skupine"
+    },
+    "findings": {
+      "en": "Higher weekly set volume was associated with greater muscle growth.",
+      "hr": "Veći tjedni broj serija bio je povezan s većim rastom mišića."
+    },
+    "implications": {
+      "en": "Track weekly volume and adjust with recovery.",
+      "hr": "Pratite tjedni volumen i prilagodite ga oporavku."
+    },
+    "limitations": {
+      "en": "Group averages do not identify an optimal dose for every individual.",
+      "hr": "Prosjeci skupina ne određuju optimalnu dozu za pojedinca."
+    },
+    "topics": [
+      "volume",
+      "strength"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "31230110",
+    "pmid": "31230110",
+    "doi": "10.1007/s00421-019-04181-y",
+    "title": "Effects of squat training with different depths on lower limb muscle volumes.",
+    "authors": "Kubo K, Ikebukuro T, Yata H",
+    "year": 2019,
+    "journal": "European Journal of Applied Physiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31230110/",
+    "design": {
+      "en": "Randomized 10-week training study",
+      "hr": "Randomizirana desetotjedna studija treninga"
+    },
+    "population": {
+      "en": "Men undertaking squat training",
+      "hr": "Muškarci koji treniraju čučanj"
+    },
+    "sample": {
+      "en": "17 men",
+      "hr": "17 muškaraca"
+    },
+    "findings": {
+      "en": "Full squats produced greater gluteal and adductor growth than half squats; knee extensor growth was similar.",
+      "hr": "Duboki čučanj doveo je do većeg rasta gluteusa i aduktora od polučučnja; rast ekstenzora koljena bio je sličan."
+    },
+    "implications": {
+      "en": "Depth changes the muscular training stimulus.",
+      "hr": "Dubina mijenja podražaj za mišiće."
+    },
+    "limitations": {
+      "en": "Small male sample and specific training protocol.",
+      "hr": "Mali uzorak muškaraca i specifičan protokol."
+    },
+    "topics": [
+      "biomechanics",
+      "strength"
+    ],
+    "categories": [],
+    "muscles": [
+      "glutes",
+      "quadriceps",
+      "adductors"
+    ],
+    "direct": [
+      "squat-stand-b-b"
+    ],
+    "indirect": [
+      "demo-bodyweight-squat"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "25799093",
+    "pmid": "25799093",
+    "doi": "10.1080/17461391.2015.1022605",
+    "title": "Influence of bench angle on upper extremity muscular activation during bench press exercise.",
+    "authors": "Lauver JD, Cayot TE, Scheuermann BW",
+    "year": 2016,
+    "journal": "European Journal of Sport Science",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25799093/",
+    "design": {
+      "en": "Acute surface EMG study",
+      "hr": "Akutna studija površinskog EMG-a"
+    },
+    "population": {
+      "en": "Resistance-trained men",
+      "hr": "Muškarci s iskustvom treninga s otporom"
+    },
+    "sample": {
+      "en": "14 men",
+      "hr": "14 muškaraca"
+    },
+    "findings": {
+      "en": "Bench angle altered muscle electrical activity during portions of the press.",
+      "hr": "Nagib klupe promijenio je električnu aktivnost mišića tijekom dijelova potiska."
+    },
+    "implications": {
+      "en": "Angle changes the task and may shift emphasis.",
+      "hr": "Nagib mijenja zadatak i može promijeniti naglasak."
+    },
+    "limitations": {
+      "en": "Acute EMG is not a measurement of long-term growth or muscle force.",
+      "hr": "Akutni EMG nije mjera dugoročnog rasta ni mišićne sile."
+    },
+    "topics": [
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "chest",
+      "shoulders",
+      "triceps"
+    ],
+    "direct": [
+      "chest-press-bench-b-b",
+      "chest-press-incline-b-b",
+      "bb-decline-press-b-b"
+    ],
+    "indirect": [
+      "demo-push-up"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "37301370",
+    "pmid": "37301370",
+    "doi": "10.1016/j.jshs.2023.06.002",
+    "title": "Chronic effects of stretching on range of motion with consideration of potential moderating variables: A systematic review with meta-analysis.",
+    "authors": "Konrad A, Alizadeh S, Daneshjoo A, Anvar SH, Graham A, Zahiri A, Goudini R, Edwards C, Scharf C, Behm DG",
+    "year": 2024,
+    "journal": "Journal of Sport and Health Science",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37301370/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Healthy participants",
+      "hr": "Zdravi sudionici"
+    },
+    "sample": {
+      "en": "77 studies; 186 effect sizes",
+      "hr": "77 studija; 186 veličina učinka"
+    },
+    "findings": {
+      "en": "Repeated stretching improved range of motion; static and PNF methods showed larger gains in subgroup analyses.",
+      "hr": "Ponavljano istezanje povećalo je opseg pokreta; statičke i PNF metode imale su veći učinak u analizama podskupina."
+    },
+    "implications": {
+      "en": "Use regular stretching to develop range of motion.",
+      "hr": "Redovito istezanje može razvijati opseg pokreta."
+    },
+    "limitations": {
+      "en": "Protocol differences limit precise dose prescriptions.",
+      "hr": "Razlike u protokolima ograničavaju precizne preporuke doziranja."
+    },
+    "topics": [
+      "mobility"
+    ],
+    "categories": [
+      "stretching",
+      "flexibility"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "34170576",
+    "pmid": "34170576",
+    "doi": "10.1111/sms.14006",
+    "title": "Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis.",
+    "authors": "Pallarés JG, Hernández-Belmonte A, Martínez-Cava A, Vetrovsky T, Steffl M, Courel-Ibáñez J",
+    "year": 2021,
+    "journal": "Scandinavian Journal of Medicine & Science in Sports",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34170576/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Resistance-training participants",
+      "hr": "Sudionici treninga s otporom"
+    },
+    "sample": {
+      "en": "16 studies",
+      "hr": "16 studija"
+    },
+    "findings": {
+      "en": "Full range training favored strength and lower-limb hypertrophy in included studies.",
+      "hr": "Trening punog opsega pogodovao je snazi i hipertrofiji donjih ekstremiteta u uključenim studijama."
+    },
+    "implications": {
+      "en": "Consider range as a training variable.",
+      "hr": "Uzmite opseg pokreta kao varijablu treninga."
+    },
+    "limitations": {
+      "en": "Exercise and measurement choices vary; this is not injury-risk evidence.",
+      "hr": "Vježbe i mjerenja variraju; ovo nije dokaz rizika od ozljede."
+    },
+    "topics": [
+      "biomechanics",
+      "mobility"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "33917036",
+    "pmid": "33917036",
+    "doi": "10.3390/healthcare9040427",
+    "title": "Strength Training versus Stretching for Improving Range of Motion: A Systematic Review and Meta-Analysis.",
+    "authors": "Afonso J, Ramirez-Campillo R, Moscão J, Rocha T, Zacca R, Martins A, Milheiro AA, Ferreira J, Sarmento H, Clemente FM",
+    "year": 2021,
+    "journal": "Healthcare",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33917036/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Mixed training populations",
+      "hr": "Različite populacije vježbača"
+    },
+    "sample": {
+      "en": "11 studies; 452 participants",
+      "hr": "11 studija; 452 sudionika"
+    },
+    "findings": {
+      "en": "No clear difference in range gains between the two interventions was detected.",
+      "hr": "Nije utvrđena jasna razlika u povećanju opsega između dviju intervencija."
+    },
+    "implications": {
+      "en": "Resistance training through suitable ranges can also develop mobility.",
+      "hr": "Trening s otporom kroz odgovarajući opseg također može razvijati mobilnost."
+    },
+    "limitations": {
+      "en": "Heterogeneous populations and interventions.",
+      "hr": "Heterogene populacije i intervencije."
+    },
+    "topics": [
+      "mobility"
+    ],
+    "categories": [
+      "mobility",
+      "flexibility",
+      "stretching"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "36334240",
+    "pmid": "36334240",
+    "doi": "10.1007/s40279-022-01784-y",
+    "title": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis.",
+    "authors": "Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ",
+    "year": 2023,
+    "journal": "Sports Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36334240/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Healthy adults with varied resistance-training experience",
+      "hr": "Zdrave odrasle osobe s različitim iskustvom treninga s otporom"
+    },
+    "sample": {
+      "en": "15 studies",
+      "hr": "15 studija"
+    },
+    "findings": {
+      "en": "Evidence did not establish superiority of momentary muscular failure over non-failure training.",
+      "hr": "Dokazi nisu utvrdili prednost trenutnog mišićnog otkaza nad treningom bez otkaza."
+    },
+    "implications": {
+      "en": "A set need not reach failure to contribute to training.",
+      "hr": "Serija ne mora doseći otkaz da bi pridonijela treningu."
+    },
+    "limitations": {
+      "en": "Definitions of failure and proximity varied across studies.",
+      "hr": "Definicije otkaza i blizine otkazu razlikovale su se među studijama."
+    },
+    "topics": [
+      "effort",
+      "strength"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "11547894",
+    "pmid": "11547894",
+    "doi": "10.2165/00007256-200131100-00003",
+    "title": "Energy system interaction and relative contribution during maximal exercise.",
+    "authors": "Gastin PB",
+    "year": 2001,
+    "journal": "Sports Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11547894/",
+    "design": {
+      "en": "Narrative review",
+      "hr": "Narativni pregled"
+    },
+    "population": {
+      "en": "Maximal exercise literature",
+      "hr": "Literatura o maksimalnom naporu"
+    },
+    "sample": {
+      "en": "No pooled sample",
+      "hr": "Bez zbirnog uzorka"
+    },
+    "findings": {
+      "en": "Aerobic and anaerobic pathways contribute concurrently, with contributions changing by task duration.",
+      "hr": "Aerobni i anaerobni putevi djeluju istodobno, a njihov doprinos ovisi o trajanju zadatka."
+    },
+    "implications": {
+      "en": "Match conditioning tasks to their duration and demands.",
+      "hr": "Kondicijske zadatke uskladite s trajanjem i zahtjevima."
+    },
+    "limitations": {
+      "en": "Review of maximal exercise; contributions depend on measurement and protocol.",
+      "hr": "Pregled maksimalnog napora; doprinosi ovise o mjerenju i protokolu."
+    },
+    "topics": [
+      "energy"
+    ],
+    "categories": [
+      "endurance"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "33144349",
+    "pmid": "33144349",
+    "doi": "10.1136/bjsports-2020-102025",
+    "title": "Sleep and the athlete: narrative review and 2021 expert consensus recommendations.",
+    "authors": "Walsh NP, Halson SL, Sargent C, Roach GD, Nédélec M, Gupta L, Leeder J, Fullagar HH, Coutts AJ, Edwards BJ, Pullinger SA, Robertson CM, Burniston JG, Lastella M, Le Meur Y, Hausswirth C, Bender AM, Grandner MA, Samuels CH",
+    "year": 2021,
+    "journal": "British Journal of Sports Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33144349/",
+    "design": {
+      "en": "Narrative review and expert consensus",
+      "hr": "Narativni pregled i stručni konsenzus"
+    },
+    "population": {
+      "en": "Athletes",
+      "hr": "Sportaši"
+    },
+    "sample": {
+      "en": "No pooled sample",
+      "hr": "Bez zbirnog uzorka"
+    },
+    "findings": {
+      "en": "Athlete sleep needs and barriers vary; individualized sleep assessment is recommended.",
+      "hr": "Potrebe i prepreke spavanju sportaša variraju; preporučuje se individualna procjena."
+    },
+    "implications": {
+      "en": "Consider sleep alongside training load and recovery.",
+      "hr": "Razmotrite san uz opterećenje i oporavak."
+    },
+    "limitations": {
+      "en": "Consensus recommendations combine evidence and expert judgement.",
+      "hr": "Konsenzus spaja dokaze i stručnu procjenu."
+    },
+    "topics": [
+      "effort",
+      "recovery"
+    ],
+    "categories": [],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "25430598",
+    "pmid": "25430598",
+    "doi": "10.1007/s40279-014-0284-5",
+    "title": "Dose-response relationships of balance training in healthy young adults: a systematic review and meta-analysis.",
+    "authors": "Lesinski M, Hortobágyi T, Muehlbauer T, Gollhofer A, Granacher U",
+    "year": 2015,
+    "journal": "Sports Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25430598/",
+    "design": {
+      "en": "Systematic review and meta-analysis",
+      "hr": "Sustavni pregled i metaanaliza"
+    },
+    "population": {
+      "en": "Healthy participants aged 16–40",
+      "hr": "Zdravi sudionici u dobi 16–40 godina"
+    },
+    "sample": {
+      "en": "25 randomized studies",
+      "hr": "25 randomiziranih studija"
+    },
+    "findings": {
+      "en": "Balance training improved steady-state and proactive balance measures.",
+      "hr": "Trening ravnoteže poboljšao je mjere stabilne i proaktivne ravnoteže."
+    },
+    "implications": {
+      "en": "Practice control under relevant balance demands.",
+      "hr": "Vježbajte kontrolu u relevantnim zahtjevima ravnoteže."
+    },
+    "limitations": {
+      "en": "Study quality and the ability to isolate individual training variables were limited.",
+      "hr": "Kvaliteta studija i mogućnost izdvajanja pojedinih varijabli treninga bile su ograničene."
+    },
+    "topics": [
+      "mobility"
+    ],
+    "categories": [
+      "stability"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "guides": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "27531969",
+    "pmid": "27531969",
+    "doi": "10.1519/SSC.0000000000000218",
+    "title": "Application of the Repetitions in Reserve-Based Rating of Perceived Exertion Scale for Resistance Training.",
+    "authors": "Helms ER, Cronin J, Storey A, Zourdos MC",
+    "year": 2016,
+    "journal": "Strength and Conditioning Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27531969/",
+    "design": {
+      "en": "Practical narrative article",
+      "hr": "Praktični narativni članak"
+    },
+    "population": {
+      "en": "Resistance-training practice",
+      "hr": "Praksa treninga s otporom"
+    },
+    "sample": {
+      "en": "No primary sample",
+      "hr": "Bez primarnog uzorka"
+    },
+    "findings": {
+      "en": "The authors describe an effort rating anchored to estimated remaining repetitions.",
+      "hr": "Autori opisuju ocjenu napora utemeljenu na procjeni preostalih ponavljanja."
+    },
+    "implications": {
+      "en": "Record perceived effort to contextualize load and repetitions.",
+      "hr": "Bilježite subjektivni napor radi konteksta opterećenja i ponavljanja."
+    },
+    "limitations": {
+      "en": "This application article does not establish accuracy for every exercise or individual.",
+      "hr": "Članak o primjeni ne utvrđuje točnost za svaku vježbu ili pojedinca."
+    },
+    "topics": [
+      "effort"
+    ],
+    "categories": [
+      "strength",
+      "hypertrophy"
+    ],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "guides": [],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "30245619",
+    "pmid": "30245619",
+    "doi": "10.3389/fnhum.2018.00353",
+    "title": "How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing.",
+    "authors": "Zaccaro A, Piarulli A, Laurino M, Garbella E, Menicucci D, Neri B, Gemignani A",
+    "year": 2018,
+    "journal": "Frontiers in Human Neuroscience",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30245619/",
+    "design": {
+      "en": "Systematic review",
+      "hr": "Sustavni pregled"
+    },
+    "population": {
+      "en": "Healthy participants practicing slow breathing",
+      "hr": "Zdravi sudionici koji prakticiraju sporo disanje"
+    },
+    "sample": {
+      "en": "15 articles",
+      "hr": "15 članaka"
+    },
+    "findings": {
+      "en": "Studies reported changes in autonomic measures such as heart-rate variability and subjective relaxation.",
+      "hr": "Studije su zabilježile promjene autonomnih mjera poput varijabilnosti srčanog ritma i subjektivnog opuštanja."
+    },
+    "implications": {
+      "en": "Controlled slow breathing may be explored as a relaxation practice.",
+      "hr": "Kontrolirano sporo disanje može se istražiti kao praksa opuštanja."
+    },
+    "limitations": {
+      "en": "Small and heterogeneous literature; mechanisms and posture effects are not established by this review.",
+      "hr": "Mala i heterogena literatura; pregled ne utvrđuje mehanizme ni učinke na posturu."
+    },
+    "topics": [
+      "recovery",
+      "breathing"
+    ],
+    "categories": [],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "guides": [
+      "breathing"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "34580864",
+    "pmid": "34580864",
+    "doi": "10.1002/14651858.CD009790.pub2",
+    "title": "Exercise therapy for chronic low back pain.",
+    "authors": "Hayden JA, Ellis J, Ogilvie R, Malmivaara A, van Tulder MW",
+    "year": 2021,
+    "journal": "Cochrane Database of Systematic Reviews",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34580864/",
+    "design": {
+      "en": "Cochrane systematic review of randomized trials",
+      "hr": "Cochrane sustavni pregled randomiziranih ispitivanja"
+    },
+    "population": {
+      "en": "Adults with chronic nonspecific low back pain lasting more than 12 weeks",
+      "hr": "Odrasli s kroničnom nespecifičnom križoboljom duljom od 12 tjedana"
+    },
+    "sample": {
+      "en": "249 trials",
+      "hr": "249 ispitivanja"
+    },
+    "findings": {
+      "en": "Exercise improved pain versus usual care, placebo or no treatment; average functional improvement was smaller than the review’s clinical threshold.",
+      "hr": "Vježbanje je poboljšalo bol u usporedbi s uobičajenom skrbi, placebom ili bez liječenja; prosječno poboljšanje funkcije bilo je ispod kliničkog praga pregleda."
+    },
+    "implications": {
+      "en": "Exercise may be one component of an individually assessed management approach.",
+      "hr": "Vježbanje može biti dio individualno procijenjenog pristupa liječenju."
+    },
+    "limitations": {
+      "en": "Heterogeneity, risk of bias and variable interventions limit exercise-specific conclusions. Educational summary only.",
+      "hr": "Heterogenost, rizik pristranosti i raznolike intervencije ograničavaju zaključke o pojedinoj vježbi. Samo edukativni sažetak."
+    },
+    "topics": [
+      "pain"
+    ],
+    "categories": [],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "guides": [
+      "pain"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
+  }
+]
