@@ -115,6 +115,7 @@ function renderBrowse(){
 
 function translate() {
   document.documentElement.lang = language;
+  all('[data-science-text]').forEach(el=>el.textContent=science.l(el.dataset.scienceText));
   all('[data-text]').forEach(el => el.textContent = t(el.dataset.text));
   all('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
   all('button[lang]').forEach(el => el.setAttribute('aria-pressed',el.lang === language));
@@ -145,7 +146,14 @@ function options(id, label, entries) {
 }
 
 const normalizeSearch = value => String(value).toLowerCase().normalize('NFD')
-  .replace(/\p{Diacritic}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+  .replace(/\p{Diacritic}/gu,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').replace(/\bpushup\b/g,'push up').replace(/\bpullup\b/g,'pull up').replace(/\bbenchpress\b/g,'bench press').trim();
+function relevance(names,body,value){
+  const q=normalizeSearch(value);if(!q)return 0;
+  const terms=q.split(' '),titles=names.map(normalizeSearch),text=normalizeSearch(body),haystack=titles.join(' ')+' '+text;
+  const words=haystack.split(' ');
+  if(!terms.every(term=>words.some(word=>word===term||(term.length>=4&&word.startsWith(term)))))return -1;
+  return titles.includes(q)?100:titles.some(title=>(' '+title+' ').includes(' '+q+' '))?80:terms.every(term=>titles.some(title=>title.split(' ').includes(term)))?60:terms.every(term=>words.includes(term))?20:5;
+}
 function matches(e) {
   if(active==='sports'){
     if(!e.sports?.some(entry=>(!browseSection||entry.sport===browseSection)&&(!browseFamily||entry.group===browseFamily)))return false;
@@ -172,11 +180,12 @@ function matches(e) {
   const search = normalizeSearch(query.value);
   if (!search) return true;
   const haystack = normalizeSearch(terms.join(' '));
-  return search.split(' ').every(word => haystack.includes(word));
+  return relevance(Object.values(e.name),haystack,search)>=0;
 }
 
 function results() {
   const list=data.filter(matches);
+  if(query.value.trim())list.sort((a,b)=>relevance(Object.values(b.name),'',query.value)-relevance(Object.values(a.name),'',query.value));
   if(active==='sports'){
     // Show sport-specific technique before the supporting gym exercises.
     const dedicated=exercise=>exercise.sports?.some(entry=>entry.specific&&(!browseSection||entry.sport===browseSection));
@@ -188,8 +197,12 @@ function results() {
   const painLinks=active==='sports'?'':painMap.searchLinks(query.value);
   $('#painMatches').hidden=!painLinks;
   $('#painMatches').innerHTML=painLinks;
+  $('#guideSearchHeading').hidden=!(breathingLinks||painLinks);
+  const anatomyLinks=active==='sports'?'':science.anatomySearch(query.value);
+  $('#anatomyMatches').hidden=!anatomyLinks;$('#anatomyMatches').innerHTML=anatomyLinks;
   const researchLinks=active==='sports'?'':science.searchLinks(query.value);
   $('#researchMatches').hidden=!researchLinks;$('#researchMatches').innerHTML=researchLinks;
+  $('#exerciseSearchHeading').hidden=!query.value.trim();
   const pages = Math.ceil(list.length/pageSize);
   resultPage = Math.max(0, Math.min(resultPage, pages-1));
   $('#count').textContent = list.length ? t('results')+' · '+list.length : t('empty');
@@ -298,7 +311,7 @@ function navigate(hash, preserveFilters=false) {
     explore.muscle=value==='tendons'?(['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'achilles'):value==='muscles'&&family&&(faces.front[family]||faces.rear[family])&&family!=='neutral'&&!['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'chest';
     explore.exercise=null;
     explore.zoom=1;
-    if(value==='atlas')atlas.tissue='all';
+    if(value==='atlas'){atlas.tissue='all';if(family){try{atlas.query=decodeURIComponent(family);}catch{atlas.query='';}atlas.area=atlas.side='';atlas.chosen=null;}}
     if(value==='muscles')body3D.focus();
   }
   breathingSelection = route==='breathing'?value||'':'';
@@ -348,7 +361,7 @@ function globalSearch(value) {
   navigate('#library');
   query.value=value;
   results();
-  $('#count').scrollIntoView({block:'start'});
+  $('#libraryResults').scrollIntoView({block:'start'});
   query.focus({preventScroll:true});
 }
 
@@ -446,6 +459,7 @@ async function loadJSON(file) {
 loadJSON('anatomy').then(payload => {
   anatomy = payload;
   if (page === 'groups') renderAnatomy();
+  if (page === 'library'&&query.value)results();
 }).catch(error => {
   console.error(error);
   $('#groups').textContent = t('error');

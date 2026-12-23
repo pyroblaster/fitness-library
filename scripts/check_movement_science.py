@@ -47,6 +47,19 @@ try:
         page.goto(base + "#evidence")
         page.wait_for_selector("#research-37414459")
         page.locator('button[lang="en"]').click()
+        page.evaluate("globalSearch('RIR')")
+        page.wait_for_selector('#researchMatches a[href="#knowledge/effort"]')
+        assert page.locator('#researchMatches a[href="#evidence/27531969"]').count() == 1
+        assert page.locator("#breathingMatches").is_hidden()
+        page.evaluate("globalSearch('Musculus biceps brachii')")
+        page.wait_for_selector('#anatomyMatches a[href="#groups/muscles/biceps"]')
+        page.evaluate("globalSearch('supraspinatus')")
+        page.wait_for_selector('#anatomyMatches a[href^="#groups/atlas/"]')
+        page.locator('#anatomyMatches a[href^="#groups/atlas/"]').first.click()
+        page.wait_for_selector('#atlasQuery')
+        page.wait_for_function("document.querySelector('#atlasQuery').value.toLowerCase().includes('supraspinatus')")
+        page.goto(base + "#evidence")
+        page.wait_for_selector("#evidenceQuery")
         page.fill("#evidenceQuery", "Lauver")
         assert page.locator(".science-paper").count() == 1
         page.locator('[data-science-exercise="chest-press-bench-b-b"]').click()
@@ -60,15 +73,18 @@ try:
         page.fill("#compareQuery", "push-up")
         page.click('[data-compare-add="demo-push-up"]')
         assert page.locator("#compareTable table thead th").count() == 3
+        assert page.locator(".science-differences").get_by_text("Key differences").count() == 1
+        assert page.locator('.science-differences a[href="#evidence/29541130"]').count() == 1
         page.click('[data-compare-plan="demo-push-up"]')
         page.wait_for_selector("#plannerWorkspace")
         assert page.evaluate("planner.snapshot().ex[0].i") == "demo-push-up"
         page.locator('[data-value="r"][data-entry="0"][data-set="0"]').fill("8")
         page.locator('[data-value="w"][data-entry="0"][data-set="0"]').fill("2.5")
+        page.fill("#plannerName", "Test session")
+        page.click("#plannerSaveWorkout")
+        assert "Workout saved" in page.locator("#plannerStatus").inner_text()
         page.goto(base + "#weekly")
         page.wait_for_selector("#savedName")
-        page.fill("#savedName", "Test session")
-        page.click('[data-training="save"]')
         page.click('[data-training="schedule"]')
         assert "Resistance: 1" in page.locator("#sciencePage").inner_text()
         page.click('[data-training="duplicate"]')
@@ -94,6 +110,11 @@ try:
         assert page.locator("#historyChart meter").get_attribute("value") == "9"
         page.goto(base + "#groups/muscles/biceps")
         page.wait_for_selector('#profile a[href="#groups/tendons/distalBiceps"]')
+        page.locator('#profile .anatomy-section summary').nth(1).click()
+        page.select_option('#anatomyRole','primary')
+        assert page.locator('#anatomyRelated .secondary').count() == 0
+        page.select_option('#anatomyRole','secondary')
+        assert page.locator('#anatomyRelated .primary').count() == 0
         page.click('#profile a[href="#groups/tendons/distalBiceps"]')
         page.wait_for_function("explore.tendons && explore.muscle === 'distalBiceps'")
         page.goto(base + "#compare")
@@ -105,6 +126,15 @@ try:
         page.once("dialog", lambda dialog: dialog.accept())
         page.click('[data-compare-replace="chest-press-bench-b-b"]')
         assert page.evaluate("planner.snapshot().ex[0].i") == "chest-press-bench-b-b"
+        page.goto(base + "#planner")
+        page.wait_for_selector("#plannerStartWorkout")
+        page.click("#plannerStartWorkout")
+        page.wait_for_selector("[data-actual]")
+        current = page.evaluate("JSON.parse(localStorage.getItem('fitness.training.v1')).session")
+        assert current["workoutId"] is None
+        assert current["tasks"][0]["i"] == "chest-press-bench-b-b"
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click('[data-training="discard"]')
         # A reusable sequence retains its side/round/step execution order.
         page.evaluate("""() => planner.openSaved({
             v:3,n:'Sequence session',notes:'',

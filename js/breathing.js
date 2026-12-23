@@ -104,7 +104,7 @@ const breathing = (() => {
     const words=normalizeSearch(value);
     if(!words)return true;
     const haystack=normalizeSearch(searchable(exercise)+' '+ui(exercise.group));
-    return words.split(' ').every(word=>haystack.includes(word));
+    return relevance(Object.values(exercise.name),haystack,words)>=0;
   }
   function searchLinks(value){
     if(!payload||!normalizeSearch(value))return '';

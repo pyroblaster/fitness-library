@@ -124,7 +124,7 @@
             <a class="journal-row" href="#breathing"><h3><span data-text="journalBreathing"></span><span data-icon="arrowUpRight"></span></h3><p data-text="journalBreathingCopy"></p></a>
             <a class="journal-row" href="#pain"><h3><span data-text="journalPain"></span><span data-icon="arrowUpRight"></span></h3><p data-text="journalPainCopy"></p></a>
           </div>
-          <aside class="journal-callout"><span data-text="journalPrinciples"></span><p data-text="journalPrinciplesCopy"></p></aside>
+          <div class="journal-list journal-science-links"><a class="journal-row" href="#evidence"><h3><span data-science-text="Evidence Library"></span><span data-icon="arrowUpRight"></span></h3><p data-science-text="Explore verified studies and their practical limitations."></p></a><a class="journal-row" href="#knowledge"><h3><span data-science-text="Knowledge Center"></span><span data-icon="arrowUpRight"></span></h3><p data-science-text="Understand training principles through concise articles."></p></a></div><aside class="journal-callout"><span data-text="journalPrinciples"></span><p data-text="journalPrinciplesCopy"></p></aside>
         </section>
       </div>
       <section class="journal-category-strip" aria-labelledby="journalCategoriesTitle">
@@ -159,10 +159,12 @@
         <select id="level" data-label="level"></select>
         <button id="reset" data-text="reset"></button>
       </div>
+      <section id="researchMatches" class="search-group" hidden></section><section id="anatomyMatches" class="search-group" hidden></section>
+      <h3 id="guideSearchHeading" data-science-text="Guides" hidden></h3>
+      <section id="breathingMatches" class="search-group" hidden></section>
+      <section id="painMatches" class="search-group" hidden></section>
+      <h3 id="exerciseSearchHeading" data-science-text="Exercises" hidden></h3>
       <p id="count" role="status"></p>
-      <section id="breathingMatches" hidden></section>
-      <section id="painMatches" hidden></section>
-      <section id="researchMatches" hidden></section>
       <div id="cards"></div>
       <div id="pagination" class="pagination" hidden>
         <button id="previousPage" data-text="previousPage"></button>

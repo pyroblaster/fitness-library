@@ -707,5 +707,60 @@
     ],
     "reviewed": "2026-12-23",
     "status": "verified-abstract"
+  },
+  {
+    "id": "29541130",
+    "pmid": "29541130",
+    "doi": "10.1016/j.jesf.2017.06.003",
+    "title": "Low-load bench press and push-up induce similar muscle hypertrophy and strength gain.",
+    "authors": "Kikuchi N, Nakazato K",
+    "year": 2017,
+    "journal": "Journal of Exercise Science & Fitness",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29541130/",
+    "design": {
+      "en": "Randomized parallel-group training study, twice weekly for eight weeks",
+      "hr": "Randomizirana studija paralelnih skupina, dvaput tjedno tijekom osam tjedana"
+    },
+    "population": {
+      "en": "Young men aged 19–22",
+      "hr": "Mladi muškarci u dobi 19–22 godine"
+    },
+    "sample": {
+      "en": "18 participants, nine per group",
+      "hr": "18 sudionika, devet po skupini"
+    },
+    "findings": {
+      "en": "Both groups improved bench-press strength and chest and triceps muscle thickness. The study also assessed biceps thickness, repetition performance and medicine-ball throwing. Push-up position was adjusted, including kneeling, to approximate the load of a bench press at 40% of one-repetition maximum.",
+      "hr": "Obje skupine poboljšale su snagu potiska s klupe te debljinu prsnih mišića i tricepsa. Studija je također procijenila debljinu bicepsa, broj ponavljanja i bacanje medicinke. Položaj skleka prilagođen je, uključujući klečanje, radi približavanja opterećenju potiska od 40% maksimuma jednog ponavljanja."
+    },
+    "implications": {
+      "en": "A suitably adjusted push-up can be a practical low-load pressing alternative when equipment is unavailable.",
+      "hr": "Prikladno prilagođeni sklek može biti praktična alternativa potisku s malim opterećenjem kada oprema nije dostupna."
+    },
+    "limitations": {
+      "en": "Small male sample, eight weeks and matched low-load protocol. The results cannot establish equivalence for all push-up variations, heavy bench pressing or other populations.",
+      "hr": "Mali uzorak muškaraca, osam tjedana i protokol usklađenog malog opterećenja. Rezultati ne utvrđuju jednakovrijednost svih varijanti sklekova, teških potisaka ili drugih populacija."
+    },
+    "topics": [
+      "strength",
+      "biomechanics"
+    ],
+    "categories": [],
+    "muscles": [
+      "chest",
+      "triceps"
+    ],
+    "direct": [
+      "chest-press-bench-b-b"
+    ],
+    "indirect": [
+      "demo-push-up"
+    ],
+    "comparison": [
+      "demo-push-up",
+      "chest-press-bench-b-b"
+    ],
+    "reviewed": "2026-12-23",
+    "status": "verified-abstract"
   }
 ]

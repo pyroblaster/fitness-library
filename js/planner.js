@@ -303,7 +303,7 @@ const planner=(()=>{
             <button type="button" class="planner-primary planner-mobile-only" data-picker-toggle aria-controls="plannerPicker">${icon('plus')} ${ui('choose')}</button></div>
           <div class="planner-workout-form">
             <label for="plannerName">${ui('name')}</label><input id="plannerName" maxlength="80" placeholder="${ui('namePlaceholder')}" value="${safe(state.n)}">
-            <div class="planner-metrics" aria-label="${ui('workout')}">
+            <div class="planner-workflow"><button type="button" class="planner-secondary" id="plannerSaveWorkout">${science.l("Save workout")}</button><button type="button" class="planner-primary" id="plannerStartWorkout">${science.l("Start workout")}</button><a href="#weekly">${science.l("Open saved workouts")} ${icon("arrow")}</a></div><div class="planner-metrics" aria-label="${ui('workout')}">
               <div><span>${ui('exerciseCount')}</span><strong id="plannerExerciseCount">0</strong></div>
               <div><span>${ui('setCount')}</span><strong id="plannerSetCount">0</strong></div>
               <div title="${ui('volumeHelp')}"><span>${ui('volume')}</span><strong id="plannerVolume">–</strong></div>
@@ -321,6 +321,8 @@ const planner=(()=>{
       <section id="workoutAnatomy" class="planner-panel" aria-label="${t('analysisUi').title}"></section></div>`;
     fillPickerFilters();pickerResults();renderWorkout();sequenceUI.renderPanel();metrics();pickerVisibility();
     $('#plannerNotes').value=state.notes;
+    $('#plannerSaveWorkout').onclick=()=>{$('#plannerStatus').textContent=training.saveDraft()?science.l("Workout saved. Schedule it or start now."):science.l("Build a workout in the planner first.");};
+    $('#plannerStartWorkout').onclick=()=>{if(!plannerSequences.executionCount(state))$('#plannerStatus').textContent=science.l("Build a workout in the planner first.");else training.startDraft();};
     $('#plannerName').oninput=e=>{state.n=e.target.value;persist();};
     $('#plannerNotes').oninput=e=>{state.notes=e.target.value;persist();};
     $('#plannerPickerQuery').oninput=e=>{pickerQuery=e.target.value;visible=30;pickerResults(true);};

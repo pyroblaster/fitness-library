@@ -22,7 +22,7 @@ const painMap = (() => {
     const region=regionFor(topic);
     const haystack=normalizeSearch([topic.name,region.name,topic.pattern,topic.impact,topic.approach]
       .flatMap(Object.values).join(' ')+' '+ui(topic.kind));
-    return words.split(' ').every(word=>haystack.includes(word));
+    return relevance(Object.values(topic.name).concat(Object.values(region.name)),haystack,words)>=0;
   }
   function searchLinks(value){
     if(!payload||!normalizeSearch(value))return '';

@@ -94,3 +94,5 @@ The planner workspace adds compact Create sequence and Add sequence controls bes
 ## Movement science modules
 
 `css/science.css` extends the journal tokens for research records, compact form toolbars, responsive comparison tables, weekly schedule, execution cards and accessible native progress meters. Publication records use editorial headings and thin dividers; planner controls retain compact sans-serif form fields. Tables scroll within their container on narrow screens. Anatomy and exercise demonstrations reuse the existing media and semantic colors.
+
+Science routes use consistent bordered inputs, accent primary controls, neutral secondary controls and semantic destructive controls. Functional anatomy, exercises and evidence use native disclosure sections. The workout mode displays progress and planned versus actual fields.

@@ -135,6 +135,10 @@ try:
                 page.wait_for_selector("#respiratoryCanvas")
             elif destination=="#pain":
                 page.wait_for_selector("#painTitle")
+            elif destination=="#evidence":
+                page.wait_for_selector("#evidenceQuery")
+            elif destination=="#knowledge":
+                page.wait_for_selector("#knowledge-strength")
             else:
                 page.wait_for_selector("#library")
                 if destination.startswith("#category/"):

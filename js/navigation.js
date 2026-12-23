@@ -22,7 +22,7 @@ const navigation=(()=>{
         ...Object.keys(sportSections).filter(id=>sportsCounts.sections[id]).map(id=>link(sportHash(id),t('sportNames')[id])),
         link(sportHash(),t('allSports'))
       ])],
-      guides:[column(ui('guides'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#evidence',science.title('evidence')),link('#knowledge',science.title('knowledge')),link('#about',t('about'))])],
+      guides:[column(ui('guides'),[link('#evidence',science.title('evidence')),link('#knowledge',science.title('knowledge')),link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#about',t('about'))])],
       planner:[column(ui('planner'),[link('#planner',ui('create')),link('#planner/import',ui('import')),link('#planner/share',ui('share')),link('#weekly',science.title('weekly')),link('#workout',science.title('workout')),link('#history',science.title('history'))])]
     };
   }

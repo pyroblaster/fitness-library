@@ -143,16 +143,23 @@ function renderMuscle() {
     ${explore.tendons ? `<h3>${t('connected')}</h3>
       <button class="linked" data-linked="${m.muscle}">${safe(anatomy.muscles[m.muscle][language])} ${icon('arrow')}</button>
       <small>${id==='achilles' && explore.three ? t('gold') : t('approximate')}</small>` : ''}
-    ${explore.tendons ? '' : `<h3>${t('related')} (${related.length})</h3>
-    ${related.slice(0,12).map(e => {
-      const role = regions(e,'primary').includes(id) ? 'primary' : 'secondary';
-      return `<div class="related"><button data-open="${safe(e.id)}">${safe(e.name[language])}
-        <span class="${role}">${t(role+'Role')}</span></button>
-        <button data-map="${safe(e.id)}" aria-pressed="false" aria-label="${t('showMap')} · ${safe(e.name[language])}" title="${t('showMap')}">${icon('groups')}</button></div>`;
-    }).join('')}
-    ${related.length ? `<a class="libraryLink" href="#muscle/${id}">${t('viewLibrary')} ${icon('arrow')}</a>` : ''}`}`;
-  if(!explore.tendons)$('#profile').insertAdjacentHTML('beforeend',science.muscleHTML(id));
-  updateLegend();
+    ${explore.tendons ? '' : `<details class="anatomy-section" open><summary>${science.l('Anatomy')}</summary>${science.muscleHTML(id)}</details><details class="anatomy-section"><summary>${science.l('Exercises')} (${related.length})</summary><h3>${t('related')} (${related.length})</h3>
+    <label class="anatomy-role-filter">${science.l('Muscle role')}<select id="anatomyRole"><option value="">${science.l('All roles')}</option><option value="primary">${t('primaryRole')}</option><option value="secondary">${t('secondaryRole')}</option></select></label><div id="anatomyRelated"></div>
+    ${related.length ? `<a class="libraryLink" href="#muscle/${id}">${t('viewLibrary')} ${icon('arrow')}</a>` : ''}</details><details class="anatomy-section"><summary>${science.l('Evidence')}</summary>${science.muscleEvidence(id)}</details>`}`;
+  if(!explore.tendons){
+    const select=$('#anatomyRole');
+    const paint=()=>{
+      const list=related.filter(e=>!select.value||(regions(e,'primary').includes(id)?'primary':'secondary')===select.value);
+      $('#anatomyRelated').innerHTML=list.slice(0,12).map(e=>{
+        const role=regions(e,'primary').includes(id)?'primary':'secondary';
+        return `<div class="related"><button data-open="${safe(e.id)}">${safe(e.name[language])}
+          <span class="${role}">${t(role+'Role')}</span></button>
+          <button data-map="${safe(e.id)}" aria-pressed="false" aria-label="${t('showMap')} · ${safe(e.name[language])}" title="${t('showMap')}">${icon('groups')}</button></div>`;
+      }).join('')||'<p>'+t('empty')+'</p>';
+      updateLegend();
+    };
+    select.onchange=paint;paint();
+  }else updateLegend();
 }
 
 function updateLegend() {
