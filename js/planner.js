@@ -110,7 +110,7 @@ const planner=(()=>{
     const matches=catalogue.filter(e=>{
       if(pickerMuscle&&!muscleIds(e).includes(pickerMuscle))return false;
       if(pickerEquipment&&!equipmentFilterEntries(e,language).some(([key])=>key===pickerEquipment))return false;
-      const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
+      const text=normalizeSearch([e.name.hr,e.name.en,e.equipment.hr,e.equipment.en,e.categories.includes('hypertrophy')?'bodybuilding body building bodibilding izgradnja mišića hypertrophy hipertrofija':'',...Object.values(e.muscles.names).map(m=>m.latin),...(e.sports||[]).flatMap(({sport})=>[sport,translations.hr.sportNames[sport],translations.en.sportNames[sport]])].join(' '));
       return words.every(word=>text.includes(word));
     });
     $('#plannerPickerCount').textContent=t('results')+' · '+matches.length;

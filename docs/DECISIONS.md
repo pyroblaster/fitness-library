@@ -76,3 +76,7 @@ The project owner requested one Machine equipment filter in the library and plan
 On 2026-12-23, the project owner requested additional research-linked pain presentations, a 3D pain map and atlas pan/reset controls. The pain map reuses the existing 3D body renderer and retains 2D fallback and region-list selection. The detailed atlas supports independent screen-space translation in addition to rotation and zoom.
 
 The owner requested fullscreen and mouse-wheel zoom in Anatomy Explorer. Both 3D viewports provide native fullscreen with an expanded-overlay alternative and preserve their camera controls.
+
+## Bodybuilding catalogue expansion
+
+The owner requested more bodybuilding exercises, more relevant exercise details and a correction to pain-map overflow. Add genuine movement variations using the existing anatomy renderer and stable catalogue, and provide bilingual category-aware training examples and movement-family guidance in details. Training examples remain educational and do not prefill the Workout Planner. Constrain the shared 3D canvas and markers to the pain map surface.

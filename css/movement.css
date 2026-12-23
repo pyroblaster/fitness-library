@@ -27,3 +27,16 @@
 }
 .card {position:relative}
 .card .motion-badge {position:absolute;top:10px;right:10px;border:1px solid #ffffff20;background:#10171ee6;padding:3px 7px;border-radius:6px;letter-spacing:.04em;font-size:11px;font-weight:600}
+
+.exercise-guidance {margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.exercise-guidance h3 {margin-top:0}
+.exercise-guidance h4 {margin-top:14px}
+.exercise-guidance-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.exercise-guidance-grid>div {padding:10px;background:var(--panel);border-radius:8px}
+.exercise-guidance-grid strong {font-size:13px;color:var(--muted)}
+.exercise-guidance small {color:var(--muted);display:block;line-height:1.5}
+.exercise-guidance a {color:var(--accent);text-decoration:underline}
+.exercise-guidance-links {display:grid;gap:6px;margin-top:8px}
+.exercise-guidance-links button {display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.exercise-guidance-links svg {width:15px;flex-shrink:0}
+@media(max-width:540px){.exercise-guidance-grid {grid-template-columns:1fr}}

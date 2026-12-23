@@ -110,3 +110,5 @@ The Sports menu lists available disciplines. A sport opens a collection with the
 The detailed atlas provides an explicit pan mode (✥), shift-drag and camera reset. The Pain Map defaults to rotatable 3D anatomy and retains an accessible region list and 2D front/back alternative.
 
 Both 3D anatomy viewports support fullscreen and mouse-wheel zoom while the pointer is over the model. Keep the exit control and camera actions available in fullscreen.
+
+Exercise detail cards include a compact training application section with movement-specific cues, illustrative training ranges, rest and progression plus relevant existing variations. The pain map canvas is clipped to its own aspect ratio and marker buttons remain within the map surface.

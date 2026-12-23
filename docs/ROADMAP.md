@@ -8,13 +8,15 @@ The library supports combined group, category, equipment and difficulty filters,
 
 The sticky central navigation provides Anatomy, Exercises, Sports, Guides and Workout Planner disclosure menus, site-wide search, persisted light/dark themes and a compact mobile menu. The library retains its contextual exercise-group browser and movement submenus.
 
-All 936 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
+All 1104 exercise records have 3D previews and interactive demonstrations with skeletal, muscle and tendon layers. The original SVGs are no longer displayed. Browser checks cover both languages, playback, reduced motion, fallback and responsive layouts. Remaining work includes physical-device and screen reader testing, independent movement and tissue review, and deployment testing.
 
 The catalogue now includes 47 machine variations from 32 movement families and 34 newly authored flexibility and stretching variations. Existing mobility entries were classified where appropriate, so flexibility and stretching contain 107 and 52 records respectively. All exercise, breathing and pain-map WebPs were regenerated with transparent backgrounds, and live anatomy and movement surfaces follow the theme. Further work includes independent review of exercise poses, anatomical associations and machine-specific contacts.
 
 A Sports collection is implemented with Pole Dance as the first discipline. It includes 19 new pole-specific demonstrations and 18 existing conditioning and flexibility exercises with reusable metadata and stable IDs. The new pole model and fixed-grip motion use the shared renderer. Additional disciplines and independently reviewed higher-level skills remain future work.
 
 The Pain Map now covers 19 regions and 29 pain presentations with 53 source entries. Interactive 3D rotation and markers reuse the anatomical model, with a 2D fallback. The detailed atlas supports pan and reset controls. Independent clinical review remains pending.
+
+The bodybuilding expansion adds 168 variations across 53 movement families, bringing the hypertrophy filter to 670 records. All exercise details now include movement-family guidance, example training ranges, progression and related movements. The pain-map canvas is constrained to its view area.
 
 ## Pre-redesign baseline
 

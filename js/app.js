@@ -172,6 +172,7 @@ function matches(e) {
   terms.push(...muscles,...muscles.map(id => t('muscles')[id]),...e.categories.flatMap(id =>
     [translations.hr.categoriesMap[id],translations.en.categoriesMap[id]]));
   terms.push(...(e.sports||[]).flatMap(({sport,group})=>[translations.hr.sportNames[sport],translations.en.sportNames[sport],translations.hr.sportGroups[group],translations.en.sportGroups[group],sport]));
+  if(e.categories.includes('hypertrophy'))terms.push('bodybuilding','body building','bodibilding','izgradnja mišića');
   const search = normalizeSearch(query.value);
   if (!search) return true;
   const haystack = normalizeSearch(terms.join(' '));
@@ -227,9 +228,14 @@ function details(e) {
     <h3>${t('mistakes')}</h3><ul>${list('commonMistakes')}</ul>
     ${['primary','secondary'].map(key => `<h3>${t(key==='primary'&&e.categories.includes('stretching')?'stretchTarget':key)}</h3><ul>${muscles(key)}</ul>`).join('')}
     <h3>${t('activation')}</h3><p>${local('muscleActivation')}</p>
+    ${exerciseGuidance.html(e)}
     ${e.sources?.length?'<h3>'+t('source')+'</h3><ul>'+e.sources.map(source=>'<li><a href="'+safe(source.url)+'" target="_blank" rel="noopener noreferrer">'+safe(source.label)+'</a></li>').join('')+'</ul>':''}
     <small>${t('aboutLead')}</small>`;
   dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.querySelectorAll('[data-related-exercise]').forEach(button=>button.onclick=()=>{
+    details(data.find(item=>item.id===button.dataset.relatedExercise));
+    dialog.querySelector('.close').focus({preventScroll:true});
+  });
   dialog.showModal();
   movement.mount(e);
   dialog.scrollTop = 0;

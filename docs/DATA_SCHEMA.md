@@ -123,3 +123,5 @@ Plan for:
 - Preserve exercise IDs used for favorites. Check filters, details and search against the migrated dataset before retiring the previous format.
 
 The pain map projects front/rear marker coordinates onto the existing rotatable Écorché view. Marker placement remains approximate. The same region list and 2D images remain usable when WebGL is unavailable.
+
+The bodybuilding family table is `scripts/bodybuilding_families.tsv`. It expands the existing pose patterns and selected new movement styles. The detail view uses shared bilingual movement-family guidance in `js/exercise-guidance.js` and category-specific illustrative training ranges. Related variants resolve to stable existing exercise IDs.

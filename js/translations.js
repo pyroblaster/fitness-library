@@ -25,7 +25,7 @@ const translations = {
     "exerciseFamilies": {
       "poleBasics": "Osnove i hvatovi", "poleSpins": "Okreti uz šipku", "poleClimbs": "Penjanja i izdržaji", "poleConditioning": "Kondicijske vježbe uz šipku", "poleFlexibility": "Istezanje uz šipku",
       "machinePush": "Potisci na spravama", "machinePull": "Povlačenja na spravama", "machineLegs": "Noge i kukovi na spravama", "machineCore": "Trup na spravama", "activeHip": "Aktivni kukovi i noge", "activeUpper": "Aktivna ramena i ruke", "activeSpine": "Aktivna kralježnica i vrat", "activeAnkle": "Aktivni gležnjevi", "stretchHip": "Istezanje kukova i nogu", "stretchUpper": "Istezanje ruku i ramena", "stretchSpine": "Istezanje vrata i trupa", "stretchAnkle": "Istezanje gležnjeva i stopala",
-      "chestpress": "Potisci za prsa", "pushup": "Sklekovi", "fly": "Letenje za prsa",
+      "dip": "Propadanja na ručama", "chestpress": "Potisci za prsa", "pushup": "Sklekovi", "fly": "Letenje za prsa",
       "row": "Veslanja", "pulldown": "Povlačenja odozgo", "pullup": "Zgibovi",
       "straightpull": "Povlačenja ravnim rukama", "shrug": "Podizanje ramena",
       "pullapart": "Razvlačenje trake",
@@ -56,6 +56,7 @@ const translations = {
     "primary": "Primarni mišići",
     "secondary": "Sekundarni mišići",
     "activation": "Uloga mišića",
+    "exerciseGuidance": {"title": "Primjena u treningu", "example": "Primjer početnog opterećenja", "rest": "Odmor", "progression": "Napredovanje", "related": "Povezane varijacije", "context": "Opći primjeri za zdrave odrasle osobe, uz individualnu prilagodbu. Izvori:"},
     "stretchTarget": "Cilj istezanja",
     "instructions": "Upute",
     "mistakes": "Česte greške",
@@ -454,7 +455,7 @@ const translations = {
     "exerciseFamilies": {
       "poleBasics": "Fundamentals & grips", "poleSpins": "Pole spins", "poleClimbs": "Climbs & holds", "poleConditioning": "Pole conditioning", "poleFlexibility": "Pole stretches",
       "machinePush": "Machine pushing", "machinePull": "Machine pulling", "machineLegs": "Machine legs & hips", "machineCore": "Machine core", "activeHip": "Active hips & legs", "activeUpper": "Active shoulders & arms", "activeSpine": "Active spine & neck", "activeAnkle": "Active ankles", "stretchHip": "Hip & leg stretches", "stretchUpper": "Upper body stretches", "stretchSpine": "Neck & spine stretches", "stretchAnkle": "Ankle & foot stretches",
-      "chestpress": "Chest presses", "pushup": "Push-ups", "fly": "Chest flyes",
+      "dip": "Parallel-bar dips", "chestpress": "Chest presses", "pushup": "Push-ups", "fly": "Chest flyes",
       "row": "Rows", "pulldown": "Pulldowns", "pullup": "Pull-ups & chin-ups",
       "straightpull": "Straight-arm pulldowns", "shrug": "Shrugs", "pullapart": "Band pull-aparts",
       "press": "Overhead presses", "raise": "Shoulder raises", "upright": "Upright rows",
@@ -482,6 +483,7 @@ const translations = {
     "primary": "Primary muscles",
     "secondary": "Secondary muscles",
     "activation": "Muscle role",
+    "exerciseGuidance": {"title": "Training application", "example": "Illustrative starting range", "rest": "Rest", "progression": "Progression", "related": "Related variations", "context": "General examples for healthy adults, to be adapted individually. References:"},
     "stretchTarget": "Stretch target",
     "instructions": "Instructions",
     "mistakes": "Common mistakes",

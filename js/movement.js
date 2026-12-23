@@ -282,7 +282,7 @@ const movement = (()=>{
     p.points=bounds(p.id,p.variant);
     p.loaded=true;
     gl.uniform1iv(uniform('roles[0]'),groups.map(id=>regions(e,'primary').includes(id)?1:regions(e,'secondary').includes(id)?2:0));
-    const variantGrip=p.variant&&((p.variant.pattern==='aerobic'&&p.variant.style==='boxing')||
+    const variantGrip=p.variant&&(p.variant.pattern==='dip'||p.variant.position==='hang'||(p.variant.pattern==='aerobic'&&p.variant.style==='boxing')||
       (!['N','A'].includes(p.variant.load)&&!['hip','legcurl','legextension','legraise','bird'].includes(p.variant.pattern)));
     gl.uniform1i(uniform('grip'),variantGrip||['standing-press','band-row','dumbbell-curl','triceps-kickback',
       'hammer-curl','dumbbell-squat','weighted-calf-raise','lying-extension','single-arm-press','band-pull-apart',
@@ -338,7 +338,7 @@ const movement = (()=>{
       <div class="tissue-key">
         <p><b class="primary">${t(e.categories.includes('stretching')?'stretchTarget':'primary')}</b> ${names(regions(e,'primary'))}</p>
         <p><b class="secondary">${t('secondary')}</b> ${names(regions(e,'secondary'))}</p>
-        <p><b class="gold">${label('associated')}</b> ${e.media.animation.tendons.map(id=>label('tendonNames')[id]).join(', ')||label('noTendonSelection')}</p>
+        <p><b class="gold">${label('associated')}</b> ${e.media.animation.tendons.map(id=>safe(label('tendonNames')[id]||t('muscles')[id]||id)).join(', ')||label('noTendonSelection')}</p>
       </div>
       <small>${e.media.animation.variant?.timing==='hold'?label('holdNote')+' ':''}${label('note')} <a href="assets/Z-ANATOMY.md" target="_blank" rel="noopener">Z-Anatomy · CC BY-SA 4.0 ↗</a></small>
     </section>`;

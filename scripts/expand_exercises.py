@@ -37,6 +37,8 @@ positions = {
     "supine": ("na leđima", "supine", "", ""),
     "bench": ("na ravnoj klupi", "flat bench", "Klupa", "Bench"),
     "incline": ("na kosoj klupi", "incline bench", "Kosa klupa", "Incline bench"),
+    "decline": ("na negativno kosoj klupi", "decline bench", "Negativno kosa klupa", "Decline bench"),
+    "hang": ("u visu", "hanging", "", ""),
     "prone": ("ležeći potrbuške", "prone", "", ""),
     "chestbench": ("s osloncem prsa", "chest-supported", "Klupa", "Bench"),
     "quad": ("četveronožno", "quadruped", "", ""),
@@ -101,7 +103,7 @@ def bilingual_list(hr, en):
 
 def catalogue():
     families = []
-    for filename in ("exercise_families.tsv", "conditioning_families.tsv", "machine_families.tsv", "flexibility_families.tsv", "pole_families.tsv"):
+    for filename in ("exercise_families.tsv", "conditioning_families.tsv", "machine_families.tsv", "flexibility_families.tsv", "pole_families.tsv", "bodybuilding_families.tsv"):
         with (ROOT / "scripts" / filename).open(encoding="utf-8", newline="") as file:
             families.extend(csv.DictReader(file, delimiter="\t"))
     return families
@@ -139,6 +141,16 @@ def make_record(f, load, mode):
         if style == "latBench":
             support_hr, support_en = "Stabilna klupa", "Stable bench"
     eq_hr, eq_en, cue_hr, cue_en = equipment[load]
+    if pattern == "dip":
+        support_hr, support_en = "Paralelne ruče", "Parallel bars"
+    if pattern == "curl" and style in ("preacher", "preacherNeutral"):
+        support_hr, support_en = "Scott klupa", "Preacher bench"
+    if style == "bulgarian":
+        support_hr, support_en = "Stabilna klupa", "Stable bench"
+    if style == "frontElevated":
+        support_hr, support_en = "Stabilno povišenje", "Stable step"
+    if style == "heelsUp":
+        support_hr, support_en = "Podložak za pete", "Heel support"
     if style == "box" and pattern == "squat":
         support_hr, support_en = "Stabilna klupa", "Stable bench"
     if load == "M":

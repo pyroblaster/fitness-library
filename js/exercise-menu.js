@@ -1,7 +1,7 @@
 // Browse by movement family. Each exercise belongs to one menu section;
 // the muscle filter still includes all primary and secondary associations.
 const exerciseSections = {
-  chest: ['chestpress','pushup','fly'],
+  chest: ['chestpress','pushup','fly','dip'],
   back: ['row','pulldown','pullup','straightpull','shrug','pullapart'],
   shoulders: ['press','raise','upright','rotation'],
   arms: ['curl','extension','kickback','wrist'],
@@ -63,7 +63,7 @@ function exerciseFamily(exercise) {
     return prefix+'Hip';
   }
   if (variant.pattern === 'hip') {
-    const hips = {extension:'hipExtension',abduction:'hipAbduction',adduction:'hipAdduction',flexion:'hipFlexion'};
+    const hips = {extension:'hipExtension',bentExtension:'hipExtension',abduction:'hipAbduction',fireHydrant:'hipAbduction',adduction:'hipAdduction',flexion:'hipFlexion'};
     return hips[variant.style] || 'other';
   }
   if (variant.pattern === 'mobility') {
