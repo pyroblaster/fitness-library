@@ -127,3 +127,7 @@ Potential future modules:
 - Cross-device synchronization.
 
 These remaining features are future scope.
+
+## Workout Anatomy (implemented)
+
+The Planner now includes local, live muscle-group analysis, optional direct-set targets, explicit weekly projections, movement-overlap feedback and goal-dependent coverage checks. It reuses existing anatomy and exercise metadata. Future work can evaluate finer anatomical mapping and physical-device accessibility. See [rules and limitations](WORKOUT_ANALYSIS.md).

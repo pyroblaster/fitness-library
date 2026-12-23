@@ -387,3 +387,7 @@ Consider:
 - Accessible alternatives to interactive anatomy controls.
 
 Avoid loading the entire media library when opening the home page.
+
+## Workout Anatomy
+
+The approved Planner extension provides a live view of planned muscle-group coverage and separate primary/secondary working-set counts, user-configurable targets, explicit weekly projections, and deterministic movement-overlap and goal-coverage feedback. The analysis may suggest existing exercise alternatives for inspection. It never changes the draft automatically. See [Workout Anatomy](WORKOUT_ANALYSIS.md).

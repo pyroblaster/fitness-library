@@ -127,3 +127,19 @@ function equipmentFilterEntries(exercise,language){
   return exercise.equipment.en.split(' + ').map((name,index)=>
     /\bmachine\b/i.test(name)?['Machine',translations[language].machineEquipment]:[name,localized[index]||name]);
 }
+
+// Normalize machine-specific movement families for analysis and technique
+// guidance while keeping the machine browser's existing categories intact.
+const machineMovementFamilies={
+  chestPress:'chestpress',chestNeutral:'chestpress',chestIncline:'chestpress',pecDeck:'fly',reverseDeck:'raise',
+  shoulderPress:'press',shoulderNeutral:'press',lateralRaise:'raise',rowNeutral:'row',rowWide:'row',
+  latWide:'pulldown',latUnder:'pulldown',latClose:'pulldown',preacherCurl:'curl',tricepsDip:'dip',
+  legExtension:'legextension',seatedCurl:'legcurl',lyingCurl:'legcurl',legPress:'squat',legPressIncline:'squat',
+  hackSquat:'squat',smithSquat:'squat',smithCalf:'calf',hipAbduction:'hipAbduction',hipAdduction:'hipAdduction',
+  standingCalf:'calf',seatedCalf:'calf',abCrunch:'crunch',backExtension:'hinge',gluteKickback:'hipExtension',
+  hipThrust:'bridge',assistedPullup:'pullup'
+};
+function trainingMovementFamily(e){
+  const v=e.media?.animation?.variant;
+  return v?.pattern==='machine'?machineMovementFamilies[v.style]||'other':exerciseFamily(e);
+}

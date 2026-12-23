@@ -63,15 +63,6 @@ const exerciseGuidance=(()=>{
     poleConditioning:['Jačanje mišića i kontrole važne za šipku. Napreduj tek kada je hvat stabilan.', 'Develop strength and control for pole work. Progress when grip is stable.'],
     poleFlexibility:['Pokretljivost i kontrola potrebna za položaje na šipci. Izbjegni forsiranje opsega.', 'Range and control for pole positions. Avoid forcing range.']
   };
-  const machineFamilies={
-    chestPress:'chestpress',chestNeutral:'chestpress',chestIncline:'chestpress',pecDeck:'fly',reverseDeck:'raise',
-    shoulderPress:'press',shoulderNeutral:'press',lateralRaise:'raise',rowNeutral:'row',rowWide:'row',
-    latWide:'pulldown',latUnder:'pulldown',latClose:'pulldown',preacherCurl:'curl',tricepsDip:'extension',
-    legExtension:'legextension',seatedCurl:'legcurl',lyingCurl:'legcurl',legPress:'squat',legPressIncline:'squat',
-    hackSquat:'squat',smithSquat:'squat',smithCalf:'calf',hipAbduction:'hipAbduction',hipAdduction:'hipAdduction',
-    standingCalf:'calf',seatedCalf:'calf',abCrunch:'crunch',backExtension:'hinge',gluteKickback:'hipExtension',
-    hipThrust:'bridge',assistedPullup:'pullup'
-  };
   const profiles={
     compound:{
       hr:['2–3 serije × 6–12 kontroliranih ponavljanja','Odmor približno 2–3 minute','Odaberi opterećenje koje dopušta dobru tehniku i nekoliko ponavljanja u rezervi. Postupno dodaj ponavljanje pa mali teret.'],
@@ -112,8 +103,7 @@ const exerciseGuidance=(()=>{
     return 'stability';
   }
   function html(e){
-    const group=exerciseFamily(e),v=e.media.animation?.variant;
-    const family=v?.pattern==='machine'?machineFamilies[v.style]:group;
+    const group=exerciseFamily(e),family=trainingMovementFamily(e);
     const cue=cues[family]||['Izvedi pokret uz stabilan oslonac i kontroliran raspon.', 'Perform the movement with stable support and a controlled range.'];
     const selected=profile(e),[sets,rest,progression]=profiles[selected][language];
     const labels=t('exerciseGuidance');

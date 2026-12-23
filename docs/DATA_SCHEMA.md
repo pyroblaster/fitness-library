@@ -125,3 +125,7 @@ Plan for:
 The pain map projects front/rear marker coordinates onto the existing rotatable Écorché view. Marker placement remains approximate. The same region list and 2D images remain usable when WebGL is unavailable.
 
 The bodybuilding family table is `scripts/bodybuilding_families.tsv`. It expands the existing pose patterns and selected new movement styles. The detail view uses shared bilingual movement-family guidance in `js/exercise-guidance.js` and category-specific illustrative training ranges. Related variants resolve to stable existing exercise IDs.
+
+## Workout analysis preferences
+
+The independent localStorage record `fitness.analysis.v1` stores `scope` (session/week), `frequency` (optional identical sessions per week), `goal` (focused/full/upper/lower), and `targets` keyed by session/week. Each period holds a default target and optional canonical muscle overrides; target values are optional strings `min`, `high`, `max`. This record is excluded from FL1 exports. All analysis results are derived from the current draft and catalogue. See [Workout Anatomy](WORKOUT_ANALYSIS.md).

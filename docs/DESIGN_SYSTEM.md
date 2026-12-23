@@ -112,3 +112,7 @@ The detailed atlas provides an explicit pan mode (✥), shift-drag and camera re
 Both 3D anatomy viewports support fullscreen and mouse-wheel zoom while the pointer is over the model. Keep the exit control and camera actions available in fullscreen.
 
 Exercise detail cards include a compact training application section with movement-specific cues, illustrative training ranges, rest and progression plus relevant existing variations. The pain map canvas is clipped to its own aspect ratio and marker buttons remain within the map surface.
+
+## Workout Anatomy
+
+Use the existing planner surfaces, typography and theme tokens. The collapsible analysis panel includes a responsive front/back map, optional shared 3D view, muscle detail, target settings and a text table. Map colors distinguish untargeted, low, within, high and above-target volume; every status also has a textual label. Keep controls keyboard-operable and provide 2D fallback. See [Workout Anatomy](WORKOUT_ANALYSIS.md).

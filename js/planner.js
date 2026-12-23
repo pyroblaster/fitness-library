@@ -77,6 +77,7 @@ const planner=(()=>{
     $('#plannerExerciseCount').textContent=state.ex.length;
     $('#plannerSetCount').textContent=sets.length;
     $('#plannerVolume').textContent=entered.length?new Intl.NumberFormat(language==='hr'?'hr-HR':'en',{maximumFractionDigits:6}).format(entered.reduce((sum,set)=>sum+Number(set.r)*Number(set.w),0))+' kg':'–';
+    workoutAnatomy.update(state,catalogue);
   }
   function persist(){
     try{localStorage.setItem(storageKey,JSON.stringify(state));storageStatus='saved';}
@@ -225,11 +226,12 @@ const planner=(()=>{
   function render(){
     if(!initialized){root().innerHTML=`<p role="status">${ui('loading')}</p>`;return;}
     if(mounted&&renderedLanguage===language)return;
-    closePreview();
+    closePreview();workoutAnatomy.stop3d();
     mounted=true;renderedLanguage=language;
     root().innerHTML=`<div class="planner-toolbar">
       <span id="plannerSaved" class="planner-saved" role="status">${ui(storageStatus)}</span>
       <div class="planner-toolbar-actions">
+        <button type="button" id="plannerAnalysis" class="planner-secondary">${t('analysisUi').title}</button>
         <button type="button" id="plannerImport" class="planner-secondary">${ui('importCode')}</button>
         <button type="button" id="plannerShare" class="planner-primary">${ui('share')} ${icon('arrow')}</button>
       </div></div>
@@ -261,7 +263,7 @@ const planner=(()=>{
             <label for="plannerNotes">${ui('notes')}</label><textarea id="plannerNotes" rows="3" maxlength="300" placeholder="${ui('notesPlaceholder')}">${safe(state.notes)}</textarea>
           </div>
         </section>
-      </div>`;
+      </div><section id="workoutAnatomy" class="planner-panel" aria-label="${t('analysisUi').title}"></section>`;
     fillPickerFilters();pickerResults();renderWorkout();pickerVisibility();
     $('#plannerNotes').value=state.notes;
     $('#plannerName').oninput=e=>{state.n=e.target.value;persist();};
@@ -271,6 +273,7 @@ const planner=(()=>{
     $('#plannerEquipment').onchange=e=>{pickerEquipment=e.target.value;visible=30;pickerResults(true);};
     $('#plannerMore').onclick=()=>{visible+=30;pickerResults();};
     $('#plannerViewWorkout').onclick=collapsePicker;
+    $('#plannerAnalysis').onclick=()=>workoutAnatomy.open();
     $('#plannerImport').onclick=()=>openCode('import');
     $('#plannerShare').onclick=()=>openCode('share');
     root().onclick=event=>{
@@ -405,6 +408,7 @@ const planner=(()=>{
     if(restore&&(focusWasInside||anchor.isConnected))anchor.focus({preventScroll:true});
   }
   function openPreview(button,explicit){
+    workoutAnatomy.beforePreview();
     if(!mounted||page!=='planner')return;
     if(previewAnchor===button&&explicit){
       previewPinned=true;$('#plannerPreviewClose').focus({preventScroll:true});return;
@@ -438,6 +442,7 @@ const planner=(()=>{
   function suspend(){
     if(!mounted)return;
     mounted=false;
+    workoutAnatomy.stop3d();
     closePreview();if(codeDialog().open)codeDialog().close();
   }
   compact.addEventListener('change',()=>{

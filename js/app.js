@@ -292,10 +292,11 @@ function navigate(hash, preserveFilters=false) {
   if(route==='groups'&&['muscles','atlas','tendons'].includes(value)){
     explore.detailed=value==='atlas';
     explore.tendons=value==='tendons';
-    explore.muscle=value==='tendons'?'achilles':'chest';
+    explore.muscle=value==='tendons'?'achilles':value==='muscles'&&family&&(faces.front[family]||faces.rear[family])&&family!=='neutral'&&!['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'chest';
     explore.exercise=null;
     explore.zoom=1;
     if(value==='atlas')atlas.tissue='all';
+    if(value==='muscles')body3D.focus();
   }
   breathingSelection = route==='breathing'?value||'':'';
   painSelection = route==='pain'?value||'':'';

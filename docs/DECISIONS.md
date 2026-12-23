@@ -80,3 +80,7 @@ The owner requested fullscreen and mouse-wheel zoom in Anatomy Explorer. Both 3D
 ## Bodybuilding catalogue expansion
 
 The owner requested more bodybuilding exercises, more relevant exercise details and a correction to pain-map overflow. Add genuine movement variations using the existing anatomy renderer and stable catalogue, and provide bilingual category-aware training examples and movement-family guidance in details. Training examples remain educational and do not prefill the Workout Planner. Constrain the shared 3D canvas and markers to the pain map surface.
+
+## Workout Anatomy
+
+On 2026-12-23, the project owner requested Smart Workout Analysis. Use deterministic planned-set analysis with separated primary and secondary roles, optional user-defined targets, explicit weekly projections, and non-prescriptive movement feedback. Keep FL1 unchanged and analyze the existing catalogue without adding dependencies or editing the draft automatically. Reuse 2D regions and the shared 3D body renderer. The [calculation rules](WORKOUT_ANALYSIS.md) document classification and limitations.

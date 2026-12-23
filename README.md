@@ -93,3 +93,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 - [Product specification](docs/PROJECT_SPEC.md) and [design system](docs/DESIGN_SYSTEM.md)
 - [Data schema](docs/DATA_SCHEMA.md) and [sources and licensing](docs/DATA_SOURCES.md)
 - [Implementation status and roadmap](docs/ROADMAP.md), [approved decisions](docs/DECISIONS.md) and [coding agent instructions](AGENTS.md)
+
+## Workout Anatomy
+
+Open **Workout Anatomy** inside the Workout Planner to inspect the muscles targeted by the current draft. Front/back diagrams and an optional shared 3D view show direct and secondary working sets, entered repetitions, external-load volume, and similar movement patterns. Configure optional session or explicitly repeated weekly targets and a coverage goal. The analysis is local and preserves FL1 sharing. See [calculation rules and limitations](docs/WORKOUT_ANALYSIS.md).
