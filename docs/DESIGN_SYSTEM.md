@@ -108,3 +108,5 @@ Do not simply embed the mockup images as website backgrounds. Implement actual r
 The Sports menu lists available disciplines. A sport opens a collection with the familiar library filters and sport-specific movement groups. Display dedicated sport techniques before related conditioning exercises; use the existing cards, transparent previews and localized labels.
 
 The detailed atlas provides an explicit pan mode (✥), shift-drag and camera reset. The Pain Map defaults to rotatable 3D anatomy and retains an accessible region list and 2D front/back alternative.
+
+Both 3D anatomy viewports support fullscreen and mouse-wheel zoom while the pointer is over the model. Keep the exit control and camera actions available in fullscreen.

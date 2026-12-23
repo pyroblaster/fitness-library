@@ -50,7 +50,7 @@ The learning guide explains how the lungs, diaphragm and intercostal muscles coo
 
 ## Anatomy Explorer
 
-Open the first Overview tile or visit `#anatomy`. Drag horizontally to turn the 3D figure and vertically to move it. You can also focus the figure and use the arrow keys. Use the zoom buttons for a closer look. The 2D diagrams remain available when WebGL 2 or the model is unavailable.
+Open the first Overview tile or visit `#anatomy`. Drag horizontally to turn the 3D figure and vertically to move it. You can also focus the figure and use the arrow keys. Use the zoom buttons or scroll the mouse wheel over the 3D box for a closer look. Select the fullscreen button (⛶) in either 3D view to expand the model; exit with the same button or Escape. The 2D diagrams remain available when WebGL 2 or the model is unavailable.
 
 In **Group overview**, select a region on the figure or use the dropdown. Muscle profiles link to exercise instructions and previews. The overview's Tendons layer covers the Achilles, quadriceps, distal biceps and distal triceps tendons. Only the Achilles has its own mesh in this overview. The other three highlights show approximate attachment regions. Choose the connected muscle to explore related exercises.
 

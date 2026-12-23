@@ -130,6 +130,7 @@ async function renderAtlas(root){
     </section>`;
   $('[data-summary]').onclick=()=>switchAtlas(false);
   const stage=$('#atlasStage');
+  setupAnatomyViewport(stage,atlasScene.zoom);
   try{
     if(!atlas.items.length){
       const items=await loadJSON('atlas');

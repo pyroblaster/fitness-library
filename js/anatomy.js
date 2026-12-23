@@ -163,6 +163,67 @@ function updateLegend() {
   paintMap();
 }
 
+// The same viewport controls are used by both anatomical models.
+let expandedAnatomyStage=null;
+function closeExpandedAnatomy(){
+  if(!expandedAnatomyStage)return;
+  expandedAnatomyStage.classList.remove('anatomy-expanded');
+  expandedAnatomyStage=null;
+  document.documentElement.classList.remove('anatomy-scroll-lock');
+}
+function setupAnatomyViewport(stage,zoom){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='anatomy-fullscreen';
+  const expanded=()=>document.fullscreenElement===stage||expandedAnatomyStage===stage;
+  const sync=()=>{
+    const active=expanded();
+    button.textContent=active?'↙':'⛶';
+    button.title=t(active?'exitFullscreen':'fullscreen');
+    button.setAttribute('aria-label',button.title);
+    button.setAttribute('aria-pressed',active);
+  };
+  stage.append(button);
+  sync();
+  button.onclick=async()=>{
+    if(document.fullscreenElement===stage)await document.exitFullscreen();
+    else if(expandedAnatomyStage===stage)closeExpandedAnatomy();
+    else{
+      try{
+        if(!stage.requestFullscreen)throw Error('Fullscreen unavailable');
+        await stage.requestFullscreen();
+      }catch{
+        if(!stage.isConnected)return;
+        expandedAnatomyStage=stage;
+        stage.classList.add('anatomy-expanded');
+        document.documentElement.classList.add('anatomy-scroll-lock');
+      }
+    }
+    sync();
+  };
+  stage.addEventListener('wheel',event=>{
+    if(!event.deltaY||event.ctrlKey)return;
+    event.preventDefault();
+    const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?stage.clientHeight:1);
+    zoom(Math.exp(-Math.max(-240,Math.min(240,delta))*.003));
+  },{passive:false});
+  // Sync native Escape and browser fullscreen transitions.
+  const controller=new AbortController();
+  document.addEventListener('fullscreenchange',sync,{signal:controller.signal});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&expandedAnatomyStage===stage){closeExpandedAnatomy();sync();button.focus();}
+  },{signal:controller.signal});
+  const observer=new MutationObserver(()=>{
+    if(!stage.isConnected||stage.closest('[hidden]')){
+      if(expandedAnatomyStage===stage)closeExpandedAnatomy();
+      if(document.fullscreenElement===stage)document.exitFullscreen().catch(()=>{});
+      controller.abort();observer.disconnect();
+    }
+  });
+  observer.observe($('#groups'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  return button;
+}
+
 function renderAnatomy() {
   const root = $('#groups');
   if(explore.detailed) return renderAtlas(root);
@@ -187,6 +248,21 @@ function renderAnatomy() {
   $('#region').value = explore.muscle;
   if(explore.three){
     const stage=$('#stage');
+    const zoom=factor=>{
+      explore.zoom=Math.max(1,Math.min(4,explore.zoom*factor));
+      paintMap();
+    };
+    setupAnatomyViewport(stage,zoom);
+    const controls=document.createElement('div');
+    controls.className='tools camera overview-fullscreen-tools';
+    controls.innerHTML=`<button aria-label="${t('zoomOut')}" data-fullscreen-zoom=".75">−</button><button aria-label="${t('zoomIn')}" data-fullscreen-zoom="1.35">+</button><button aria-label="${t('resetView')}" data-fullscreen-reset>↺</button>`;
+    controls.onclick=event=>{
+      const button=event.target.closest('button');
+      if(!button)return;
+      if(button.hasAttribute('data-fullscreen-reset')){explore.zoom=1;body3D.focus();paintMap();}
+      else zoom(+button.dataset.fullscreenZoom);
+    };
+    stage.append(controls);
     body3D.mount(stage).then(()=>stage.querySelector('span').remove()).catch(error=>{
       console.warn(error);
       if(stage.isConnected) fallbackToMap();
@@ -241,8 +317,8 @@ function renderAnatomy() {
         selectMuscle(explore.tendons ? (view==='front'?'quadTendon':'achilles') : (view==='front'?'chest':'upperBack'));
       }
     }
-    if (el.id === 'larger') explore.zoom += .5;
-    if (el.id === 'smaller') explore.zoom -= .5;
+    if (el.id === 'larger') explore.zoom = Math.min(explore.three?4:2,explore.zoom+.5);
+    if (el.id === 'smaller') explore.zoom = Math.max(1,explore.zoom-.5);
     if(explore.three && ['larger','smaller'].includes(el.id)) body3D.zoom();
     paintMap();
     const box = $('.viewport');

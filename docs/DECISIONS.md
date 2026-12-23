@@ -74,3 +74,5 @@ The project owner requested one Machine equipment filter in the library and plan
 ## Pain map expansion and atlas camera
 
 On 2026-12-23, the project owner requested additional research-linked pain presentations, a 3D pain map and atlas pan/reset controls. The pain map reuses the existing 3D body renderer and retains 2D fallback and region-list selection. The detailed atlas supports independent screen-space translation in addition to rotation and zoom.
+
+The owner requested fullscreen and mouse-wheel zoom in Anatomy Explorer. Both 3D viewports provide native fullscreen with an expanded-overlay alternative and preserve their camera controls.
