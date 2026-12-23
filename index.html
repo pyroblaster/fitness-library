@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/planner.css">
   <link rel="stylesheet" href="css/workout-anatomy.css">
   <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/home.css">
   <script defer src="js/translations.js"></script>
   <script defer src="js/anatomy.js"></script>
   <script defer src="js/body3d.js"></script>
@@ -56,30 +57,74 @@
   </header>
   <main>
     <section id="banner">
-      <h1 tabindex="-1"></h1>
-      <p data-text="intro"></p>
+      <div class="journal-masthead home-only"><span data-text="journalLabel"></span><span data-text="journalOpen"></span></div>
+      <div class="journal-hero">
+        <h1 tabindex="-1"></h1>
+        <div class="journal-hero-copy">
+          <p data-text="intro"></p>
+          <a class="journal-primary home-only" href="#library"><span data-text="journalExplore"></span><span data-icon="arrow"></span></a>
+        </div>
+      </div>
       <p id="trainingInfo" hidden></p>
       <form id="contextSearch" role="search" data-label="search">
         <span data-icon="search"></span>
         <input type="search" data-label="search" id="query" autocomplete="off">
-        <button data-icon="arrow" data-label="submit"></button>
+        <button type="submit" data-label="submit"><span class="home-only" data-text="globalSearch"></span><span class="home-only" data-icon="arrowUpRight"></span><span class="module-only" data-icon="arrow"></span></button>
       </form>
     </section>
     <p id="error" role="alert" hidden data-text="error"></p>
     <section id="overview">
-      <div id="modules"></div>
-      <a id="breathShortcut" href="#breathing">
-        <img src="assets/breathing/overview.webp" alt="">
-        <div><strong id="breathShortcutTitle"></strong><p id="breathShortcutInfo"></p></div>
-        <span data-icon="arrow"></span>
-      </a>
-      <a id="painShortcut" class="pain-shortcut" href="#pain">
-        <img src="assets/pain/rear.webp" alt="">
-        <div><strong data-text="pain"></strong><p id="painShortcutInfo"></p></div>
-        <span data-icon="arrow"></span>
-      </a>
-      <h2 data-text="categories"></h2>
-      <div id="categories"></div>
+      <div class="journal-grid">
+        <section class="journal-column" aria-labelledby="journalAnatomyTitle">
+          <div class="journal-section-label"><span data-text="journalAnatomyLabel"></span><span data-text="journalAtlasLabel"></span></div>
+          <figure class="journal-figure">
+            <div class="journal-plate">
+              <span class="journal-figure-number" aria-hidden="true">FIG. 01 / 02</span>
+              <img src="assets/pain/front.webp" width="360" height="640" data-alt="journalFront" alt="">
+              <img src="assets/pain/rear.webp" width="360" height="640" data-alt="journalRear" alt="">
+            </div>
+            <figcaption><span>FIG. 01–02 · </span><span data-text="journalFigure"></span><br><a href="assets/ECORCHE-ATTRIBUTION.md" data-text="journalCredit"></a></figcaption>
+          </figure>
+          <h2 id="journalAnatomyTitle" data-text="journalAnatomyTitle"></h2>
+          <p class="journal-description" data-text="journalAnatomyCopy"></p>
+          <a class="journal-atlas-link" href="#groups/atlas"><span data-text="journalAtlasLink"></span><span data-icon="arrowUpRight"></span></a>
+        </section>
+        <section class="journal-column" aria-labelledby="journalMovementTitle">
+          <div class="journal-section-label"><span data-text="journalMovementLabel"></span><span data-text="journalIndexLabel"></span></div>
+          <h2 id="journalMovementTitle" data-text="journalMovementTitle"></h2>
+          <p class="journal-description" data-text="journalMovementCopy"></p>
+          <div class="journal-list">
+            <div class="journal-row">
+              <h3><a href="#category/strength" data-text="journalStrength"></a> <span data-text="journalAnd"></span> <a href="#category/hypertrophy"><span data-text="journalHypertrophy"></span><span data-icon="arrowUpRight"></span></a></h3>
+              <p data-text="journalStrengthCopy"></p>
+            </div>
+            <div class="journal-row">
+              <h3><a href="#mobility" data-text="journalMobility"></a> <span data-text="journalAnd"></span> <a href="#flexibility"><span data-text="journalFlexibility"></span><span data-icon="arrowUpRight"></span></a></h3>
+              <p data-text="journalMobilityCopy"></p>
+            </div>
+            <div class="journal-row">
+              <h3><a href="#stability" data-text="journalStability"></a> <span data-text="journalAnd"></span> <a href="#isometric"><span data-text="journalIsometric"></span><span data-icon="arrowUpRight"></span></a></h3>
+              <p data-text="journalStabilityCopy"></p>
+            </div>
+            <a class="journal-row" href="#sports"><h3><span data-text="sports"></span><span data-icon="arrowUpRight"></span></h3><p data-text="journalSportsCopy"></p></a>
+          </div>
+        </section>
+        <section class="journal-column" aria-labelledby="journalPracticeTitle">
+          <div class="journal-section-label"><span data-text="journalPracticeLabel"></span><span data-text="journalGuidesLabel"></span></div>
+          <h2 id="journalPracticeTitle" data-text="journalPracticeTitle"></h2>
+          <p class="journal-description" data-text="journalPracticeCopy"></p>
+          <div class="journal-list">
+            <a class="journal-row" href="#planner"><h3><span data-text="journalPlanner"></span><span data-icon="arrowUpRight"></span></h3><p data-text="journalPlannerCopy"></p></a>
+            <a class="journal-row" href="#breathing"><h3><span data-text="journalBreathing"></span><span data-icon="arrowUpRight"></span></h3><p data-text="journalBreathingCopy"></p></a>
+            <a class="journal-row" href="#pain"><h3><span data-text="journalPain"></span><span data-icon="arrowUpRight"></span></h3><p data-text="journalPainCopy"></p></a>
+          </div>
+          <aside class="journal-callout"><span data-text="journalPrinciples"></span><p data-text="journalPrinciplesCopy"></p></aside>
+        </section>
+      </div>
+      <section class="journal-category-strip" aria-labelledby="journalCategoriesTitle">
+        <h2 id="journalCategoriesTitle" data-text="journalCategories"></h2>
+        <div id="categories"></div>
+      </section>
     </section>
     <section id="groups" hidden></section>
     <section id="breathingPage" hidden></section>
@@ -119,8 +164,11 @@
       </div>
     </section>
     <footer id="about">
-      <div><strong data-text="about"></strong><p data-text="aboutLead"></p></div>
-      <a href="#banner" data-text="backTop"></a>
+      <div><strong class="home-only" data-text="journalFooter"></strong><strong class="module-only" data-text="about"></strong><p data-text="aboutLead"></p></div>
+      <div class="journal-footer-links">
+        <a class="home-only" href="assets/ECORCHE-ATTRIBUTION.md" data-text="journalCredit"></a>
+        <a href="#banner" data-text="backTop"></a>
+      </div>
     </footer>
   </main>
   <dialog id="exerciseDialog" aria-labelledby="exerciseTitle"></dialog>

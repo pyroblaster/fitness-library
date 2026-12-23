@@ -16,12 +16,12 @@ The application should feel like a professional sports science platform with a p
 - Selected surface: #351D29 with #A34C67 border.
 - Primary anatomical highlight: #B6F23B.
 
-The decorative Overview hero and anatomy shortcut use a red-toned CSS treatment to match the interface. Educational model highlights retain their established tissue colors.
+Educational model highlights retain their established tissue colors. The editorial homepage uses the existing neutral anatomical renders on a single dark scientific figure plate.
 - Secondary accent: #38BDF8
 - Primary text: #F5F5F5
 - Secondary text: #94A3B8
 
-The light theme uses #F4F6F8 for the page, #FFFFFF for panels, #F0F2F5 for cards, #19212A for text, #516170 for secondary text and #8D2446 for readable burgundy accents and action fills. Shared CSS tokens define both themes. Preserve anatomical tissue colors in both themes. Render anatomy and exercise WebP previews with alpha transparency and use the shared media surface token for canvas and thumbnail backgrounds. The light theme uses #E9EDF1 for media surfaces. Decorative Overview imagery uses a luminance mask in light mode to fade its painted surroundings. Provide readable light-theme alternatives for tissue labels, selected controls and alert surfaces.
+The light theme uses #F4F6F8 for the page, #FFFFFF for panels, #F0F2F5 for cards, #19212A for text, #516170 for secondary text and #8D2446 for readable burgundy accents and action fills. Shared CSS tokens define both themes. Preserve anatomical tissue colors in both themes. Render anatomy and exercise WebP previews with alpha transparency and use the shared media surface token for canvas and thumbnail backgrounds. The light theme uses #E9EDF1 for media surfaces. Provide readable light-theme alternatives for tissue labels, selected controls and alert surfaces.
 
 ## Typography
 
@@ -78,7 +78,7 @@ Colors must not be the only way of communicating categories or states.
 
 Two AI-generated visual mockups have been created during the project planning discussion.
 
-Both mockups were supplied during Phase 1. Follow the first Overview for the double-slash wordmark, large search field, right-aligned hero, four illustrated shortcuts and colored category icons. Use the second reference for library filters, bilingual cards and exercise detail hierarchy. The later Workout Planner HTML prototype informs the centered header and picker/workspace layout. Show only destinations supported by current data. On phones, collapse navigation and reflow shortcuts into two columns.
+Both mockups were supplied during Phase 1. The approved Sports Science Journal references supersede the first Overview mockup for the homepage while retaining the double-slash wordmark and prominent search field. Use the second reference for library filters, bilingual cards and exercise detail hierarchy. The later Workout Planner HTML prototype informs the centered header and picker/workspace layout. Show only destinations supported by current data. On phones, collapse navigation and stack the editorial columns; let category shortcuts wrap.
 
 Use these mockups as the primary visual direction for:
 
@@ -116,3 +116,9 @@ Exercise detail cards include a compact training application section with moveme
 ## Workout Anatomy
 
 Use the existing planner surfaces, typography and theme tokens. The sticky, compact analysis panel includes front/back maps, optional shared 3D view, a recommendation summary, expandable muscle details and guided target setup. A sticky Workout/Analysis switch provides direct mobile access. Use separate relative and personal-target legends, with non-color involvement cues. Explicit confirmation previews replacement impact and cleared values. Set inputs adapt to exercise metadata and visibly distinguish incomplete input from missing metadata. Map colors distinguish untargeted, low, within, high and above-target volume; every status also has a textual label. Keep controls keyboard-operable and provide 2D fallback. See [Workout Anatomy](WORKOUT_ANALYSIS.md).
+
+## Sports Science Journal homepage
+
+The homepage palette is scoped to `body.home` in `css/home.css`. Other routes retain the shared application design. Light background #F9F6F0, primary text #1F2429, secondary #665F56, borders #CFC8BD and burgundy #862442. Dark background #171715, primary #F2EEE4, secondary #B9B2A7, borders #45423B and accent #F18AAB. Use Playfair Display regular for headings, Inter for body and navigation, DM Mono for editorial labels and figure captions. Original fonts and their SIL OFL 1.1 notices are bundled in `assets/fonts/`.
+
+Use separated text links rather than illustrated promotional cards, generous whitespace, simple rectangular CTA and full-width search. Keep the anatomy figure neutral and show its source and license. At 1000px and below, move to a two-column grid with application content spanning the width; at 640px and below, stack all columns. Keep the existing centered disclosure navigation, language, global search and theme controls. All available category shortcuts remain visible by wrapping.

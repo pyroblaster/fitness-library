@@ -33,10 +33,10 @@ const navigation=(()=>{
         <button data-nav-menu="${id}" aria-controls="mega-${id}" aria-expanded="false">${ui(id)} ${icon('chevron')}</button>
         <div class="mega-panel mega-${id}" id="mega-${id}" hidden>${columns.join('')}</div>
       </div>`).join('');
-    $('#globalQuery').placeholder=t('search');
     paint();sync();themeLabel();
   }
   function sync(){
+    $('#globalQuery').placeholder=page==='home'?t('journalSearch'):t('search');
     const group=active==='groups'?'anatomy':active==='sports'?'sports':page==='library'?'exercises':
       ['pain','breathing'].includes(active)?'guides':active==='planner'?'planner':'';
     all('[data-nav-menu]').forEach(button=>button.classList.toggle('nav-current',button.dataset.navMenu===group));
@@ -74,7 +74,7 @@ const navigation=(()=>{
     $('#themeToggle').setAttribute('aria-label',ui(dark?'light':'dark'));
     $('#themeToggle').title=ui(dark?'light':'dark');
     $('#themeToggle').setAttribute('aria-pressed',!dark);
-    $('meta[name="theme-color"]').content=dark?'#0b0d10':'#f6f7f9';
+    $('meta[name="theme-color"]').content=page==='home'?(dark?'#171715':'#F9F6F0'):(dark?'#0b0d10':'#f6f7f9');
   }
   function init(){
     $('#menu').onclick=()=>{
@@ -121,5 +121,5 @@ const navigation=(()=>{
     });
     narrow.addEventListener('change',()=>close());
   }
-  return {init,render,sync,close,openSearch};
+  return {init,render,sync,close,openSearch,themeLabel};
 })();

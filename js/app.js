@@ -18,6 +18,7 @@ const icons = {
   chevron:'M6 9 12 15 18 9',
   menu:'M3 5H21M3 12H21M3 19H21',
   arrow:'M3 12H21M14 5 21 12 14 19',
+  arrowUpRight:'M5 19 19 5M8 5H19V16',
   close:'M5 5 19 19M5 19 19 5',
   planner:'M6 4H18V21H6ZM9 2H15V6H9ZM9 11H15M9 15H15',
   sun:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1V4M12 20V23M1 12H4M20 12H23M4 4 6 6M18 18 20 20M4 20 6 18M18 6 20 4',
@@ -33,10 +34,8 @@ try { if (localStorage.getItem('fitness.language') === 'en') language = 'en'; } 
 const t = key => translations[language][key];
 const query = $('#query');
 const dialog = $('#exerciseDialog');
-const modules = ['groups','library','stability','mobility'];
 const trainingModules = ['stability','mobility','endurance','isometric','flexibility','stretching'];
 const navModules = ['groups','library',...trainingModules,'breathing','pain','planner','sports'];
-const descriptions = ['groupInfo','libraryInfo','stableInfo','mobileInfo'];
 const filters = ['muscle','category','equipment','level'];
 const mobile = matchMedia('(max-width: 760px)');
 let data = [];
@@ -120,16 +119,13 @@ function translate() {
   all('[data-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.label)));
   all('button[lang]').forEach(el => el.setAttribute('aria-pressed',el.lang === language));
   query.placeholder = t('search');
-  $('#breathShortcutTitle').textContent=t('respirationUi').shortcut;
-  $('#breathShortcutInfo').textContent=t('respirationUi').shortcutInfo;
-  $('#painShortcutInfo').textContent=t('painUi').shortcut;
+  all('[data-alt]').forEach(el => el.alt = t(el.dataset.alt));
   renderNavigation();
-  $('#modules').innerHTML = modules.map((id,i) =>
-    `<a href="#${id}"><span class="art"></span><div><strong>${t(id)}</strong>
-      <small>${t(descriptions[i])}</small>${icon('arrow')}</div></a>`).join('');
   const categories = Object.keys(t('categoriesMap')).filter(id => data.some(e => e.categories.includes(id)));
-  $('#categories').innerHTML = categories.map(id =>
-    `<a href="${categoryHash(id)}" class="${id}" title="${safe(t('categoryDescriptions')[id])}">${icon(id)}${t('categoriesMap')[id]}</a>`).join('');
+  const journalOrder=['strength','hypertrophy','mobility','stability','endurance','flexibility','stretching','isometric'];
+  const shortcuts=[...journalOrder.filter(id=>categories.includes(id)),...categories.filter(id=>!journalOrder.includes(id))];
+  $('#categories').innerHTML = shortcuts.map(id =>
+    `<a href="${categoryHash(id)}" title="${safe(t('categoryDescriptions')[id])}">${t('categoriesMap')[id]}</a>`).join('');
   const ids = [...new Set(data.flatMap(e => [...e.muscles.primary,...e.muscles.secondary,...regions(e,'primary'),...regions(e,'secondary')]))];
   const muscles = Object.fromEntries(ids.map(id => [id,t('muscles')[id] || id]));
   options('muscle', 'allGroups', {upper:t('upperBody'),lower:t('lowerBody'),full:t('fullBody'),...muscles});
@@ -253,7 +249,7 @@ function render() {
   $('#plannerPage').hidden = page !== 'planner';
   document.body.classList.toggle('planner-page',page==='planner');
   $('#contextSearch').hidden = page==='planner';
-  query.placeholder = page==='breathing'?t('respirationUi').search:page==='pain'?t('painUi').search:t('search');
+  query.placeholder = home?t('journalSearch'):page==='breathing'?t('respirationUi').search:page==='pain'?t('painUi').search:t('search');
   query.setAttribute('aria-label',query.placeholder);
   $('h1').innerHTML = home ? `${t('title')}<br><span>${t('accent')}</span>` :
     page==='breathing'?t('respirationTitle'):
@@ -264,6 +260,7 @@ function render() {
   const context=browseContext();
   document.title=(browseFamily?context.familyLabels[browseFamily]+' · ':
     browseSection?context.sectionLabels[browseSection]+' · ':'')+t(active)+' | Fitness Library';
+  navigation.themeLabel();
   syncNavigation();
   if(page==='breathing')breathing.render(breathingSelection);
   else breathing.suspend();
@@ -393,6 +390,7 @@ window.onhashchange = () => {
 query.oninput = () => { resultPage=0; if (page === 'library') results(); else if(page==='breathing')breathing.filter(); else if(page==='pain')painMap.filter(); };
 $('#contextSearch').onsubmit = event => {
   event.preventDefault();
+  if(page==='home'){globalSearch(query.value.trim());return;}
   search();
   $(page==='breathing'?'#breathExercises':page==='pain'?'#painRegions':'#count')?.scrollIntoView({block:'nearest'});
 };

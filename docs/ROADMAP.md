@@ -2,7 +2,7 @@
 
 ## Phase 1 progress
 
-The responsive shell and Overview are implemented. The first supplied mockup guided the hero, navigation, module cards and category row. The second guided the bilingual library cards and filters. The shortcuts include Anatomy Explorer and stability results. Dedicated joint content remains planned.
+The responsive shell and Sports Science Journal editorial homepage are implemented. The approved desktop and mobile references guide the hero, search, anatomical figure, text links and category shortcuts. The second guided the bilingual library cards and filters. The shortcuts include Anatomy Explorer and stability results. Dedicated joint content remains planned.
 
 The library supports combined group, category, equipment and difficulty filters, bilingual search, keyboard selection and a detail dialog. Language preference persists when local storage is available. Damaged Croatian characters were restored. The schema remains at 0.1.0.
 
@@ -38,7 +38,7 @@ Keep the current library usable throughout.
 2. Introduce the approved CSS tokens, readable type scale, consistent icons, focus styles and reusable navigation, card and section styles. Verify contrast and wrapping.
 3. Separate interface translations from rendering. Include accessible labels and loading errors. Remember the language locally and retain the Croatian default when storage is unavailable.
 4. Build the responsive shell around the existing library. Separate module navigation from filters. Connect search to results, preserve shortcuts and return keyboard focus after closing mobile navigation.
-5. Add Overview with a licensed anatomical hero when available, featured categories and muscle shortcuts using real records. Connect joint, tendon and mobility shortcuts as destinations become available. Omit dead links.
+5. Maintain the editorial homepage with the existing licensed anatomical figure, category shortcuts and direct module links. Connect joint, tendon and mobility shortcuts as destinations become available. Omit dead links.
 6. Verify both languages, mobile navigation, search shortcuts, combined filtering, reset, no results, card selection with Enter and Space, detail content and return to results. Check reduced motion, screen reader labels, relative paths under a repository subdirectory and media loading. Report remaining differences before expanding scope.
 
 ## Delivery phases

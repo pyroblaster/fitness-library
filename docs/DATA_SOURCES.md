@@ -30,7 +30,11 @@ For the bilingual attachment summaries the coding agent consulted AAOS OrthoInfo
 
 ## Overview illustrations
 
-`assets/overview.png` and `assets/modules.png` were generated with OpenAI ImageGen for this project during Phase 1. They serve as decorative artwork only. They have no anatomical or technique review. No external dataset was imported.
+`assets/overview.png` and `assets/modules.png` were generated with OpenAI ImageGen for this project during Phase 1. They were decorative artwork only and are no longer referenced by the homepage. The editorial homepage reuses the neutral front and rear WebP renders from `assets/pain/`, derived from the bundled licensed Ecorche model. See [model attribution](../assets/ECORCHE-ATTRIBUTION.md) for source and adaptation details.
+
+## Homepage fonts
+
+Original Playfair Display, Inter and DM Mono TTF files are locally hosted in `assets/fonts/`. They were obtained from the official Google Fonts open-source repository directories [Playfair Display](https://github.com/google/fonts/tree/main/ofl/playfairdisplay), [Inter](https://github.com/google/fonts/tree/main/ofl/inter) and [DM Mono](https://github.com/google/fonts/tree/main/ofl/dmmono), with their accompanying SIL Open Font License 1.1 text files. The files are used unmodified and load on the homepage.
 
 ## Anatomy Explorer
 

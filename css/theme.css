@@ -7,29 +7,6 @@
   --blue:#096e9c;--body-copy:#384655;--input-bg:#fff;--input-border:#9ba9b6;
   --media-bg:#e9edf1;--media-text:#19212a;--placeholder:#65717d;--anatomy-primary-text:#497300;--anatomy-gold-text:#815400;
 }
-/* The decorative Overview artwork has dark painted surroundings. In light
-   mode a luminance mask follows the same crop and fades those surroundings. */
-:root[data-theme=light] .home #banner:before {
-  --hero-pos:right center;--hero-size:auto 100%;
-  opacity:.86;background-position:var(--hero-pos);background-size:var(--hero-size);
-  mask-image:url(../assets/overview.png),linear-gradient(to right,transparent 43%,black 70%),linear-gradient(black 65%,transparent);
-  mask-mode:luminance,alpha,alpha;mask-size:var(--hero-size),100% 100%,100% 100%;
-  mask-position:var(--hero-pos),center,center;mask-repeat:no-repeat;mask-composite:intersect;
-}
-@media(max-width:1250px){:root[data-theme=light] .home #banner:before {--hero-pos:calc(100% + 100px) top}}
-@media(max-width:1020px){:root[data-theme=light] .home #banner:before {--hero-pos:calc(100% + 160px) top;--hero-size:auto 90%}}
-@media(max-width:760px){:root[data-theme=light] .home #banner:before {--hero-pos:68% top;--hero-size:auto 100%}}
-@media(max-width:540px){:root[data-theme=light] .home #banner:before {--hero-pos:58% top}}
-:root[data-theme=light] .home #banner p {color:var(--body-copy)}
-:root[data-theme=light] .art {
-  --tile-pos:0 0;mix-blend-mode:normal;
-  mask-image:url(../assets/modules.png),linear-gradient(to left,transparent,#000 17%),linear-gradient(transparent,#000 6%,#000 85%,transparent);
-  mask-mode:luminance,alpha,alpha;mask-size:200% 200%,100% 100%,100% 100%;
-  mask-position:var(--tile-pos),center,center;mask-repeat:no-repeat;mask-composite:intersect;
-}
-:root[data-theme=light] #modules a:nth-child(2) .art {--tile-pos:100% 0}
-:root[data-theme=light] #modules a:nth-child(3) .art {--tile-pos:0 100%}
-:root[data-theme=light] #modules a:nth-child(4) .art {--tile-pos:100% 100%}
 :root[data-theme=light] .tools button,:root[data-theme=light] .related button[data-map] {background:var(--card)}
 :root[data-theme=light] .tools [aria-pressed=true],:root[data-theme=light] .related button[aria-pressed=true] {background:var(--accent-fill);color:var(--on-accent)}
 :root[data-theme=light] .tools [data-layer=tendon][aria-pressed=true],:root[data-theme=light] .directory [data-tissue=tendon][aria-pressed=true] {background:#ffc658;color:#0b0d10}

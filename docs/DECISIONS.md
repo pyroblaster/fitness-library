@@ -88,3 +88,7 @@ On 2026-12-23, the project owner requested Smart Workout Analysis. Use determini
 ## Integrated planner analysis and typed sets
 
 On 2026-12-23 the project owner requested the compact sticky analysis and mobile switch, relative heatmap, guided target setup, set duplication and exercise-specific parameters. Preserve the existing draft key and FL1 code format; use FL2 when new optional values are entered. Record combined external kg, separate duration and rest, report incomplete sets independently from metadata, and preview replacement impact before explicit confirmation. Clear load and specialized parameters on replacement for user review. See [Workout Anatomy](WORKOUT_ANALYSIS.md).
+
+## Sports Science Journal homepage
+
+On 2026-12-23 the project owner approved a homepage-only editorial redesign based on the provided desktop light and phone dark references. This supersedes the earlier illustrated Overview dashboard and light-theme decorative-art masking. Use the existing licensed neutral anatomical figures, locally hosted open-source type, a three-column responsive grid, and the cream/charcoal palette. The existing contextual banner search submits through the established global search on the homepage. Preserve navigation menus and all other route designs.

@@ -14,7 +14,7 @@ Open [Fitness Library](http://127.0.0.1:8000/) or use VS Code Live Server. Openi
 
 ## Explore the library
 
-Start on Overview or press Ctrl+K (Cmd+K on Mac) to open global search. The sticky navigation groups Anatomy, Exercises, Sports, Guides and Workout Planner into disclosure menus. Choose an exercise body group or training category, then use the contextual library browser to refine movement families such as presses, curls, squats, mobility, balance and conditioning drills. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. On phones the header becomes a compact expandable menu. The browser remembers the language and light/dark theme when local storage is available.
+The Sports Science Journal homepage uses an editorial grid, local Playfair Display, Inter and DM Mono fonts, and the original front/back anatomical renders. Search from the full-width homepage field or press Ctrl+K (Cmd+K on Mac) to open global search. The anatomy, movement and practice columns link directly to the existing modules, with shortcuts to all populated exercise categories. See the [desktop light](docs/screenshots/homepage-desktop-light.png) and [mobile dark](docs/screenshots/homepage-mobile-dark.png) test screenshots. The sticky navigation groups Anatomy, Exercises, Sports, Guides and Workout Planner into disclosure menus. Choose an exercise body group or training category, then use the contextual library browser to refine movement families such as presses, curls, squats, mobility, balance and conditioning drills. Counts show the catalogue totals for each menu, and the result count reflects active filters and search. Combine these controls and select a result to read instructions, muscle roles, common mistakes and breathing cues. On phones the header becomes a compact expandable menu. The browser remembers the language and light/dark theme when local storage is available.
 
 ## Workout Planner
 
@@ -52,7 +52,7 @@ The learning guide explains how the lungs, diaphragm and intercostal muscles coo
 
 ## Anatomy Explorer
 
-Open the first Overview tile or visit `#anatomy`. Drag horizontally to turn the 3D figure and vertically to move it. You can also focus the figure and use the arrow keys. Use the zoom buttons or scroll the mouse wheel over the 3D box for a closer look. Select the fullscreen button (⛶) in either 3D view to expand the model; exit with the same button or Escape. The 2D diagrams remain available when WebGL 2 or the model is unavailable.
+Open the interactive Anatomical atlas from the homepage or use Anatomy in the navigation. Visit `#anatomy` for the group overview. Drag horizontally to turn the 3D figure and vertically to move it. You can also focus the figure and use the arrow keys. Use the zoom buttons or scroll the mouse wheel over the 3D box for a closer look. Select the fullscreen button (⛶) in either 3D view to expand the model; exit with the same button or Escape. The 2D diagrams remain available when WebGL 2 or the model is unavailable.
 
 In **Group overview**, select a region on the figure or use the dropdown. Muscle profiles link to exercise instructions and previews. The overview's Tendons layer covers the Achilles, quadriceps, distal biceps and distal triceps tendons. Only the Achilles has its own mesh in this overview. The other three highlights show approximate attachment regions. Choose the connected muscle to explore related exercises.
 
@@ -71,7 +71,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 ## Project structure
 
 - `index.html` contains the responsive shell and main views.
-- `css/styles.css` defines the theme and responsive layouts.
+- `css/styles.css` defines the shared theme and responsive layouts. `css/home.css` defines the route-scoped editorial homepage and local fonts.
 - `js/navigation.js`, `css/navigation.css` and `css/theme.css` provide central navigation, global search and theme controls.
 - `js/planner.js` and `css/planner.css` provide the workout draft, picker, input controls, previews and FL1/FL2 import/export. `js/planner-sets.js` defines exercise-specific field layouts and replacement parameter handling.
 - `js/app.js` handles navigation, search, filters and details.
@@ -84,6 +84,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
 - `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
 - `scripts/check_motion_clearance.py` checks sampled anatomy vertices against solid weights and chest-support benches, verifies shared barbell grips and arm lengths, and verifies the decline push-up support position. The optional `--all-weights` flag includes the generated free-weight catalogue.
+- `scripts/check_homepage.py` tests homepage links, local assets, search, keyboard navigation, languages, themes and responsive layout under the repository subpath. Pass `--screenshots <directory>` to capture desktop and mobile references.
 - `scripts/check_workout_planner.py` tests the real planner and existing routes under a repository subpath using Playwright and Edge. Pass `--screenshots docs/screenshots` to capture the test draft at desktop and mobile sizes.
 - `data/breathing.json`, `js/breathing.js`, `js/breathing-anatomy.js` and `css/breathing.css` provide the respiratory learning module. `scripts/build_breathing_anatomy.py` and `scripts/render_breathing_previews.py` generate its model and images.
 - `data/pain.json`, `js/pain.js` and `css/pain.css` provide the pain-area reference and research-linked exercise examples. The map reuses the 3D anatomical model, with front and back views in `assets/pain/` as fallback.

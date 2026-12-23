@@ -41,21 +41,11 @@ The application should be accessible to beginners without oversimplifying inform
 
 ## 3. Core Features
 
-### 3.1 Overview Dashboard
+### 3.1 Sports Science Journal homepage
 
-The home page should provide a visually engaging overview of the platform.
+The approved editorial homepage uses a Swiss-grid hierarchy, locally hosted type, thin rules, burgundy accents and dedicated cream/charcoal palettes. Its hero presents the movement-science headline, concise explanatory copy and a library link. The full-width search uses existing global results in Croatian and English.
 
-Include:
-
-- Global search.
-- Navigation to the main application modules.
-- Anatomical hero imagery.
-- Featured exercise categories.
-- Quick access to muscle groups.
-- Quick access to joint and tendon health.
-- Quick access to mobility exercises.
-
-Avoid fictional statistics, unnecessary marketing content and decorative elements that do not provide functional value.
+The anatomy column includes the licensed existing front and rear anatomical renders and an atlas link. Movement and practice columns provide editorial text links to exercise categories, sports, the workout planner, breathing and pain map. Preserve access to every populated category in the compact goal shortcuts, alongside project information, educational guidance and asset attribution. Reflow the three columns to two on tablet and one on mobile. The homepage-only changes preserve shared navigation behavior and all other module designs.
 
 ### 3.2 Anatomy Explorer
 
