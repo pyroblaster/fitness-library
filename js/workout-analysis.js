@@ -8,7 +8,7 @@ const workoutAnalysis=(()=>{
   };
   const blankTarget=()=>({min:'',high:'',max:''});
   const defaults=()=>({
-    scope:'session',frequency:'',goal:'focused',
+    scope:'session',frequency:'',goal:'focused',mapMode:'auto',equipment:'used',difficulty:'any',
     targets:{session:{default:blankTarget(),muscles:{}},week:{default:blankTarget(),muscles:{}}}
   });
   const groups={
@@ -42,6 +42,9 @@ const workoutAnalysis=(()=>{
   function normalizeSettings(raw,ids){
     const settings=defaults();
     if(!raw||typeof raw!=='object')return settings;
+    if(['relative','targets','auto'].includes(raw.mapMode))settings.mapMode=raw.mapMode;
+    if(typeof raw.equipment==='string'&&raw.equipment.length<=100)settings.equipment=raw.equipment;
+    if(['any','beginner','intermediate','advanced'].includes(raw.difficulty))settings.difficulty=raw.difficulty;
     if(raw.scope==='week')settings.scope='week';
     const frequency=nonNegative(raw.frequency);
     if(Number.isInteger(frequency)&&frequency>=1&&frequency<=14)settings.frequency=String(frequency);
@@ -65,13 +68,16 @@ const workoutAnalysis=(()=>{
   function kindOf(e){
     const categories=e?.categories,v=e?.media?.animation?.variant;
     if(!Array.isArray(categories)||!categories.length)return 'unknown';
+    const mobility=categories.some(x=>['mobility','flexibility','stretching'].includes(x))||e.type==='mobility';
+    const resistance=categories.includes('strength')||categories.includes('hypertrophy');
+    if(v?.timing==='hold'&&mobility&&!resistance&&!categories.includes('isometric'))return 'mobility';
     if(v?.timing==='hold'||e.type==='isometric'||categories.includes('isometric'))return 'hold';
     if(v?.timing==='rhythm')return 'conditioning';
     if(v?.pattern==='pole'&&e.sports?.some(x=>x.sport==='poledance'&&['basics','spins','climbs'].includes(x.group)))return 'skill';
-    if(categories.includes('strength')||categories.includes('hypertrophy')){
+    if(resistance){
       return ['compound','isolation'].includes(e.type)?'working':'unknown';
     }
-    if(categories.some(x=>['mobility','flexibility','stretching'].includes(x))||e.type==='mobility')return 'mobility';
+    if(mobility)return 'mobility';
     if(categories.includes('endurance'))return 'conditioning';
     if(categories.includes('stability'))return 'stability';
     return 'unknown';
@@ -86,8 +92,19 @@ const workoutAnalysis=(()=>{
     if(/bodyweight|mat|chair|bench|support|wall|pull-up bar/i.test(equipment))return 'bodyweight';
     return 'unknown';
   }
+  function incompleteSet(e,set){
+    const kind=kindOf(e),entered=key=>nonNegative(set?.[key])!==null;
+    if(kind==='working')return !entered('r')||loadOf(e)==='weighted'&&!entered('w');
+    if(kind==='hold'||e?.media?.animation?.variant?.timing==='hold')return !entered('d');
+    if(kind==='conditioning')return !['r','d','dist'].some(entered);
+    return !['r','d'].some(entered);
+  }
+  function externalLoad(e,set){
+    const load=loadOf(e);
+    return kindOf(e)==='working'&&(load==='weighted'||load==='bodyweight'&&nonNegative(set?.w)!==null);
+  }
   function emptyRole(){
-    return {working:0,bodyweight:0,band:0,other:0,unknown:0,reps:null,repSets:0,volume:null,loadSets:0,loadEligible:0,unknownLoad:0,otherReps:null,otherRepSets:0};
+    return {working:0,bodyweight:0,band:0,other:0,unknown:0,reps:null,repSets:0,volume:null,loadSets:0,loadEligible:0,unknownLoad:0,otherReps:null,otherRepSets:0,duration:null,durationSets:0,distance:null,distanceSets:0};
   }
   function summarize(entry,e){
     const kind=kindOf(e),load=loadOf(e),sets=Array.isArray(entry.sets)?entry.sets:null;
@@ -97,7 +114,10 @@ const workoutAnalysis=(()=>{
       if(kind==='unknown'){counts.unknown++;continue;}
       if(kind!=='working'){
         counts.other++;
-        if(kind==='mobility'||kind==='stability'){
+        const duration=nonNegative(set?.d),distance=kind==='conditioning'?nonNegative(set?.dist):null;
+        if(duration!==null){counts.duration=sumValue(counts.duration,duration);counts.durationSets++;}
+        if(distance!==null){counts.distance=sumValue(counts.distance,distance);counts.distanceSets++;}
+        if(kind!=='hold'&&e.media?.animation?.variant?.timing!=='hold'){
           const reps=nonNegative(set?.r);
           if(reps!==null){counts.otherReps=sumValue(counts.otherReps,reps);counts.otherRepSets++;}
         }
@@ -109,7 +129,7 @@ const workoutAnalysis=(()=>{
       if(load==='unknown')counts.unknownLoad++;
       const r=nonNegative(set?.r),w=nonNegative(set?.w);
       if(r!==null){counts.reps=sumValue(counts.reps,r);counts.repSets++;}
-      if(load==='weighted'){
+      if(externalLoad(e,set)){
         counts.loadEligible++;
         if(r!==null&&w!==null){counts.volume=sumValue(counts.volume,r*w);counts.loadSets++;}
       }
@@ -118,7 +138,7 @@ const workoutAnalysis=(()=>{
   }
   function merge(total,counts){
     for(const key of Object.keys(total)){
-      if(key==='reps'||key==='volume'||key==='otherReps')total[key]=sumValue(total[key],counts[key]);
+      if(key==='reps'||key==='volume'||key==='otherReps'||key==='duration'||key==='distance')total[key]=sumValue(total[key],counts[key]);
       else total[key]+=counts[key];
     }
   }
@@ -181,33 +201,58 @@ const workoutAnalysis=(()=>{
       m.target=targetFor(settings,m.id);
       m.status=statusFor(m,m.target,factor,coverageUnknown);
     }
+    const peak=Math.max(0,...Object.values(muscles).map(m=>m.primary.working));
+    for(const m of Object.values(muscles)){
+      const ratio=peak?m.primary.working/peak:0;
+      m.relative=ratio===0?m.status.key:ratio<=1/3?'relativeLow':ratio<=2/3?'relativeMid':'relativeHigh';
+      if(m.status.key==='unknown')m.relative='unknown';
+    }
+    const working=entries.filter(item=>item.counts.working>0);
+    const expected=settings.goal==='full'?[...groups.upper,...groups.lower]:groups[settings.goal]||[];
+    const missingPatterns=expected.filter(pattern=>!working.some(item=>item.pattern===pattern));
     const overlaps=[];
+    const equipmentOf=options.equipmentOf||((e)=>[e.equipment?.en||loadOf(e)]);
+    const usedEquipment=new Set(entries.filter(item=>item.exercise).flatMap(item=>equipmentOf(item.exercise)));
+    const selected=new Set(entries.map(e=>e.id));
+    const difficultyRank={beginner:1,intermediate:2,advanced:3};
     for(const m of Object.values(muscles)){
       const grouped=new Map();
-      for(const entry of m.entries.filter(item=>item.role==='primary'&&item.counts.working>0&&item.pattern)){
+      for(const entry of m.entries.filter(item=>item.counts.working>0&&item.pattern)){
         if(!grouped.has(entry.pattern))grouped.set(entry.pattern,[]);
         grouped.get(entry.pattern).push(entry);
       }
       for(const [pattern,list] of grouped){
-        if(list.length<2)continue;
-        const selected=new Set(entries.map(e=>e.id));
-        const replacement=[...byId.values()].find(e=>{
+        const direct=list.filter(item=>item.role==='primary');
+        if(list.length<2||!direct.length)continue;
+        const source=direct.at(-1),sourceEquipment=equipmentOf(source.exercise);
+        const candidates=[...byId.values()].filter(e=>{
           if(selected.has(e.id)||kindOf(e)!=='working')return false;
           const family=familyOf(e),candidate=patterns[family]||family;
-          return family&&family!=='other'&&candidate!==pattern&&rolesFor(e,ids,resolve).primary.has(m.id)&&
-            list.some(item=>loadOf(e)===item.load);
+          const available=settings.equipment==='used'?equipmentOf(e).every(key=>usedEquipment.has(key)):
+            settings.equipment==='any'||equipmentOf(e).includes(settings.equipment)&&equipmentOf(e).every(key=>key===settings.equipment||usedEquipment.has(key));
+          const difficulty=settings.difficulty==='any'||difficultyRank[e.difficulty]<=difficultyRank[settings.difficulty];
+          return available&&difficulty&&family&&family!=='other'&&candidate!==pattern&&rolesFor(e,ids,resolve).primary.has(m.id);
         });
-        overlaps.push({muscle:m.id,pattern,entries:list,sets:list.reduce((sum,e)=>sum+e.counts.working,0),replacement});
+        const score=e=>{
+          const roles=rolesFor(e,ids,resolve);
+          const family=familyOf(e);
+          return source.primary.filter(id=>roles.primary.has(id)).length*5+
+            (missingPatterns.includes(patterns[family]||family)?4:0)+
+            (equipmentOf(e).some(key=>sourceEquipment.includes(key))?3:0)+
+            (source.exercise.difficulty===e.difficulty?2:0);
+        };
+        candidates.sort((a,b)=>score(b)-score(a));
+        const replacement=candidates[0];
+        overlaps.push({muscle:m.id,pattern,entries:list,sets:direct.reduce((sum,e)=>sum+e.counts.working,0),secondarySets:list.filter(item=>item.role==='secondary').reduce((sum,e)=>sum+e.counts.working,0),replacement,replaceIndex:source.index,source});
       }
     }
-    const working=entries.filter(item=>item.counts.working>0);
-    const expected=settings.goal==='full'?[...groups.upper,...groups.lower]:groups[settings.goal]||[];
     const canAssess=working.length&&!coverageUnknown&&!entries.some(item=>item.kind==='unknown'||item.missingSets||(item.counts.working&&!item.pattern));
-    const gaps=canAssess?expected.filter(pattern=>!working.some(item=>item.pattern===pattern)):[];
+    const gaps=canAssess?missingPatterns:[];
     const expectedMuscles=settings.goal==='full'?[...muscleGroups.upper,...muscleGroups.lower]:muscleGroups[settings.goal]||[];
     const muscleGaps=canAssess?expectedMuscles.filter(group=>group.every(id=>ids.has(id))&&!group.some(id=>muscles[id].primary.working>0||muscles[id].secondary.working>0)):[];
     const above=Object.values(muscles).filter(m=>m.status.key==='above');
-    return {settings,factor,muscles,entries,total,unknown,coverageUnknown,overlaps,above,gaps,muscleGaps};
+    const incompleteSets=entries.flatMap(item=>item.exercise&&Array.isArray(draft.ex[item.index].sets)?draft.ex[item.index].sets.flatMap((set,index)=>incompleteSet(item.exercise,set)?[{entry:item.index,set:index,exercise:item.exercise}]:[]):[]);
+    return {settings,factor,peak,incompleteSets,muscles,entries,total,unknown,coverageUnknown,overlaps,above,gaps,muscleGaps};
   }
-  return {defaults,normalizeSettings,targetFor,kindOf,loadOf,analyze};
+  return {defaults,normalizeSettings,targetFor,kindOf,loadOf,externalLoad,incompleteSet,analyze};
 })();

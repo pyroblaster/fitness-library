@@ -107,7 +107,7 @@ The pain-area map covers 16 selectable regions and 20 bilingual clinical present
 
 ### Phase 6 — Future Fitness Management Features
 
-The initial Workout Planner is implemented at `#planner`. It includes a searchable, filtered exercise picker, existing animated previews, a single local draft, ordered exercises and sets, optional notes and rest, entered-volume metrics, and portable FL1 code and URL sharing. It supports light/dark themes and both languages. Further work includes workout history, physical-device and assistive-technology testing, and account-free multi-draft workflows if requested.
+The initial Workout Planner is implemented at `#planner`. It includes a searchable, filtered exercise picker, existing animated previews, a single local draft, ordered exercises and sets, optional notes and rest, entered-volume metrics, and portable FL1/FL2 code and URL sharing. It supports light/dark themes and both languages. Further work includes workout history, physical-device and assistive-technology testing, and account-free multi-draft workflows if requested.
 
 The browser regression suite verifies the planner at 1440, 768 and 390 pixels, both themes and languages, set and exercise editing, local draft reload, exact code round trips, invalid imports, clipboard actions, repository-subpath links and browser history, shared preview switching with delayed loading, reduced motion and WebGL fallback. It also checks the existing library, detailed atlas, breathing and pain-map routes. The test screenshots are in `docs/screenshots/`.
 
@@ -130,4 +130,4 @@ These remaining features are future scope.
 
 ## Workout Anatomy (implemented)
 
-The Planner now includes local, live muscle-group analysis, optional direct-set targets, explicit weekly projections, movement-overlap feedback and goal-dependent coverage checks. It reuses existing anatomy and exercise metadata. Future work can evaluate finer anatomical mapping and physical-device accessibility. See [rules and limitations](WORKOUT_ANALYSIS.md).
+The Planner now includes a sticky desktop analysis panel and mobile Workout/Analysis switch, relative and target heatmaps, exercise-specific set parameters, duplication, optional direct-set targets, explicit weekly projections, movement-overlap feedback, goal-dependent coverage checks and confirmed replacement previews. Existing FL1 links remain supported and extended parameters use FL2. It reuses existing anatomy and exercise metadata. Future work can evaluate finer anatomical mapping and physical-device accessibility. See [rules and limitations](WORKOUT_ANALYSIS.md).

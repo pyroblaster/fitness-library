@@ -181,7 +181,7 @@ try:
         ]
         assert page.inner_text("#plannerExerciseCount") == "2"
         assert page.inner_text("#plannerSetCount") == "3"
-        assert page.inner_text("#plannerVolume") == "100 kg"
+        assert page.inner_text("#plannerVolume") == "100 kg·rep"
         page.reload()
         page.wait_for_selector(".planner-exercise")
         assert stored(page) == expected

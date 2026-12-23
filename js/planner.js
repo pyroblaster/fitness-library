@@ -1,14 +1,16 @@
-// One local workout draft. FL1 is the prototype's reversible UTF-8 JSON format.
+// One local workout draft with reversible, versioned UTF-8 JSON sharing.
 const planner=(()=>{
   const storageKey='fitness.planner.v1',maxCode=100000,maxExercises=100,maxSets=30;
-  const limits={r:999,w:2000,t:3600};
+  const limits=plannerSets.limits;
   const ui=key=>t('plannerUi')[key];
-  const blankSet=()=>({r:'',w:'',t:''});
+  const blankSet=plannerSets.blank;
   const blank=()=>({v:1,n:'',notes:'',ex:[]});
   const compact=matchMedia('(max-width: 900px)');
+  const mobile=compact;
+  const narrowPicker=matchMedia('(max-width: 1199px)');
   const hover=matchMedia('(hover: hover) and (pointer: fine)');
   let state=blank(),catalogue=[],byId=new Map(),initialized=false,mounted=false,renderedLanguage='';
-  let pickerQuery='',pickerMuscle='',pickerEquipment='',visible=30,pickerOpen=false,storageStatus='draft';
+  let pickerQuery='',pickerMuscle='',pickerEquipment='',visible=30,pickerOpen=false,analysisMode=false,storageStatus='draft';
   let previewAnchor=null,pendingAnchor=null,previewPinned=false,openTimer=0,closeTimer=0;
   const root=()=>$('#plannerPage');
   const codeDialog=()=>$('#plannerCodeDialog');
@@ -23,25 +25,35 @@ const planner=(()=>{
     return string;
   }
   function validate(value){
-    if(!value||value.v!==1||!Array.isArray(value.ex))fail('invalidCode');
+    if(!value||![1,2].includes(value.v)||!Array.isArray(value.ex))fail('invalidCode');
     if(value.ex.length>maxExercises)fail('tooLarge');
     const name=Object.hasOwn(value,'n')?value.n:'',notes=Object.hasOwn(value,'notes')?value.notes:'';
     if(typeof name!=='string'||typeof notes!=='string'||name.length>80||notes.length>300||/[\r\n]/.test(name))fail('invalidCode');
-    return {v:1,n:name,notes,ex:value.ex.map(entry=>{
+    const normalized={v:1,n:name,notes,ex:value.ex.map(entry=>{
       if(!entry||!byId.has(entry.i))fail('unknownExercise');
       if(!Array.isArray(entry.sets))fail('invalidCode');
       if(entry.sets.length>maxSets)fail('tooLarge');
       return {i:entry.i,sets:entry.sets.map(set=>{
         if(!set||!Object.hasOwn(set,'r')||!Object.hasOwn(set,'w'))fail('invalidValues');
-        return {r:numberValue(set.r,'r'),w:numberValue(set.w,'w'),t:numberValue(Object.hasOwn(set,'t')?set.t:'','t')};
+        const result={r:numberValue(set.r,'r'),w:numberValue(set.w,'w'),t:numberValue(Object.hasOwn(set,'t')?set.t:'','t')};
+        if(value.v===2)for(const key of ['d','dist','rir','side']){
+          if(!Object.hasOwn(set,key))continue;
+          const val=key==='side'?set[key]:numberValue(set[key],key);
+          if(key==='side'&&!['','left','right','both'].includes(val))fail('invalidValues');
+          if(val!=='')result[key]=val;
+        }
+        return result;
       })};
     })};
+    normalized.v=normalized.ex.some(e=>e.sets.some(set=>plannerSets.keys.slice(3).some(key=>plannerSets.entered(set,key))))?2:1;
+    return normalized;
   }
   function encode(){
-    const bytes=new TextEncoder().encode(JSON.stringify(validate(state)));
+    const validated=validate(state);
+    const bytes=new TextEncoder().encode(JSON.stringify(validated));
     let binary='';
     for(const byte of bytes)binary+=String.fromCharCode(byte);
-    const code='FL1.'+btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+    const code='FL'+validated.v+'.'+btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
     if(code.length>maxCode)fail('tooLarge');
     return code;
   }
@@ -52,7 +64,7 @@ const planner=(()=>{
     if(code.startsWith('planner/import/'))code=code.slice(15);
     else if(code.startsWith('workout='))code=code.slice(8);
     if(code.length>maxCode)fail('tooLarge');
-    if(!/^FL1\.[A-Za-z0-9_-]+$/.test(code))fail('invalidCode');
+    if(!/^FL[12]\.[A-Za-z0-9_-]+$/.test(code))fail('invalidCode');
     let value;
     try{
       let payload=code.slice(4).replace(/-/g,'+').replace(/_/g,'/');
@@ -60,6 +72,7 @@ const planner=(()=>{
       const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
       value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
     }catch{fail('invalidCode');}
+    if(value?.v!==Number(code[2]))fail('invalidCode');
     return validate(value);
   }
   function setCatalogue(records){
@@ -73,13 +86,25 @@ const planner=(()=>{
     }catch{storageStatus='draftInvalid';}
   }
   function metrics(){
-    const sets=state.ex.flatMap(entry=>entry.sets),entered=sets.filter(set=>set.r!==''&&set.w!=='');
+    const sets=state.ex.flatMap(entry=>entry.sets.map(set=>({set,e:byId.get(entry.i)})));
+    const eligible=sets.filter(({e,set})=>workoutAnalysis.externalLoad(e,set));
+    const entered=eligible.filter(({set})=>set.r!==''&&set.w!=='');
+    const incomplete=sets.filter(({e,set})=>plannerSets.missing(e,set));
     $('#plannerExerciseCount').textContent=state.ex.length;
     $('#plannerSetCount').textContent=sets.length;
-    $('#plannerVolume').textContent=entered.length?new Intl.NumberFormat(language==='hr'?'hr-HR':'en',{maximumFractionDigits:6}).format(entered.reduce((sum,set)=>sum+Number(set.r)*Number(set.w),0))+' kg':'–';
+    $('#plannerVolume').textContent=entered.length?new Intl.NumberFormat(language==='hr'?'hr-HR':'en',{maximumFractionDigits:6}).format(entered.reduce((sum,{set})=>sum+Number(set.r)*Number(set.w),0))+' kg·rep':'–';
+    $('#plannerVolumeCoverage').textContent=ui('volumeCoverage').replace('{n}',entered.length).replace('{total}',eligible.length);
+    $('#plannerIncomplete').textContent=incomplete.length?ui('incompleteSets')+' · '+incomplete.length:'';
+    for(const node of root().querySelectorAll('[data-set-status]')){
+      const entry=state.ex[Number(node.dataset.entry)],set=entry?.sets[Number(node.dataset.set)];
+      const missing=set&&plannerSets.missing(byId.get(entry.i),set);
+      node.textContent=missing?ui('incompleteSet'):'';
+      node.closest('.planner-set-row').classList.toggle('incomplete',!!missing);
+    }
     workoutAnatomy.update(state,catalogue);
   }
   function persist(){
+    state.v=state.ex.some(e=>e.sets.some(set=>plannerSets.keys.slice(3).some(key=>plannerSets.entered(set,key))))?2:1;
     try{localStorage.setItem(storageKey,JSON.stringify(state));storageStatus='saved';}
     catch{storageStatus='storageUnavailable';}
     if(mounted){$('#plannerSaved').textContent=ui(storageStatus);metrics();}
@@ -133,10 +158,13 @@ const planner=(()=>{
     const name=byId.get(entry.i).name[language],number=j+1;
     return `<div class="planner-set-row">
       <span class="planner-set-number" aria-label="${ui('set')} ${number}">${number}</span>
-      ${[['r','reps'],['w','weight'],['t','rest']].map(([key,title])=>
-        `<label class="planner-set-value"><span>${ui(title)}</span><input type="number" inputmode="${key==='w'?'decimal':'numeric'}"
-          min="0" max="${limits[key]}" step="any" value="${safe(set[key])}" placeholder="–" data-value="${key}" data-entry="${k}" data-set="${j}"
-          aria-label="${safe(name)} · ${ui('set')} ${number} · ${ui(title)}"></label>`).join('')}
+      <div class="planner-set-fields">${[...new Set([...plannerSets.fields(byId.get(entry.i)),...plannerSets.keys.filter(key=>plannerSets.entered(set,key))])].map(key=>{
+        const title=ui(plannerSets.labels[key]),attributes=`data-value="${key}" data-entry="${k}" data-set="${j}" aria-label="${safe(name)} · ${ui('set')} ${number} · ${title}"`;
+        return `<label class="planner-set-value"><span>${title}</span>${key==='side'?
+          `<select ${attributes}><option value="">–</option>${['left','right','both'].map(side=>`<option value="${side}" ${set.side===side?'selected':''}>${ui(side)}</option>`).join('')}</select>`:
+          `<input type="number" inputmode="decimal" min="0" max="${limits[key]}" step="any" value="${safe(set[key]??'')}" placeholder="–" ${attributes}>`}</label>`;
+      }).join('')}</div>
+      <span class="planner-set-status" data-set-status data-entry="${k}" data-set="${j}"></span>
       <div class="planner-set-actions">
         ${control('set-up',k,j,'up',ui('moveUp')+' · '+ui('set')+' '+number,j===0)}
         ${control('set-down',k,j,'down',ui('moveDown')+' · '+ui('set')+' '+number,j===entry.sets.length-1)}
@@ -153,14 +181,13 @@ const planner=(()=>{
             ${control('exercise-up',k,null,'up',ui('moveUp')+' · '+e.name[language],k===0)}
             ${control('exercise-down',k,null,'down',ui('moveDown')+' · '+e.name[language],k===state.ex.length-1)}
             ${control('exercise-remove',k,null,'close',ui('remove')+' · '+e.name[language])}</div></div>
-        <div class="planner-set-head" aria-hidden="true"><span>${ui('set')}</span><span>${ui('reps')}</span><span>${ui('weight')}</span><span>${ui('rest')}</span><span></span></div>
+
         ${entry.sets.map((set,j)=>setRow(set,j,entry,k)).join('')}
         <button type="button" class="planner-add-set" data-action="set-add" data-entry="${k}">${icon('plus')} ${ui('addSet')}</button>
       </article>`;
     }).join(''):`<div class="planner-empty"><div class="planner-empty-icon">${icon('planner')}</div>
       <h3>${ui('emptyTitle')}</h3><p>${ui('emptyText')}</p>
       <button type="button" class="planner-secondary" data-picker-toggle aria-controls="plannerPicker">${ui('choose')} ${icon('arrow')}</button></div>`;
-    metrics();
   }
   function applyDraft(next){
     closePreview();
@@ -190,7 +217,7 @@ const planner=(()=>{
       nextEntry=k+(action==='exercise-up'?-1:1);reorder(state.ex,k,nextEntry);
     }else if(action==='set-add'){
       if(workout.sets.length>=maxSets){announce('limitSets');return;}
-      workout.sets.push(blankSet());
+      workout.sets.push(workout.sets.length?{...workout.sets.at(-1)}:blankSet());
     }else if(action==='set-remove'){
       workout.sets.splice(j,1);nextAction='set-add';
     }else if(action==='set-up'||action==='set-down'){
@@ -209,12 +236,18 @@ const planner=(()=>{
     renderWorkout();persist();announce('added');
   }
   function pickerVisibility(){
-    const isOpen=!compact.matches||pickerOpen;
+    const isOpen=(!narrowPicker.matches||pickerOpen)&&!(mobile.matches&&analysisMode);
     $('#plannerPicker').hidden=!isOpen;
+    $('#plannerWorkspace').hidden=mobile.matches&&analysisMode;
+    const hideAnalysis=mobile.matches&&!analysisMode;
+    if(hideAnalysis)workoutAnatomy.stop3d();
+    $('#workoutAnatomy').hidden=hideAnalysis;
+    $('#plannerAnalysis').setAttribute('aria-pressed',String(analysisMode));
+    $('#plannerWorkoutTab').setAttribute('aria-pressed',String(!analysisMode));
     all('[data-picker-toggle]').forEach(button=>button.setAttribute('aria-expanded',isOpen));
   }
   function openPicker(){
-    pickerOpen=true;pickerVisibility();
+    analysisMode=false;pickerOpen=true;pickerVisibility();
     $('#plannerPicker').scrollIntoView({block:'start'});
     $('#plannerPickerQuery').focus({preventScroll:true});
   }
@@ -231,7 +264,8 @@ const planner=(()=>{
     root().innerHTML=`<div class="planner-toolbar">
       <span id="plannerSaved" class="planner-saved" role="status">${ui(storageStatus)}</span>
       <div class="planner-toolbar-actions">
-        <button type="button" id="plannerAnalysis" class="planner-secondary">${t('analysisUi').title}</button>
+        <button type="button" id="plannerWorkoutTab" class="planner-secondary planner-mobile-only" aria-controls="plannerWorkspace">${ui('workout')}</button>
+        <button type="button" id="plannerAnalysis" class="planner-secondary" aria-controls="workoutAnatomy">${t('analysisUi').title}</button>
         <button type="button" id="plannerImport" class="planner-secondary">${ui('importCode')}</button>
         <button type="button" id="plannerShare" class="planner-primary">${ui('share')} ${icon('arrow')}</button>
       </div></div>
@@ -257,14 +291,14 @@ const planner=(()=>{
               <div><span>${ui('setCount')}</span><strong id="plannerSetCount">0</strong></div>
               <div title="${ui('volumeHelp')}"><span>${ui('volume')}</span><strong id="plannerVolume">–</strong></div>
             </div>
-            <p class="planner-volume-help">${ui('volumeHelp')}</p>
+            <p id="plannerVolumeCoverage" class="planner-volume-help"></p><p class="planner-volume-help">${ui('volumeHelp')}</p><p id="plannerIncomplete" role="status"></p>
             <p id="plannerStatus" role="status" aria-live="polite"></p>
             <div id="plannerExercises"></div>
             <label for="plannerNotes">${ui('notes')}</label><textarea id="plannerNotes" rows="3" maxlength="300" placeholder="${ui('notesPlaceholder')}">${safe(state.notes)}</textarea>
           </div>
         </section>
-      </div><section id="workoutAnatomy" class="planner-panel" aria-label="${t('analysisUi').title}"></section>`;
-    fillPickerFilters();pickerResults();renderWorkout();pickerVisibility();
+      <section id="workoutAnatomy" class="planner-panel" aria-label="${t('analysisUi').title}"></section></div>`;
+    fillPickerFilters();pickerResults();renderWorkout();metrics();pickerVisibility();
     $('#plannerNotes').value=state.notes;
     $('#plannerName').oninput=e=>{state.n=e.target.value;persist();};
     $('#plannerNotes').oninput=e=>{state.notes=e.target.value;persist();};
@@ -273,7 +307,8 @@ const planner=(()=>{
     $('#plannerEquipment').onchange=e=>{pickerEquipment=e.target.value;visible=30;pickerResults(true);};
     $('#plannerMore').onclick=()=>{visible+=30;pickerResults();};
     $('#plannerViewWorkout').onclick=collapsePicker;
-    $('#plannerAnalysis').onclick=()=>workoutAnatomy.open();
+    $('#plannerAnalysis').onclick=()=>{analysisMode=true;pickerVisibility();workoutAnatomy.open();};
+    $('#plannerWorkoutTab').onclick=()=>{analysisMode=false;workoutAnatomy.stop3d();pickerVisibility();$('#plannerWorkoutTitle').scrollIntoView({block:'start'});$('#plannerWorkoutTitle').focus({preventScroll:true});};
     $('#plannerImport').onclick=()=>openCode('import');
     $('#plannerShare').onclick=()=>openCode('share');
     root().onclick=event=>{
@@ -291,9 +326,11 @@ const planner=(()=>{
       if(!set)return;
       try{
         if(input.validity.badInput)fail('invalidValues');
-        set[key]=numberValue(input.value,key);persist();
+        if(key==='side'){if(!['','left','right','both'].includes(input.value))fail('invalidValues');if(input.value)set.side=input.value;else delete set.side;}
+        else{const value=numberValue(input.value,key);if(value===''&&plannerSets.keys.slice(3).includes(key))delete set[key];else set[key]=value;}
+        persist();
         $('#plannerStatus').textContent='';
-      }catch{input.value=set[key];announce('invalidValues');}
+      }catch{input.value=set[key]??'';announce('invalidValues');}
     };
     root().onpointerover=event=>{
       const button=event.target.closest('[data-preview-id]');
@@ -443,11 +480,13 @@ const planner=(()=>{
     if(!mounted)return;
     mounted=false;
     workoutAnatomy.stop3d();
-    closePreview();if(codeDialog().open)codeDialog().close();
+    closePreview();if(codeDialog().open)codeDialog().close();if($('#plannerReplaceDialog').open)$('#plannerReplaceDialog').close();
   }
   compact.addEventListener('change',()=>{
     closePreview();if(mounted)pickerVisibility();
   });
+  mobile.addEventListener('change',()=>{if(mounted)pickerVisibility();});
+  narrowPicker.addEventListener('change',()=>{if(mounted)pickerVisibility();});
   document.addEventListener('pointerdown',event=>{
     if(previewAnchor&&!preview().contains(event.target)&&!previewAnchor.contains(event.target)&&!event.target.closest('[data-preview-id]'))closePreview();
   });
@@ -463,5 +502,23 @@ const planner=(()=>{
   });
   window.addEventListener('resize',positionPreview);
   document.addEventListener('scroll',positionPreview,true);
-  return {setCatalogue,render,route,suspend};
+  function confirmReplacement(index,id,describe){
+    const source=state.ex[index],target=byId.get(id);
+    if(!source||!target)return;
+    const original=byId.get(source.i),next={...state,ex:state.ex.map((entry,i)=>i===index?{i:id,sets:plannerSets.replacementSets(original,target,entry.sets)}:entry)};
+    const dlg=$('#plannerReplaceDialog');
+    closePreview();
+    dlg.innerHTML=`<h2 id="plannerReplaceTitle">${ui('replaceTitle')}</h2><p>${safe(original.name[language])} · ${safe(target.name[language])}</p>
+      ${describe(next)}<p>${ui('replaceParameters')}</p><div class="planner-code-actions"><button type="button" class="planner-secondary" id="plannerCancelReplace">${ui('cancel')}</button><button type="button" class="planner-primary" id="plannerConfirmReplace">${ui('replace')}</button></div>`;
+    $('#plannerCancelReplace').onclick=()=>dlg.close();
+    $('#plannerConfirmReplace').onclick=()=>{applyDraft(next);dlg.close();announce('replaced');$('#analysisFeedback').querySelector('button')?.focus({preventScroll:true});};
+    dlg.showModal();$('#plannerCancelReplace').focus();
+  }
+  function focusSet(index,set){
+    analysisMode=false;pickerVisibility();
+    const row=root().querySelector(`[data-set-status][data-entry="${index}"][data-set="${set}"]`)?.closest('.planner-set-row');
+    row?.scrollIntoView({block:'center'});
+    row?.querySelector('input,select')?.focus({preventScroll:true});
+  }
+  return {setCatalogue,render,route,suspend,confirmReplacement,focusSet,closePreview};
 })();

@@ -84,3 +84,7 @@ The owner requested more bodybuilding exercises, more relevant exercise details 
 ## Workout Anatomy
 
 On 2026-12-23, the project owner requested Smart Workout Analysis. Use deterministic planned-set analysis with separated primary and secondary roles, optional user-defined targets, explicit weekly projections, and non-prescriptive movement feedback. Keep FL1 unchanged and analyze the existing catalogue without adding dependencies or editing the draft automatically. Reuse 2D regions and the shared 3D body renderer. The [calculation rules](WORKOUT_ANALYSIS.md) document classification and limitations.
+
+## Integrated planner analysis and typed sets
+
+On 2026-12-23 the project owner requested the compact sticky analysis and mobile switch, relative heatmap, guided target setup, set duplication and exercise-specific parameters. Preserve the existing draft key and FL1 code format; use FL2 when new optional values are entered. Record combined external kg, separate duration and rest, report incomplete sets independently from metadata, and preview replacement impact before explicit confirmation. Clear load and specialized parameters on replacement for user review. See [Workout Anatomy](WORKOUT_ANALYSIS.md).

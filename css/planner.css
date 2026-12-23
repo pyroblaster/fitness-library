@@ -124,3 +124,45 @@
   .planner-set-actions {grid-column:2/-1}
   .planner-set-actions .planner-icon {width:40px;height:40px}
 }
+.planner-layout {grid-template-columns:minmax(250px,.8fr) minmax(0,1.55fr) minmax(280px,.9fr);gap:14px}
+#plannerPickerList {max-height:calc(100dvh - var(--header-height) - 260px)}
+.planner-picker-row {grid-template-columns:66px minmax(0,1fr) auto;gap:7px}
+.planner-picker-row .planner-add {min-width:40px;padding:6px}
+.planner-picker-row .planner-add span {display:none}
+.planner-set-row {grid-template-columns:24px minmax(0,1fr) auto;align-items:start;gap:6px}
+.planner-set-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:7px;min-width:0}
+.planner-set-value span {display:block;font-size:10px;color:var(--muted);margin:0 0 4px;overflow-wrap:anywhere}
+.planner-set-value select {width:100%;min-height:40px;border:1px solid var(--input-border);border-radius:7px;background:var(--input-bg);padding:6px;color:var(--text)}
+.planner-set-number {padding-top:25px}
+.planner-set-actions {grid-column:3;grid-row:1;align-self:end}
+.planner-set-status {grid-column:2/-1;color:var(--accent);font-size:11px}
+.planner-set-status:empty {display:none}
+#plannerIncomplete {color:var(--accent);font-size:13px;font-weight:600}
+#plannerIncomplete:empty {display:none}
+#plannerReplaceDialog {width:min(590px,94vw);max-height:90dvh;overflow:auto}
+#plannerReplaceDialog ul {padding-left:20px;margin:10px 0}
+#plannerReplaceDialog li {margin:5px 0}
+@media(min-width:901px) and (max-width:1199px){
+  .planner-layout {grid-template-columns:minmax(0,1fr) minmax(250px,.67fr)}
+  #plannerPicker {grid-column:1/-1;position:static}
+  #plannerWorkspace {grid-column:1}
+  #workoutAnatomy {grid-column:2}
+  .planner-picker-row {grid-template-columns:90px minmax(0,1fr) auto}
+}
+@media(max-width:900px){
+  .planner-layout {grid-template-columns:minmax(0,1fr)}
+  #plannerPicker {position:static}
+  .planner-toolbar {position:sticky;top:var(--header-height);background:var(--bg);z-index:14;padding:8px 0}
+  .planner-toolbar-actions {flex-wrap:wrap}
+  #plannerWorkoutTab,#plannerAnalysis {flex:1}
+  .planner-toolbar-actions [aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+  .planner-picker-row {grid-template-columns:81px minmax(0,1fr) auto}
+}
+@media(max-width:540px){
+  .planner-toolbar-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #plannerAnalysis {grid-column:auto}
+  .planner-set-row {grid-template-columns:22px minmax(0,1fr)}
+  .planner-set-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .planner-set-actions {grid-column:2;grid-row:auto}
+}
+@media(min-width:901px) and (max-width:1199px){.planner-mobile-only[data-picker-toggle],#plannerViewWorkout {display:inline-flex}}

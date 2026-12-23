@@ -67,8 +67,11 @@ const body3D = (() => {
       if(state[id]==6) base=vec3(.22,.72,.44);
       if(state[id]==7) base=vec3(.93,.56,.14);
       if(state[id]==8) base=vec3(.88,.25,.32);
-      if(state[id]==9) base=vec3(.60,.46,.82);
-      if(state[id]==10) base=vec3(.45,.60,.69);
+      if(state[id]==9) base=vec3(.54,.58,.62);
+      if(state[id]==10) base=vec3(.54,.58,.62);
+      if(state[id]==11) base=vec3(.45,.68,.80);
+      if(state[id]==12) base=vec3(.19,.52,.76);
+      if(state[id]==13) base=vec3(.07,.32,.65);
       float diffuse=max(0.,dot(N,normalize(vec3(-.5,.7,.9))));
       float rim=pow(max(0.,1.-abs(N.z)),3.);
       pixel=vec4(base*(.53+.62*diffuse)+vec3(.18,.28,.37)*rim,1.);
