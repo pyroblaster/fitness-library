@@ -163,3 +163,7 @@ Exported [234 individually indexed ligament meshes](../data/atlas-ligaments.json
 ### Functional atlas · Task 04
 
 The Detailed Atlas loads the [ligament asset](../data/atlas-ligaments.json) on demand. All 234 exported objects support list and mesh selection, focus and isolation in the existing viewer. Layer visibility and opacity are independent of bones. The next dependency is reviewed bilingual terminology keyed to the source IDs.
+
+### Functional atlas · Task 05
+
+The [tissue inventory](../data/atlas-tissue-inventory.json) accounts for all 699 Detailed Atlas rows. No eligible source-only muscle or tendon mesh was confirmed. Twelve surfaces need review, including four existing rows. Next dependency is source-specific review of these assignments and licensed standalone geometry for any confirmed gaps.

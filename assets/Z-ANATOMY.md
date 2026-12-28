@@ -27,3 +27,7 @@ The [bone mesh](atlas-bones.bin.gz) and [manifest](../data/atlas-bones.json) use
 ## Full-body ligament export
 
 [Independent ligament surfaces](atlas-ligaments.bin.gz) and [inventory](../data/atlas-ligaments.json) are adaptations of the same credited core model above under [CC BY-SA 4.0](CC-BY-SA-4.0.txt). The exporter preserves named object boundaries, evaluates and triangulates surfaces, transforms axes and removes triangles of zero area on the atlas grid. No replacement surfaces were constructed.
+
+## Tissue inventory
+
+The [surface inventory](../data/atlas-tissue-inventory.json) adapts object names, mesh identifiers and material assignments from the same credited archive under [CC BY-SA 4.0](CC-BY-SA-4.0.txt). It adds comparisons and uncertainty flags. It contains no geometry.

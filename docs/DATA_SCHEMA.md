@@ -45,6 +45,14 @@ The expanded records have an optional `media.animation.variant` object with `pat
 
 To expand or revise the generated catalogue, edit the family table and run `python scripts/expand_exercises.py` from the repository root. The script preserves individual records and checks unique IDs and names. With Playwright and Edge installed for development, run `python scripts/render_previews.py` to validate joint transforms and render the WebP previews. Use `--missing` only when existing poses and preview files remain valid. Deploy the JSON and its preview assets together. The website itself remains static.
 
+#### Task 05 · muscle and tendon audit
+
+[Inventory](../data/atlas-tissue-inventory.json) is offline metadata. Traverse byRegion → region → side → object → surfaces. Source is the exact Blender object name, mesh the Blender data-block name, and slot a zero-based index in materials. MeshId (JSON `meshId`) is the original one-based directory row. It is absent for unrepresented surfaces. The existing stable key remains name, side and tendon flag. Region and side follow the original row where available. Otherwise they use source collections and suffixes, with unknown for unresolved regions. The unsuffixed Iliocostalis colli entry retains its original mid code pending laterality review.
+
+Status counts describe evidence records. **mapped** indicates a matched surface, **missing** an eligible source surface without a row, **ambiguous** a classification or duplicate requiring review even if mapped, and **unavailable** a non-target or unused assignment. The missing array indexes confirmed omissions. Unused slots carry zero triangles. Repeated slot references are object flags, separate from duplicate triangle sets. The atlasTissue field reports the shipped layer. A material-patch record provides no proof of a separate tendon. No anatomy or workout IDs are allocated.
+
+Rebuild using the existing Blender Python setup with `python scripts/audit_atlas_tissues.py --blend PATH_TO_VERIFIED_BLEND`. Append `--check` to compare without writing. Each mapped triangle set must match the pinned mesh on the 0.1 mm grid or agree in original triangle order within one grid unit per coordinate. The diaphragm uses subdivision level zero in memory to reproduce the shipped mesh. Manifest checksums use LF line endings.
+
 ### Browse menus
 
 `js/exercise-menu.js` maps each exercise to one movement family and one browse group. Generated records use their existing pattern and, for hip and mobility movements, the style. Individual records use the original exercise ID map. Unmapped records appear in Other until classified. Maintain these mappings and the bilingual labels in `js/translations.js` when adding movement patterns. This classification drives the menus independently of the primary and secondary muscle filters.
