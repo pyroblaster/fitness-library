@@ -19,3 +19,7 @@ The model is an educational illustration. Its tendon material can include sheet-
 ## Right foot and ankle
 
 The same archived Z-Anatomy core human anatomy credits and share-alike terms above apply to [the right foot asset](atlas-ankle.bin.gz) and its [part directory](../data/atlas-ankle.json). The archive's Startup.blend is identified by SHA-256 in the directory. Only regional human bones, ligament sheets and selected muscle and tendon surfaces are included. The [regional exporter](../scripts/build_functional_atlas.py) evaluates the bone and ligament surfaces, extracts existing muscle and tendon assignments, converts coordinates and quantizes, reindexes and compresses the geometry. The pose code deforms the surfaces and repositions the short distal extensor hallucis longus surface for illustration. Native distal insertion geometry is unavailable. The adaptations are distributed under [CC BY-SA 4.0](CC-BY-SA-4.0.txt).
+
+## Full-body bone export
+
+The [bone mesh](atlas-bones.bin.gz) and [manifest](../data/atlas-bones.json) use the same credited core model and CC BY-SA 4.0 terms above. The exporter selects individual bone objects from the pinned archive, evaluates and triangulates them, converts axes, quantizes positions and removes zero-area faces. Source object boundaries and original names are retained.

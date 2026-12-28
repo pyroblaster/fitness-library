@@ -147,3 +147,7 @@ Implemented the initial evidence library, comparison, 17 functional muscle-group
 ## Functional atlas pilot
 
 Implemented regional selection, four layers, Croatian and English profiles, linked citations and eight right-side demonstrations. Pending work includes independent anatomical review, additional native insertion geometry for EHL, complete medial ligament coverage, additional ROM sources and further regions. Quantitative models require documented validation and assumptions.
+
+### Functional atlas · Task 01
+
+Exported 210 independently indexed right, left and midline bone objects. Counts follow source grouping, including three sternum parts and one grouped sesamoid object per foot. The pilot directory excludes teeth, cartilage, sinus and ethmoid cavity surfaces, labels and landmarks. Additional structures without independent meshes remain unavailable. Next dependency is a viewer loader and picking integration for the [bone manifest](../data/atlas-bones.json).
