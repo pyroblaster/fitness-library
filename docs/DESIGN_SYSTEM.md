@@ -110,3 +110,7 @@ The Bones directory filter and Show bones checkbox share the existing atlas stag
 ### Detailed Atlas ligament layer
 
 Ligaments use a violet overlay and pink selection highlight. The directory row, stage tag and selection panel identify tissue in text. The highlighted structure is drawn and picked last across all four tissues. Changing another layer preserves the selection and isolation. Hiding the selected layer clears its selection and exits isolation. Full body retains layer settings.
+
+### Functional atlas · selected structure
+
+The regional atlas shows a checkmark in the structure selector and on every pressed structure button for the active ID. Search filters candidates without clearing the selection. Motion buttons use a separate pressed state and underline. Switching language or theme keeps the current structure and motion on the same route.

@@ -43,13 +43,51 @@ base = f"http://127.0.0.1:{server.server_port}/fitness-library/"
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="msedge", headless=True)
-        page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce", has_touch=True)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda m: errors.append(m.text) if m.type=="error" and "404" not in m.text else None)
         page.set_default_timeout(10000)
         page.goto(base+"#groups/functional")
         page.wait_for_selector("#fa-host canvas")
+        def selected(key, lang):
+            title = graph[key]["name"][lang]
+            assert page.input_value("#fa-list")==key
+            assert page.inner_text("#fa-profile h2")==title
+            assert title in page.inner_text('#fa-roles [data-role="selected"]')
+            assert page.inner_text('#fa-list option:checked').startswith("✓ ")
+            assert page.evaluate("""key=>[...document.querySelectorAll('.fa-region [data-pick]')].every(b=>
+              b.getAttribute('aria-pressed')===String(b.dataset.pick===key))""",key)
+            assert page.evaluate("""()=>[...document.querySelectorAll('#fa-profile [data-motion]')].every(b=>
+              b.getAttribute('aria-pressed')===String(b.dataset.motion===document.querySelector('#fa-motion').value))""")
+
+        selected("fhl","hr")
+        page.fill('#fa-search','atfl')
+        selected("fhl","hr")
+        page.press('#fa-search','Enter')
+        selected("atfl","hr")
+        assert page.locator('#fa-roles [aria-pressed=true]').first.evaluate(
+            "b=>getComputedStyle(b,'::before').content.includes('✓')")
+        assert page.locator('#fa-roles [data-pick="atfl"][aria-pressed=true]').count()
+        page.select_option('#fa-list','fhl')
+        page.locator('#fa-profile [data-pick="fhlT"]').press('Enter')
+        selected("fhlT","hr")
+        page.locator('#fa-roles [data-pick="fhl"]').press('Space')
+        selected("fhl","hr")
+        page.locator('#fa-profile [data-pick="fhlT"]').click()
+        page.select_option('#fa-motion','plantar')
+        selected("fhlT","hr")
+        page.click('button[lang="en"]')
+        page.wait_for_selector("#fa-host canvas")
+        selected("fhlT","en")
+        assert page.input_value('#fa-motion')=='plantar'
+        page.click('#themeToggle')
+        selected("fhlT","en")
+        page.click('button[lang="hr"]')
+        page.wait_for_selector("#fa-host canvas")
+        page.click('#themeToggle')
+        selected("fhlT","hr")
+        page.select_option('#fa-list','fhl')
         assert "Dugi" in page.inner_text("#fa-profile")
         assert page.input_value("#fa-phase") == "0"
         page.locator("#fa-host canvas").press("ArrowLeft")
@@ -90,7 +128,7 @@ try:
         assert page.input_value("#fa-list")=="fibula"
         page.locator('#fa-profile [data-pick="fhl"]').click()
         page.locator('#fa-profile [data-pick="fhlT"]').click()
-        assert page.input_value("#fa-list")=="fhlT"
+        selected('fhlT','en')
         page.click("#fa-focus")
         page.evaluate("""async()=>{
           const db=await loadJSON('functional-atlas');
@@ -104,6 +142,26 @@ try:
         page.set_viewport_size({"width":390,"height":844})
         page.click("#fa-sole")
         page.locator('#fa-joints button').first.click()
+        selected("ankle","en")
+        assert page.locator('#fa-joints [aria-pressed=true]').count()==1
+        page.select_option('#fa-motion','ip-flex')
+        selected("ankle","en")
+        page.locator('#fa-joints button').first.click()
+        for layer in ('muscle','tendon','ligament'):
+            page.locator(f'[data-layer="{layer}"]').uncheck()
+        canvas=page.locator('#fa-host canvas')
+        canvas.scroll_into_view_if_needed()
+        page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
+        box=canvas.bounding_box()
+        for x,y in ((.5,.5),(.5,.56),(.55,.46),(.48,.57)):
+            canvas.tap(position={"x":box["width"]*x,"y":box["height"]*y})
+            if page.input_value('#fa-list')!='ankle':
+                break
+        hit=page.input_value('#fa-list')
+        assert graph[hit]['type']=='bone'
+        selected(hit,'en')
+        for layer in ('muscle','tendon','ligament'):
+            page.locator(f'[data-layer="{layer}"]').check()
         page.locator('[data-layer="ligament"]').uncheck()
         page.locator('[data-alpha="ligament"]').press("End")
         page.click("#fa-in")
@@ -114,13 +172,13 @@ try:
         page.evaluate("atlasSelect(atlas.items.find(i=>i.name.includes('Flexor hallucis longus')&&i.side==='right'&&!i.tendon))")
         page.click('#atlasSelection a[href$="/functional/fhl"]')
         page.wait_for_selector("#fa-host canvas")
-        assert page.input_value("#fa-list")=="fhl"
+        selected('fhl','en')
         page.add_init_script("""const context=HTMLCanvasElement.prototype.getContext;
           HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:context.call(this,type,...args)};""")
         page.goto(base+"?fallback#groups/functional/atfl")
         page.wait_for_selector("#fa-host canvas")
         assert page.locator("#fa-host canvas").evaluate("c=>!!c.getContext('2d')")
-        assert page.input_value("#fa-list")=="atfl"
+        selected("atfl","en")
         page.locator("#fa-phase").press("ArrowRight")
         assert not errors,errors
         print("Regional data, pivots, controls, HR/EN, reduced motion, fallback and mobile passed")

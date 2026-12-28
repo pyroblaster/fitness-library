@@ -1,7 +1,10 @@
 const functionalAtlas=(()=>{
-  let controller, directory;
+  let controller, directory, active;
   const label=k=>language==='hr'?functionalLabels[k]||k:k;
-  function suspend(){controller?.abort();}
+  function suspend(){
+    controller?.abort();
+    if(active?.route!==location.hash)active=null;
+  }
   async function linkFromDirectory(item){
     if(item.side!=='right')return;
     const panel=$('#atlasSelection');
@@ -27,7 +30,10 @@ const functionalAtlas=(()=>{
       const [title,url]=db.sources[k];
       return '<a href="'+safe(url)+'" target="_blank" rel="noopener">'+safe(title)+' ↗</a>';
     }).join(' · ');
-    const state={graph,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
+    // Language changes remount the same route. Only carry stable IDs into the new graph.
+    const previous=active;
+    const state={route:location.hash,graph,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
+    active=state;
     const layers=Object.keys(state.layers);
     root.innerHTML=`<section class="fa-region">
       <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a></div>
@@ -58,13 +64,21 @@ const functionalAtlas=(()=>{
     function filter(){
       const term=normalizeSearch(q('#fa-search').value);
       const matches=items.filter(x=>normalizeSearch([x.id,L(x.type),...Object.values(x.name)].join(' ')).includes(term));
-      list.innerHTML=option('',matches.length?L('Structure'):L('No matches'))+matches.map(x=>option(x.id,L(x.type)+' · '+name(x.id))).join('');
-      list.value=matches.some(x=>x.id===state.selected)?state.selected:'';
+      // Typing narrows candidates without cancelling the current anatomical selection.
+      const current=graph[state.selected];
+      const shown=matches.includes(current)?matches:[current,...matches];
+      list.innerHTML=(matches.length?'':'<option disabled>'+L('No matches')+'</option>')+shown.map(x=>
+        option(x.id,(x===current?'✓ ':'')+L(x.type)+' · '+name(x.id))).join('');
+      list.value=state.selected;
       return matches;
     }
     q('#fa-search').oninput=filter;
-    q('#fa-search').onkeydown=e=>{if(e.key==='Enter'&&filter().length)select(filter()[0].id);};
-    list.onchange=()=>{if(list.value){select(list.value);if(scene)camera();}};
+    q('#fa-search').onkeydown=e=>{
+      if(e.key!=='Enter'||e.isComposing)return;
+      const [first]=filter();
+      if(first){select(first.id);if(scene)camera();}
+    };
+    list.onchange=()=>{select(list.value);if(scene)camera();};
     let scene,frame,last,direction=1;
     function pause(){
       cancelAnimationFrame(frame);frame=0;play.textContent=L('Play');
@@ -90,7 +104,7 @@ const functionalAtlas=(()=>{
     function select(id,requested){
       pause();
       const p=graph[id];
-      if(state.selected!==id)q('#fa-search').value='';
+      if(!requested||state.selected!==id)q('#fa-search').value='';
       state.selected=id;
       const supported=m=>m.joint===id||Object.values(m.roles).some(ids=>ids.includes(id));
       const preferred={fhl:'ip-flex',fhlT:'ip-flex',ehl:'ip-extend',ehlT:'ip-extend',cfl:'dorsi',deltoid:'evert',tp:'invert',tpT:'invert'};
@@ -128,6 +142,10 @@ const functionalAtlas=(()=>{
         const e=data.find(x=>x.id===key);
         if(e)q('#fa-roles').insertAdjacentHTML('beforeend',button('exercise',key,L('Exercises')+' · '+safe(e.name[language])));
       }
+      // The same structure may appear in several groups. Motion buttons have their own state.
+      for(const control of root.querySelectorAll('[data-pick]')){
+        control.setAttribute('aria-pressed',String(control.dataset.pick===state.selected));
+      }
       update();
     }
     function camera(closeToe=false){
@@ -137,7 +155,7 @@ const functionalAtlas=(()=>{
       scene.refresh();
     }
     function change(move){
-      select(state.roles&&Object.values(move.roles).some(ids=>ids.includes(state.selected))?state.selected:move.joint,move);
+      select(state.selected,move);
       if(scene)camera(true);
     }
     motion.onchange=()=>change(moves.find(m=>m.id===motion.value));
@@ -146,14 +164,21 @@ const functionalAtlas=(()=>{
       if(!b)return;
       const {pick,motion,exercise}=b.dataset;
       if(pick){
-        select(pick);if(scene)camera();
-        if(!b.isConnected)q('#fa-profile h2').focus({preventScroll:true});
+        const fromRole=b.closest('#fa-roles');
+        select(pick,fromRole?state.move:undefined);
+        if(scene)camera();
+        if(!b.isConnected){
+          const pressed=fromRole?.querySelector('[aria-pressed=true]');
+          (pressed||q('#fa-profile h2')).focus({preventScroll:true});
+        }
       }
       if(motion){change(moves.find(m=>m.id===motion));q('[data-motion="'+motion+'"]').focus({preventScroll:true});}
       if(exercise)details(data.find(x=>x.id===exercise));
     },{signal});
     const initial=location.hash.split('/')[2];
-    select(Object.hasOwn(graph,initial)?initial:'fhl');
+    const id=previous?.selected||initial;
+    const previousMove=moves.find(m=>m.id===previous?.move?.id);
+    select(Object.hasOwn(graph,id)?id:'fhl',previousMove);
     const host=q('#fa-host');
     try{
       scene=await functionalScene.mount(host,state,id=>{select(id);},signal,()=>host.querySelector('small').textContent=L('2D projection'));

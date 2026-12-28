@@ -4,6 +4,15 @@
 .fa-grid>* {min-width:0}
 .fa-region button,.fa-region select,.fa-region input[type=search],.regional-tab {min-height:42px;padding:.45rem .65rem;max-width:100%;font:inherit;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--text);margin:2px 0}
 .fa-region button:hover,.fa-region [aria-pressed=true],#fa-play {background:var(--accent-fill);color:var(--on-accent)}
+.fa-region #fa-list {border-inline-start:4px solid var(--accent);font-weight:650}
+.fa-region [data-pick][aria-pressed=true] {
+  background:var(--accent-fill);
+  color:var(--on-accent);
+  border-color:currentColor;
+  font-weight:650;
+}
+.fa-region [data-pick][aria-pressed=true]::before {content:'✓';margin-inline-end:.4em}
+.fa-region [data-motion][aria-pressed=true] {text-decoration:underline;text-underline-offset:.2em}
 .fa-region :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
 .fa-region label {display:block;font-size:.88rem}
 .fa-region select,.fa-region input[type=search] {width:100%;min-width:0}
