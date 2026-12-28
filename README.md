@@ -124,3 +124,9 @@ The planner now exposes Save workout and Start workout directly. Global search g
 
 
 The mobile workout mode displays current set, next execution, planned and previously logged values, a persistent adjustable timer, and a sticky logging action. The Monday–Sunday calendar provides date-specific scheduling, moving and duplication with planned and completed weekly counts and an interactive role-selectable anatomical map. Completed coverage derives from completed local history.
+
+## Functional anatomy pilot
+
+Open Anatomy → Foot & ankle (`#groups/functional`). Search the right side in Croatian, English or Latin. Select a structure or joint, then choose a movement. Rotate by dragging or using arrow keys, zoom with the wheel or +/−, and use Home to reset the camera. The keyboard-accessible structure list also works with the Canvas 2D projection. Animation starts paused.
+
+The pilot covers 52 profiles including contextual bones, four joints and eight illustrative movements. Joint angles are examples. Independent review is pending. See the [schema](docs/DATA_SCHEMA.md), [references](docs/DATA_SOURCES.md) and [model credits](assets/Z-ANATOMY.md). Run `python scripts/check_functional_atlas.py` with Playwright and Edge for the regional regression.

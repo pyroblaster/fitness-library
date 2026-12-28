@@ -1,0 +1,494 @@
+{
+  "region": "right-ankle",
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "parts": [
+    {
+      "id": "tibia",
+      "source": "Tibia.r",
+      "atlasId": null,
+      "first": 0,
+      "size": 837,
+      "start": 0,
+      "count": 5010
+    },
+    {
+      "id": "fibula",
+      "source": "Fibula.r",
+      "atlasId": null,
+      "first": 837,
+      "size": 653,
+      "start": 5010,
+      "count": 3792
+    },
+    {
+      "id": "talus",
+      "source": "Talus.r",
+      "atlasId": null,
+      "first": 1490,
+      "size": 677,
+      "start": 8802,
+      "count": 4050
+    },
+    {
+      "id": "heel",
+      "source": "Calcaneus.r",
+      "atlasId": null,
+      "first": 2167,
+      "size": 726,
+      "start": 12852,
+      "count": 4344
+    },
+    {
+      "id": "mt1",
+      "source": "First metatarsal bone.r",
+      "atlasId": null,
+      "first": 2893,
+      "size": 546,
+      "start": 17196,
+      "count": 3264
+    },
+    {
+      "id": "proximal",
+      "source": "Proximal phalanx of first finger of foot.r",
+      "atlasId": null,
+      "first": 3439,
+      "size": 268,
+      "start": 20460,
+      "count": 1596
+    },
+    {
+      "id": "distal",
+      "source": "Distal phalanx of first finger of foot.r",
+      "atlasId": null,
+      "first": 3707,
+      "size": 235,
+      "start": 22056,
+      "count": 1398
+    },
+    {
+      "id": "sesamoids",
+      "source": "Sesamoid bones of foot.r",
+      "atlasId": null,
+      "first": 3942,
+      "size": 149,
+      "start": 23454,
+      "count": 870
+    },
+    {
+      "id": "navicular",
+      "source": "Navicular bone.r",
+      "atlasId": null,
+      "first": 4091,
+      "size": 368,
+      "start": 24324,
+      "count": 2196
+    },
+    {
+      "id": "cuboid",
+      "source": "Cuboid bone.r",
+      "atlasId": null,
+      "first": 4459,
+      "size": 501,
+      "start": 26520,
+      "count": 2994
+    },
+    {
+      "id": "medial",
+      "source": "Medial cuneiform bone.r",
+      "atlasId": null,
+      "first": 4960,
+      "size": 498,
+      "start": 29514,
+      "count": 2976
+    },
+    {
+      "id": "intermediate",
+      "source": "Intermediate cuneiform bone.r",
+      "atlasId": null,
+      "first": 5458,
+      "size": 224,
+      "start": 32490,
+      "count": 1332
+    },
+    {
+      "id": "lateral",
+      "source": "Lateral cuneiform bone.r",
+      "atlasId": null,
+      "first": 5682,
+      "size": 321,
+      "start": 33822,
+      "count": 1914
+    },
+    {
+      "id": "femur",
+      "source": "Femur.r",
+      "atlasId": null,
+      "first": 6003,
+      "size": 1899,
+      "start": 35736,
+      "count": 11382
+    },
+    {
+      "id": "mt2",
+      "source": "Second metatarsal bone.r",
+      "atlasId": null,
+      "first": 7902,
+      "size": 347,
+      "start": 47118,
+      "count": 2070
+    },
+    {
+      "id": "proximal2",
+      "source": "Proximal phalanx of second finger of foot.r",
+      "atlasId": null,
+      "first": 8249,
+      "size": 215,
+      "start": 49188,
+      "count": 1278
+    },
+    {
+      "id": "middle2",
+      "source": "Middle phalanx of second finger of foot.r",
+      "atlasId": null,
+      "first": 8464,
+      "size": 193,
+      "start": 50466,
+      "count": 1146
+    },
+    {
+      "id": "distal2",
+      "source": "Distal phalanx of second finger of foot.r",
+      "atlasId": null,
+      "first": 8657,
+      "size": 120,
+      "start": 51612,
+      "count": 708
+    },
+    {
+      "id": "mt3",
+      "source": "Third metatarsal bone.r",
+      "atlasId": null,
+      "first": 8777,
+      "size": 409,
+      "start": 52320,
+      "count": 2442
+    },
+    {
+      "id": "proximal3",
+      "source": "Proximal phalanx of third finger of foot.r",
+      "atlasId": null,
+      "first": 9186,
+      "size": 232,
+      "start": 54762,
+      "count": 1380
+    },
+    {
+      "id": "middle3",
+      "source": "Middle phalanx of third finger of foot.r",
+      "atlasId": null,
+      "first": 9418,
+      "size": 202,
+      "start": 56142,
+      "count": 1200
+    },
+    {
+      "id": "distal3",
+      "source": "Distal phalanx of third finger of foot.r",
+      "atlasId": null,
+      "first": 9620,
+      "size": 161,
+      "start": 57342,
+      "count": 954
+    },
+    {
+      "id": "mt4",
+      "source": "Fourth metatarsal bone.r",
+      "atlasId": null,
+      "first": 9781,
+      "size": 419,
+      "start": 58296,
+      "count": 2502
+    },
+    {
+      "id": "proximal4",
+      "source": "Proximal phalanx of fourth finger of foot.r",
+      "atlasId": null,
+      "first": 10200,
+      "size": 232,
+      "start": 60798,
+      "count": 1380
+    },
+    {
+      "id": "middle4",
+      "source": "Middle phalanx of fourth finger of foot.r",
+      "atlasId": null,
+      "first": 10432,
+      "size": 226,
+      "start": 62178,
+      "count": 1344
+    },
+    {
+      "id": "distal4",
+      "source": "Distal phalanx of fourth finger of foot.r",
+      "atlasId": null,
+      "first": 10658,
+      "size": 141,
+      "start": 63522,
+      "count": 834
+    },
+    {
+      "id": "mt5",
+      "source": "Fifth metatarsal bone.r",
+      "atlasId": null,
+      "first": 10799,
+      "size": 449,
+      "start": 64356,
+      "count": 2682
+    },
+    {
+      "id": "proximal5",
+      "source": "Proximal phalanx of fifth finger of foot.r",
+      "atlasId": null,
+      "first": 11248,
+      "size": 260,
+      "start": 67038,
+      "count": 1548
+    },
+    {
+      "id": "middle5",
+      "source": "Middle phalanx of fifth finger of foot.r",
+      "atlasId": null,
+      "first": 11508,
+      "size": 110,
+      "start": 68586,
+      "count": 648
+    },
+    {
+      "id": "distal5",
+      "source": "Distal phalanx of fifth finger of foot.r",
+      "atlasId": null,
+      "first": 11618,
+      "size": 120,
+      "start": 69234,
+      "count": 708
+    },
+    {
+      "id": "atfl",
+      "source": "Anterior talofibular ligament.r",
+      "atlasId": null,
+      "first": 11738,
+      "size": 18,
+      "start": 69942,
+      "count": 96
+    },
+    {
+      "id": "cfl",
+      "source": "Calcaneofibular ligament.r",
+      "atlasId": null,
+      "first": 11756,
+      "size": 18,
+      "start": 70038,
+      "count": 96
+    },
+    {
+      "id": "deltoid",
+      "source": "Posterior tibiotalar ligament.r",
+      "atlasId": null,
+      "first": 11774,
+      "size": 30,
+      "start": 70134,
+      "count": 168
+    },
+    {
+      "id": "deltoid",
+      "source": "Tibiocalcaneal ligament.r",
+      "atlasId": null,
+      "first": 11804,
+      "size": 30,
+      "start": 70302,
+      "count": 168
+    },
+    {
+      "id": "deltoid",
+      "source": "Tibionavicular ligament.r",
+      "atlasId": null,
+      "first": 11834,
+      "size": 120,
+      "start": 70470,
+      "count": 696
+    },
+    {
+      "id": "fhl",
+      "source": "Flexor hallucis longus.r",
+      "atlasId": 207,
+      "first": 11954,
+      "size": 1896,
+      "start": 71166,
+      "count": 11262
+    },
+    {
+      "id": "fhlT",
+      "source": "Flexor hallucis longus.r",
+      "atlasId": 208,
+      "first": 13850,
+      "size": 1081,
+      "start": 82428,
+      "count": 6372
+    },
+    {
+      "id": "ehl",
+      "source": "Extensor hallucis longus.r",
+      "atlasId": 149,
+      "first": 14931,
+      "size": 671,
+      "start": 88800,
+      "count": 3963
+    },
+    {
+      "id": "ehlT",
+      "source": "Extensor hallucis longus.r",
+      "atlasId": 150,
+      "first": 15602,
+      "size": 531,
+      "start": 92763,
+      "count": 3123
+    },
+    {
+      "id": "ta",
+      "source": "Tibialis anterior muscle.r",
+      "atlasId": 649,
+      "first": 16133,
+      "size": 1306,
+      "start": 95886,
+      "count": 7803
+    },
+    {
+      "id": "taT",
+      "source": "Tibialis anterior muscle.r",
+      "atlasId": 650,
+      "first": 17439,
+      "size": 472,
+      "start": 103689,
+      "count": 2775
+    },
+    {
+      "id": "tp",
+      "source": "Tibialis posterior muscle.r",
+      "atlasId": 653,
+      "first": 17911,
+      "size": 1331,
+      "start": 106464,
+      "count": 7938
+    },
+    {
+      "id": "tpT",
+      "source": "Tibialis posterior muscle.r",
+      "atlasId": 654,
+      "first": 19242,
+      "size": 1424,
+      "start": 114402,
+      "count": 8640
+    },
+    {
+      "id": "fl",
+      "source": "Fibularis longus muscle.r",
+      "atlasId": 177,
+      "first": 20666,
+      "size": 1769,
+      "start": 123042,
+      "count": 10671
+    },
+    {
+      "id": "flT",
+      "source": "Fibularis longus muscle.r",
+      "atlasId": 178,
+      "first": 22435,
+      "size": 993,
+      "start": 133713,
+      "count": 5895
+    },
+    {
+      "id": "fb",
+      "source": "Fibularis brevis muscle.r",
+      "atlasId": 173,
+      "first": 23428,
+      "size": 1130,
+      "start": 139608,
+      "count": 6702
+    },
+    {
+      "id": "fbT",
+      "source": "Fibularis brevis muscle.r",
+      "atlasId": 174,
+      "first": 24558,
+      "size": 617,
+      "start": 146310,
+      "count": 3636
+    },
+    {
+      "id": "soleus",
+      "source": "Soleus muscle.r",
+      "atlasId": 559,
+      "first": 25175,
+      "size": 3192,
+      "start": 149946,
+      "count": 19011
+    },
+    {
+      "id": "soleus",
+      "source": "Soleus muscle.r",
+      "atlasId": 560,
+      "first": 28367,
+      "size": 252,
+      "start": 168957,
+      "count": 1311
+    },
+    {
+      "id": "gastro",
+      "source": "Lateral head of gastrocnemius.r",
+      "atlasId": 295,
+      "first": 28619,
+      "size": 1948,
+      "start": 170268,
+      "count": 11439
+    },
+    {
+      "id": "gastro",
+      "source": "Lateral head of gastrocnemius.r",
+      "atlasId": 296,
+      "first": 30567,
+      "size": 587,
+      "start": 181707,
+      "count": 3285
+    },
+    {
+      "id": "gastro",
+      "source": "Medial head of gastrocnemius.r",
+      "atlasId": 357,
+      "first": 31154,
+      "size": 2227,
+      "start": 184992,
+      "count": 13068
+    },
+    {
+      "id": "gastro",
+      "source": "Medial head of gastrocnemius.r",
+      "atlasId": 358,
+      "first": 33381,
+      "size": 1102,
+      "start": 198060,
+      "count": 6318
+    },
+    {
+      "id": "achilles",
+      "source": "Calcaneal tendon.r",
+      "atlasId": 64,
+      "first": 34483,
+      "size": 2190,
+      "start": 204378,
+      "count": 13131
+    }
+  ],
+  "bytes": 1090078,
+  "sha256": "3ddd0dac64414496284aa3ba4f4166ae93586cce2ba461cd387c9b2eee7e4467"
+}

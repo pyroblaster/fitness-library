@@ -98,3 +98,7 @@ The planner workspace adds compact Create sequence and Add sequence controls bes
 Science routes use consistent bordered inputs, accent primary controls, neutral secondary controls and semantic destructive controls. Functional anatomy, exercises and evidence use native disclosure sections. The workout mode displays progress and planned versus actual fields.
 
 Active workout controls use a mobile bottom sticky action, large numeric inputs, current and next movement context and a prominent timer. Weekly calendar condenses to a seven-day agenda on mobile. Research cards expose key findings and expand for methods and limitations.
+
+## Functional atlas
+
+Keep the journal controls and a dark model field in both themes. Pair each example color with a text role. The selected surface uses a separate yellow depth pass. Keep playback paused until requested, with keyboard selection, manual scrubbing and a stacked mobile layout.

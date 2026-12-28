@@ -389,3 +389,7 @@ The approved planner extension provides locally reusable named sequence definiti
 ## Movement science extension
 
 The initial evidence catalogue, comparison, functional anatomy and biomechanics profiles, weekly planner, workout execution/history and Knowledge Center are implemented as static routes with bilingual content. Research is curated and sourced, with absent scientific profiles explicitly pending review. Training state stays local and completed sessions remain distinct from planned drafts. Existing sharing and anatomical rendering contracts are preserved.
+
+## Functional anatomy pilot
+
+Right foot and ankle only. Four adjustable tissue layers, structure profiles and illustrative ankle, oblique hindfoot, first MTP and hallux IP motion are available through the atlas.

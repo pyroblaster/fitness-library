@@ -2123,5 +2123,64 @@ const motionPose=(()=>{
     set(15,I,[0,0,0],[0,0,0]);
     return {bones:bones.flat(),props};
   }
+  // Independent regional rig; the exercise player's sixteen matrices stay unchanged.
+  // Pivots are approximate landmarks fitted to the right Z-Anatomy surfaces (metres).
+  const anchors={
+    ankle:[-.076,.075,-.042],hindfoot:[-.077,.055,-.05],
+    mtp:[-.073,.021,.077],ip:[-.079,.016,.110]
+  };
+  const stationary=new Set(['femur','tibia','fibula']);
+  const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
+  function footRig(parts,base){
+    const posed=base.slice(),weights=new Float32Array(base.length/3);
+    for(const part of parts){
+      const id=part.id;
+      for(let i=part.first;i<part.first+part.size;i++){
+        const j=i*3,y=base[j+1],z=base[j+2];
+        // Register the existing short EHL surface to the dorsal base in this teaching pose.
+        // No appended tube or new triangles. The atlas profile discloses this adjustment.
+        if(id==='ehlT'){
+          const u=smooth((z-.054)/.044);
+          base[j]-=.002*u;base[j+1]-=.0042*u;base[j+2]+=.0145*u;
+        }
+        let w=1;
+        if(stationary.has(id))w=0;
+        else if(id==='atfl'||id==='cfl'||id==='deltoid'){
+          // Bind extremities to their respective bones and interpolate across the sheet.
+          if(id==='deltoid')w=smooth((.075-y)/.011);
+          else w=smooth((base[j]+.100)/.008);
+        }else if(id==='achilles')w=1-smooth((y-.06)/.073);
+        else if(/T$/.test(id))w=1-smooth((y-.055)/.033);
+        else if(['gastro','soleus','fhl','ehl','fl','fb','ta','tp'].includes(id))w=0;
+        weights[i]=w;
+      }
+    }
+    function deform(joint,degrees){
+      const pivot=anchors[joint],axis=joint==='hindfoot'?unit([.34,.62,.78]):[1,0,0];
+      const c=cos(rad(degrees)),s=sin(rad(degrees)),d=1-c,[x,y,z]=axis;
+      const r=[c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d];
+      posed.set(base);
+      for(const part of parts){
+        const id=part.id,toe=joint==='mtp'||joint==='ip',longToe=id==='fhlT'||id==='ehlT';
+        if(stationary.has(id)||joint==='hindfoot'&&['talus','atfl'].includes(id))continue;
+        if(toe&&!longToe&&id!=='distal'&&!(joint==='mtp'&&id==='proximal'))continue;
+        // The tibionavicular and tibiocalcaneal bands follow the distal block, the tibiotalar band stays on the talus.
+        if(joint==='hindfoot'&&part.source.startsWith('Posterior tibiotalar'))continue;
+        for(let i=part.first;i<part.first+part.size;i++){
+          const j=i*3;
+          let w=weights[i];
+          if(toe&&longToe)w=smooth((base[j+2]-pivot[2]+.018)/.021);
+          if(!w)continue;
+          const a=base[j]-pivot[0],b=base[j+1]-pivot[1],f=base[j+2]-pivot[2];
+          posed[j]+=w*(r[0]*a+r[1]*b+r[2]*f-a);
+          posed[j+1]+=w*(r[3]*a+r[4]*b+r[5]*f-b);
+          posed[j+2]+=w*(r[6]*a+r[7]*b+r[8]*f-f);
+        }
+      }
+      return posed;
+    }
+    return {deform,anchors};
+  }
+  pose.footRig=footRig;
   return pose;
 })();

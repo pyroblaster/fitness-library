@@ -153,3 +153,11 @@ The separate `fitness.training.v1` localStorage record stores version 1, saved w
 Workout sessions can now include optional scheduleId and timerDuration fields. Older sessions and backups remain valid. Calendar completed coverage counts logged executions from finished sessions on their local completion date. The schedule remains the source of planned volume.
 
 Research records optionally reference exercise pairs through `comparison`; `comparisonScope: "indirect"` marks a comparison whose catalogue variants differ from the studied protocol. PMID and DOI remain unique.
+
+## Functional regions
+
+[Right ankle catalogue](../data/functional-atlas.json) keys structures by stable ID. A profile holds type, localized name, Latin name, source keys, review date and editorial status. Source summaries await independent review. Typed fields describe attachments, articulation, actions, tendon paths and supporting structures. Symmetric links permit reverse browsing. Attachment and role lists cover the pilot only. Empty lists mean no documented pilot link. Context bones can have null landmarks. Joint ROM is optional and separate from illustration angles.
+
+Movements reference a joint, regional rig, animation key, signed illustrative endpoint in degrees, localized description, role lists, exercise IDs and citations. The structure actions invert these role lists. Roles are examples within a selected movement. Only the ankle has passive group means. Other ROM and active reference values remain unavailable.
+
+[Regional manifest](../data/atlas-ankle.json) maps one or more parts to each non-joint ID. atlasId points to a one-based detailed atlas entry when available. Joints select articular bones. The uncompressed binary has a little-endian uint32 vertex count, signed int16 XYZ in 0.1 mm units, then absolute uint32 triangle indices. Parts specify vertex first/size and index start/count. The digest covers uncompressed bytes. Rebuild with Blender Python using `python scripts/build_functional_atlas.py --blend PATH_TO_VERIFIED_BLEND` and the existing atlas files.

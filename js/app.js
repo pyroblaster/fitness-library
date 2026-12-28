@@ -262,6 +262,7 @@ function details(e) {
 }
 
 function render() {
+  functionalAtlas.suspend();
   const home = page === 'home';
   document.body.classList.toggle('home',home);
   document.body.classList.toggle('pain-page',page==='pain');

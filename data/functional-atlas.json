@@ -1,0 +1,3275 @@
+{
+  "version": 1,
+  "region": "right-ankle",
+  "sources": {
+    "S1": [
+      "Z-Anatomy · BodyParts3D",
+      "https://github.com/Z-Anatomy/Models-of-human-anatomy/tree/4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97"
+    ],
+    "S2a": [
+      "OpenStax · 9.5",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
+    ],
+    "S2b": [
+      "OpenStax · 9.6",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints"
+    ],
+    "S3a": [
+      "OpenStax · 11.1",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems"
+    ],
+    "S3b": [
+      "OpenStax · 11.6",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+    ],
+    "S4": [
+      "StatPearls · FHL",
+      "https://www.ncbi.nlm.nih.gov/books/NBK539776/"
+    ],
+    "S5": [
+      "Colville et al. (1990) · PMID 2343988",
+      "https://pubmed.ncbi.nlm.nih.gov/2343988/"
+    ],
+    "S6": [
+      "Soucie et al. (2011) · PMID 21070485",
+      "https://pubmed.ncbi.nlm.nih.gov/21070485/"
+    ],
+    "CDC": [
+      "CDC · Joint ROM",
+      "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
+    ],
+    "S7": [
+      "FIPAT",
+      "https://ifaa.net/committees/anatomical-terminology-fipat/"
+    ],
+    "S8": [
+      "OpenSim",
+      "https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53088700"
+    ],
+    "leg": [
+      "StatPearls · Extrinsic foot muscles, table 1",
+      "https://www.ncbi.nlm.nih.gov/books/NBK539705/"
+    ],
+    "ankle": [
+      "StatPearls · Ankle joint",
+      "https://www.ncbi.nlm.nih.gov/books/NBK545158/"
+    ],
+    "foot": [
+      "StatPearls · Foot and ankle",
+      "https://www.ncbi.nlm.nih.gov/books/NBK546698/"
+    ],
+    "medial": [
+      "Deltoid bands · cadaver study",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201323/"
+    ],
+    "hind": [
+      "Subtalar axis and coupling",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036586/"
+    ],
+    "toe": [
+      "Hallux sesamoids",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4017307/"
+    ],
+    "lig": [
+      "Ankle ligament attachments",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/"
+    ]
+  },
+  "structures": {
+    "tibia": {
+      "id": "tibia",
+      "type": "bone",
+      "name": {
+        "hr": "Goljenična kost",
+        "en": "Tibia",
+        "latin": "Tibia"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Medial malleolus, distal plafond",
+        "hr": "Medijalni maleol, donja zglobna ploha"
+      },
+      "articulates": [
+        "femur",
+        "fibula",
+        "talus"
+      ],
+      "function": {
+        "en": "Forms the roof and medial wall of the ankle mortise.",
+        "hr": "Oblikuje krov i medijalnu stijenku zglobne vilice."
+      },
+      "attachments": [
+        "soleus",
+        "ta",
+        "tp",
+        "deltoid"
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "support"
+        },
+        {
+          "movement": "dorsi",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "deltoid",
+        "femur",
+        "fibula",
+        "soleus",
+        "ta",
+        "talus",
+        "tp",
+        "ankle"
+      ]
+    },
+    "fibula": {
+      "id": "fibula",
+      "type": "bone",
+      "name": {
+        "hr": "Lisna kost",
+        "en": "Fibula",
+        "latin": "Fibula"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Head and lateral malleolus",
+        "hr": "Glava i lateralni maleol"
+      },
+      "articulates": [
+        "talus",
+        "tibia"
+      ],
+      "function": {
+        "en": "Lateral wall of the mortise and origin for leg muscles.",
+        "hr": "Lateralna stijenka zglobne vilice i polazište mišića potkoljenice."
+      },
+      "attachments": [
+        "fhl",
+        "ehl",
+        "soleus",
+        "tp",
+        "fl",
+        "fb",
+        "atfl",
+        "cfl"
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "support"
+        },
+        {
+          "movement": "dorsi",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "atfl",
+        "cfl",
+        "ehl",
+        "fb",
+        "fhl",
+        "fl",
+        "soleus",
+        "talus",
+        "tibia",
+        "tp",
+        "ankle"
+      ]
+    },
+    "talus": {
+      "id": "talus",
+      "type": "bone",
+      "name": {
+        "hr": "Gležanjska kost",
+        "en": "Talus",
+        "latin": "Talus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Trochlea, neck, posterior groove for FHL",
+        "hr": "Kolotur, vrat, stražnji žlijeb za FHL"
+      },
+      "articulates": [
+        "fibula",
+        "heel",
+        "navicular",
+        "tibia"
+      ],
+      "function": {
+        "en": "Transfers load between the leg and hindfoot.",
+        "hr": "Prenosi opterećenje između potkoljenice i stražnjeg stopala."
+      },
+      "attachments": [
+        "atfl",
+        "deltoid"
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "support"
+        },
+        {
+          "movement": "dorsi",
+          "role": "support"
+        },
+        {
+          "movement": "invert",
+          "role": "support"
+        },
+        {
+          "movement": "evert",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "atfl",
+        "deltoid",
+        "fibula",
+        "heel",
+        "navicular",
+        "tibia",
+        "ankle",
+        "hindfoot"
+      ]
+    },
+    "heel": {
+      "id": "heel",
+      "type": "bone",
+      "name": {
+        "hr": "Petna kost",
+        "en": "Calcaneus",
+        "latin": "Calcaneus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Posterior tuberosity and sustentaculum tali",
+        "hr": "Stražnja kvrga i sustentaculum tali"
+      },
+      "articulates": [
+        "cuboid",
+        "talus"
+      ],
+      "function": {
+        "en": "Heel lever for the Achilles tendon. FHL passes under the sustentaculum.",
+        "hr": "Poluga pete za Ahilovu tetivu. FHL prolazi ispod sustentakuluma."
+      },
+      "attachments": [
+        "gastro",
+        "soleus",
+        "achilles",
+        "cfl",
+        "deltoid"
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "invert",
+          "role": "support"
+        },
+        {
+          "movement": "evert",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "achilles",
+        "cfl",
+        "cuboid",
+        "deltoid",
+        "gastro",
+        "soleus",
+        "talus",
+        "hindfoot"
+      ]
+    },
+    "mt1": {
+      "id": "mt1",
+      "type": "bone",
+      "name": {
+        "hr": "Prva kost donožja",
+        "en": "First metatarsal",
+        "latin": "Os metatarsale I"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Base, shaft and head",
+        "hr": "Baza, tijelo i glava"
+      },
+      "articulates": [
+        "medial",
+        "proximal",
+        "sesamoids"
+      ],
+      "function": {
+        "en": "The head supports the hallux and articulates with its plantar sesamoids.",
+        "hr": "Glava podupire palac i uzglobljuje se s njegovim plantarnim sezamskim kostima."
+      },
+      "attachments": [
+        "ta",
+        "taT",
+        "fl",
+        "flT"
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "mtp-flex",
+          "role": "support"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "fl",
+        "flT",
+        "medial",
+        "proximal",
+        "sesamoids",
+        "ta",
+        "taT",
+        "mtp"
+      ]
+    },
+    "proximal": {
+      "id": "proximal",
+      "type": "bone",
+      "name": {
+        "hr": "Proksimalna falanga palca",
+        "en": "Proximal hallux phalanx",
+        "latin": "Phalanx proximalis hallucis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Base and head",
+        "hr": "Baza i glava"
+      },
+      "articulates": [
+        "distal",
+        "mt1"
+      ],
+      "function": {
+        "en": "Carries the IP joint when the hallux moves at the MTP.",
+        "hr": "Pri pokretu palca u MTP-u nosi IP zglob."
+      },
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "mtp-flex",
+          "role": "support"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "support"
+        },
+        {
+          "movement": "ip-flex",
+          "role": "support"
+        },
+        {
+          "movement": "ip-extend",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "distal",
+        "mt1",
+        "mtp",
+        "ip"
+      ]
+    },
+    "distal": {
+      "id": "distal",
+      "type": "bone",
+      "name": {
+        "hr": "Distalna falanga palca",
+        "en": "Distal hallux phalanx",
+        "latin": "Phalanx distalis hallucis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Dorsal and plantar base, tuft",
+        "hr": "Dorzalna i plantarna baza, vršak"
+      },
+      "articulates": [
+        "proximal"
+      ],
+      "function": {
+        "en": "Terminal lever for the long toe flexor and extensor.",
+        "hr": "Završna poluga dugog pregibača i opružača palca."
+      },
+      "attachments": [
+        "fhl",
+        "fhlT",
+        "ehl",
+        "ehlT"
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "ip-flex",
+          "role": "support"
+        },
+        {
+          "movement": "ip-extend",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "ehl",
+        "ehlT",
+        "fhl",
+        "fhlT",
+        "proximal",
+        "ip"
+      ]
+    },
+    "sesamoids": {
+      "id": "sesamoids",
+      "type": "bone",
+      "name": {
+        "hr": "Sezamske kosti palca",
+        "en": "Hallux sesamoids",
+        "latin": "Ossa sesamoidea hallucis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2b",
+        "foot",
+        "ankle",
+        "toe",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": {
+        "en": "Medial and lateral sesamoids",
+        "hr": "Medijalna i lateralna sezamska kost"
+      },
+      "articulates": [
+        "mt1"
+      ],
+      "function": {
+        "en": "The pair supports the plantar MTP apparatus. FHL passes between them.",
+        "hr": "Par podupire plantarni dio MTP zgloba. FHL prolazi između njih."
+      },
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "mtp-flex",
+          "role": "support"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "support"
+        }
+      ],
+      "links": [
+        "mt1",
+        "mtp"
+      ]
+    },
+    "navicular": {
+      "id": "navicular",
+      "type": "bone",
+      "name": {
+        "hr": "Čunasta kost",
+        "en": "Navicular",
+        "latin": "Os naviculare"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "articulates": [
+        "intermediate",
+        "lateral",
+        "medial",
+        "talus"
+      ],
+      "function": {
+        "en": "Midfoot support. Moves with the distal foot block in this illustration.",
+        "hr": "Potpora srednjeg stopala. Na prikazu se pomiče s distalnim blokom stopala."
+      },
+      "landmarks": null,
+      "attachments": [
+        "tp",
+        "tpT",
+        "deltoid"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "deltoid",
+        "intermediate",
+        "lateral",
+        "medial",
+        "talus",
+        "tp",
+        "tpT"
+      ]
+    },
+    "cuboid": {
+      "id": "cuboid",
+      "type": "bone",
+      "name": {
+        "hr": "Kockasta kost",
+        "en": "Cuboid",
+        "latin": "Os cuboideum"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "articulates": [
+        "heel",
+        "lateral",
+        "mt4",
+        "mt5"
+      ],
+      "function": {
+        "en": "Midfoot support. Moves with the distal foot block in this illustration.",
+        "hr": "Potpora srednjeg stopala. Na prikazu se pomiče s distalnim blokom stopala."
+      },
+      "landmarks": null,
+      "attachments": [
+        "tp",
+        "tpT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "heel",
+        "lateral",
+        "mt4",
+        "mt5",
+        "tp",
+        "tpT"
+      ]
+    },
+    "medial": {
+      "id": "medial",
+      "type": "bone",
+      "name": {
+        "hr": "Medijalna klinasta kost",
+        "en": "Medial cuneiform",
+        "latin": "Os cuneiforme mediale"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "articulates": [
+        "intermediate",
+        "mt1",
+        "navicular"
+      ],
+      "function": {
+        "en": "Midfoot support. Moves with the distal foot block in this illustration.",
+        "hr": "Potpora srednjeg stopala. Na prikazu se pomiče s distalnim blokom stopala."
+      },
+      "landmarks": null,
+      "attachments": [
+        "ta",
+        "taT",
+        "tp",
+        "tpT",
+        "fl",
+        "flT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "fl",
+        "flT",
+        "intermediate",
+        "mt1",
+        "navicular",
+        "ta",
+        "taT",
+        "tp",
+        "tpT"
+      ]
+    },
+    "intermediate": {
+      "id": "intermediate",
+      "type": "bone",
+      "name": {
+        "hr": "Srednja klinasta kost",
+        "en": "Intermediate cuneiform",
+        "latin": "Os cuneiforme intermedium"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "articulates": [
+        "lateral",
+        "medial",
+        "mt2",
+        "navicular"
+      ],
+      "function": {
+        "en": "Midfoot support. Moves with the distal foot block in this illustration.",
+        "hr": "Potpora srednjeg stopala. Na prikazu se pomiče s distalnim blokom stopala."
+      },
+      "landmarks": null,
+      "attachments": [
+        "tp",
+        "tpT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "lateral",
+        "medial",
+        "mt2",
+        "navicular",
+        "tp",
+        "tpT"
+      ]
+    },
+    "lateral": {
+      "id": "lateral",
+      "type": "bone",
+      "name": {
+        "hr": "Lateralna klinasta kost",
+        "en": "Lateral cuneiform",
+        "latin": "Os cuneiforme laterale"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "articulates": [
+        "cuboid",
+        "intermediate",
+        "mt3",
+        "navicular"
+      ],
+      "function": {
+        "en": "Midfoot support. Moves with the distal foot block in this illustration.",
+        "hr": "Potpora srednjeg stopala. Na prikazu se pomiče s distalnim blokom stopala."
+      },
+      "landmarks": null,
+      "attachments": [
+        "tp",
+        "tpT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "cuboid",
+        "intermediate",
+        "mt3",
+        "navicular",
+        "tp",
+        "tpT"
+      ]
+    },
+    "femur": {
+      "id": "femur",
+      "type": "bone",
+      "name": {
+        "hr": "Bedrena kost",
+        "en": "Femur",
+        "latin": "Femur"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot",
+        "leg"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "articulates": [
+        "tibia"
+      ],
+      "function": {
+        "en": "Proximal context for gastrocnemius. Knee fixed in this model.",
+        "hr": "Proksimalni prikaz za gastroknemij. Koljeno miruje u ovom modelu."
+      },
+      "landmarks": null,
+      "attachments": [
+        "gastro"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "gastro",
+        "tibia"
+      ]
+    },
+    "mt2": {
+      "id": "mt2",
+      "type": "bone",
+      "name": {
+        "hr": "Kost donožja II",
+        "en": "Metatarsal II",
+        "latin": "Os metatarsale II"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "intermediate",
+        "proximal2"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [
+        "tp",
+        "tpT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "intermediate",
+        "proximal2",
+        "tp",
+        "tpT"
+      ]
+    },
+    "proximal2": {
+      "id": "proximal2",
+      "type": "bone",
+      "name": {
+        "hr": "Proksimalna falanga II",
+        "en": "Proximal phalanx II",
+        "latin": "Phalanx proximalis II"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle2",
+        "mt2"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle2",
+        "mt2"
+      ]
+    },
+    "middle2": {
+      "id": "middle2",
+      "type": "bone",
+      "name": {
+        "hr": "Srednja falanga II",
+        "en": "Middle phalanx II",
+        "latin": "Phalanx media II"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "distal2",
+        "proximal2"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "distal2",
+        "proximal2"
+      ]
+    },
+    "distal2": {
+      "id": "distal2",
+      "type": "bone",
+      "name": {
+        "hr": "Distalna falanga II",
+        "en": "Distal phalanx II",
+        "latin": "Phalanx distalis II"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle2"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle2"
+      ]
+    },
+    "mt3": {
+      "id": "mt3",
+      "type": "bone",
+      "name": {
+        "hr": "Kost donožja III",
+        "en": "Metatarsal III",
+        "latin": "Os metatarsale III"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "lateral",
+        "proximal3"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [
+        "tp",
+        "tpT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "lateral",
+        "proximal3",
+        "tp",
+        "tpT"
+      ]
+    },
+    "proximal3": {
+      "id": "proximal3",
+      "type": "bone",
+      "name": {
+        "hr": "Proksimalna falanga III",
+        "en": "Proximal phalanx III",
+        "latin": "Phalanx proximalis III"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle3",
+        "mt3"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle3",
+        "mt3"
+      ]
+    },
+    "middle3": {
+      "id": "middle3",
+      "type": "bone",
+      "name": {
+        "hr": "Srednja falanga III",
+        "en": "Middle phalanx III",
+        "latin": "Phalanx media III"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "distal3",
+        "proximal3"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "distal3",
+        "proximal3"
+      ]
+    },
+    "distal3": {
+      "id": "distal3",
+      "type": "bone",
+      "name": {
+        "hr": "Distalna falanga III",
+        "en": "Distal phalanx III",
+        "latin": "Phalanx distalis III"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle3"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle3"
+      ]
+    },
+    "mt4": {
+      "id": "mt4",
+      "type": "bone",
+      "name": {
+        "hr": "Kost donožja IV",
+        "en": "Metatarsal IV",
+        "latin": "Os metatarsale IV"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "cuboid",
+        "proximal4"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [
+        "tp",
+        "tpT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "cuboid",
+        "proximal4",
+        "tp",
+        "tpT"
+      ]
+    },
+    "proximal4": {
+      "id": "proximal4",
+      "type": "bone",
+      "name": {
+        "hr": "Proksimalna falanga IV",
+        "en": "Proximal phalanx IV",
+        "latin": "Phalanx proximalis IV"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle4",
+        "mt4"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle4",
+        "mt4"
+      ]
+    },
+    "middle4": {
+      "id": "middle4",
+      "type": "bone",
+      "name": {
+        "hr": "Srednja falanga IV",
+        "en": "Middle phalanx IV",
+        "latin": "Phalanx media IV"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "distal4",
+        "proximal4"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "distal4",
+        "proximal4"
+      ]
+    },
+    "distal4": {
+      "id": "distal4",
+      "type": "bone",
+      "name": {
+        "hr": "Distalna falanga IV",
+        "en": "Distal phalanx IV",
+        "latin": "Phalanx distalis IV"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle4"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle4"
+      ]
+    },
+    "mt5": {
+      "id": "mt5",
+      "type": "bone",
+      "name": {
+        "hr": "Kost donožja V",
+        "en": "Metatarsal V",
+        "latin": "Os metatarsale V"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "cuboid",
+        "proximal5"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [
+        "fb",
+        "fbT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "cuboid",
+        "fb",
+        "fbT",
+        "proximal5"
+      ]
+    },
+    "proximal5": {
+      "id": "proximal5",
+      "type": "bone",
+      "name": {
+        "hr": "Proksimalna falanga V",
+        "en": "Proximal phalanx V",
+        "latin": "Phalanx proximalis V"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle5",
+        "mt5"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle5",
+        "mt5"
+      ]
+    },
+    "middle5": {
+      "id": "middle5",
+      "type": "bone",
+      "name": {
+        "hr": "Srednja falanga V",
+        "en": "Middle phalanx V",
+        "latin": "Phalanx media V"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "distal5",
+        "proximal5"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "distal5",
+        "proximal5"
+      ]
+    },
+    "distal5": {
+      "id": "distal5",
+      "type": "bone",
+      "name": {
+        "hr": "Distalna falanga V",
+        "en": "Distal phalanx V",
+        "latin": "Phalanx distalis V"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "landmarks": null,
+      "articulates": [
+        "middle5"
+      ],
+      "function": {
+        "en": "Reference bone. Lesser toes retain their local pose.",
+        "hr": "Orijentacijska kost. Manji prsti zadržavaju lokalni položaj."
+      },
+      "status": "context",
+      "attachments": [],
+      "reviewed": "2026-12-28",
+      "links": [
+        "middle5"
+      ]
+    },
+    "ankle": {
+      "id": "ankle",
+      "type": "joint",
+      "name": {
+        "hr": "Gornji nožni zglob",
+        "en": "Talocrural joint",
+        "latin": "Articulatio talocruralis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2a",
+        "S2b",
+        "ankle",
+        "S6",
+        "CDC"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "bones": [
+        "tibia",
+        "fibula",
+        "talus"
+      ],
+      "axes": {
+        "en": "Approximately mediolateral",
+        "hr": "Približno mediolateralna"
+      },
+      "planes": {
+        "en": "Mainly sagittal",
+        "hr": "Pretežno sagitalna"
+      },
+      "function": {
+        "en": "The talus moves in the mortise formed by tibia and fibula.",
+        "hr": "Talus se pomiče u vilici koju tvore tibija i fibula."
+      },
+      "rom": {
+        "type": "passive",
+        "active": null,
+        "age": [
+          20,
+          44
+        ],
+        "nStudy": 674,
+        "agesStudy": [
+          2,
+          69
+        ],
+        "instrument": "goniometer",
+        "means": {
+          "dorsi": {
+            "female": 13.8,
+            "male": 12.7
+          },
+          "plantar": {
+            "female": 62.1,
+            "male": 54.6
+          }
+        },
+        "sources": [
+          "S6",
+          "CDC"
+        ]
+      },
+      "associated": [
+        "fhl",
+        "fhlT",
+        "ehl",
+        "ehlT",
+        "gastro",
+        "soleus",
+        "achilles",
+        "ta",
+        "taT",
+        "tp",
+        "tpT",
+        "fl",
+        "flT",
+        "fb",
+        "fbT",
+        "atfl",
+        "cfl",
+        "deltoid"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "achilles",
+        "atfl",
+        "cfl",
+        "deltoid",
+        "ehl",
+        "ehlT",
+        "fb",
+        "fbT",
+        "fhl",
+        "fhlT",
+        "fibula",
+        "fl",
+        "flT",
+        "gastro",
+        "soleus",
+        "ta",
+        "taT",
+        "talus",
+        "tibia",
+        "tp",
+        "tpT"
+      ]
+    },
+    "hindfoot": {
+      "id": "hindfoot",
+      "type": "joint",
+      "name": {
+        "hr": "Subtalarni zglob i stražnje stopalo",
+        "en": "Subtalar joint / hindfoot",
+        "latin": "Articulatio subtalaris"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2a",
+        "S2b",
+        "hind"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "bones": [
+        "talus",
+        "heel"
+      ],
+      "axes": {
+        "en": "Oblique, from the posterolateral plantar heel toward the anteromedial dorsum",
+        "hr": "Kosa, od stražnjeg lateralnog dijela tabana prema naprijed, medijalno i gore"
+      },
+      "planes": {
+        "en": "Coupled frontal, sagittal and transverse components",
+        "hr": "Povezane frontalna, sagitalna i transverzalna komponenta"
+      },
+      "function": {
+        "en": "Calcaneus moves under talus. Midfoot coupling is simplified.",
+        "hr": "Petna kost kreće se ispod talusa. Sprega srednjeg stopala pojednostavljena je."
+      },
+      "rom": null,
+      "associated": [
+        "fhl",
+        "fhlT",
+        "ta",
+        "taT",
+        "tp",
+        "tpT",
+        "fl",
+        "flT",
+        "fb",
+        "fbT",
+        "cfl",
+        "deltoid"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "cfl",
+        "deltoid",
+        "fb",
+        "fbT",
+        "fhl",
+        "fhlT",
+        "fl",
+        "flT",
+        "heel",
+        "ta",
+        "taT",
+        "talus",
+        "tp",
+        "tpT"
+      ]
+    },
+    "mtp": {
+      "id": "mtp",
+      "type": "joint",
+      "name": {
+        "hr": "Prvi metatarzofalangealni zglob",
+        "en": "First metatarsophalangeal joint",
+        "latin": "Articulatio metatarsophalangea I"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2a",
+        "S2b",
+        "toe",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "bones": [
+        "mt1",
+        "proximal",
+        "sesamoids"
+      ],
+      "axes": {
+        "en": "Transverse axis for the illustrated action",
+        "hr": "Poprečna os prikazane radnje"
+      },
+      "planes": {
+        "en": "Sagittal demonstration",
+        "hr": "Sagitalni prikaz"
+      },
+      "function": {
+        "en": "The proximal phalanx moves on the first metatarsal head. Sesamoid glide is omitted.",
+        "hr": "Proksimalna falanga pomiče se na glavi prve kosti donožja. Klizanje sezamskih kostiju je izostavljeno."
+      },
+      "rom": null,
+      "associated": [
+        "fhl",
+        "fhlT",
+        "ehl",
+        "ehlT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "ehl",
+        "ehlT",
+        "fhl",
+        "fhlT",
+        "mt1",
+        "proximal",
+        "sesamoids"
+      ]
+    },
+    "ip": {
+      "id": "ip",
+      "type": "joint",
+      "name": {
+        "hr": "Međučlani zglob palca",
+        "en": "Hallux interphalangeal joint",
+        "latin": "Articulatio interphalangea hallucis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S2a",
+        "S2b",
+        "leg",
+        "foot"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "bones": [
+        "proximal",
+        "distal"
+      ],
+      "axes": {
+        "en": "Local transverse hinge",
+        "hr": "Lokalna poprečna os"
+      },
+      "planes": {
+        "en": "Sagittal",
+        "hr": "Sagitalna"
+      },
+      "function": {
+        "en": "The distal phalanx bends or straightens relative to the proximal phalanx.",
+        "hr": "Distalna falanga savija se ili opruža u odnosu na proksimalnu."
+      },
+      "rom": null,
+      "associated": [
+        "fhl",
+        "fhlT",
+        "ehl",
+        "ehlT"
+      ],
+      "reviewed": "2026-12-28",
+      "links": [
+        "distal",
+        "ehl",
+        "ehlT",
+        "fhl",
+        "fhlT",
+        "proximal"
+      ]
+    },
+    "fhl": {
+      "id": "fhl",
+      "type": "muscle",
+      "name": {
+        "hr": "Dugi pregibač palca stopala",
+        "en": "Flexor hallucis longus",
+        "latin": "Musculus flexor hallucis longus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S4",
+        "leg",
+        "toe"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Lower posterior fibula and interosseous membrane",
+        "hr": "Donja stražnja površina fibule i međukoštana opna"
+      },
+      "insertion": {
+        "en": "Plantar base of the distal phalanx of the hallux",
+        "hr": "Plantarna baza distalne falange palca"
+      },
+      "innervation": {
+        "en": "Tibial nerve",
+        "hr": "Goljenični živac (n. tibialis)"
+      },
+      "primary": {
+        "en": "Flexes the hallux at the IP and first MTP joints.",
+        "hr": "Savija palac u IP i prvom MTP zglobu."
+      },
+      "secondary": {
+        "en": "Assists ankle plantarflexion and foot inversion.",
+        "hr": "Pomaže plantarnoj fleksiji gležnja i inverziji stopala."
+      },
+      "originBones": [
+        "fibula"
+      ],
+      "insertionBones": [
+        "distal"
+      ],
+      "tendons": [
+        "fhlT"
+      ],
+      "crosses": [
+        "ankle",
+        "hindfoot",
+        "mtp",
+        "ip"
+      ],
+      "note": {
+        "en": "Follow the tendon under the medial ankle in the sole view. The calf stays anchored while the two hallux joints bend.",
+        "hr": "Pratite tetivu ispod unutarnjeg gležnja u pogledu s tabana. Potkoljenica ostaje usidrena dok se dva zgloba palca savijaju."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "assist"
+        },
+        {
+          "movement": "invert",
+          "role": "assist"
+        },
+        {
+          "movement": "mtp-flex",
+          "role": "prime"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "opposing"
+        },
+        {
+          "movement": "ip-flex",
+          "role": "prime"
+        },
+        {
+          "movement": "ip-extend",
+          "role": "opposing"
+        }
+      ],
+      "links": [
+        "ankle",
+        "distal",
+        "fhlT",
+        "fibula",
+        "hindfoot",
+        "ip",
+        "mtp"
+      ]
+    },
+    "fhlT": {
+      "id": "fhlT",
+      "type": "tendon",
+      "name": {
+        "hr": "Tetiva · Dugi pregibač palca stopala",
+        "en": "Flexor hallucis longus tendon",
+        "latin": "Tendo musculi flexoris hallucis longi"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "S4",
+        "leg",
+        "toe"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "fhl"
+      ],
+      "attachment": {
+        "en": "Plantar base of the distal phalanx of the hallux",
+        "hr": "Plantarna baza distalne falange palca"
+      },
+      "path": {
+        "en": "From the posterior fibula behind the medial malleolus, along the posterior talar groove, beneath the sustentaculum tali and forward along the sole between the sesamoids.",
+        "hr": "Od stražnje strane fibule iza medijalnog maleola, kroz stražnji žlijeb talusa, ispod sustentakuluma tali i tabanom između sezamskih kostiju."
+      },
+      "crosses": [
+        "ankle",
+        "hindfoot",
+        "mtp",
+        "ip"
+      ],
+      "insertionBones": [
+        "distal"
+      ],
+      "transmits": [
+        {
+          "en": "Flexes the hallux at the IP and first MTP joints.",
+          "hr": "Savija palac u IP i prvom MTP zglobu."
+        },
+        {
+          "en": "Assists ankle plantarflexion and foot inversion.",
+          "hr": "Pomaže plantarnoj fleksiji gležnja i inverziji stopala."
+        }
+      ],
+      "note": {
+        "en": "Follow the tendon under the medial ankle in the sole view. The calf stays anchored while the two hallux joints bend.",
+        "hr": "Pratite tetivu ispod unutarnjeg gležnja u pogledu s tabana. Potkoljenica ostaje usidrena dok se dva zgloba palca savijaju."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "invert",
+          "role": "transfer"
+        },
+        {
+          "movement": "mtp-flex",
+          "role": "transfer"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "transfer"
+        },
+        {
+          "movement": "ip-flex",
+          "role": "transfer"
+        },
+        {
+          "movement": "ip-extend",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "distal",
+        "fhl",
+        "hindfoot",
+        "ip",
+        "mtp"
+      ]
+    },
+    "ehl": {
+      "id": "ehl",
+      "type": "muscle",
+      "name": {
+        "hr": "Dugi opružač palca stopala",
+        "en": "Extensor hallucis longus",
+        "latin": "Musculus extensor hallucis longus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Middle anterior fibula and interosseous membrane",
+        "hr": "Srednji prednji dio fibule i međukoštana opna"
+      },
+      "insertion": {
+        "en": "Dorsal base of distal hallux phalanx",
+        "hr": "Dorzalna baza distalne falange palca"
+      },
+      "innervation": {
+        "en": "Deep fibular nerve",
+        "hr": "Duboki fibularni živac"
+      },
+      "primary": {
+        "en": "Extends the hallux at MTP and IP.",
+        "hr": "Opruža palac u MTP i IP zglobovima."
+      },
+      "secondary": {
+        "en": "Assists ankle dorsiflexion.",
+        "hr": "Pomaže dorzalnoj fleksiji gležnja."
+      },
+      "originBones": [
+        "fibula"
+      ],
+      "insertionBones": [
+        "distal"
+      ],
+      "tendons": [
+        "ehlT"
+      ],
+      "crosses": [
+        "ankle",
+        "mtp",
+        "ip"
+      ],
+      "note": {
+        "en": "The source tendon ends over the proximal phalanx. The distal insertion is described anatomically; a complete native insertion surface is unavailable.",
+        "hr": "Izvorna tetiva završava iznad proksimalne falange. Distalno hvatište opisano je anatomski; potpuna izvorna površina hvatišta nije dostupna."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "opposing"
+        },
+        {
+          "movement": "dorsi",
+          "role": "assist"
+        },
+        {
+          "movement": "mtp-flex",
+          "role": "opposing"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "prime"
+        },
+        {
+          "movement": "ip-flex",
+          "role": "opposing"
+        },
+        {
+          "movement": "ip-extend",
+          "role": "prime"
+        }
+      ],
+      "links": [
+        "ankle",
+        "distal",
+        "ehlT",
+        "fibula",
+        "ip",
+        "mtp"
+      ]
+    },
+    "ehlT": {
+      "id": "ehlT",
+      "type": "tendon",
+      "name": {
+        "hr": "Tetiva · Dugi opružač palca stopala",
+        "en": "Extensor hallucis longus tendon",
+        "latin": "Tendo musculi extensoris hallucis longi"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "ehl"
+      ],
+      "attachment": {
+        "en": "Dorsal base of distal hallux phalanx",
+        "hr": "Dorzalna baza distalne falange palca"
+      },
+      "path": {
+        "en": "Across the anterior ankle to the dorsum of the great toe.",
+        "hr": "Ispred gležnja prema gornjoj strani palca."
+      },
+      "crosses": [
+        "ankle",
+        "mtp",
+        "ip"
+      ],
+      "insertionBones": [
+        "distal"
+      ],
+      "transmits": [
+        {
+          "en": "Extends the hallux at MTP and IP.",
+          "hr": "Opruža palac u MTP i IP zglobovima."
+        },
+        {
+          "en": "Assists ankle dorsiflexion.",
+          "hr": "Pomaže dorzalnoj fleksiji gležnja."
+        }
+      ],
+      "note": {
+        "en": "The source tendon ends over the proximal phalanx. The distal insertion is described anatomically; a complete native insertion surface is unavailable.",
+        "hr": "Izvorna tetiva završava iznad proksimalne falange. Distalno hvatište opisano je anatomski; potpuna izvorna površina hvatišta nije dostupna."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "dorsi",
+          "role": "transfer"
+        },
+        {
+          "movement": "mtp-flex",
+          "role": "transfer"
+        },
+        {
+          "movement": "mtp-extend",
+          "role": "transfer"
+        },
+        {
+          "movement": "ip-flex",
+          "role": "transfer"
+        },
+        {
+          "movement": "ip-extend",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "distal",
+        "ehl",
+        "ip",
+        "mtp"
+      ]
+    },
+    "gastro": {
+      "id": "gastro",
+      "type": "muscle",
+      "name": {
+        "hr": "Dvoglavi mišić lista",
+        "en": "Gastrocnemius",
+        "latin": "Musculus gastrocnemius"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Medial and lateral femoral condyles",
+        "hr": "Medijalni i lateralni kondil femura"
+      },
+      "insertion": {
+        "en": "Posterior calcaneus via the common calcaneal tendon",
+        "hr": "Stražnja strana petne kosti preko zajedničke petne tetive"
+      },
+      "innervation": {
+        "en": "Tibial nerve",
+        "hr": "Goljenični živac (n. tibialis)"
+      },
+      "primary": {
+        "en": "Ankle plantarflexion",
+        "hr": "Plantarna fleksija gležnja"
+      },
+      "secondary": {
+        "en": "Assists knee flexion.",
+        "hr": "Pomaže pregibanju koljena."
+      },
+      "originBones": [
+        "femur"
+      ],
+      "insertionBones": [
+        "heel"
+      ],
+      "tendons": [
+        "achilles"
+      ],
+      "crosses": [
+        "ankle"
+      ],
+      "note": {
+        "en": "Also crosses the knee, held fixed outside this regional joint set.",
+        "hr": "Prelazi i koljeno koje u ovom regionalnom prikazu miruje."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "prime"
+        },
+        {
+          "movement": "dorsi",
+          "role": "opposing"
+        }
+      ],
+      "links": [
+        "achilles",
+        "ankle",
+        "femur",
+        "heel"
+      ]
+    },
+    "soleus": {
+      "id": "soleus",
+      "type": "muscle",
+      "name": {
+        "hr": "Listoliki mišić",
+        "en": "Soleus",
+        "latin": "Musculus soleus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Posterior tibia and upper posterior fibula",
+        "hr": "Stražnja tibija i gornji stražnji dio fibule"
+      },
+      "insertion": {
+        "en": "Posterior calcaneus via the common calcaneal tendon",
+        "hr": "Stražnja strana petne kosti preko zajedničke petne tetive"
+      },
+      "innervation": {
+        "en": "Tibial nerve",
+        "hr": "Goljenični živac (n. tibialis)"
+      },
+      "primary": {
+        "en": "Ankle plantarflexion",
+        "hr": "Plantarna fleksija gležnja"
+      },
+      "secondary": {
+        "en": "Helps maintain standing posture without crossing the knee.",
+        "hr": "Pomaže održavati stojeći položaj bez prelaska preko koljena."
+      },
+      "originBones": [
+        "tibia",
+        "fibula"
+      ],
+      "insertionBones": [
+        "heel"
+      ],
+      "tendons": [
+        "achilles"
+      ],
+      "crosses": [
+        "ankle"
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "prime"
+        },
+        {
+          "movement": "dorsi",
+          "role": "opposing"
+        }
+      ],
+      "links": [
+        "achilles",
+        "ankle",
+        "fibula",
+        "heel",
+        "tibia"
+      ]
+    },
+    "achilles": {
+      "id": "achilles",
+      "type": "tendon",
+      "name": {
+        "hr": "Ahilova tetiva",
+        "en": "Achilles tendon",
+        "latin": "Tendo calcaneus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "gastro",
+        "soleus"
+      ],
+      "attachment": {
+        "en": "Posterior calcaneal tuberosity",
+        "hr": "Stražnja kvrga petne kosti"
+      },
+      "path": {
+        "en": "Converging gastrocnemius and soleus fibers descend behind the ankle to the heel.",
+        "hr": "Vlakna gastroknemija i soleusa spajaju se te spuštaju iza gležnja do pete."
+      },
+      "crosses": [
+        "ankle"
+      ],
+      "insertionBones": [
+        "heel"
+      ],
+      "transmits": [
+        {
+          "en": "Ankle plantarflexion",
+          "hr": "Plantarna fleksija gležnja"
+        }
+      ],
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "dorsi",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "gastro",
+        "heel",
+        "soleus"
+      ]
+    },
+    "ta": {
+      "id": "ta",
+      "type": "muscle",
+      "name": {
+        "hr": "Prednji goljenični mišić",
+        "en": "Tibialis anterior",
+        "latin": "Musculus tibialis anterior"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Lateral tibial condyle, upper lateral shaft and interosseous membrane",
+        "hr": "Lateralni kondil tibije, gornji lateralni dio tijela i međukoštana opna"
+      },
+      "insertion": {
+        "en": "Medial cuneiform and base of the first metatarsal",
+        "hr": "Medijalna klinasta kost i baza prve kosti donožja"
+      },
+      "innervation": {
+        "en": "Deep fibular nerve",
+        "hr": "Duboki fibularni živac"
+      },
+      "primary": {
+        "en": "Ankle dorsiflexion",
+        "hr": "Dorzalna fleksija gležnja"
+      },
+      "secondary": {
+        "en": "Foot inversion",
+        "hr": "Inverzija stopala"
+      },
+      "originBones": [
+        "tibia"
+      ],
+      "insertionBones": [
+        "medial",
+        "mt1"
+      ],
+      "tendons": [
+        "taT"
+      ],
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "opposing"
+        },
+        {
+          "movement": "dorsi",
+          "role": "prime"
+        },
+        {
+          "movement": "invert",
+          "role": "prime"
+        },
+        {
+          "movement": "evert",
+          "role": "opposing"
+        }
+      ],
+      "links": [
+        "ankle",
+        "hindfoot",
+        "medial",
+        "mt1",
+        "taT",
+        "tibia"
+      ]
+    },
+    "taT": {
+      "id": "taT",
+      "type": "tendon",
+      "name": {
+        "hr": "Tetiva · Prednji goljenični mišić",
+        "en": "Tibialis anterior tendon",
+        "latin": "Tendo musculi tibialis anterioris"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "ta"
+      ],
+      "attachment": {
+        "en": "Medial cuneiform and base of the first metatarsal",
+        "hr": "Medijalna klinasta kost i baza prve kosti donožja"
+      },
+      "path": {
+        "en": "Across the front of the ankle to the medial midfoot.",
+        "hr": "Preko prednje strane gležnja do medijalnog srednjeg stopala."
+      },
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "insertionBones": [
+        "medial",
+        "mt1"
+      ],
+      "transmits": [
+        {
+          "en": "Ankle dorsiflexion",
+          "hr": "Dorzalna fleksija gležnja"
+        },
+        {
+          "en": "Foot inversion",
+          "hr": "Inverzija stopala"
+        }
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "dorsi",
+          "role": "transfer"
+        },
+        {
+          "movement": "invert",
+          "role": "transfer"
+        },
+        {
+          "movement": "evert",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "hindfoot",
+        "medial",
+        "mt1",
+        "ta"
+      ]
+    },
+    "tp": {
+      "id": "tp",
+      "type": "muscle",
+      "name": {
+        "hr": "Stražnji goljenični mišić",
+        "en": "Tibialis posterior",
+        "latin": "Musculus tibialis posterior"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Posterior tibia, fibula and interosseous membrane",
+        "hr": "Stražnje plohe tibije i fibule te međukoštana opna"
+      },
+      "insertion": {
+        "en": "Navicular tuberosity with slips to tarsals and metatarsal bases II–IV",
+        "hr": "Kvrga čunaste kosti s ograncima na kosti zastoplja i baze II.–IV. kosti donožja"
+      },
+      "innervation": {
+        "en": "Tibial nerve",
+        "hr": "Goljenični živac (n. tibialis)"
+      },
+      "primary": {
+        "en": "Foot inversion",
+        "hr": "Inverzija stopala"
+      },
+      "secondary": {
+        "en": "Assists plantarflexion and supports the medial arch.",
+        "hr": "Pomaže plantarnoj fleksiji i podupire medijalni svod."
+      },
+      "originBones": [
+        "tibia",
+        "fibula"
+      ],
+      "insertionBones": [
+        "navicular",
+        "medial",
+        "intermediate",
+        "lateral",
+        "cuboid",
+        "mt2",
+        "mt3",
+        "mt4"
+      ],
+      "tendons": [
+        "tpT"
+      ],
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "assist"
+        },
+        {
+          "movement": "invert",
+          "role": "prime"
+        },
+        {
+          "movement": "evert",
+          "role": "opposing"
+        }
+      ],
+      "links": [
+        "ankle",
+        "cuboid",
+        "fibula",
+        "hindfoot",
+        "intermediate",
+        "lateral",
+        "medial",
+        "mt2",
+        "mt3",
+        "mt4",
+        "navicular",
+        "tibia",
+        "tpT"
+      ]
+    },
+    "tpT": {
+      "id": "tpT",
+      "type": "tendon",
+      "name": {
+        "hr": "Tetiva · Stražnji goljenični mišić",
+        "en": "Tibialis posterior tendon",
+        "latin": "Tendo musculi tibialis posterioris"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "tp"
+      ],
+      "attachment": {
+        "en": "Navicular tuberosity with slips to tarsals and metatarsal bases II–IV",
+        "hr": "Kvrga čunaste kosti s ograncima na kosti zastoplja i baze II.–IV. kosti donožja"
+      },
+      "path": {
+        "en": "Behind the medial malleolus toward the navicular. The mesh does not distinguish every distal slip.",
+        "hr": "Iza medijalnog maleola prema čunastoj kosti. Mreža ne razdvaja sve distalne ogranke."
+      },
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "insertionBones": [
+        "navicular",
+        "medial",
+        "intermediate",
+        "lateral",
+        "cuboid",
+        "mt2",
+        "mt3",
+        "mt4"
+      ],
+      "transmits": [
+        {
+          "en": "Foot inversion",
+          "hr": "Inverzija stopala"
+        },
+        {
+          "en": "Assists plantarflexion and supports the medial arch.",
+          "hr": "Pomaže plantarnoj fleksiji i podupire medijalni svod."
+        }
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "invert",
+          "role": "transfer"
+        },
+        {
+          "movement": "evert",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "cuboid",
+        "hindfoot",
+        "intermediate",
+        "lateral",
+        "medial",
+        "mt2",
+        "mt3",
+        "mt4",
+        "navicular",
+        "tp"
+      ]
+    },
+    "fl": {
+      "id": "fl",
+      "type": "muscle",
+      "name": {
+        "hr": "Dugi lisni mišić",
+        "en": "Fibularis longus",
+        "latin": "Musculus fibularis longus"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Head and upper lateral fibula",
+        "hr": "Glava i gornji lateralni dio fibule"
+      },
+      "insertion": {
+        "en": "Plantar base of first metatarsal and medial cuneiform",
+        "hr": "Plantarna baza prve kosti donožja i medijalna klinasta kost"
+      },
+      "innervation": {
+        "en": "Superficial fibular nerve",
+        "hr": "Površinski fibularni živac"
+      },
+      "primary": {
+        "en": "Eversion of the foot",
+        "hr": "Everzija stopala"
+      },
+      "secondary": {
+        "en": "Assists plantarflexion.",
+        "hr": "Pomaže plantarnoj fleksiji."
+      },
+      "originBones": [
+        "fibula"
+      ],
+      "insertionBones": [
+        "mt1",
+        "medial"
+      ],
+      "tendons": [
+        "flT"
+      ],
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "assist"
+        },
+        {
+          "movement": "invert",
+          "role": "opposing"
+        },
+        {
+          "movement": "evert",
+          "role": "prime"
+        }
+      ],
+      "links": [
+        "ankle",
+        "fibula",
+        "flT",
+        "hindfoot",
+        "medial",
+        "mt1"
+      ]
+    },
+    "flT": {
+      "id": "flT",
+      "type": "tendon",
+      "name": {
+        "hr": "Tetiva · Dugi lisni mišić",
+        "en": "Fibularis longus tendon",
+        "latin": "Tendo musculi fibularis longi"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "fl"
+      ],
+      "attachment": {
+        "en": "Plantar base of first metatarsal and medial cuneiform",
+        "hr": "Plantarna baza prve kosti donožja i medijalna klinasta kost"
+      },
+      "path": {
+        "en": "Behind the lateral malleolus and beneath the cuboid across the sole.",
+        "hr": "Iza lateralnog maleola pa ispod kockaste kosti preko tabana."
+      },
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "insertionBones": [
+        "mt1",
+        "medial"
+      ],
+      "transmits": [
+        {
+          "en": "Eversion of the foot",
+          "hr": "Everzija stopala"
+        },
+        {
+          "en": "Assists plantarflexion.",
+          "hr": "Pomaže plantarnoj fleksiji."
+        }
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "invert",
+          "role": "transfer"
+        },
+        {
+          "movement": "evert",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "fl",
+        "hindfoot",
+        "medial",
+        "mt1"
+      ]
+    },
+    "fb": {
+      "id": "fb",
+      "type": "muscle",
+      "name": {
+        "hr": "Kratki lisni mišić",
+        "en": "Fibularis brevis",
+        "latin": "Musculus fibularis brevis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "origin": {
+        "en": "Lower lateral fibula",
+        "hr": "Donji lateralni dio fibule"
+      },
+      "insertion": {
+        "en": "Tuberosity of the fifth metatarsal",
+        "hr": "Kvrga pete kosti donožja"
+      },
+      "innervation": {
+        "en": "Superficial fibular nerve",
+        "hr": "Površinski fibularni živac"
+      },
+      "primary": {
+        "en": "Eversion of the foot",
+        "hr": "Everzija stopala"
+      },
+      "secondary": {
+        "en": "Assists plantarflexion.",
+        "hr": "Pomaže plantarnoj fleksiji."
+      },
+      "originBones": [
+        "fibula"
+      ],
+      "insertionBones": [
+        "mt5"
+      ],
+      "tendons": [
+        "fbT"
+      ],
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "assist"
+        },
+        {
+          "movement": "invert",
+          "role": "opposing"
+        },
+        {
+          "movement": "evert",
+          "role": "prime"
+        }
+      ],
+      "links": [
+        "ankle",
+        "fbT",
+        "fibula",
+        "hindfoot",
+        "mt5"
+      ]
+    },
+    "fbT": {
+      "id": "fbT",
+      "type": "tendon",
+      "name": {
+        "hr": "Tetiva · Kratki lisni mišić",
+        "en": "Fibularis brevis tendon",
+        "latin": "Tendo musculi fibularis brevis"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "leg",
+        "S3b"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "muscles": [
+        "fb"
+      ],
+      "attachment": {
+        "en": "Tuberosity of the fifth metatarsal",
+        "hr": "Kvrga pete kosti donožja"
+      },
+      "path": {
+        "en": "Behind the lateral malleolus along the lateral foot.",
+        "hr": "Iza lateralnog maleola prema vanjskom rubu stopala."
+      },
+      "crosses": [
+        "ankle",
+        "hindfoot"
+      ],
+      "insertionBones": [
+        "mt5"
+      ],
+      "transmits": [
+        {
+          "en": "Eversion of the foot",
+          "hr": "Everzija stopala"
+        },
+        {
+          "en": "Assists plantarflexion.",
+          "hr": "Pomaže plantarnoj fleksiji."
+        }
+      ],
+      "note": null,
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "transfer"
+        },
+        {
+          "movement": "invert",
+          "role": "transfer"
+        },
+        {
+          "movement": "evert",
+          "role": "transfer"
+        }
+      ],
+      "links": [
+        "ankle",
+        "fb",
+        "hindfoot",
+        "mt5"
+      ]
+    },
+    "atfl": {
+      "id": "atfl",
+      "type": "ligament",
+      "name": {
+        "hr": "Prednja talofibularna sveza",
+        "en": "Anterior talofibular ligament",
+        "latin": "Ligamentum talofibulare anterius"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "ankle",
+        "lig",
+        "S5"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "attachmentBones": [
+        "fibula",
+        "talus"
+      ],
+      "stabilizes": [
+        "ankle"
+      ],
+      "attachments": {
+        "en": "Anterior lateral malleolus to lateral talus near its neck.",
+        "hr": "Prednja strana lateralnog maleola do lateralne strane talusa blizu vrata."
+      },
+      "restraint": {
+        "en": "Passively limits anterior talar translation and inversion.",
+        "hr": "Pasivno ograničava prednji pomak talusa i inverziju."
+      },
+      "position": {
+        "en": "In ten cadaver ankles, strain increased with plantarflexion, internal rotation and inversion.",
+        "hr": "U deset kadaverskih gležnjeva istezanje se povećalo pri plantarnoj fleksiji, unutarnjoj rotaciji i inverziji."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "passive"
+        },
+        {
+          "movement": "dorsi",
+          "role": "passive"
+        },
+        {
+          "movement": "invert",
+          "role": "passive"
+        }
+      ],
+      "links": [
+        "ankle",
+        "fibula",
+        "talus"
+      ]
+    },
+    "cfl": {
+      "id": "cfl",
+      "type": "ligament",
+      "name": {
+        "hr": "Kalkaneofibularna sveza",
+        "en": "Calcaneofibular ligament",
+        "latin": "Ligamentum calcaneofibulare"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "ankle",
+        "lig",
+        "S5",
+        "hind"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "attachmentBones": [
+        "fibula",
+        "heel"
+      ],
+      "stabilizes": [
+        "ankle",
+        "hindfoot"
+      ],
+      "attachments": {
+        "en": "Lateral malleolus to lateral calcaneus.",
+        "hr": "Od lateralnog maleola do lateralne plohe petne kosti."
+      },
+      "restraint": {
+        "en": "Passive restraint to inversion across ankle and subtalar regions.",
+        "hr": "Pasivno ograničenje inverzije u području gležnja i subtalarnog zgloba."
+      },
+      "position": {
+        "en": "In the same ten cadaver ankles, strain increased with dorsiflexion and inversion.",
+        "hr": "U istih deset kadaverskih gležnjeva istezanje se povećalo pri dorzalnoj fleksiji i inverziji."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "passive"
+        },
+        {
+          "movement": "dorsi",
+          "role": "passive"
+        },
+        {
+          "movement": "invert",
+          "role": "passive"
+        }
+      ],
+      "links": [
+        "ankle",
+        "fibula",
+        "heel",
+        "hindfoot"
+      ]
+    },
+    "deltoid": {
+      "id": "deltoid",
+      "type": "ligament",
+      "name": {
+        "hr": "Medijalna (deltoidna) sveza",
+        "en": "Deltoid ligament",
+        "latin": "Ligamentum mediale (deltoideum)"
+      },
+      "sources": [
+        "S1",
+        "S7",
+        "ankle",
+        "lig",
+        "medial"
+      ],
+      "review": "source-summary-pending-independent-review",
+      "attachmentBones": [
+        "tibia",
+        "talus",
+        "heel",
+        "navicular"
+      ],
+      "stabilizes": [
+        "ankle",
+        "hindfoot"
+      ],
+      "attachments": {
+        "en": "Medial malleolus to talus, calcaneus and navicular. Source bands shown: posterior tibiotalar, tibiocalcaneal and tibionavicular.",
+        "hr": "Od medijalnog maleola do talusa, petne i čunaste kosti. Prikazane izvorne sastavnice: stražnja tibiotalarna, tibiokalkanealna i tibionavikularna."
+      },
+      "restraint": {
+        "en": "Medial passive support opposing excessive eversion.",
+        "hr": "Medijalna pasivna potpora koja se suprotstavlja pretjeranoj everziji."
+      },
+      "position": {
+        "en": "Band behavior varies with position. Tibionavicular fibers were tensioned in plantarflexion in a cadaver study.",
+        "hr": "Ponašanje snopova ovisi o položaju. U kadaverskoj studiji tibionavikularna vlakna napinjala su se u plantarnoj fleksiji."
+      },
+      "reviewed": "2026-12-28",
+      "actions": [
+        {
+          "movement": "plantar",
+          "role": "passive"
+        },
+        {
+          "movement": "dorsi",
+          "role": "passive"
+        },
+        {
+          "movement": "evert",
+          "role": "passive"
+        }
+      ],
+      "links": [
+        "ankle",
+        "heel",
+        "hindfoot",
+        "navicular",
+        "talus",
+        "tibia"
+      ]
+    }
+  },
+  "movements": [
+    {
+      "id": "plantar",
+      "name": {
+        "en": "Plantarflexion",
+        "hr": "Plantarna fleksija"
+      },
+      "joint": "ankle",
+      "animation": "right.plantar",
+      "rig": "ankle",
+      "illustration": 20,
+      "roles": {
+        "prime": [
+          "gastro",
+          "soleus"
+        ],
+        "assist": [
+          "tp",
+          "fhl",
+          "fl",
+          "fb"
+        ],
+        "opposing": [
+          "ta",
+          "ehl"
+        ],
+        "passive": [
+          "atfl",
+          "cfl",
+          "deltoid"
+        ],
+        "support": [
+          "tibia",
+          "fibula",
+          "talus"
+        ],
+        "transfer": [
+          "achilles",
+          "ehlT",
+          "fbT",
+          "fhlT",
+          "flT",
+          "taT",
+          "tpT"
+        ]
+      },
+      "description": {
+        "en": "Point the foot away from the shin. The Achilles tendon conveys the calf pull to the heel.",
+        "hr": "Usmjerite stopalo od potkoljenice. Ahilova tetiva prenosi povlačenje mišića lista na petu."
+      },
+      "exercises": [
+        "calf-raise",
+        "seated-calf-raise"
+      ],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "dorsi",
+      "name": {
+        "en": "Dorsiflexion",
+        "hr": "Dorzalna fleksija"
+      },
+      "joint": "ankle",
+      "animation": "right.dorsi",
+      "rig": "ankle",
+      "illustration": -12,
+      "roles": {
+        "prime": [
+          "ta"
+        ],
+        "assist": [
+          "ehl"
+        ],
+        "opposing": [
+          "gastro",
+          "soleus"
+        ],
+        "passive": [
+          "atfl",
+          "cfl",
+          "deltoid"
+        ],
+        "support": [
+          "tibia",
+          "fibula",
+          "talus"
+        ],
+        "transfer": [
+          "achilles",
+          "ehlT",
+          "taT"
+        ]
+      },
+      "description": {
+        "en": "Bring the dorsum closer to the shin. Long toe extensors can assist.",
+        "hr": "Približite hrbat stopala potkoljenici. Dugi opružači prstiju mogu pomoći."
+      },
+      "exercises": [
+        "toe-raise-stand-n-b"
+      ],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "S5"
+      ]
+    },
+    {
+      "id": "invert",
+      "name": {
+        "en": "Inversion",
+        "hr": "Inverzija"
+      },
+      "joint": "hindfoot",
+      "animation": "right.invert",
+      "rig": "hindfoot",
+      "illustration": 10,
+      "roles": {
+        "prime": [
+          "tp",
+          "ta"
+        ],
+        "assist": [
+          "fhl"
+        ],
+        "opposing": [
+          "fl",
+          "fb"
+        ],
+        "passive": [
+          "cfl",
+          "atfl"
+        ],
+        "support": [
+          "talus",
+          "heel"
+        ],
+        "transfer": [
+          "fbT",
+          "fhlT",
+          "flT",
+          "taT",
+          "tpT"
+        ]
+      },
+      "description": {
+        "en": "Sole turns medially. The heel and forefoot turn together below a stationary talus. Midtarsal contributions are grouped.",
+        "hr": "Taban se okreće medijalno. Peta i prednje stopalo okreću se zajedno ispod mirnog talusa. Doprinosi srednjeg stopala prikazani su skupno."
+      },
+      "exercises": [],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "hind",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "evert",
+      "name": {
+        "en": "Eversion",
+        "hr": "Everzija"
+      },
+      "joint": "hindfoot",
+      "animation": "right.evert",
+      "rig": "hindfoot",
+      "illustration": -8,
+      "roles": {
+        "prime": [
+          "fl",
+          "fb"
+        ],
+        "assist": [],
+        "opposing": [
+          "ta",
+          "tp"
+        ],
+        "passive": [
+          "deltoid"
+        ],
+        "support": [
+          "talus",
+          "heel"
+        ],
+        "transfer": [
+          "fbT",
+          "flT",
+          "taT",
+          "tpT"
+        ]
+      },
+      "description": {
+        "en": "Sole turns laterally around a simplified oblique hindfoot axis. Medial support is passive.",
+        "hr": "Taban se okreće lateralno oko pojednostavljene kose osi stražnjeg stopala. Medijalna potpora je pasivna."
+      },
+      "exercises": [],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "hind",
+        "medial"
+      ]
+    },
+    {
+      "id": "mtp-flex",
+      "name": {
+        "en": "Hallux flexion · MTP",
+        "hr": "Fleksija palca · MTP"
+      },
+      "joint": "mtp",
+      "animation": "right.mtp-flex",
+      "rig": "mtp",
+      "illustration": 16,
+      "roles": {
+        "prime": [
+          "fhl"
+        ],
+        "assist": [],
+        "opposing": [
+          "ehl"
+        ],
+        "passive": [],
+        "support": [
+          "mt1",
+          "proximal",
+          "sesamoids"
+        ],
+        "transfer": [
+          "ehlT",
+          "fhlT"
+        ]
+      },
+      "description": {
+        "en": "Only the hallux moves. The IP angle stays fixed as both phalanges pivot together on the metatarsal.",
+        "hr": "Pomiče se samo palac. Kut IP zgloba ostaje isti dok se obje falange okreću oko glave prve kosti donožja."
+      },
+      "exercises": [],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "S4",
+        "toe"
+      ]
+    },
+    {
+      "id": "mtp-extend",
+      "name": {
+        "en": "Hallux extension · MTP",
+        "hr": "Ekstenzija palca · MTP"
+      },
+      "joint": "mtp",
+      "animation": "right.mtp-extend",
+      "rig": "mtp",
+      "illustration": -16,
+      "roles": {
+        "prime": [
+          "ehl"
+        ],
+        "assist": [],
+        "opposing": [
+          "fhl"
+        ],
+        "passive": [],
+        "support": [
+          "mt1",
+          "proximal",
+          "sesamoids"
+        ],
+        "transfer": [
+          "ehlT",
+          "fhlT"
+        ]
+      },
+      "description": {
+        "en": "Only the hallux moves. The IP angle stays fixed as both phalanges pivot together on the metatarsal.",
+        "hr": "Pomiče se samo palac. Kut IP zgloba ostaje isti dok se obje falange okreću oko glave prve kosti donožja."
+      },
+      "exercises": [],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "S4",
+        "toe"
+      ]
+    },
+    {
+      "id": "ip-flex",
+      "name": {
+        "en": "Hallux flexion · IP",
+        "hr": "Fleksija palca · IP"
+      },
+      "joint": "ip",
+      "animation": "right.ip-flex",
+      "rig": "ip",
+      "illustration": 14,
+      "roles": {
+        "prime": [
+          "fhl"
+        ],
+        "assist": [],
+        "opposing": [
+          "ehl"
+        ],
+        "passive": [],
+        "support": [
+          "proximal",
+          "distal"
+        ],
+        "transfer": [
+          "ehlT",
+          "fhlT"
+        ]
+      },
+      "description": {
+        "en": "Only the distal phalanx rotates. The first metatarsal and proximal phalanx stay still.",
+        "hr": "Okreće se samo distalna falanga. Prva kost donožja i proksimalna falanga miruju."
+      },
+      "exercises": [],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "S4",
+        "toe"
+      ]
+    },
+    {
+      "id": "ip-extend",
+      "name": {
+        "en": "Hallux extension · IP",
+        "hr": "Ekstenzija palca · IP"
+      },
+      "joint": "ip",
+      "animation": "right.ip-extend",
+      "rig": "ip",
+      "illustration": -14,
+      "roles": {
+        "prime": [
+          "ehl"
+        ],
+        "assist": [],
+        "opposing": [
+          "fhl"
+        ],
+        "passive": [],
+        "support": [
+          "proximal",
+          "distal"
+        ],
+        "transfer": [
+          "ehlT",
+          "fhlT"
+        ]
+      },
+      "description": {
+        "en": "Only the distal phalanx rotates. The first metatarsal and proximal phalanx stay still.",
+        "hr": "Okreće se samo distalna falanga. Prva kost donožja i proksimalna falanga miruju."
+      },
+      "exercises": [],
+      "sources": [
+        "S2a",
+        "S3a",
+        "leg",
+        "S8",
+        "S4",
+        "toe"
+      ]
+    }
+  ]
+}

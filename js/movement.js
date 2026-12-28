@@ -77,16 +77,20 @@ const movement = (()=>{
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc,num,type,normalized,stride,at);
   }
-  async function load(){
-    gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
-    if(!gl) throw Error('WebGL 2');
-    const [response,items]=await Promise.all([fetch('assets/movement.bin.gz'),loadJSON('atlas')]);
+  async function meshBytes(response){
     if(!response.ok) throw Error(response.status);
     let bytes=await response.arrayBuffer();
     if(new DataView(bytes).getUint16(0)===0x1f8b){
       const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
       bytes=await new Response(stream).arrayBuffer();
     }
+    return bytes;
+  }
+  async function load(){
+    gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
+    if(!gl) throw Error('WebGL 2');
+    const [response,items]=await Promise.all([fetch('assets/movement.bin.gz'),loadJSON('atlas')]);
+    const bytes=await meshBytes(response);
     const n=new DataView(bytes).getUint32(0,true);
     const raw=new Uint8Array(bytes,4,n*16),shorts=new Int16Array(bytes,4,n*8);
     const lookup=['',...items.map(atlasGroup)];
@@ -442,5 +446,5 @@ const movement = (()=>{
     if(current?.preview) previewFallback(current);
     else if(current) fallback(current);
   };
-  return {html,mount,stop,stopDialog,mountPreview,previewFrame,stopPreview,mountExercisePreview,stopPlanner};
+  return {meshBytes,html,mount,stop,stopDialog,mountPreview,previewFrame,stopPreview,mountExercisePreview,stopPlanner};
 })();

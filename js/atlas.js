@@ -6,6 +6,7 @@ function atlasTabs() {
   return `<div class="atlas-tabs tools">
     <button data-summary aria-pressed="${!explore.detailed}">${at('overview')}</button>
     <button data-atlas="all" aria-pressed="${!!explore.detailed}">${at('detailed')}</button>
+    <a class="regional-tab" href="#groups/functional">${functionalAtlas.label("Foot & ankle")}</a>
   </div>`;
 }
 function switchAtlas(detailed){
@@ -59,6 +60,7 @@ function atlasSelect(item,fit=false){
     ${mate?`<button id="mate">${at(mate.tendon?'tendon':'muscle')} ${icon('arrow')}</button>`:''}
     ${item.group?`<button id="toGroup">${at('group')} ${icon('arrow')}</button>`:''}
     ${respiratory?`<a class="source" href="#breathing">${t('respirationTitle')} ${icon('arrow')}</a>`:''}`;
+  functionalAtlas.linkFromDirectory(item);
   if(mate) $('#mate').onclick=()=>atlasReveal(mate,true);
   if(item.group) $('#toGroup').onclick=()=>{
     explore.tendons=!!anatomy.tendons[item.group];

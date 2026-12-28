@@ -1,0 +1,181 @@
+const functionalAtlas=(()=>{
+  let controller, directory;
+  const label=k=>language==='hr'?functionalLabels[k]||k:k;
+  function suspend(){controller?.abort();}
+  async function linkFromDirectory(item){
+    if(item.side!=='right')return;
+    const panel=$('#atlasSelection');
+    const manifest=await (directory??=loadJSON('atlas-ankle').catch(()=>{directory=null;return null;}));
+    const part=manifest?.parts.find(p=>p.atlasId===item.id);
+    if(part&&panel.isConnected&&atlas.chosen===item)panel.insertAdjacentHTML('beforeend','<a href="#groups/functional/'+part.id+'">'+label('Foot & ankle')+' ↗</a>');
+  }
+  async function mount(root){
+    suspend();
+    controller=new AbortController();
+    const {signal}=controller,L=label,local=x=>x?.[language];
+    root.onclick=null;
+    root.innerHTML='<p>'+L('Loading')+'</p>';
+    const db=await loadJSON('functional-atlas').catch(()=>null);
+    if(signal.aborted)return;
+    if(!db){root.textContent=L('Model unavailable');return;}
+    const graph=db.structures,moves=db.movements,items=Object.values(graph);
+    const name=id=>safe(local(graph[id].name));
+    const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
+    const button=(key,value,title)=>'<button data-'+key+'="'+value+'">'+title+'</button>';
+    const link=id=>button('pick',id,name(id));
+    const refs=keys=>[...new Set(keys)].map(k=>{
+      const [title,url]=db.sources[k];
+      return '<a href="'+safe(url)+'" target="_blank" rel="noopener">'+safe(title)+' ↗</a>';
+    }).join(' · ');
+    const state={graph,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
+    const layers=Object.keys(state.layers);
+    root.innerHTML=`<section class="fa-region">
+      <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a></div>
+      <h1>${L('Foot & ankle')} · ${L('Right side')}</h1>
+      <div class="fa-grid"><div>
+      <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
+      <label>${L('Structure')}<select id="fa-list"></select></label>
+      <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join('')}</div>
+      <div class="fa-stage"><div id="fa-host" data-label="${L('Rotate with arrows or drag')}"><small></small></div>
+      <div class="fa-controls">
+      <select aria-label="${L('Movement')}" id="fa-motion">${moves.map(m=>option(m.id,name(m.joint)+' · '+local(m.name))).join('')}</select>
+      <div class="fa-tools"><button id="fa-play">${L('Play')}</button>
+      <select id="fa-speed" aria-label="${L('Speed')}">${[.5,1,1.5,2].map(n=>option(n,n+'×')).join('')}</select>
+      <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="100" value="0"></label></div>
+      </div></div>
+      <div class="fa-tools"><button id="fa-focus">${L('Focus')}</button><button id="fa-sole">${L('Sole')}</button>
+      <button id="fa-reset">${L('Reset view')}</button><button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
+      <label><input id="fa-solo" type="checkbox"> ${L('Isolate with attachments')}</label></div>
+      <fieldset><legend>${L('Layers')} · ${L('Opacity')}</legend>${layers.map(k=>`<label><input type="checkbox" checked data-layer="${k}">${L(k)}<input aria-label="${L(k)} · ${L('Opacity')}" type="range" data-alpha="${k}" min="0" max="100" value="${100*state.layers[k]}"></label>`).join('')}</fieldset>
+      <p id="fa-caption"></p><div id="fa-roles"></div>
+      <small>${L('Colors show example roles. Angle describes joint orientation, length follows the muscle and tendon path, and moment arm is the perpendicular distance from the axis to the line of pull. No activation, force or strain is measured.')}</small>
+      </div><article id="fa-profile"></article></div>
+      <hr><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
+      </section>`;
+    const q=s=>root.querySelector(s),list=q('#fa-list'),phase=q('#fa-phase'),play=q('#fa-play'),motion=q('#fa-motion');
+    q('#fa-back').onclick=()=>{explore.detailed=true;};
+    root.querySelector('.fa-tools a').onclick=()=>{explore.detailed=false;};
+    function filter(){
+      const term=normalizeSearch(q('#fa-search').value);
+      const matches=items.filter(x=>normalizeSearch([x.id,L(x.type),...Object.values(x.name)].join(' ')).includes(term));
+      list.innerHTML=option('',matches.length?L('Structure'):L('No matches'))+matches.map(x=>option(x.id,L(x.type)+' · '+name(x.id))).join('');
+      list.value=matches.some(x=>x.id===state.selected)?state.selected:'';
+      return matches;
+    }
+    q('#fa-search').oninput=filter;
+    q('#fa-search').onkeydown=e=>{if(e.key==='Enter'&&filter().length)select(filter()[0].id);};
+    list.onchange=()=>{if(list.value){select(list.value);if(scene)camera();}};
+    let scene,frame,last,direction=1;
+    function pause(){
+      cancelAnimationFrame(frame);frame=0;play.textContent=L('Play');
+    }
+    signal.addEventListener('abort',pause);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
+    function update(){
+      phase.value=Math.round(state.phase*100);
+      q('#fa-angle').value=Math.round(Math.abs(state.move.illustration)*state.phase)+'°';
+      scene?.refresh();
+    }
+    function tick(now){
+      state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/1800;
+      last=now;
+      if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
+      update();frame=requestAnimationFrame(tick);
+    }
+    play.onclick=()=>{
+      if(frame)return pause();
+      play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
+    };
+    phase.oninput=()=>{pause();state.phase=phase.value/100;direction=state.phase===1?-1:1;update();};
+    function select(id,requested){
+      pause();
+      const p=graph[id];
+      if(state.selected!==id)q('#fa-search').value='';
+      state.selected=id;
+      const supported=m=>m.joint===id||Object.values(m.roles).some(ids=>ids.includes(id));
+      const preferred={fhl:'ip-flex',fhlT:'ip-flex',ehl:'ip-extend',ehlT:'ip-extend',cfl:'dorsi',deltoid:'evert',tp:'invert',tpT:'invert'};
+      const move=requested||moves.find(m=>m.id===preferred[id])||moves.find(m=>m.roles.prime.includes(id))||moves.find(supported)||moves[0];
+      if(state.move!==move){state.phase=0;direction=1;}
+      state.move=move;motion.value=move.id;
+      state.roles=Object.fromEntries(Object.entries(move.roles).flatMap(([role,ids])=>ids.map(k=>[k,role])));
+      state.path=new Set([id,...p.tendons||[],...p.muscles||[]]);
+      state.context=new Set([id,...p.links,...Object.keys(state.roles)]);
+      for(const k of state.path)for(const other of graph[k].links)state.context.add(other);
+      for(const k of new Set(['bone',p.type==='joint'?'bone':p.type])){
+        if(!state.layers[k]){state.layers[k]=1;q('[data-layer="'+k+'"]').checked=true;q('[data-alpha="'+k+'"]').value=100;}
+      }
+      filter();
+      const fields=['origin','insertion','innervation','primary','secondary','attachment','attachments','path','transmits','restraint','position','landmarks','axes','planes','function','note'];
+      const value=v=>Array.isArray(v)?v.map(local).join(' · '):local(v);
+      const other=p.links.filter(k=>![p.articulates,p.crosses,p.stabilizes,p.attachments].flat().includes(k));
+      const profile=q('#fa-profile');
+      profile.innerHTML=`<small>${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
+        ${moves.filter(supported).map(m=>'<button data-motion="'+m.id+'" aria-pressed="'+(move===m)+'">'+local(m.name)+'</button>').join('')}
+        <dl>${fields.filter(k=>Object.hasOwn(p,k)&&!Array.isArray(p[k]?.[0])&&typeof p[k]?.[0]!=='string').map(k=>'<dt>'+L(k)+'</dt><dd>'+safe(value(p[k])||L('Pending review'))+'</dd>').join('')}</dl>
+        ${id==='ehlT'||id==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
+        ${p.type==='joint'?'<p>'+L(p.rom?Object.keys(functionalLabels).find(k=>k.startsWith('Passive ankle')):'ROM unavailable')+'</p>':''}
+        ${p.status==='context'?'<p>'+L('Context geometry · detailed profile pending')+'</p>':''}
+        ${[['Articulations',p.articulates],['Crosses',p.crosses],['Stabilizes',p.stabilizes],['attachments',Array.isArray(p.attachments)?p.attachments:null]].map(([title,ids])=>{
+          if(!ids)return '';
+          const related=Array.isArray(ids)?ids:[ids];
+          return '<h3>'+L(title)+'</h3>'+(related.length?related.map(link).join(''):L('No pilot attachment recorded'));
+        }).join('')}
+        ${other.length?'<h3>'+L('Related structures')+'</h3>'+other.map(link).join(''):''}
+        <h3>${L('Sources')}</h3><small>${L('Source summary · independent review pending')} · ${p.reviewed}</small><p>${refs(p.sources)}</p>`;
+      q('#fa-caption').innerHTML=link(move.joint)+' '+safe(local(move.description))+' '+refs(move.sources);
+      q('#fa-roles').innerHTML='<b data-role="selected">'+L('Selected')+' · '+name(id)+'</b>'+Object.entries(move.roles).filter(([,ids])=>ids.length).map(([role,ids])=>'<div><b data-role="'+role+'">'+L(role)+'</b> '+ids.map(link).join('')+'</div>').join('');
+      for(const key of move.exercises){
+        const e=data.find(x=>x.id===key);
+        if(e)q('#fa-roles').insertAdjacentHTML('beforeend',button('exercise',key,L('Exercises')+' · '+safe(e.name[language])));
+      }
+      update();
+    }
+    function camera(closeToe=false){
+      scene.reset();
+      if(['ip','mtp'].includes(state.move.joint)&&(closeToe||!['muscle','tendon'].includes(graph[state.selected].type)))Object.assign(state.view,{center:[-.078,.024,.094],span:.126});
+      else if(!['muscle','tendon'].includes(graph[state.selected].type))Object.assign(state.view,{center:[-.08,.078,.01],span:.27});
+      scene.refresh();
+    }
+    function change(move){
+      select(state.roles&&Object.values(move.roles).some(ids=>ids.includes(state.selected))?state.selected:move.joint,move);
+      if(scene)camera(true);
+    }
+    motion.onchange=()=>change(moves.find(m=>m.id===motion.value));
+    root.addEventListener('click',e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      const {pick,motion,exercise}=b.dataset;
+      if(pick){
+        select(pick);if(scene)camera();
+        if(!b.isConnected)q('#fa-profile h2').focus({preventScroll:true});
+      }
+      if(motion){change(moves.find(m=>m.id===motion));q('[data-motion="'+motion+'"]').focus({preventScroll:true});}
+      if(exercise)details(data.find(x=>x.id===exercise));
+    },{signal});
+    const initial=location.hash.split('/')[2];
+    select(Object.hasOwn(graph,initial)?initial:'fhl');
+    const host=q('#fa-host');
+    try{
+      scene=await functionalScene.mount(host,state,id=>{select(id);},signal,()=>host.querySelector('small').textContent=L('2D projection'));
+      if(signal.aborted)return;
+      setupAnatomyViewport(q('.fa-stage'),scene.zoom);
+      camera();
+      q('#fa-focus').onclick=()=>scene.fit([...state.path,...graph[state.selected].bones||[]]);
+      q('#fa-sole').onclick=()=>{Object.assign(state.view,{center:[-.08,.04,.027],span:.255,zoom:1,yaw:0,tilt:-1.55});scene.refresh();};
+      q('#fa-reset').onclick=()=>{pause();state.phase=0;scene.reset();update();};
+      q('#fa-in').onclick=()=>scene.zoom(1.2);
+      q('#fa-out').onclick=()=>scene.zoom(1/1.2);
+      q('#fa-solo').onchange=e=>{state.solo=e.target.checked;scene.refresh();};
+      for(const k of layers){
+        const box=q('[data-layer="'+k+'"]'),slider=q('[data-alpha="'+k+'"]');
+        box.onchange=()=>{if(box.checked&&!Number(slider.value))slider.value=100;state.layers[k]=box.checked?slider.value/100:0;scene.refresh();};
+        slider.oninput=()=>{box.checked=slider.value>0;box.onchange();};
+      }
+    }catch(error){
+      if(signal.aborted)return;
+      console.error(error);host.textContent=L('Model unavailable');
+      root.querySelectorAll('.fa-controls button,.fa-controls input,.fa-tools button,fieldset input,#fa-solo').forEach(el=>el.disabled=true);
+    }
+  }
+  return {mount,suspend,label,linkFromDirectory};
+})();

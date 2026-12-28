@@ -143,3 +143,7 @@ The reference library, anatomical atlas, sports, breathing, pain map, planner, a
 ## Movement science foundation
 
 Implemented the initial evidence library, comparison, 17 functional muscle-group profiles and curated biomechanics, weekly saved-workout scheduling, execution mode, local history and seven knowledge articles. Further editorial review and broader exercise-specific and anatomical coverage are incremental content work. Future improvements include additional direct studies, advanced quantitative biomechanical visualizations supported by measured data, richer progress metrics and per-muscle weekly target overrides.
+
+## Functional atlas pilot
+
+Implemented regional selection, four layers, Croatian and English profiles, linked citations and eight right-side demonstrations. Pending work includes independent anatomical review, additional native insertion geometry for EHL, complete medial ligament coverage, additional ROM sources and further regions. Quantitative models require documented validation and assumptions.

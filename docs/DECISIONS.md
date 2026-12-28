@@ -110,3 +110,7 @@ Keep saved workouts, dated schedules, active session and history in a separate v
 The science module refinement uses the existing journal controls, direct draft save/start actions, scoped reference search, anatomy disclosures and concise evidence-based comparison summaries. Existing training storage and code formats remain unchanged.
 
 The latest usability refinement adds a compact weekly calendar, day agenda, role-selectable weekly map using Workout Anatomy geometry and separate completed counts. Timer and current session values remain local. The supplied 18 studies were checked by exact PubMed metadata and abstracts; modeled set dose-response estimates do not change target defaults.
+
+## Regional anatomy rendering
+
+Load a separate right regional mesh only on demand. Share mesh decompression, motion math and fullscreen behavior with existing viewers. Use a single pose for rendering, hit testing and projected fallback. Preserve exercise poses, routes and storage.

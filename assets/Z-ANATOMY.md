@@ -15,3 +15,7 @@ The respiratory cutaway in `breathing-anatomy.bin.gz` and `data/breathing-anatom
 Selected muscular and skeletal geometry from the source Blender file. Separated material groups, omitted unrelated tissues, triangulated surfaces, converted axes, recomputed normals, quantized coordinates, compressed geometry and indexed parts by name, side, region and tissue. The viewer applies its own colors, lighting and visibility rules.
 
 The model is an educational illustration. Its tendon material can include sheet-like connective tissue. A selectable surface is not necessarily a distinct anatomical tendon. This is not a complete or clinically validated inventory.
+
+## Right foot and ankle
+
+The same archived Z-Anatomy core human anatomy credits and share-alike terms above apply to [the right foot asset](atlas-ankle.bin.gz) and its [part directory](../data/atlas-ankle.json). The archive's Startup.blend is identified by SHA-256 in the directory. Only regional human bones, ligament sheets and selected muscle and tendon surfaces are included. The [regional exporter](../scripts/build_functional_atlas.py) evaluates the bone and ligament surfaces, extracts existing muscle and tendon assignments, converts coordinates and quantizes, reindexes and compresses the geometry. The pose code deforms the surfaces and repositions the short distal extensor hallucis longus surface for illustration. Native distal insertion geometry is unavailable. The adaptations are distributed under [CC BY-SA 4.0](CC-BY-SA-4.0.txt).

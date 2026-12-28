@@ -157,3 +157,9 @@ The 18 supplied PMID/DOI pairs were matched to Europe PMC original publication m
 - Pressing and pulling: [Calatayud](https://pubmed.ncbi.nlm.nih.gov/24983847/), [Chaves](https://pubmed.ncbi.nlm.nih.gov/32922646/), [Saeterbakken and Fimland](https://pubmed.ncbi.nlm.nih.gov/23096062/), [Andersen](https://pubmed.ncbi.nlm.nih.gov/24662157/), [Fenwick](https://pubmed.ncbi.nlm.nih.gov/19620925/).
 - Lower body: [Swinton](https://pubmed.ncbi.nlm.nih.gov/21659894/), [Plotkin](https://pubmed.ncbi.nlm.nih.gov/37877099/), [Krause Neto](https://pubmed.ncbi.nlm.nih.gov/40276368/), [Kinoshita knee extension](https://pubmed.ncbi.nlm.nih.gov/41630124/), [Maeo hamstrings](https://pubmed.ncbi.nlm.nih.gov/33009197/), [Kinoshita calf raises](https://pubmed.ncbi.nlm.nih.gov/38156065/).
 - Arms: [Maeo triceps](https://pubmed.ncbi.nlm.nih.gov/35819335/), [Attarieh](https://pubmed.ncbi.nlm.nih.gov/40082069/).
+
+## Functional foot and ankle
+
+The [regional source dictionary](../data/functional-atlas.json) connects each profile and movement to its citations. [Model provenance and derivative terms](../assets/Z-ANATOMY.md) apply to the exported meshes. FIPAT is a terminology reference. OpenStax and supplemental anatomy texts inform action and joint summaries. [FHL anatomy](https://www.ncbi.nlm.nih.gov/books/NBK539776/) informs the plantar path. [Colville et al.](https://pubmed.ncbi.nlm.nih.gov/2343988/) describe position-dependent ligament behavior in ten cadaver ankles. Extrapolation to individual injury risk is outside scope.
+
+[Soucie et al.](https://pubmed.ncbi.nlm.nih.gov/21070485/) and the [CDC tables](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html) inform passive ankle references only. The study sample spans ages 2–69. The displayed means use the 20–44 age band. The illustrative rig has no calibrated force, strain, activation, length or moment-arm output. Profiles are educational summaries pending independent review.
