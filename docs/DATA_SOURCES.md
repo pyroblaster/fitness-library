@@ -175,3 +175,11 @@ The [audit script](../scripts/audit_atlas_tissues.py) checks the [pinned model a
 ### Task 06 · classification evidence
 
 The [six-pair review](../data/atlas-tissue-review.json) links the [iliotibial tract](https://pmc.ncbi.nlm.nih.gov/articles/PMC7311375/), [digastric intermediate tendon](https://www.ncbi.nlm.nih.gov/books/NBK544352/), [annulus of Zinn](https://pubmed.ncbi.nlm.nih.gov/35157253/), [epicranial aponeurosis](https://www.ncbi.nlm.nih.gov/books/NBK551565/), [superior oblique pulley](https://pmc.ncbi.nlm.nih.gov/articles/PMC2268111/) and [levator ani arch](https://pmc.ncbi.nlm.nih.gov/articles/PMC8467746/) to anatomical references. These references support the named classes. Blender face assignments and mesh boundaries remain separate model evidence. The pelvic review reports variation in female specimens.
+
+### Task 08 · model laterality
+
+The [pairing index](../data/atlas-pairs.json) combines the [tissue inventory](../data/atlas-tissue-inventory.json), [bone](../data/atlas-bones.json) and [ligament](../data/atlas-ligaments.json) object identifiers from the [pinned Z-Anatomy model](../assets/Z-ANATOMY.md). Matching requires opposite side, exact source stem, same tissue and region, and corresponding bounds in shipped coordinates. The 6 mm per-bound guard covers this revision’s largest difference (5.9 mm). It is a model check, not an anatomical threshold. Central objects must span X = 0. No geometry is created.
+
+A source check with Blender scripts disabled confirmed that the unsuffixed Iliocostalis colli object and its right peer share the same mesh data with opposite transform determinants. Row 253 lies entirely at positive atlas X and corresponds vertex by vertex to 254 within one 0.1 mm grid step. Its original mid tag remains in atlasSide. The two parietal bones have different mesh data blocks, corroborated as a pair by the bilateral bone export registration, head region, sided source IDs and corresponding bounds.
+
+No unilateral or unresolved **exported** objects remain. The ligament inventory excludes the unresolved head-of-rib and ulnopisiform pairs and the lateral temporomandibular pair with conflicting side evidence. They have no selectable IDs here. The pilot’s right-only joint profiles and grouped regional aliases are outside this directory.

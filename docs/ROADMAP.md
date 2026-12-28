@@ -171,3 +171,7 @@ The [tissue inventory](../data/atlas-tissue-inventory.json) accounts for all 699
 ### Functional atlas · Task 06
 
 The [six-pair review](../data/atlas-tissue-review.json) classifies all twelve source names. The iliotibial tract, epicranial aponeurosis and superior oblique pulley are resolved. Further source-level review is needed for digastric mesh identity, annular origin boundaries and the levator ani arch’s fascial continuity. No row or tissue assignment changed.
+
+### Functional atlas · Task 08
+
+[Offline counterpart directory](../data/atlas-pairs.json) covers all 1,143 Detailed Atlas surfaces with 548 reciprocal pairs and 47 central entries. No exported lateral entry lacks a peer. A future selection consumer must resolve typed source IDs before using a link. The index is not loaded by the current UI.
