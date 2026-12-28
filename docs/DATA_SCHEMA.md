@@ -165,3 +165,9 @@ Movements reference a joint, regional rig, animation key, signed illustrative en
 ### Full-body bone asset
 
 [Manifest](../data/atlas-bones.json) and [gzip geometry](../assets/atlas-bones.bin.gz) use the regional format. Little-endian uint32 vertex count, XYZ int16 triples at 10,000 units per metre, then uint32 absolute triangle indices. Blender XYZ maps to X, Z, −Y. Each independent part owns vertex first/size and index start/count. Use the stable namespaced id for selection, source for Blender lookup and optional regionalId for existing ankle links. Side and region are directory keys. SHA-256 and bytes refer to decompressed data, compressedSha256 and compressedBytes to transport. Run python scripts/build_bones.py --blend PATH_TO_VERIFIED_BLEND with the existing Blender Python setup and python scripts/check_bones.py with NumPy.
+
+### Ligament asset · Task 03
+
+The [manifest](../data/atlas-ligaments.json) and [gzip geometry](../assets/atlas-ligaments.bin.gz) follow the bone binary format and coordinate frame above. Each part has an independent index range and a stable ligament-prefixed source key. Preserve the source name, side, region, original collections and material. Optional regionalId is a cross-reference to the existing right ankle directory. Several distinct objects can share a regionalId. Never key picking by that alias. Inventory rows are excluded source entries. Missing rows are explicit unsuccessful standalone queries. Neither owns geometry.
+
+Use the same pinned Blender Python setup as the bone exporter. Run `python scripts/build_ligaments.py --blend PATH_TO_VERIFIED_BLEND` then `python scripts/check_ligaments.py` with NumPy.

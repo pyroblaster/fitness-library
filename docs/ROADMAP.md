@@ -155,3 +155,7 @@ Exported 210 independently indexed right, left and midline bone objects. Counts 
 ### Functional atlas · Task 02
 
 Detailed Atlas now exposes the 210 bone objects as an optional X-ray overlay. Enabling the layer or selecting a bone requests its compressed mesh. Search, side and region filters, mesh picking, focus, isolation and camera controls share the existing atlas. WebGL 2 is required for rendering. The source-name list remains available without it. Reviewed bilingual names beyond the source directory remain pending.
+
+### Functional atlas · Task 03
+
+Exported [234 individually indexed ligament meshes](../data/atlas-ligaments.json) with 191 excluded candidates and seven checked standalone-name gaps. Existing ankle group IDs remain unchanged. The next dependency is optional layer loading and picking in the Detailed Atlas.

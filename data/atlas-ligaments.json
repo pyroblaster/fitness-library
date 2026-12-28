@@ -1,0 +1,5426 @@
+{
+  "missing": [
+    {
+      "source": "Patellar ligament",
+      "reason": "no-exact-standalone-mesh"
+    },
+    {
+      "source": "Medial collateral ligament of ankle",
+      "reason": "no-exact-standalone-mesh"
+    },
+    {
+      "source": "Lateral collateral ligament of ankle",
+      "reason": "no-exact-standalone-mesh"
+    },
+    {
+      "source": "Bifurcate ligament",
+      "reason": "no-exact-standalone-mesh"
+    },
+    {
+      "source": "Coracoclavicular ligament",
+      "reason": "no-exact-standalone-mesh"
+    },
+    {
+      "source": "Tibial collateral ligament",
+      "reason": "no-exact-standalone-mesh"
+    },
+    {
+      "source": "Iliofemoral ligament",
+      "reason": "no-exact-standalone-mesh"
+    }
+  ],
+  "version": 1,
+  "collection": "3: Joints",
+  "inventory": [
+    {
+      "source": "Accessory ligaments.g",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Articular capsule of acromioclavicular joint.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Articular capsule of acromioclavicular joint.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Articular disc of distal radio-ulnar joint.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Articular disc of distal radio-ulnar joint.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Collateral interphalangeal ligaments of foot.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral interphalangeal ligaments of foot.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral interphalangeal ligaments of hand.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral interphalangeal ligaments of hand.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral metacarpophalangeal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral metacarpophalangeal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral metatarsophalangeal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Collateral metatarsophalangeal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Conoid tubercle.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Conoid tubercle.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Conoid tubercle.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Conoid tubercle.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Cruciform part of fibrous sheath of digit of hand.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Cruciform part of fibrous sheath of digit of hand.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Cuneometatarsal interosseous ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Cuneometatarsal interosseous ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Deep part of tibial collateral ligament.l",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Deep part of tibial collateral ligament.r",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Descending part of iliofemoral ligament.l",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Descending part of iliofemoral ligament.r",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Dorsal carpometacarpal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal carpometacarpal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal cuneonavicular ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal cuneonavicular ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal intercarpal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal intercarpal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal intercuneiform ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal intercuneiform ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal metacarpal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal metacarpal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal metatarsal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal metatarsal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal tarsometatarsal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Dorsal tarsometatarsal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Extensor retinaculum of wrist.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Extensor retinaculum of wrist.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "External intercostal membrane.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "External intercostal membrane.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Facet for calcaneonavicular part of bifurcate ligament.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Facet for calcaneonavicular part of bifurcate ligament.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Facet for calcaneonavicular part of bifurcate ligament.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Facet for calcaneonavicular part of bifurcate ligament.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Facet for plantar calcaneonavicular ligament.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Facet for plantar calcaneonavicular ligament.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Facet for plantar calcaneonavicular ligament.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Facet for plantar calcaneonavicular ligament.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Fissure for ligamentum teres.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Fissure for ligamentum teres.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Fissure for ligamentum venosum.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Fissure for ligamentum venosum.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Flexor retinaculum of ankle.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Flexor retinaculum of ankle.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Flexor retinaculum of wrist.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Flexor retinaculum of wrist.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Fovea for ligament of head of femur.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Fovea for ligament of head of femur.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Fovea for ligament of head of femur.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Fovea for ligament of head of femur.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Free taenia",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Frenula capsulae.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Frenula capsulae.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Iliopectineal arch.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Iliopectineal arch.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Impression for costoclavicular ligament.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Impression for costoclavicular ligament.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Impression for costoclavicular ligament.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Impression for costoclavicular ligament.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Inferior extensor retinaculum of ankle.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Inferior extensor retinaculum of ankle.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Inferior fibular retinaculum.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Inferior fibular retinaculum.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Inferior leaflet of right atrioventricular valve",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Intercuneiform interosseous ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Intercuneiform interosseous ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Intermediate tendon of digastric muscle.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Intermediate tendon of digastric muscle.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Internal intercostal membrane.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Internal intercostal membrane.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Interosseous ligament.g",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Interosseous ligament.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Interosseous membrane of forearm.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Interosseous membrane of forearm.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Interosseous membrane of leg.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Interosseous membrane of leg.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Interosseous metacarpal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Interosseous metacarpal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Interspinous ligaments",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Intertransverse ligaments.l",
+      "sourceType": "MESH",
+      "reason": "no-source-faces"
+    },
+    {
+      "source": "Intertransverse ligaments.r",
+      "sourceType": "MESH",
+      "reason": "no-source-faces"
+    },
+    {
+      "source": "Intra-articular ligament of head of rib",
+      "sourceType": "MESH",
+      "reason": "unresolved-side-pair"
+    },
+    {
+      "source": "Intra-articular ligament of head of rib.r",
+      "sourceType": "MESH",
+      "reason": "unresolved-side-pair"
+    },
+    {
+      "source": "Lateral collateral ligament of ankle.g",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Lateral collateral ligament of ankle.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Lateral patellar retinaculum.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Lateral patellar retinaculum.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Lateral temporomandibular ligament.l",
+      "sourceType": "MESH",
+      "reason": "source-side-opposes-atlas-x"
+    },
+    {
+      "source": "Lateral temporomandibular ligament.r",
+      "sourceType": "MESH",
+      "reason": "source-side-opposes-atlas-x"
+    },
+    {
+      "source": "Ligamenta flava",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Ligaments of epiglottis.g",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Ligaments of epiglottis.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Linea alba",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Liver",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Long plantar ligament.o1l",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o1r",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o2l",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o2r",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o3l",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o3r",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o4l",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.o4r",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.ol",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Long plantar ligament.or",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Medial collateral ligament of ankle.g",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Medial collateral ligament of ankle.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Medial patellar retinaculum.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Medial patellar retinaculum.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Meso-appendix",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Mesocolic taenia",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Metatarsal interosseous ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Metatarsal interosseous ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Node of ligamentum arteriosum",
+      "sourceType": "MESH",
+      "reason": "landmark-or-other-tissue"
+    },
+    {
+      "source": "Notch for ligamentum teres.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Notch for ligamentum teres.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Oblique cord.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Oblique cord.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Obturator membrane.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Obturator membrane.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Omental taenia",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Palmar carpometacarpal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Palmar carpometacarpal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Palmar interphalangeal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Palmar interphalangeal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Palmar metacarpal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Palmar metacarpal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Patellar ligament.el",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Patellar ligament.er",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Patellar ligament.ol",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Patellar ligament.or",
+      "sourceType": "MESH",
+      "reason": "attachment-only"
+    },
+    {
+      "source": "Perionyx (foot).l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Perionyx (foot).r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Perionyx.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Perionyx.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Plantar aponeurosis.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Plantar aponeurosis.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Plantar cuneonavicular ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar cuneonavicular ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar intercuneiform ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar intercuneiform ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar interphalangeal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar interphalangeal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar metatarsal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar metatarsal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar metatarsophalangeal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar metatarsophalangeal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar tarsometatarsal ligaments.l",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Plantar tarsometatarsal ligaments.r",
+      "sourceType": "MESH",
+      "reason": "group-without-individual-ids"
+    },
+    {
+      "source": "Posterior leaflet of left atrioventricular valve",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Quadrangular membrane.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Quadrangular membrane.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Septal leaflet of right atrioventricular valve",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Superficial part of tibial collateral ligament.l",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Superficial part of tibial collateral ligament.r",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Superior extensor retinaculum of ankle.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Superior extensor retinaculum of ankle.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Superior fibular retinaculum.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Superior fibular retinaculum.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Suspensory ligament of eyeball.l",
+      "sourceType": "MESH",
+      "reason": "outside-reviewed-systems"
+    },
+    {
+      "source": "Suspensory ligament of eyeball.r",
+      "sourceType": "MESH",
+      "reason": "outside-reviewed-systems"
+    },
+    {
+      "source": "Transverse ligament tubercle.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Transverse ligament tubercle.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Transverse part of iliofemoral ligament.l",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Transverse part of iliofemoral ligament.r",
+      "sourceType": "MESH",
+      "reason": "component-only"
+    },
+    {
+      "source": "Trapezoid line.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Trapezoid line.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Trapezoid line.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Trapezoid line.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Tuberosity for coracoclavicular ligament.i",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Tuberosity for coracoclavicular ligament.j",
+      "sourceType": "MESH",
+      "reason": "marker-or-landmark"
+    },
+    {
+      "source": "Tuberosity for coracoclavicular ligament.s",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Tuberosity for coracoclavicular ligament.t",
+      "sourceType": "FONT",
+      "reason": "label-or-group"
+    },
+    {
+      "source": "Tympanic membrane.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Tympanic membrane.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Ulnopisiform ligament",
+      "sourceType": "MESH",
+      "reason": "unresolved-side-pair"
+    },
+    {
+      "source": "Ulnopisiform ligament.l",
+      "sourceType": "MESH",
+      "reason": "unresolved-side-pair"
+    },
+    {
+      "source": "Zona orbicularis.l",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    },
+    {
+      "source": "Zona orbicularis.r",
+      "sourceType": "MESH",
+      "reason": "collection-or-material-only"
+    }
+  ],
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "attribution": "[Z-Anatomy, the libre 3D atlas of anatomy](https://www.z-anatomy.com/), by Gauthier Kervyn and contributors, based on BodyParts3D by Kousaku Okubo and the Database Center for Life Science. BodyParts3D © The Database Center for Life Science, [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/).",
+  "archive": "Source archive [Z-Anatomy.zip](https://github.com/Z-Anatomy/Models-of-human-anatomy/tree/4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97) from Z-Anatomy, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+  "license": "CC BY-SA 4.0",
+  "credits": "assets/Z-ANATOMY.md",
+  "changes": "Evaluated, triangulated, axis-converted and quantized per source object. Zero-area triangles omitted.",
+  "sourceSystem": "Z-Anatomy",
+  "sourceMember": "Z-Anatomy/Startup.blend",
+  "coordinates": "Blender (X,Z,-Y), 10000 units/m",
+  "asset": "assets/atlas-ligaments.bin.gz",
+  "bytes": 1432252,
+  "compressedBytes": 566794,
+  "sha256": "8ac3b1c0d26e39d6a0cf6575b4d663f612d6562f6e9a73064ba8956491328f0b",
+  "compressedSha256": "c3c94be34f8d559c565015b371bc70f84af784b4888c8c99b153618870aa26a2",
+  "objects": 234,
+  "vertices": 48370,
+  "triangles": 95169,
+  "parts": [
+    {
+      "id": "ligament.acromioclavicular-ligament.l",
+      "source": "Acromioclavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Acromioclavicular joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 0,
+      "size": 162,
+      "start": 0,
+      "count": 960,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.acromioclavicular-ligament.r",
+      "source": "Acromioclavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Acromioclavicular joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 162,
+      "size": 162,
+      "start": 960,
+      "count": 960,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.annular-ligament-of-radius.l",
+      "source": "Annular ligament of radius.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 324,
+      "size": 190,
+      "start": 1920,
+      "count": 1128,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.annular-ligament-of-radius.r",
+      "source": "Annular ligament of radius.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 514,
+      "size": 190,
+      "start": 3048,
+      "count": 1128,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-cruciate-ligament.l",
+      "source": "Anterior cruciate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 704,
+      "size": 840,
+      "start": 4176,
+      "count": 4728,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-cruciate-ligament.r",
+      "source": "Anterior cruciate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 1544,
+      "size": 840,
+      "start": 8904,
+      "count": 4728,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-ligament-of-fibular-head.l",
+      "source": "Anterior ligament of fibular head.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Left lower limb",
+        "Superior tibiofibular joint"
+      ],
+      "material": "Ligament",
+      "first": 2384,
+      "size": 54,
+      "start": 13632,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-ligament-of-fibular-head.r",
+      "source": "Anterior ligament of fibular head.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Right lower limb",
+        "Superior tibiofibular joint"
+      ],
+      "material": "Ligament",
+      "first": 2438,
+      "size": 54,
+      "start": 13944,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-longitudinal-ligament",
+      "source": "Anterior longitudinal ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "spine",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Back",
+        "Fibrous joints of vertebral column",
+        "Neck",
+        "Thorax",
+        "Trunk",
+        "Vertebral column"
+      ],
+      "material": "Ligament",
+      "first": 2492,
+      "size": 2466,
+      "start": 14256,
+      "count": 14784,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-meniscotibial-ligament-lateral-meniscus.l",
+      "source": "Anterior meniscotibial ligament (Lateral meniscus).l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Lateral meniscus",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 4958,
+      "size": 126,
+      "start": 29040,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-meniscotibial-ligament-lateral-meniscus.r",
+      "source": "Anterior meniscotibial ligament (Lateral meniscus).r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Lateral meniscus",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 5084,
+      "size": 126,
+      "start": 29784,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-meniscotibial-ligament-medial-meniscus.l",
+      "source": "Anterior meniscotibial ligament (Medial meniscus).l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Left lower limb",
+        "Medial meniscus"
+      ],
+      "material": "Ligament",
+      "first": 5210,
+      "size": 66,
+      "start": 30528,
+      "count": 384,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-meniscotibial-ligament-medial-meniscus.r",
+      "source": "Anterior meniscotibial ligament (Medial meniscus).r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Medial meniscus",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 5276,
+      "size": 66,
+      "start": 30912,
+      "count": 384,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-sacro-iliac-ligament.l",
+      "source": "Anterior sacro-iliac ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Left lower limb",
+        "Sacro-iliac joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 5342,
+      "size": 254,
+      "start": 31296,
+      "count": 1512,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-sacro-iliac-ligament.r",
+      "source": "Anterior sacro-iliac ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Right lower limb",
+        "Sacro-iliac joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 5596,
+      "size": 254,
+      "start": 32808,
+      "count": 1512,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-sternoclavicular-ligament.l",
+      "source": "Anterior sternoclavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Left upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 5850,
+      "size": 162,
+      "start": 34320,
+      "count": 960,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-sternoclavicular-ligament.r",
+      "source": "Anterior sternoclavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Right upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 6012,
+      "size": 162,
+      "start": 35280,
+      "count": 960,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-talocalcaneal-ligament.l",
+      "source": "Anterior talocalcaneal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 6174,
+      "size": 54,
+      "start": 36240,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-talocalcaneal-ligament.r",
+      "source": "Anterior talocalcaneal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 6228,
+      "size": 54,
+      "start": 36552,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-talofibular-ligament.l",
+      "source": "Anterior talofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Lateral collateral ligament",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 6282,
+      "size": 18,
+      "start": 36864,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-talofibular-ligament.r",
+      "source": "Anterior talofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Lateral collateral ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 6300,
+      "size": 18,
+      "start": 36960,
+      "count": 96,
+      "removedDegenerate": 0,
+      "regionalId": "atfl"
+    },
+    {
+      "id": "ligament.anterior-tibiofibular-ligament.l",
+      "source": "Anterior tibiofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Tibiofibular syndesmosis"
+      ],
+      "material": "Ligament",
+      "first": 6318,
+      "size": 126,
+      "start": 37056,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.anterior-tibiofibular-ligament.r",
+      "source": "Anterior tibiofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Tibiofibular syndesmosis"
+      ],
+      "material": "Ligament",
+      "first": 6444,
+      "size": 126,
+      "start": 37800,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.arcuate-popliteal-ligament.l",
+      "source": "Arcuate popliteal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 6570,
+      "size": 648,
+      "start": 38544,
+      "count": 3864,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.arcuate-popliteal-ligament.r",
+      "source": "Arcuate popliteal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7218,
+      "size": 648,
+      "start": 42408,
+      "count": 3864,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.calcaneocuboid-ligament.l",
+      "source": "Calcaneocuboid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Bifurcate ligament",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7866,
+      "size": 18,
+      "start": 46272,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.calcaneocuboid-ligament.r",
+      "source": "Calcaneocuboid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Bifurcate ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7884,
+      "size": 18,
+      "start": 46368,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.calcaneofibular-ligament.l",
+      "source": "Calcaneofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Lateral collateral ligament",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7902,
+      "size": 18,
+      "start": 46464,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.calcaneofibular-ligament.r",
+      "source": "Calcaneofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Lateral collateral ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7920,
+      "size": 18,
+      "start": 46560,
+      "count": 96,
+      "removedDegenerate": 0,
+      "regionalId": "cfl"
+    },
+    {
+      "id": "ligament.calcaneonavicular-ligament.l",
+      "source": "Calcaneonavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Bifurcate ligament",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7938,
+      "size": 50,
+      "start": 46656,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.calcaneonavicular-ligament.r",
+      "source": "Calcaneonavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Bifurcate ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 7988,
+      "size": 50,
+      "start": 46944,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.capitohamate-interosseous-ligament.l",
+      "source": "Capitohamate interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8038,
+      "size": 8,
+      "start": 47232,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.capitohamate-interosseous-ligament.r",
+      "source": "Capitohamate interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8046,
+      "size": 8,
+      "start": 47268,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.conoid-ligament.l",
+      "source": "Conoid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Coracoclavicular ligament",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8054,
+      "size": 30,
+      "start": 47304,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.conoid-ligament.r",
+      "source": "Conoid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Coracoclavicular ligament",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8084,
+      "size": 30,
+      "start": 47472,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.coraco-acromial-ligament.l",
+      "source": "Coraco-acromial ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of pectoral girdle",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8114,
+      "size": 8,
+      "start": 47640,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.coraco-acromial-ligament.r",
+      "source": "Coraco-acromial ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of pectoral girdle",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8122,
+      "size": 8,
+      "start": 47676,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.coracohumeral-ligament.l",
+      "source": "Coracohumeral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8130,
+      "size": 102,
+      "start": 47712,
+      "count": 600,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.coracohumeral-ligament.r",
+      "source": "Coracohumeral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 8232,
+      "size": 102,
+      "start": 48312,
+      "count": 600,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.costoclavicular-ligament.l",
+      "source": "Costoclavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Left upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 8334,
+      "size": 8,
+      "start": 48912,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.costoclavicular-ligament.r",
+      "source": "Costoclavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Right upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 8342,
+      "size": 8,
+      "start": 48948,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.costotransverse-ligament.l",
+      "source": "Costotransverse ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "thorax",
+      "collections": [
+        "3: Joints",
+        "Costotransverse joint",
+        "Thorax",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 8350,
+      "size": 220,
+      "start": 48984,
+      "count": 1188,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.costotransverse-ligament.r",
+      "source": "Costotransverse ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "thorax",
+      "collections": [
+        "3: Joints",
+        "Costotransverse joint",
+        "Thorax",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 8570,
+      "size": 220,
+      "start": 50172,
+      "count": 1188,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.cricopharyngeal-ligament.l",
+      "source": "Cricopharyngeal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "neck",
+      "collections": [
+        "3: Joints",
+        "Crico-arythenoid joint",
+        "Neck",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 8790,
+      "size": 1540,
+      "start": 51360,
+      "count": 9276,
+      "removedDegenerate": 27
+    },
+    {
+      "id": "ligament.cricopharyngeal-ligament.r",
+      "source": "Cricopharyngeal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "neck",
+      "collections": [
+        "3: Joints",
+        "Crico-arythenoid joint",
+        "Neck",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 10330,
+      "size": 1540,
+      "start": 60636,
+      "count": 9276,
+      "removedDegenerate": 27
+    },
+    {
+      "id": "ligament.cuneocuboid-interosseous-ligament.l",
+      "source": "Cuneocuboid interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuneocuboid joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 11870,
+      "size": 42,
+      "start": 69912,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.cuneocuboid-interosseous-ligament.r",
+      "source": "Cuneocuboid interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuneocuboid joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 11912,
+      "size": 42,
+      "start": 70152,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.deep-transverse-metacarpal-ligament.l",
+      "source": "Deep transverse metacarpal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Metacarpophalangeal joints"
+      ],
+      "material": "Ligament",
+      "first": 11954,
+      "size": 36,
+      "start": 70392,
+      "count": 180,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.deep-transverse-metacarpal-ligament.r",
+      "source": "Deep transverse metacarpal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Metacarpophalangeal joints",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 11990,
+      "size": 36,
+      "start": 70572,
+      "count": 180,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.deep-transverse-metatarsal-ligament.l",
+      "source": "Deep transverse metatarsal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Metatarsophalangeal joints"
+      ],
+      "material": "Ligament",
+      "first": 12026,
+      "size": 84,
+      "start": 70752,
+      "count": 456,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.deep-transverse-metatarsal-ligament.r",
+      "source": "Deep transverse metatarsal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Metatarsophalangeal joints",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12110,
+      "size": 84,
+      "start": 71208,
+      "count": 456,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-calcaneocuboid-ligament.l",
+      "source": "Dorsal calcaneocuboid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Calcaneocuboid joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12194,
+      "size": 8,
+      "start": 71664,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-calcaneocuboid-ligament.r",
+      "source": "Dorsal calcaneocuboid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Calcaneocuboid joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12202,
+      "size": 8,
+      "start": 71700,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-cuboideonavicular-ligament.l",
+      "source": "Dorsal cuboideonavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuboidonavicular joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12210,
+      "size": 8,
+      "start": 71736,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-cuboideonavicular-ligament.r",
+      "source": "Dorsal cuboideonavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuboidonavicular joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12218,
+      "size": 8,
+      "start": 71772,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-cuneocuboid-ligament.l",
+      "source": "Dorsal cuneocuboid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuneocuboid joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12226,
+      "size": 8,
+      "start": 71808,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-cuneocuboid-ligament.r",
+      "source": "Dorsal cuneocuboid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuneocuboid joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12234,
+      "size": 8,
+      "start": 71844,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-radio-ulnar-ligament.l",
+      "source": "Dorsal radio-ulnar ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Distal radio-ulnar joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12242,
+      "size": 8,
+      "start": 71880,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-radio-ulnar-ligament.r",
+      "source": "Dorsal radio-ulnar ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Distal radio-ulnar joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12250,
+      "size": 8,
+      "start": 71916,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-radiocarpal-ligament.l",
+      "source": "Dorsal radiocarpal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Radiocarpal joint"
+      ],
+      "material": "Ligament",
+      "first": 12258,
+      "size": 126,
+      "start": 71952,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-radiocarpal-ligament.r",
+      "source": "Dorsal radiocarpal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Radiocarpal joint",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12384,
+      "size": 126,
+      "start": 72696,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-scaphotriquetral-ligament.l",
+      "source": "Dorsal scaphotriquetral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Dorsal intercarpal ligaments",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12510,
+      "size": 54,
+      "start": 73440,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-scaphotriquetral-ligament.r",
+      "source": "Dorsal scaphotriquetral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Dorsal intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12564,
+      "size": 54,
+      "start": 73752,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-ulnocarpal-ligament.l",
+      "source": "Dorsal ulnocarpal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Radiocarpal joint"
+      ],
+      "material": "Ligament",
+      "first": 12618,
+      "size": 64,
+      "start": 74064,
+      "count": 360,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.dorsal-ulnocarpal-ligament.r",
+      "source": "Dorsal ulnocarpal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Radiocarpal joint",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12682,
+      "size": 64,
+      "start": 74424,
+      "count": 360,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.fibular-collateral-ligament.l",
+      "source": "Fibular collateral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12746,
+      "size": 42,
+      "start": 74784,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.fibular-collateral-ligament.r",
+      "source": "Fibular collateral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 12788,
+      "size": 42,
+      "start": 75024,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.iliolumbar-ligament.l",
+      "source": "Iliolumbar ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Fibrous joints of pelvic girdle",
+        "Left lower limb",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 12830,
+      "size": 60,
+      "start": 75264,
+      "count": 336,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.iliolumbar-ligament.r",
+      "source": "Iliolumbar ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Fibrous joints of pelvic girdle",
+        "Right lower limb",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 12890,
+      "size": 60,
+      "start": 75600,
+      "count": 336,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inferior-glenohumeral-ligament.l",
+      "source": "Inferior glenohumeral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral ligaments",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 12950,
+      "size": 162,
+      "start": 75936,
+      "count": 960,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inferior-glenohumeral-ligament.r",
+      "source": "Inferior glenohumeral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral ligaments",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 13112,
+      "size": 162,
+      "start": 76896,
+      "count": 960,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inferior-pubic-ligament",
+      "source": "Inferior pubic ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Pubic symphysis"
+      ],
+      "material": "Ligament",
+      "first": 13274,
+      "size": 50,
+      "start": 77856,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inferior-transverse-scapular-ligament.l",
+      "source": "Inferior transverse scapular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of pectoral girdle",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 13324,
+      "size": 8,
+      "start": 78144,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inferior-transverse-scapular-ligament.r",
+      "source": "Inferior transverse scapular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of pectoral girdle",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 13332,
+      "size": 8,
+      "start": 78180,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inguinal-ligament.l",
+      "source": "Inguinal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "abdomen",
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 13340,
+      "size": 530,
+      "start": 78216,
+      "count": 3168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.inguinal-ligament.r",
+      "source": "Inguinal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "abdomen",
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 13870,
+      "size": 530,
+      "start": 81384,
+      "count": 3168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.interclavicular-ligament.l",
+      "source": "Interclavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Left upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 14400,
+      "size": 42,
+      "start": 84552,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.interclavicular-ligament.r",
+      "source": "Interclavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Right upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 14442,
+      "size": 42,
+      "start": 84792,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.intercornual-ligament.l",
+      "source": "Intercornual ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "spine",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Fibrous joints of vertebral column",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 14484,
+      "size": 30,
+      "start": 85032,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.intercornual-ligament.r",
+      "source": "Intercornual ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "spine",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Fibrous joints of vertebral column",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 14514,
+      "size": 30,
+      "start": 85200,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.interosseous-sacro-iliac-ligament.l",
+      "source": "Interosseous sacro-iliac ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Left lower limb",
+        "Sacro-iliac joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 14544,
+      "size": 102,
+      "start": 85368,
+      "count": 600,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.interosseous-sacro-iliac-ligament.r",
+      "source": "Interosseous sacro-iliac ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Right lower limb",
+        "Sacro-iliac joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 14646,
+      "size": 102,
+      "start": 85968,
+      "count": 600,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.intersesamoid-ligament.l",
+      "source": "Intersesamoid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Intermetatarsal joints",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 14748,
+      "size": 30,
+      "start": 86568,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.intersesamoid-ligament.r",
+      "source": "Intersesamoid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Intermetatarsal joints",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 14778,
+      "size": 30,
+      "start": 86736,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ischiofemoral-ligament.l",
+      "source": "Ischiofemoral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 14808,
+      "size": 338,
+      "start": 86904,
+      "count": 2016,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ischiofemoral-ligament.r",
+      "source": "Ischiofemoral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 15146,
+      "size": 338,
+      "start": 88920,
+      "count": 2016,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.lateral-talocalcaneal-ligament.l",
+      "source": "Lateral talocalcaneal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 15484,
+      "size": 30,
+      "start": 90936,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.lateral-talocalcaneal-ligament.r",
+      "source": "Lateral talocalcaneal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 15514,
+      "size": 30,
+      "start": 91104,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.lateral-thyrohyoid-ligament.l",
+      "source": "Lateral thyrohyoid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "neck",
+      "collections": [
+        "3: Joints",
+        "Neck",
+        "Thyrohyoid membrane",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 15544,
+      "size": 458,
+      "start": 91272,
+      "count": 2721,
+      "removedDegenerate": 5
+    },
+    {
+      "id": "ligament.lateral-thyrohyoid-ligament.r",
+      "source": "Lateral thyrohyoid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "neck",
+      "collections": [
+        "3: Joints",
+        "Neck",
+        "Thyrohyoid membrane",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 16002,
+      "size": 458,
+      "start": 93993,
+      "count": 2721,
+      "removedDegenerate": 5
+    },
+    {
+      "id": "ligament.ligament-of-head-of-femur.l",
+      "source": "Ligament of head of femur.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 16460,
+      "size": 429,
+      "start": 96714,
+      "count": 2340,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ligament-of-head-of-femur.r",
+      "source": "Ligament of head of femur.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 16889,
+      "size": 429,
+      "start": 99054,
+      "count": 2340,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.long-plantar-ligament.l",
+      "source": "Long plantar ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Transverse tarsal joint"
+      ],
+      "material": "Ligament",
+      "first": 17318,
+      "size": 1741,
+      "start": 101394,
+      "count": 10458,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.long-plantar-ligament.r",
+      "source": "Long plantar ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Transverse tarsal joint"
+      ],
+      "material": "Ligament",
+      "first": 19059,
+      "size": 1741,
+      "start": 111852,
+      "count": 10458,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.lunotriquetral-interosseous-ligament.l",
+      "source": "Lunotriquetral interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 20800,
+      "size": 8,
+      "start": 122310,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.lunotriquetral-interosseous-ligament.r",
+      "source": "Lunotriquetral interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 20808,
+      "size": 8,
+      "start": 122346,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.medial-talocalcaneal-ligament.l",
+      "source": "Medial talocalcaneal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 20816,
+      "size": 70,
+      "start": 122382,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.medial-talocalcaneal-ligament.r",
+      "source": "Medial talocalcaneal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 20886,
+      "size": 70,
+      "start": 122790,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.median-cricothyroid-ligament",
+      "source": "Median cricothyroid ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "neck",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of larynx",
+        "Neck",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 20956,
+      "size": 1068,
+      "start": 123198,
+      "count": 5682,
+      "removedDegenerate": 64
+    },
+    {
+      "id": "ligament.median-thyrohyoid-ligament",
+      "source": "Median thyrohyoid ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "neck",
+      "collections": [
+        "3: Joints",
+        "Neck",
+        "Thyrohyoid membrane",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 22024,
+      "size": 1388,
+      "start": 128880,
+      "count": 8313,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.meniscopatellar-ligament.l",
+      "source": "Meniscopatellar ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 23412,
+      "size": 80,
+      "start": 137193,
+      "count": 456,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.meniscopatellar-ligament.r",
+      "source": "Meniscopatellar ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 23492,
+      "size": 80,
+      "start": 137649,
+      "count": 456,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.middle-glenohumeral-ligament.l",
+      "source": "Middle glenohumeral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral ligaments",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 23572,
+      "size": 144,
+      "start": 138105,
+      "count": 840,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.middle-glenohumeral-ligament.r",
+      "source": "Middle glenohumeral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral ligaments",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 23716,
+      "size": 144,
+      "start": 138945,
+      "count": 840,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.nuchal-ligament",
+      "source": "Nuchal ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "spine",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of vertebral column",
+        "Neck",
+        "Trunk",
+        "Vertebral column"
+      ],
+      "material": "Ligament",
+      "first": 23860,
+      "size": 326,
+      "start": 139785,
+      "count": 1944,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.oblique-popliteal-ligament.l",
+      "source": "Oblique popliteal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 24186,
+      "size": 186,
+      "start": 141729,
+      "count": 1104,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.oblique-popliteal-ligament.r",
+      "source": "Oblique popliteal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 24372,
+      "size": 186,
+      "start": 142833,
+      "count": 1104,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-capitohamate-ligament.l",
+      "source": "Palmar capitohamate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 24558,
+      "size": 8,
+      "start": 143937,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-capitohamate-ligament.r",
+      "source": "Palmar capitohamate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24566,
+      "size": 8,
+      "start": 143973,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-lunotriquetral-ligament.l",
+      "source": "Palmar lunotriquetral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 24574,
+      "size": 8,
+      "start": 144009,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-lunotriquetral-ligament.r",
+      "source": "Palmar lunotriquetral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24582,
+      "size": 8,
+      "start": 144045,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-radio-ulnar-ligament.l",
+      "source": "Palmar radio-ulnar ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Distal radio-ulnar joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24590,
+      "size": 42,
+      "start": 144081,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-radio-ulnar-ligament.r",
+      "source": "Palmar radio-ulnar ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Distal radio-ulnar joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24632,
+      "size": 42,
+      "start": 144321,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-scaphotriquetral-ligament.l",
+      "source": "Palmar scaphotriquetral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 24674,
+      "size": 130,
+      "start": 144561,
+      "count": 768,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-scaphotriquetral-ligament.r",
+      "source": "Palmar scaphotriquetral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24804,
+      "size": 130,
+      "start": 145329,
+      "count": 768,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-trapezoideocapitate-ligament.l",
+      "source": "Palmar trapezoideocapitate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 24934,
+      "size": 8,
+      "start": 146097,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.palmar-trapezoideocapitate-ligament.r",
+      "source": "Palmar trapezoideocapitate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24942,
+      "size": 8,
+      "start": 146133,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pisohamate-ligament.l",
+      "source": "Pisohamate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Pisiform joint"
+      ],
+      "material": "Ligament",
+      "first": 24950,
+      "size": 8,
+      "start": 146169,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pisohamate-ligament.r",
+      "source": "Pisohamate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Pisiform joint",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24958,
+      "size": 8,
+      "start": 146205,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pisometacarpal-ligament.l",
+      "source": "Pisometacarpal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Pisiform joint"
+      ],
+      "material": "Ligament",
+      "first": 24966,
+      "size": 8,
+      "start": 146241,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pisometacarpal-ligament.r",
+      "source": "Pisometacarpal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Pisiform joint",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 24974,
+      "size": 8,
+      "start": 146277,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pisotriquetral-ligament.l",
+      "source": "Pisotriquetral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 24982,
+      "size": 140,
+      "start": 146313,
+      "count": 792,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pisotriquetral-ligament.r",
+      "source": "Pisotriquetral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 25122,
+      "size": 140,
+      "start": 147105,
+      "count": 792,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-calcaneocuboid-ligament.l",
+      "source": "Plantar calcaneocuboid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Calcaneocuboid joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25262,
+      "size": 70,
+      "start": 147897,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-calcaneocuboid-ligament.r",
+      "source": "Plantar calcaneocuboid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Calcaneocuboid joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25332,
+      "size": 70,
+      "start": 148305,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-calcaneonavicular-ligament.l",
+      "source": "Plantar calcaneonavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Talocalcaneonavicular joint"
+      ],
+      "material": "Ligament",
+      "first": 25402,
+      "size": 18,
+      "start": 148713,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-calcaneonavicular-ligament.r",
+      "source": "Plantar calcaneonavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Talocalcaneonavicular joint"
+      ],
+      "material": "Ligament",
+      "first": 25420,
+      "size": 18,
+      "start": 148809,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-cuboideonavicular-ligament.l",
+      "source": "Plantar cuboideonavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuboidonavicular joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25438,
+      "size": 8,
+      "start": 148905,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-cuboideonavicular-ligament.r",
+      "source": "Plantar cuboideonavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuboidonavicular joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25446,
+      "size": 8,
+      "start": 148941,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-cuneocuboid-ligament.l",
+      "source": "Plantar cuneocuboid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuneocuboid joint",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25454,
+      "size": 50,
+      "start": 148977,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.plantar-cuneocuboid-ligament.r",
+      "source": "Plantar cuneocuboid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Cuneocuboid joint",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25504,
+      "size": 50,
+      "start": 149265,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.popliteofibular-ligament.l",
+      "source": "Popliteofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 25554,
+      "size": 450,
+      "start": 149553,
+      "count": 2688,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.popliteofibular-ligament.r",
+      "source": "Popliteofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 26004,
+      "size": 450,
+      "start": 152241,
+      "count": 2688,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-cruciate-ligament.l",
+      "source": "Posterior cruciate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 26454,
+      "size": 396,
+      "start": 154929,
+      "count": 2364,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-cruciate-ligament.r",
+      "source": "Posterior cruciate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 26850,
+      "size": 396,
+      "start": 157293,
+      "count": 2364,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-ligament-of-fibular-head.l",
+      "source": "Posterior ligament of fibular head.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Left lower limb",
+        "Superior tibiofibular joint"
+      ],
+      "material": "Ligament",
+      "first": 27246,
+      "size": 90,
+      "start": 159657,
+      "count": 528,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-ligament-of-fibular-head.r",
+      "source": "Posterior ligament of fibular head.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Right lower limb",
+        "Superior tibiofibular joint"
+      ],
+      "material": "Ligament",
+      "first": 27336,
+      "size": 90,
+      "start": 160185,
+      "count": 528,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-longitudinal-ligament",
+      "source": "Posterior longitudinal ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "spine",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Back",
+        "Fibrous joints of vertebral column",
+        "Neck",
+        "Thorax",
+        "Trunk",
+        "Vertebral column"
+      ],
+      "material": "Ligament",
+      "first": 27426,
+      "size": 3770,
+      "start": 160713,
+      "count": 22608,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-meniscotibial-ligament-lateral-meniscus.l",
+      "source": "Posterior meniscotibial ligament (Lateral meniscus).l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Lateral meniscus",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 31196,
+      "size": 98,
+      "start": 183321,
+      "count": 573,
+      "removedDegenerate": 1
+    },
+    {
+      "id": "ligament.posterior-meniscotibial-ligament-lateral-meniscus.r",
+      "source": "Posterior meniscotibial ligament (Lateral meniscus).r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Lateral meniscus",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 31294,
+      "size": 98,
+      "start": 183894,
+      "count": 573,
+      "removedDegenerate": 1
+    },
+    {
+      "id": "ligament.posterior-meniscotibial-ligament-medial-meniscus.l",
+      "source": "Posterior meniscotibial ligament (Medial meniscus).l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Left lower limb",
+        "Medial meniscus"
+      ],
+      "material": "Ligament",
+      "first": 31392,
+      "size": 154,
+      "start": 184467,
+      "count": 912,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-meniscotibial-ligament-medial-meniscus.r",
+      "source": "Posterior meniscotibial ligament (Medial meniscus).r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Medial meniscus",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 31546,
+      "size": 154,
+      "start": 185379,
+      "count": 912,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-sacro-iliac-ligament.l",
+      "source": "Posterior sacro-iliac ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Left lower limb",
+        "Sacro-iliac joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 31700,
+      "size": 2668,
+      "start": 186291,
+      "count": 16368,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-sacro-iliac-ligament.r",
+      "source": "Posterior sacro-iliac ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Right lower limb",
+        "Sacro-iliac joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 34368,
+      "size": 2668,
+      "start": 202659,
+      "count": 16368,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-sternoclavicular-ligament.l",
+      "source": "Posterior sternoclavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Left upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 37036,
+      "size": 70,
+      "start": 219027,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-sternoclavicular-ligament.r",
+      "source": "Posterior sternoclavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Right upper limb",
+        "Sternoclavicular joint",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 37106,
+      "size": 70,
+      "start": 219435,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-talocalcaneal-ligament.l",
+      "source": "Posterior talocalcaneal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 37176,
+      "size": 42,
+      "start": 219843,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-talocalcaneal-ligament.r",
+      "source": "Posterior talocalcaneal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 37218,
+      "size": 42,
+      "start": 220083,
+      "count": 240,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-talofibular-ligament.l",
+      "source": "Posterior talofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Lateral collateral ligament",
+        "Left foot",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 37260,
+      "size": 18,
+      "start": 220323,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-talofibular-ligament.r",
+      "source": "Posterior talofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Lateral collateral ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 37278,
+      "size": 18,
+      "start": 220419,
+      "count": 96,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-tibiofibular-ligament.l",
+      "source": "Posterior tibiofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Tibiofibular syndesmosis"
+      ],
+      "material": "Ligament",
+      "first": 37296,
+      "size": 126,
+      "start": 220515,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-tibiofibular-ligament.r",
+      "source": "Posterior tibiofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Tibiofibular syndesmosis"
+      ],
+      "material": "Ligament",
+      "first": 37422,
+      "size": 126,
+      "start": 221259,
+      "count": 744,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-tibiotalar-ligament.l",
+      "source": "Posterior tibiotalar ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Medial collateral ligament"
+      ],
+      "material": "Ligament",
+      "first": 37548,
+      "size": 30,
+      "start": 222003,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.posterior-tibiotalar-ligament.r",
+      "source": "Posterior tibiotalar ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Medial collateral ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 37578,
+      "size": 30,
+      "start": 222171,
+      "count": 168,
+      "removedDegenerate": 0,
+      "regionalId": "deltoid"
+    },
+    {
+      "id": "ligament.pterygospinous-ligament.l",
+      "source": "Pterygospinous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 37608,
+      "size": 8,
+      "start": 222339,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pterygospinous-ligament.r",
+      "source": "Pterygospinous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 37616,
+      "size": 8,
+      "start": 222375,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pubofemoral-ligament.l",
+      "source": "Pubofemoral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 37624,
+      "size": 198,
+      "start": 222411,
+      "count": 1176,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.pubofemoral-ligament.r",
+      "source": "Pubofemoral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 37822,
+      "size": 198,
+      "start": 223587,
+      "count": 1176,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.quadrate-ligament.l",
+      "source": "Quadrate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38020,
+      "size": 8,
+      "start": 224763,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.quadrate-ligament.r",
+      "source": "Quadrate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38028,
+      "size": 8,
+      "start": 224799,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radial-collateral-ligament-of-wrist-joint.l",
+      "source": "Radial collateral ligament of wrist joint.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Radiocarpal joint"
+      ],
+      "material": "Ligament",
+      "first": 38036,
+      "size": 70,
+      "start": 224835,
+      "count": 432,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radial-collateral-ligament-of-wrist-joint.r",
+      "source": "Radial collateral ligament of wrist joint.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Radiocarpal joint",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38106,
+      "size": 70,
+      "start": 225267,
+      "count": 432,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radial-collateral-ligament.l",
+      "source": "Radial collateral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38176,
+      "size": 50,
+      "start": 225699,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radial-collateral-ligament.r",
+      "source": "Radial collateral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38226,
+      "size": 50,
+      "start": 225987,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radiate-carpal-ligament.l",
+      "source": "Radiate carpal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Intercarpal joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38276,
+      "size": 206,
+      "start": 226275,
+      "count": 1224,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radiate-carpal-ligament.r",
+      "source": "Radiate carpal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Intercarpal joints",
+        "Joints of hand",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 38482,
+      "size": 206,
+      "start": 227499,
+      "count": 1224,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radiate-ligament-of-head-of-rib.l",
+      "source": "Radiate ligament of head of rib.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "thorax",
+      "collections": [
+        "3: Joints",
+        "Joint of head of rib",
+        "Thorax",
+        "Trunk",
+        "Vertebral column"
+      ],
+      "material": "Ligament",
+      "first": 38688,
+      "size": 1752,
+      "start": 228723,
+      "count": 10368,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radiate-ligament-of-head-of-rib.r",
+      "source": "Radiate ligament of head of rib.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "thorax",
+      "collections": [
+        "3: Joints",
+        "Joint of head of rib",
+        "Thorax",
+        "Trunk",
+        "Vertebral column"
+      ],
+      "material": "Ligament",
+      "first": 40440,
+      "size": 1752,
+      "start": 239091,
+      "count": 10368,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radiocapitate-ligament.l",
+      "source": "Radiocapitate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Palmar radiocarpal ligament"
+      ],
+      "material": "Ligament",
+      "first": 42192,
+      "size": 8,
+      "start": 249459,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radiocapitate-ligament.r",
+      "source": "Radiocapitate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Palmar radiocarpal ligament",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 42200,
+      "size": 8,
+      "start": 249495,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radioscaphocapitate-ligament.l",
+      "source": "Radioscaphocapitate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Palmar radiocarpal ligament"
+      ],
+      "material": "Ligament",
+      "first": 42208,
+      "size": 12,
+      "start": 249531,
+      "count": 60,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.radioscaphocapitate-ligament.r",
+      "source": "Radioscaphocapitate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Palmar radiocarpal ligament",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 42220,
+      "size": 12,
+      "start": 249591,
+      "count": 60,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.sacrospinous-ligament.l",
+      "source": "Sacrospinous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Fibrous joints of pelvic girdle",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 42232,
+      "size": 142,
+      "start": 249651,
+      "count": 840,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.sacrospinous-ligament.r",
+      "source": "Sacrospinous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Fibrous joints of pelvic girdle",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 42374,
+      "size": 142,
+      "start": 250491,
+      "count": 840,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.sacrotuberous-ligament.l",
+      "source": "Sacrotuberous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Left lower limb",
+        "Sacrotuberous ligament"
+      ],
+      "material": "Ligament",
+      "first": 42516,
+      "size": 330,
+      "start": 251331,
+      "count": 1956,
+      "removedDegenerate": 4
+    },
+    {
+      "id": "ligament.sacrotuberous-ligament.r",
+      "source": "Sacrotuberous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Right lower limb",
+        "Sacrotuberous ligament"
+      ],
+      "material": "Ligament",
+      "first": 42846,
+      "size": 330,
+      "start": 253287,
+      "count": 1962,
+      "removedDegenerate": 2
+    },
+    {
+      "id": "ligament.scaphocapitate-ligament.l",
+      "source": "Scaphocapitate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 43176,
+      "size": 8,
+      "start": 255249,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.scaphocapitate-ligament.r",
+      "source": "Scaphocapitate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 43184,
+      "size": 8,
+      "start": 255285,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.scapholunate-interosseous-ligament.l",
+      "source": "Scapholunate interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 43192,
+      "size": 8,
+      "start": 255321,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.scapholunate-interosseous-ligament.r",
+      "source": "Scapholunate interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 43200,
+      "size": 8,
+      "start": 255357,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.scaphotrapeziotrapezoidal-ligament.l",
+      "source": "Scaphotrapeziotrapezoidal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 43208,
+      "size": 74,
+      "start": 255393,
+      "count": 432,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.scaphotrapeziotrapezoidal-ligament.r",
+      "source": "Scaphotrapeziotrapezoidal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 43282,
+      "size": 74,
+      "start": 255825,
+      "count": 432,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.sphenomandibular-ligament.l",
+      "source": "Sphenomandibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 43356,
+      "size": 146,
+      "start": 256257,
+      "count": 864,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.sphenomandibular-ligament.r",
+      "source": "Sphenomandibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 43502,
+      "size": 146,
+      "start": 257121,
+      "count": 864,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.stylohyoid-ligament.l",
+      "source": "Stylohyoid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 43648,
+      "size": 314,
+      "start": 257985,
+      "count": 1872,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.stylohyoid-ligament.r",
+      "source": "Stylohyoid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 43962,
+      "size": 314,
+      "start": 259857,
+      "count": 1872,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.stylomandibular-ligament.l",
+      "source": "Stylomandibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 44276,
+      "size": 24,
+      "start": 261729,
+      "count": 132,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.stylomandibular-ligament.r",
+      "source": "Stylomandibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "head",
+      "collections": [
+        "3: Joints",
+        "Cranial syndesmosis",
+        "Head"
+      ],
+      "material": "Ligament",
+      "first": 44300,
+      "size": 24,
+      "start": 261861,
+      "count": 132,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superficial-transverse-metacarpal-ligament.l",
+      "source": "Superficial transverse metacarpal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "4: Muscular system",
+        "Fascia of upper limb",
+        "Left upper limb",
+        "Muscles"
+      ],
+      "material": "Ligament",
+      "first": 44324,
+      "size": 98,
+      "start": 261993,
+      "count": 576,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superficial-transverse-metacarpal-ligament.r",
+      "source": "Superficial transverse metacarpal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "4: Muscular system",
+        "Fascia of upper limb",
+        "Muscles",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 44422,
+      "size": 98,
+      "start": 262569,
+      "count": 576,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superficial-transverse-metatarsal-ligament.l",
+      "source": "Superficial transverse metatarsal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial muscles"
+      ],
+      "material": "Ligament",
+      "first": 44520,
+      "size": 66,
+      "start": 263145,
+      "count": 297,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superficial-transverse-metatarsal-ligament.r",
+      "source": "Superficial transverse metatarsal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial muscles"
+      ],
+      "material": "Ligament",
+      "first": 44586,
+      "size": 66,
+      "start": 263442,
+      "count": 297,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superior-glenohumeral-ligament.l",
+      "source": "Superior glenohumeral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral ligaments",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 44652,
+      "size": 102,
+      "start": 263739,
+      "count": 600,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superior-glenohumeral-ligament.r",
+      "source": "Superior glenohumeral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral ligaments",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 44754,
+      "size": 102,
+      "start": 264339,
+      "count": 600,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superior-pubic-ligament",
+      "source": "Superior pubic ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "pelvis",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Pubic symphysis"
+      ],
+      "material": "Ligament",
+      "first": 44856,
+      "size": 50,
+      "start": 264939,
+      "count": 288,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superior-transverse-scapular-ligament.l",
+      "source": "Superior transverse scapular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of pectoral girdle",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 44906,
+      "size": 8,
+      "start": 265227,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.superior-transverse-scapular-ligament.r",
+      "source": "Superior transverse scapular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Fibrous joints of pectoral girdle",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 44914,
+      "size": 8,
+      "start": 265263,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.supraspinous-ligament",
+      "source": "Supraspinous ligament",
+      "type": "ligament",
+      "side": "midline",
+      "region": "spine",
+      "collections": [
+        "3: Joints",
+        "Abdomen",
+        "Back",
+        "Fibrous joints of vertebral column",
+        "Thorax",
+        "Trunk"
+      ],
+      "material": "Ligament",
+      "first": 44922,
+      "size": 436,
+      "start": 265299,
+      "count": 2616,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.talocalcaneal-interosseous-ligament.l",
+      "source": "Talocalcaneal interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 45358,
+      "size": 216,
+      "start": 267915,
+      "count": 1272,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.talocalcaneal-interosseous-ligament.r",
+      "source": "Talocalcaneal interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Subtalar joint"
+      ],
+      "material": "Ligament",
+      "first": 45574,
+      "size": 216,
+      "start": 269187,
+      "count": 1272,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.talonavicular-ligament.l",
+      "source": "Talonavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Talocalcaneonavicular joint"
+      ],
+      "material": "Ligament",
+      "first": 45790,
+      "size": 70,
+      "start": 270459,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.talonavicular-ligament.r",
+      "source": "Talonavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Talocalcaneonavicular joint"
+      ],
+      "material": "Ligament",
+      "first": 45860,
+      "size": 70,
+      "start": 270867,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.tibiocalcaneal-ligament.l",
+      "source": "Tibiocalcaneal ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Medial collateral ligament"
+      ],
+      "material": "Ligament",
+      "first": 45930,
+      "size": 30,
+      "start": 271275,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.tibiocalcaneal-ligament.r",
+      "source": "Tibiocalcaneal ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Medial collateral ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 45960,
+      "size": 30,
+      "start": 271443,
+      "count": 168,
+      "removedDegenerate": 0,
+      "regionalId": "deltoid"
+    },
+    {
+      "id": "ligament.tibionavicular-ligament.l",
+      "source": "Tibionavicular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Medial collateral ligament"
+      ],
+      "material": "Ligament",
+      "first": 45990,
+      "size": 120,
+      "start": 271611,
+      "count": 696,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.tibionavicular-ligament.r",
+      "source": "Tibionavicular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Medial collateral ligament",
+        "Right foot",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 46110,
+      "size": 120,
+      "start": 272307,
+      "count": 696,
+      "removedDegenerate": 0,
+      "regionalId": "deltoid"
+    },
+    {
+      "id": "ligament.transverse-acetabular-ligament.l",
+      "source": "Transverse acetabular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 46230,
+      "size": 286,
+      "start": 273003,
+      "count": 1704,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-acetabular-ligament.r",
+      "source": "Transverse acetabular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Hip joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 46516,
+      "size": 286,
+      "start": 274707,
+      "count": 1704,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-humeral-ligament.l",
+      "source": "Transverse humeral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 46802,
+      "size": 70,
+      "start": 276411,
+      "count": 408,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-humeral-ligament.r",
+      "source": "Transverse humeral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Glenohumeral joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 46872,
+      "size": 234,
+      "start": 276819,
+      "count": 1392,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-ligament-of-knee.l",
+      "source": "Transverse ligament of knee.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Left lower limb"
+      ],
+      "material": "Ligament",
+      "first": 47106,
+      "size": 218,
+      "start": 278211,
+      "count": 1296,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-ligament-of-knee.r",
+      "source": "Transverse ligament of knee.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "lower-limb",
+      "collections": [
+        "3: Joints",
+        "Knee joint",
+        "Right lower limb"
+      ],
+      "material": "Ligament",
+      "first": 47324,
+      "size": 218,
+      "start": 279507,
+      "count": 1296,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-tibiofibular-ligament.l",
+      "source": "Transverse tibiofibular ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Left foot",
+        "Left lower limb",
+        "Tibiofibular syndesmosis"
+      ],
+      "material": "Ligament",
+      "first": 47542,
+      "size": 54,
+      "start": 280803,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.transverse-tibiofibular-ligament.r",
+      "source": "Transverse tibiofibular ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "foot",
+      "collections": [
+        "3: Joints",
+        "Right foot",
+        "Right lower limb",
+        "Tibiofibular syndesmosis"
+      ],
+      "material": "Ligament",
+      "first": 47596,
+      "size": 54,
+      "start": 281115,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.trapeziotrapezoidal-interosseous-ligament.l",
+      "source": "Trapeziotrapezoidal interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47650,
+      "size": 8,
+      "start": 281427,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.trapeziotrapezoidal-interosseous-ligament.r",
+      "source": "Trapeziotrapezoidal interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47658,
+      "size": 8,
+      "start": 281463,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.trapezoid-ligament.l",
+      "source": "Trapezoid ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Coracoclavicular ligament",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47666,
+      "size": 30,
+      "start": 281499,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.trapezoid-ligament.r",
+      "source": "Trapezoid ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Coracoclavicular ligament",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47696,
+      "size": 30,
+      "start": 281667,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.trapezoideocapitate-interosseous-ligament.l",
+      "source": "Trapezoideocapitate interosseous ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Left hand",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47726,
+      "size": 8,
+      "start": 281835,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.trapezoideocapitate-interosseous-ligament.r",
+      "source": "Trapezoideocapitate interosseous ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Interosseus intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47734,
+      "size": 8,
+      "start": 281871,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.triquetrocapitate-ligament.l",
+      "source": "Triquetrocapitate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 47742,
+      "size": 12,
+      "start": 281907,
+      "count": 60,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.triquetrocapitate-ligament.r",
+      "source": "Triquetrocapitate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47754,
+      "size": 12,
+      "start": 281967,
+      "count": 60,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.triquetrohamate-ligament.l",
+      "source": "Triquetrohamate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Left hand",
+        "Left upper limb",
+        "Palmar intercarpal ligaments"
+      ],
+      "material": "Ligament",
+      "first": 47766,
+      "size": 8,
+      "start": 282027,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.triquetrohamate-ligament.r",
+      "source": "Triquetrohamate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Palmar intercarpal ligaments",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47774,
+      "size": 8,
+      "start": 282063,
+      "count": 36,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnar-collateral-ligament-of-wrist-joint.l",
+      "source": "Ulnar collateral ligament of wrist joint.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Radiocarpal joint"
+      ],
+      "material": "Ligament",
+      "first": 47782,
+      "size": 66,
+      "start": 282099,
+      "count": 384,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnar-collateral-ligament-of-wrist-joint.r",
+      "source": "Ulnar collateral ligament of wrist joint.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Radiocarpal joint",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47848,
+      "size": 66,
+      "start": 282483,
+      "count": 384,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnar-collateral-ligament.l",
+      "source": "Ulnar collateral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Left upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47914,
+      "size": 78,
+      "start": 282867,
+      "count": 456,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnar-collateral-ligament.r",
+      "source": "Ulnar collateral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "upper-limb",
+      "collections": [
+        "3: Joints",
+        "Elbow joint",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 47992,
+      "size": 78,
+      "start": 283323,
+      "count": 456,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnocapitate-ligament.l",
+      "source": "Ulnocapitate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Palmar ulnocarpal ligament"
+      ],
+      "material": "Ligament",
+      "first": 48070,
+      "size": 66,
+      "start": 283779,
+      "count": 384,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnocapitate-ligament.r",
+      "source": "Ulnocapitate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Palmar ulnocarpal ligament",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 48136,
+      "size": 66,
+      "start": 284163,
+      "count": 384,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnolunate-ligament.l",
+      "source": "Ulnolunate ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Palmar ulnocarpal ligament"
+      ],
+      "material": "Ligament",
+      "first": 48202,
+      "size": 54,
+      "start": 284547,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnolunate-ligament.r",
+      "source": "Ulnolunate ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Palmar ulnocarpal ligament",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 48256,
+      "size": 54,
+      "start": 284859,
+      "count": 312,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnotriquetral-ligament.l",
+      "source": "Ulnotriquetral ligament.l",
+      "type": "ligament",
+      "side": "left",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Left hand",
+        "Left upper limb",
+        "Palmar ulnocarpal ligament"
+      ],
+      "material": "Ligament",
+      "first": 48310,
+      "size": 30,
+      "start": 285171,
+      "count": 168,
+      "removedDegenerate": 0
+    },
+    {
+      "id": "ligament.ulnotriquetral-ligament.r",
+      "source": "Ulnotriquetral ligament.r",
+      "type": "ligament",
+      "side": "right",
+      "region": "hand",
+      "collections": [
+        "3: Joints",
+        "Joints of hand",
+        "Palmar ulnocarpal ligament",
+        "Right hand",
+        "Right upper limb"
+      ],
+      "material": "Ligament",
+      "first": 48340,
+      "size": 30,
+      "start": 285339,
+      "count": 168,
+      "removedDegenerate": 0
+    }
+  ]
+}

@@ -23,3 +23,7 @@ The same archived Z-Anatomy core human anatomy credits and share-alike terms abo
 ## Full-body bone export
 
 The [bone mesh](atlas-bones.bin.gz) and [manifest](../data/atlas-bones.json) use the same credited core model and CC BY-SA 4.0 terms above. The exporter selects individual bone objects from the pinned archive, evaluates and triangulates them, converts axes, quantizes positions and removes zero-area faces. Source object boundaries and original names are retained.
+
+## Full-body ligament export
+
+[Independent ligament surfaces](atlas-ligaments.bin.gz) and [inventory](../data/atlas-ligaments.json) are adaptations of the same credited core model above under [CC BY-SA 4.0](CC-BY-SA-4.0.txt). The exporter preserves named object boundaries, evaluates and triangulates surfaces, transforms axes and removes triangles of zero area on the atlas grid. No replacement surfaces were constructed.
