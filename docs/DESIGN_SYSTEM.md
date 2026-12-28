@@ -114,3 +114,7 @@ Ligaments use a violet overlay and pink selection highlight. The directory row, 
 ### Functional atlas · selected structure
 
 The regional atlas shows a checkmark in the structure selector and on every pressed structure button for the active ID. Search filters candidates without clearing the selection. Motion buttons use a separate pressed state and underline. Switching language or theme keeps the current structure and motion on the same route.
+
+### Detailed Atlas · selection side
+
+Left, Right and Both sides apply to the selected structure. A checkmark and pressed state identify the current choice and selected rows. Both keeps both exact rows visible when one matches. Directory filters retain the model selection and report when it falls outside the results. Full body exits isolation. Midline and unverified items show a single-selection message instead of a side switch.

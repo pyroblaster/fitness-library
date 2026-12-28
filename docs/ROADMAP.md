@@ -174,4 +174,8 @@ The [six-pair review](../data/atlas-tissue-review.json) classifies all twelve so
 
 ### Functional atlas · Task 08
 
-[Offline counterpart directory](../data/atlas-pairs.json) covers all 1,143 Detailed Atlas surfaces with 548 reciprocal pairs and 47 central entries. No exported lateral entry lacks a peer. A future selection consumer must resolve typed source IDs before using a link. The index is not loaded by the current UI.
+[Offline counterpart directory](../data/atlas-pairs.json) covers all 1,143 Detailed Atlas surfaces with 548 reciprocal pairs and 47 central entries. No exported lateral entry lacks a peer.
+
+### Functional atlas · Task 09
+
+The [Detailed Atlas](../README.md) uses the [counterpart index](../data/atlas-pairs.json) for left, right and bilateral selection, picking, isolation and camera focus. A central entry or an unavailable or conflicting reference stays single. The next coverage dependency is verified sided source geometry for excluded structures.

@@ -57,6 +57,12 @@ figcaption,.credit {font-family:var(--journal-mono)}
 .atlas-actions,.directory .tools {flex-wrap:wrap}
 .atlas-actions button,.directory .tools button {flex:1 1 auto}
 .directory [data-tissue=tendon][aria-pressed=true] {background:var(--anatomy-gold);color:var(--on-anatomy-gold);border-color:var(--anatomy-gold)}
+.atlas-pair[hidden] {display:none}
+.atlas-pair {flex-wrap:wrap;gap:var(--space-sm)}
+.atlas-pair button {flex:1 1 auto;min-height:44px}
+.atlas-pair button[aria-pressed=true] {font-weight:700}
+.atlas-pair button[aria-pressed=true]::before,
+#atlasList [aria-pressed=true] span::before {content:'✓';margin-inline-end:.4em}
 .atlas-layer,.atlas-layer label {display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap}
 .atlas-layer {justify-content:space-between;font-size:14px}
 .atlas-layer label {min-height:44px}

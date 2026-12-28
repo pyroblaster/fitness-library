@@ -76,6 +76,8 @@ In **Group overview**, select a region on the figure or use the dropdown. Muscle
 
 Open **Detailed atlas** for the [Z-Anatomy model](assets/Z-ANATOMY.md). It loads a separate compressed asset of about 20 MB on demand. Search by source name, filter by tissue, region or side, and click a structure to highlight it. Choose **Focus selection** for a close-up, **Isolate** to hide surrounding tissue or **Full body** to restore the figure. Use the arrow keys to rotate and tilt, + and − to zoom and Home to reset the camera. Select the pan button (✥) or hold Shift while dragging to move the body across the viewport; the reset button restores the original camera.
 
+Select a paired structure and choose **Left**, **Right** or **Both sides**. **Focus selection** and **Isolate** apply to the selected side or the exact pair, including the same head and tissue. Use one click, tap, Enter or Space. Filters keep the current selection even when the directory has no matching rows. Midline structures and entries without a verified counterpart stay single.
+
 Choose **Bones** in the [Detailed Atlas](#groups/atlas) or enable **Show bones** to load the 3.32 MB [bone layer](data/atlas-bones.json) on demand. Adjust opacity and select a bone on the model or in the directory. Use **Isolate** for an individual object and **Full body** to leave isolation. Without WebGL 2 the searchable list remains available.
 
 Choose **Ligaments** or enable **Show ligaments** to load the separate [ligament layer](data/atlas-ligaments.json). Adjust its opacity independently of bones. Search for ATFL or CFL to find the right ankle meshes linked to the regional atlas. The list includes 234 source objects with English names. Grouped, missing and ambiguous surfaces remain excluded.
