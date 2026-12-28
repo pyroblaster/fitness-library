@@ -166,4 +166,8 @@ The Detailed Atlas loads the [ligament asset](../data/atlas-ligaments.json) on d
 
 ### Functional atlas · Task 05
 
-The [tissue inventory](../data/atlas-tissue-inventory.json) accounts for all 699 Detailed Atlas rows. No eligible source-only muscle or tendon mesh was confirmed. Twelve surfaces need review, including four existing rows. Next dependency is source-specific review of these assignments and licensed standalone geometry for any confirmed gaps.
+The [tissue inventory](../data/atlas-tissue-inventory.json) accounts for all 699 Detailed Atlas rows. No eligible source-only muscle or tendon mesh was confirmed. Twelve surfaces were flagged, including four existing rows.
+
+### Functional atlas · Task 06
+
+The [six-pair review](../data/atlas-tissue-review.json) classifies all twelve source names. The iliotibial tract, epicranial aponeurosis and superior oblique pulley are resolved. Further source-level review is needed for digastric mesh identity, annular origin boundaries and the levator ani arch’s fascial continuity. No row or tissue assignment changed.

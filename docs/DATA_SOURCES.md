@@ -171,3 +171,7 @@ The [regional source dictionary](../data/functional-atlas.json) connects each pr
 ### Task 05 · source assignment audit
 
 The [audit script](../scripts/audit_atlas_tissues.py) checks the [pinned model and attribution](../assets/Z-ANATOMY.md) against the Detailed Atlas directory and binary. It scans mesh candidates from the muscular system, Tendon material slots and explicit tendon or tendinous object names. Non-candidate system meshes and faceless markers without slots are counted separately. Mapping requires object identity, side and geometry. Name normalization removes parentheses for lookup only. Attachment patches, sheaths and unassigned material slots cannot supply standalone tendon geometry. This is a source comparison, not an assessment of anatomical completeness.
+
+### Task 06 · classification evidence
+
+The [six-pair review](../data/atlas-tissue-review.json) links the [iliotibial tract](https://pmc.ncbi.nlm.nih.gov/articles/PMC7311375/), [digastric intermediate tendon](https://www.ncbi.nlm.nih.gov/books/NBK544352/), [annulus of Zinn](https://pubmed.ncbi.nlm.nih.gov/35157253/), [epicranial aponeurosis](https://www.ncbi.nlm.nih.gov/books/NBK551565/), [superior oblique pulley](https://pmc.ncbi.nlm.nih.gov/articles/PMC2268111/) and [levator ani arch](https://pmc.ncbi.nlm.nih.gov/articles/PMC8467746/) to anatomical references. These references support the named classes. Blender face assignments and mesh boundaries remain separate model evidence. The pelvic review reports variation in female specimens.

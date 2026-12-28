@@ -219,6 +219,23 @@ report = {
                for x in entries for t in x['surfaces'] if t['status']=='missing'],
     'byRegion':groups
 }
+# Keep the source audit reproducible. Join editorial evidence only to reviewed slots.
+review_path = 'data/atlas-tissue-review.json'
+review = json.loads((ROOT/review_path).read_text(encoding='utf8'))
+assert review['blendSha256'] == digest
+flagged = {(obj['source'], s['slot']): (obj, s) for obj in objects
+           for s in obj['surfaces'] if s['status']=='ambiguous'}
+assert len(flagged) == 12 and len(review['pairs']) == 6
+for review_id, pair in review['pairs'].items():
+    assert {rec['source'][-2:] for rec in pair['records']} == {'.l','.r'}
+    assert pair['reviewStatus'] == ('open' if pair['unresolved'] else 'resolved')
+    for rec in pair['records']:
+        obj, surface = flagged.pop((rec['source'], rec['slot']))
+        assert obj['materials'][rec['slot']] == rec['assignedMaterial']
+        assert surface.get('meshId') == rec['meshId']
+        surface['reviewId'] = review_id
+assert not flagged
+report['reviewFile'] = review_path
 output = ROOT/'data/atlas-tissue-inventory.json'
 encoded = json.dumps(report,indent=2,ensure_ascii=False)+'\n'
 if args.check:

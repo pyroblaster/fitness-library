@@ -53,6 +53,10 @@ Status counts describe evidence records. **mapped** indicates a matched surface,
 
 Rebuild using the existing Blender Python setup with `python scripts/audit_atlas_tissues.py --blend PATH_TO_VERIFIED_BLEND`. Append `--check` to compare without writing. Each mapped triangle set must match the pinned mesh on the 0.1 mm grid or agree in original triangle order within one grid unit per coordinate. The diaphragm uses subdivision level zero in memory to reproduce the shipped mesh. Manifest checksums use LF line endings.
 
+#### Task 06 · anatomical review
+
+The twelve original ambiguous surfaces now point through `reviewId` to `pairs` in the [review file](../data/atlas-tissue-review.json) named by `reviewFile`. Join on exact source object and assigned zero-based slot. A null meshId denotes an unmapped object. Each pair records the anatomical class of the name, bilingual rationale, reference and any unresolved field. Status and counts in the original audit retain their source-only meaning. Review status applies to both sides. A resolved classification does not verify individual mesh boundaries or imply a new export.
+
 ### Browse menus
 
 `js/exercise-menu.js` maps each exercise to one movement family and one browse group. Generated records use their existing pattern and, for hip and mobility movements, the style. Individual records use the original exercise ID map. Unmapped records appear in Other until classified. Maintain these mappings and the bilingual labels in `js/translations.js` when adding movement patterns. This classification drives the menus independently of the primary and secondary muscle filters.

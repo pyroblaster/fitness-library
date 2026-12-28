@@ -1290,7 +1290,8 @@
               "slot": 1,
               "triangles": 48612,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "iliotibial-tract"
             }
           ],
           "collections": [
@@ -2729,7 +2730,8 @@
               "slot": 1,
               "triangles": 48612,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "iliotibial-tract"
             }
           ],
           "collections": [
@@ -8117,7 +8119,8 @@
               "atlasTissue": "tendon",
               "standalone": true,
               "match": "exact",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "digastric-intermediate"
             },
             {
               "status": "unavailable",
@@ -8991,7 +8994,8 @@
               "atlasTissue": "tendon",
               "standalone": true,
               "match": "exact",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "digastric-intermediate"
             },
             {
               "status": "unavailable",
@@ -11854,7 +11858,8 @@
               "atlasTissue": "tendon",
               "standalone": true,
               "match": "exact",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "common-ring"
             }
           ],
           "reviewSlots": "repeated-material-reference"
@@ -12016,7 +12021,8 @@
               "slot": 0,
               "triangles": 20118,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "epicranial-aponeurosis"
             }
           ],
           "collections": [
@@ -12876,7 +12882,8 @@
               "slot": 0,
               "triangles": 192,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "superior-oblique-trochlea"
             }
           ],
           "collections": [
@@ -12993,7 +13000,8 @@
               "atlasTissue": "tendon",
               "standalone": true,
               "match": "exact",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "common-ring"
             }
           ],
           "reviewSlots": "repeated-material-reference"
@@ -13155,7 +13163,8 @@
               "slot": 0,
               "triangles": 20118,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "epicranial-aponeurosis"
             }
           ],
           "collections": [
@@ -14015,7 +14024,8 @@
               "slot": 0,
               "triangles": 192,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "superior-oblique-trochlea"
             }
           ],
           "collections": [
@@ -14755,7 +14765,8 @@
               "slot": 0,
               "triangles": 750,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "levator-ani-arch"
             }
           ],
           "collections": [
@@ -14777,7 +14788,8 @@
               "slot": 0,
               "triangles": 750,
               "reason": "named-connective-structure",
-              "status": "ambiguous"
+              "status": "ambiguous",
+              "reviewId": "levator-ani-arch"
             }
           ],
           "collections": [
@@ -14788,5 +14800,6 @@
         }
       ]
     }
-  }
+  },
+  "reviewFile": "data/atlas-tissue-review.json"
 }

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "pairs": {
+    "iliotibial-tract": {
+      "anatomicalClass": "fascial-thickening",
+      "rationale": {
+        "hr": "Iliotibijalni trakt lateralno je zadebljanje široke fascije bedra. Oznaka materijala ne potvrđuje zasebnu tetivu.",
+        "en": "The iliotibial tract is a lateral thickening of fascia lata. Its material does not identify a discrete tendon."
+      },
+      "reference": {
+        "title": "Glossary of terms for musculoskeletal radiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7311375/"
+      },
+      "reviewStatus": "resolved",
+      "unresolved": null,
+      "records": [
+        {
+          "source": "Iliotibial tract.l",
+          "slot": 1,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        },
+        {
+          "source": "Iliotibial tract.r",
+          "slot": 1,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        }
+      ]
+    },
+    "digastric-intermediate": {
+      "anatomicalClass": "intermediate-tendon",
+      "rationale": {
+        "hr": "Međutetiva povezuje dva trbuha dvotrbušnog mišića. Fascijalna petlja uz jezičnu kost zasebna je struktura.",
+        "en": "The intermediate tendon connects the two digastric bellies. The fascial sling at the hyoid is a separate structure."
+      },
+      "reference": {
+        "title": "StatPearls · Anatomy, Head and Neck, Digastric Muscle",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK544352/"
+      },
+      "reviewStatus": "open",
+      "unresolved": {
+        "field": "source-identity",
+        "hr": "Izvorni naziv označava tetivu, ali plohe imaju materijal Ligament. Nije potvrđeno prikazuje li mreža samo tetivu.",
+        "en": "The source name denotes a tendon, but the faces use Ligament. Whether the mesh represents the tendon alone remains unverified."
+      },
+      "records": [
+        {
+          "source": "Intermediate tendon of digastric muscle.l",
+          "slot": 0,
+          "assignedMaterial": "Ligament",
+          "meshId": 277
+        },
+        {
+          "source": "Intermediate tendon of digastric muscle.r",
+          "slot": 0,
+          "assignedMaterial": "Ligament",
+          "meshId": 278
+        }
+      ]
+    },
+    "common-ring": {
+      "anatomicalClass": "shared-tendinous-origin",
+      "rationale": {
+        "hr": "Zinnov prsten vlaknasti je kompleks polazišta ravnih očnih mišića. U odraslih je histološki opisano zajedničko polazište medijalnog, donjeg i lateralnog ravnog mišića.",
+        "en": "The annulus of Zinn is a fibrous origin complex for the orbital recti. Adult histology identifies a shared origin of the medial, inferior and lateral recti."
+      },
+      "reference": {
+        "title": "Tendinous annulus of Zinn · adult orbital histology, PMID 35157253",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35157253/"
+      },
+      "reviewStatus": "open",
+      "unresolved": {
+        "field": "mesh-extent",
+        "hr": "Granica objekta ne potvrđuje koja su pojedinačna polazišta uključena. Zadržati skupni ID.",
+        "en": "The object boundary does not establish which individual origins the surface includes. Retain the grouped ID."
+      },
+      "records": [
+        {
+          "source": "Common tendinous ring.l",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": 75
+        },
+        {
+          "source": "Common tendinous ring.r",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": 76
+        }
+      ]
+    },
+    "epicranial-aponeurosis": {
+      "anatomicalClass": "aponeurosis",
+      "rationale": {
+        "hr": "Galea je vezivna ploča koja se nastavlja na zatiljno-čeoni mišić. Dva dijela modela ne potvrđuju dvije zasebne tetive.",
+        "en": "The galea is a connective tissue sheet continuous with the occipitofrontalis. The two source pieces do not establish two independent tendons."
+      },
+      "reference": {
+        "title": "StatPearls · Anatomy, Head and Neck, Scalp",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK551565/"
+      },
+      "reviewStatus": "resolved",
+      "unresolved": null,
+      "records": [
+        {
+          "source": "Epicranial aponeurosis.l",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        },
+        {
+          "source": "Epicranial aponeurosis.r",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        }
+      ]
+    },
+    "superior-oblique-trochlea": {
+      "anatomicalClass": "pulley",
+      "rationale": {
+        "hr": "Tetiva gornjeg kosog očnog mišića i njezina ovojnica prolaze kroz trohleju. Kolotura i tetiva zasebne su strukture.",
+        "en": "The superior oblique tendon and its sheath pass through the trochlea. The pulley and the tendon are distinct structures."
+      },
+      "reference": {
+        "title": "Mechanics of the Orbita",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2268111/"
+      },
+      "reviewStatus": "resolved",
+      "unresolved": null,
+      "records": [
+        {
+          "source": "Trochlea of superior oblique muscle.l",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        },
+        {
+          "source": "Trochlea of superior oblique muscle.r",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        }
+      ]
+    },
+    "levator-ani-arch": {
+      "anatomicalClass": "tendinous-arch",
+      "rationale": {
+        "hr": "Tetivni luk mišića podizača čmara imenovana je struktura polazišta. Pregled istraživanja fascija ženske zdjelice opisuje razlike u kontinuitetu luka s fascijom unutarnjeg zapornog mišića.",
+        "en": "The levator ani arch is a named attachment arch. A review of female pelvic fascia describes variation in its continuity with the internal obturator fascia."
+      },
+      "reference": {
+        "title": "The Female Pelvic Floor Fascia Anatomy: A Systematic Search and Review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467746/"
+      },
+      "reviewStatus": "open",
+      "unresolved": {
+        "field": "fascial-continuity",
+        "hr": "Izvor ne potvrđuje jesu li plohe zasebni snopovi ili zadebljanja fascije unutarnjeg zapornog mišića. Podtip ostaje otvoren.",
+        "en": "The source does not establish whether these surfaces are independent bands or thickened obturator fascia. Do not assign a uniform subtype."
+      },
+      "records": [
+        {
+          "source": "Tendinous arch of levator ani.l",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        },
+        {
+          "source": "Tendinous arch of levator ani.r",
+          "slot": 0,
+          "assignedMaterial": "Tendon",
+          "meshId": null
+        }
+      ]
+    }
+  }
+}
