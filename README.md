@@ -78,6 +78,8 @@ Open **Detailed atlas** for the [Z-Anatomy model](assets/Z-ANATOMY.md). It loads
 
 Choose **Bones** in the [Detailed Atlas](#groups/atlas) or enable **Show bones** to load the 3.32 MB [bone layer](data/atlas-bones.json) on demand. Adjust opacity and select a bone on the model or in the directory. Use **Isolate** for an individual object and **Full body** to leave isolation. Without WebGL 2 the searchable list remains available.
 
+Choose **Ligaments** or enable **Show ligaments** to load the separate [ligament layer](data/atlas-ligaments.json). Adjust its opacity independently of bones. Search for ATFL or CFL to find the right ankle meshes linked to the regional atlas. The list includes 234 source objects with English names. Grouped, missing and ambiguous surfaces remain excluded.
+
 The directory includes 462 muscle pieces and 237 tendon surfaces. These counts include sides and individual heads. They do not represent unique muscles or tendons. The source labels remain in English and anatomical terminology. Only existing group profiles provide localized explanations and exercise links. Deep selections are drawn over surrounding tissue.
 
 The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://github.com/Charleeh/ecorche) is licensed under [CC BY-SA 4.0](assets/CC-BY-SA-4.0.txt). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. See the [full credits](assets/ECORCHE-ATTRIBUTION.md).

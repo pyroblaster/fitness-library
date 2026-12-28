@@ -158,4 +158,8 @@ Detailed Atlas now exposes the 210 bone objects as an optional X-ray overlay. En
 
 ### Functional atlas · Task 03
 
-Exported [234 individually indexed ligament meshes](../data/atlas-ligaments.json) with 191 excluded candidates and seven checked standalone-name gaps. Existing ankle group IDs remain unchanged. The next dependency is optional layer loading and picking in the Detailed Atlas.
+Exported [234 individually indexed ligament meshes](../data/atlas-ligaments.json) with 191 excluded candidates and seven checked standalone-name gaps. Existing ankle group IDs remain unchanged.
+
+### Functional atlas · Task 04
+
+The Detailed Atlas loads the [ligament asset](../data/atlas-ligaments.json) on demand. All 234 exported objects support list and mesh selection, focus and isolation in the existing viewer. Layer visibility and opacity are independent of bones. The next dependency is reviewed bilingual terminology keyed to the source IDs.

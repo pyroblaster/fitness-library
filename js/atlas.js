@@ -1,6 +1,10 @@
 // Detailed atlas uses Z-Anatomy's own material assignments, independently
 // of the exercise overview. Array indices are local to this asset version.
-const atlas = {items:[], bones:false, opacity:85, chosen:null, area:'', side:'', tissue:'muscle', query:'', isolate:false};
+const atlas = {items:[], chosen:null, area:'', side:'', tissue:'muscle', query:'', isolate:false};
+const atlasLayers={
+  bone:{key:'bone',label:'Bone',code:3,visible:false,opacity:85},
+  ligament:{key:'ligament',label:'Ligament',code:4,visible:false,opacity:90}
+};
 const at = key => t('atlas')[key];
 function atlasTabs() {
   return `<div class="atlas-tabs tools">
@@ -37,34 +41,37 @@ function atlasGroup(item){
   return Object.keys(rules).find(key=>rules[key].test(item.name));
 }
 function atlasTissue(item){
-  return item.bone?'bone':item.tendon?'tendon':'muscle';
+  return item.layer || (item.tendon?'tendon':'muscle');
+}
+function atlasTypeLabel(item){
+  return item.layer?at(item.layer+'Type'):item.tendon?t('layerTendons'):t('layerMuscles');
 }
 function atlasList(){
   const query=atlas.query.trim().toLowerCase().split(/\s+/);
   const items=atlas.items.filter(item=>{
     if(atlas.area && item.area!==atlas.area || atlas.side && item.side!==atlas.side) return false;
     if(atlas.tissue!=='all' && atlasTissue(item)!==atlas.tissue) return false;
-    const search=[item.name,at(item.area),at(item.side),item.side,item.area,item.alias,item.bone?'bone kosti kost':item.tendon?'tendon tetiva':'muscle mišić'].join(' ').toLowerCase();
+    const search=[item.name,item.regionalId,at(item.area),at(item.side),item.side,item.area,item.alias,item.ligament?'ligament ligamenti sveza':item.bone?'bone kosti kost':item.tendon?'tendon tetiva':'muscle mišić'].join(' ').toLowerCase();
     return query.every(word=>search.includes(word));
   }).sort((a,b)=>a.name.localeCompare(b.name) || a.side.localeCompare(b.side));
   $('#atlasCount').textContent=items.length?at('results')+' · '+items.length:at('empty');
-  $('#atlasList').innerHTML=items.map(item=>`<button data-index="${item.id}" data-source-id="${item.bone||item.id}" aria-pressed="${item===atlas.chosen}" class="${item.bone?'tissue-bone':item.tendon?'tissue-gold':'tissue-lime'}">
-    <span>${safe(atlasName(item))}</span><small>${at(item.side)}</small></button>`).join('');
+  $('#atlasList').innerHTML=items.map(item=>`<button data-index="${item.id}" data-source-id="${item.bone||item.ligament||item.id}" aria-pressed="${item===atlas.chosen}" class="${item.layer?'tissue-'+item.layer:item.tendon?'tissue-gold':'tissue-lime'}">
+    <span>${safe(atlasName(item))}</span><small>${atlasTypeLabel(item)} · ${at(item.side)}</small></button>`).join('');
   return items;
 }
 function atlasSelect(item,fit=false){
   if(!item) return;
-  if(item.bone && (!atlas.bones||!atlas.opacity))atlasBonesVisible(true);
+  if(item.layer&&!atlasLayers[item.layer].visible)atlasLayerVisible(atlasLayers[item.layer],true);
   atlas.chosen=item;
-  $('#atlasTag').innerHTML=`<span class="${item.tendon?'gold':'primary'}">${at(item.side)} · ${item.bone?at('bones'):item.tendon?t('layerTendons'):t('layerMuscles')}</span> ${safe(item.name)}`;
-  const mate=!item.bone && atlas.items.find(other=>other.name===item.name && other.side===item.side && other.tendon!==item.tendon);
+  $('#atlasTag').innerHTML=`<span class="${item.tendon?'gold':'primary'}">${at(item.side)} · ${atlasTypeLabel(item)}</span> ${safe(item.name)}`;
+  const mate=!item.layer && atlas.items.find(other=>!other.layer && other.name===item.name && other.side===item.side && other.tendon!==item.tendon);
   const respiratory=/diaphragm|intercostal|abdominis|abdominal oblique|scalenus|sternocleidomastoid|pubococcygeus|iliococcygeus|coccygeus|psoas major/i.test(item.name);
-  $('#atlasSelection').innerHTML=`<small>${at(item.area)} · ${at(item.side)}</small>
+  $('#atlasSelection').innerHTML=`<small>${at(item.area)} · ${at(item.side)} · ${atlasTypeLabel(item)}</small>
     <h2 class="${item.tendon?'gold':'primary'}">${safe(atlasName(item))}</h2>
     ${mate?`<button id="mate">${at(mate.tendon?'tendon':'muscle')} ${icon('arrow')}</button>`:''}
     ${item.group?`<button id="toGroup">${at('group')} ${icon('arrow')}</button>`:''}
     ${respiratory?`<a class="source" href="#breathing">${t('respirationTitle')} ${icon('arrow')}</a>`:''}`;
-  if(!item.bone) functionalAtlas.linkFromDirectory(item);
+  if(!item.layer) functionalAtlas.linkFromDirectory(item);
   if(mate) $('#mate').onclick=()=>atlasReveal(mate,true);
   if(item.group) $('#toGroup').onclick=()=>{
     explore.tendons=!!anatomy.tendons[item.group];
@@ -107,42 +114,56 @@ function atlasFilterChanged(){
   $('#atlasList').scrollTop=0;
 }
 // Source IDs stay separate from the atlas's dense 16-bit picking codes.
-async function atlasDirectory(){
-  if(atlas.manifest)return;
-  atlas.directory??=loadJSON('atlas-bones').then(manifest=>{
-    if(manifest.parts.length!==manifest.objects || atlas.items.length+manifest.objects>65535)throw Error('Bone directory');
+async function atlasDirectory(layer){
+  if(layer.manifest)return;
+  layer.directory??=loadJSON('atlas-'+layer.key+'s').then(manifest=>{
+    if(manifest.parts.length!==manifest.objects || atlas.items.length+manifest.objects>65535)
+      throw Error('Atlas directory size');
     const areas={'upper-limb':'upper','lower-limb':'lower'};
-    const entries=manifest.parts.map((p,i)=>({
-      ...p,id:atlas.softCount+i+1,bone:p.id,name:p.source.replace(/\.[lr]$/,''),
-      area:areas[p.region]||p.region,side:p.side==='midline'?'mid':p.side,alias:p.id
-    }));
-    atlas.items.push(...entries);
-    atlas.manifest=manifest;
-  }).catch(error=>{console.warn(error);atlas.directory=null;});
-  await atlas.directory;
+    layer.entries=manifest.parts.map((p,i)=>{
+      if(!p.id.startsWith(layer.key+'.') || (layer.key==='ligament'&&p.type!=='ligament'))
+        throw Error('Atlas tissue mismatch');
+      return {...p,id:atlas.items.length+i+1,[layer.key]:p.id,layer:layer.key,
+        name:p.source.replace(/\.[lr]$/,''),area:areas[p.region]||p.region,
+        side:p.side==='midline'?'mid':p.side,alias:p.id};
+    });
+    atlas.items.push(...layer.entries);
+    layer.manifest=manifest;
+  }).catch(error=>{console.warn(error);layer.directory=null;});
+  await layer.directory;
 }
 
-function atlasBonesVisible(enabled){
-  atlas.bones=enabled;
-  if(enabled&&!atlas.opacity)atlas.opacity=85;
-  $('#atlasBones').checked=enabled;
-  $('#atlasBoneOpacity').value=atlas.opacity;
-  $('.bone-layer output').value=atlas.opacity+'%';
-  if(!enabled&&atlas.chosen?.bone){
+function atlasLayerControls(layer){
+  const k=layer.key,id='atlas'+layer.label;
+  return `<div class="atlas-layer" data-layer-name="${k}">
+    <label><input id="${id}s" type="checkbox" disabled> ${at('show'+layer.label+'s')}</label>
+    <label>${at(k+'Opacity')} <input id="${id}Opacity" type="range" min="0" max="100" disabled value="${layer.opacity}">
+    <output for="${id}Opacity">${layer.opacity}%</output></label>
+  </div><small id="${id}Status" role="status"></small>`;
+}
+
+function atlasLayerVisible(layer,enabled){
+  layer.visible=enabled;
+  if(enabled&&!layer.opacity)layer.opacity=layer.key==='bone'?85:90;
+  const id='#atlas'+layer.label;
+  $(id+'s').checked=enabled;
+  $(id+'Opacity').value=layer.opacity;
+  $(id+'Opacity').nextElementSibling.value=layer.opacity+'%';
+  if(!enabled&&atlas.chosen?.layer===layer.key){
     atlas.chosen=null;
     atlas.isolate=false;
     $('#isolate').setAttribute('aria-pressed',false);
     $('#atlasSelection').textContent=$('#atlasTag').textContent='';
     atlasList();
   }
-  const status=$('#atlasBoneStatus');
-  status.textContent=enabled?at('boneOverlay')+' '+at('boneNames'):'';
+  const status=$(id+'Status');
+  status.textContent=enabled?at(layer.key+'Names')+(layer.key==='ligament'?' '+at('ligamentGap'):''):'';
   atlasScene.refresh();
-  if(enabled&&atlasScene.available())atlasScene.loadBones().catch(error=>{
+  if(enabled&&atlasScene.available())atlasScene.loadLayer(layer).catch(error=>{
     if(!status.isConnected)return;
     console.warn(error);
-    atlasBonesVisible(false);
-    status.textContent=at('boneError');
+    atlasLayerVisible(layer,false);
+    status.textContent=at(layer.key+'Error');
   });
 }
 
@@ -155,12 +176,7 @@ async function renderAtlas(root){
       <button id="focus">${at('focus')}</button>
       <button id="isolate" aria-pressed="${atlas.isolate}">${at('isolate')}</button>
     </div>
-    <div class="bone-layer">
-      <label><input id="atlasBones" type="checkbox" disabled> ${at('showBones')}</label>
-      <label>${at('boneOpacity')} <input id="atlasBoneOpacity" type="range" min="0" max="100" disabled value="${atlas.opacity}">
-      <output for="atlasBoneOpacity">${atlas.opacity}%</output></label>
-    </div>
-    <small id="atlasBoneStatus" role="status"></small>
+    ${Object.values(atlasLayers).map(atlasLayerControls).join('')}
     <div id="atlasStage"><span role="status">${t('loading3d')}</span>
       <div id="atlasTag"></div>
       <div class="tools camera"><button data-turn="-1" aria-label="${at('left')}">↶</button><button data-turn="1" aria-label="${at('right')}">↷</button>
@@ -171,7 +187,7 @@ async function renderAtlas(root){
     <small class="credit"><a href="assets/Z-ANATOMY.md">Z-Anatomy · Gauthier Kervyn · BodyParts3D © DBCLS · CC BY-SA 4.0 ↗</a></small>
     </div>
     <section class="info directory">
-      <div class="tools"><button data-tissue="muscle">${t('layerMuscles')}</button><button data-tissue="tendon">${t('layerTendons')}</button><button data-tissue="bone" disabled>${at('bones')}</button><button data-tissue="all">${at('all')}</button></div>
+      <div class="tools"><button data-tissue="muscle">${t('layerMuscles')}</button><button data-tissue="tendon">${t('layerTendons')}</button><button data-tissue="bone" disabled>${at('bones')}</button><button data-tissue="ligament" disabled>${at('ligaments')}</button><button data-tissue="all">${at('all')}</button></div>
       <input id="atlasQuery" type="search" placeholder="${at('search')}" aria-label="${at('search')}">
       <div class="areaPick"><select id="atlasArea" aria-label="${at('regions')}"><option value="">${at('regions')}</option>
       ${['head','neck','back','thorax','spine','abdomen','pelvis','upper','hand','lower','foot'].map(key=>`<option value="${key}">${at(key)}</option>`).join('')}</select>
@@ -194,16 +210,19 @@ async function renderAtlas(root){
         return {...item,id:index+1,group,alias:profile?[profile.hr,profile.en,profile.latin].join(' '):''};
       });
     }
-    await atlasDirectory();
+    const layers=Object.values(atlasLayers);
+    await Promise.all(layers.map(atlasDirectory));
     if(!stage.isConnected)return;
-    const visibility=$('#atlasBones'),opacity=$('#atlasBoneOpacity');
-    $('[data-tissue=bone]').disabled=!atlas.manifest;
-    visibility.checked=atlas.bones;
-    visibility.onchange=()=>atlasBonesVisible(visibility.checked);
-    opacity.oninput=()=>{
-      atlas.opacity=Number(opacity.value);
-      atlasBonesVisible(atlas.opacity>0);
-    };
+    for(const layer of layers){
+      const id='#atlas'+layer.label,visibility=$(id+'s'),opacity=$(id+'Opacity');
+      $('[data-tissue='+layer.key+']').disabled=!layer.manifest;
+      visibility.checked=layer.visible;
+      visibility.onchange=()=>atlasLayerVisible(layer,visibility.checked);
+      opacity.oninput=()=>{
+        layer.opacity=Number(opacity.value);
+        atlasLayerVisible(layer,layer.opacity>0);
+      };
+    }
     $('#atlasQuery').value=atlas.query;
     $('#atlasArea').value=atlas.area;
     $('#atlasSide').value=atlas.side;
@@ -212,7 +231,7 @@ async function renderAtlas(root){
     $('#atlasSide').onchange=e=>{atlas.side=e.target.value;atlasFilterChanged();};
     all('[data-tissue]').forEach(btn=>btn.onclick=()=>{
       atlas.tissue=btn.dataset.tissue;
-      if(atlas.tissue==='bone')atlasBonesVisible(true);
+      if(atlasLayers[atlas.tissue])atlasLayerVisible(atlasLayers[atlas.tissue],true);
       atlas.query=$('#atlasQuery').value='';
       atlasFilterChanged();
     });
@@ -245,16 +264,19 @@ async function renderAtlas(root){
     await atlasScene.mount(stage);
     if(!stage.isConnected)return;
     stage.querySelector('[role=status]').remove();
-    if(atlas.manifest){
-      visibility.disabled=opacity.disabled=false;
-      atlasBonesVisible(atlas.bones);
-    }else $('#atlasBoneStatus').textContent=at('boneError');
+    for(const layer of layers){
+      const id='#atlas'+layer.label;
+      if(layer.manifest){
+        $(id+'s').disabled=$(id+'Opacity').disabled=false;
+        atlasLayerVisible(layer,layer.visible);
+      }else $(id+'Status').textContent=at(layer.key+'Error');
+    }
   }catch(error){
     if(!stage.isConnected) return;
     console.warn(error);
     stage.querySelector('[role=status]').textContent=at('unavailable');
     root.querySelectorAll('.atlas-actions button,#atlasStage button').forEach(button=>button.disabled=true);
-    if(atlas.manifest)$('#atlasBoneStatus').textContent=at('boneNames');
+    $('#atlasLigamentStatus').textContent=at('ligamentNames');
   }
 }
 
@@ -292,7 +314,7 @@ const atlasScene=(()=>{
     flat in int tissue;
     in vec3 n;
     uniform bool highlight, picking, tendonMode;
-    uniform float boneOpacity;
+    uniform float layerOpacity;
     out vec4 pixel;
     void main(){
       if(picking){pixel=vec4(float(id%256),float(id/256),0.,255.)/255.;return;}
@@ -304,11 +326,12 @@ const atlasScene=(()=>{
       vec3 base=vec3(.58,.61,.64);
       if(tissue==1) base=tendonMode ? vec3(.26,.32,.38) : mix(vec3(.48,.16,.15),vec3(.86,.37,.31),stripe);
       if(tissue==2) base=tendonMode ? vec3(.96,.72,.44) : vec3(.86,.84,.77);
+      if(tissue==4) base=vec3(.69,.49,.98);
       if(tissue==3) base=vec3(.95,.88,.72);
-      if(highlight) base=tissue==3?vec3(.22,.82,1.):tissue==2?vec3(1.,.72,.10):vec3(.64,1.,.13);
-      pixel=vec4(base*shade+edge*(highlight?.49:.12)+.14*pow(max(0.,N.z),18.),tissue==3?boneOpacity:1.);
+      if(highlight) base=tissue==4?vec3(1.,.47,.84):tissue==3?vec3(.22,.82,1.):tissue==2?vec3(1.,.72,.10):vec3(.64,1.,.13);
+      pixel=vec4(base*shade+edge*(highlight?.49:.12)+.14*pow(max(0.,N.z),18.),tissue>=3?layerOpacity:1.);
     }`;
-  let boneVAO,boneLoading;
+  const layers=Object.values(atlasLayers);
   async function load(){
     const bytes=await movement.meshBytes(await fetch('assets/atlas.bin.gz'));
     const split=4+12*new DataView(bytes).getUint32(0,true);
@@ -341,15 +364,15 @@ const atlasScene=(()=>{
     }
   }
 
-  async function uploadBones(){
-    const m=atlas.manifest;
+  async function uploadLayer(layer){
+    const m=layer.manifest;
     const bytes=await movement.meshBytes(await fetch(m.asset));
     if(bytes.byteLength!==m.bytes||new DataView(bytes).getUint32(0,true)!==m.vertices)
-      throw Error('Bone mesh size');
+      throw Error('Atlas layer size');
     if(globalThis.crypto?.subtle){
       const hash=await crypto.subtle.digest('SHA-256',bytes);
       if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!==m.sha256)
-        throw Error('Bone mesh version');
+        throw Error('Atlas layer version');
     }
     const xyz=new Int16Array(bytes,4,m.vertices*3);
     const indices=new Uint32Array(bytes.slice(4+xyz.byteLength));
@@ -367,7 +390,7 @@ const atlasScene=(()=>{
         normals[k+2]+=x*v-y*u;
       }
     }
-    for(const part of atlas.items.slice(atlas.softCount)){
+    for(const part of layer.entries){
       const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
       for(let i=part.first;i<part.first+part.size;i++){
         const len=Math.hypot(normals[i*3],normals[i*3+1],normals[i*3+2])||1;
@@ -378,23 +401,43 @@ const atlasScene=(()=>{
           view.setInt16(12*i+2*axis,x,true);
           view.setInt8(12*i+6+axis,Math.round(127*normals[k]/len));
         }
-        vertices[12*i+9]=3;
+        vertices[12*i+9]=layer.code;
         view.setUint16(12*i+10,part.id,true);
       }
       const spans=max.map((x,k)=>x-min[k]);
       part.center=[...min.map((x,k)=>(x+max[k])/20000),Math.max(...spans)/10000];
     }
     if(!program||gl.isContextLost())return;
-    boneVAO=gl.createVertexArray();
-    gl.bindVertexArray(boneVAO);
+    layer.vao=gl.createVertexArray();
+    gl.bindVertexArray(layer.vao);
     bindMesh(vertices,indices);
     gl.bindVertexArray(null);
-    if(atlas.chosen?.bone&&pendingFit===atlas.chosen)select(atlas.chosen,true);
+    if(atlas.chosen?.layer===layer.key&&pendingFit===atlas.chosen)select(atlas.chosen,true);
     refresh();
   }
   let pendingFit;
-  function loadBones(){
-    return boneLoading??=uploadBones().catch(error=>{boneLoading=null;throw error;});
+  function loadLayer(layer){
+    return layer.loading??=uploadLayer(layer).catch(error=>{layer.loading=null;throw error;});
+  }
+  const u=name=>gl.getUniformLocation(program,name);
+  function drawOverlay(layer,pick){
+    gl.bindVertexArray(layer.vao);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(u('layerOpacity'),layer.opacity/100);
+    const translucent=!pick&&layer.opacity<100;
+    if(translucent){
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      // Only blend the nearest surface of each layer.
+      gl.colorMask(false,false,false,false);
+      gl.drawElements(gl.TRIANGLES,layer.manifest.triangles*3,gl.UNSIGNED_INT,0);
+      gl.colorMask(true,true,true,true);
+      gl.depthFunc(gl.EQUAL);
+    }
+    gl.drawElements(gl.TRIANGLES,layer.manifest.triangles*3,gl.UNSIGNED_INT,0);
+    gl.depthFunc(gl.LESS);
+    gl.disable(gl.BLEND);
+    gl.bindVertexArray(null);
   }
   function draw(pick=false){
     if(!program || !canvas.clientWidth) return;
@@ -403,7 +446,6 @@ const atlasScene=(()=>{
     if(w!==canvas.width || h!==canvas.height){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const u=name=>gl.getUniformLocation(program,name);
     gl.uniform3fv(u('pivot'),pivot);
     gl.uniform2f(u('zoom'),scale*h/w,scale);
     gl.uniform2fv(u('shift'),shift);
@@ -413,29 +455,22 @@ const atlasScene=(()=>{
     gl.uniform1i(u('highlight'),false);
     if(!atlas.isolate || !atlas.chosen) gl.drawElements(gl.TRIANGLES,total,gl.UNSIGNED_INT,0);
     const item=atlas.chosen;
-    const showBones=boneVAO&&atlas.bones&&atlas.opacity>0;
-    if(showBones){
-      gl.bindVertexArray(boneVAO);
-      gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.uniform1f(u('boneOpacity'),atlas.opacity/100);
-      if(!pick&&atlas.opacity<100){
-        gl.enable(gl.BLEND);
-        gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-      }
-      if(!atlas.isolate||!item){
-        if(!pick&&atlas.opacity<100){
-          // Blend only the nearest bone surface to avoid stacking translucent back faces.
-          gl.colorMask(false,false,false,false);
-          gl.drawElements(gl.TRIANGLES,atlas.manifest.triangles*3,gl.UNSIGNED_INT,0);
-          gl.colorMask(true,true,true,true);
-          gl.depthFunc(gl.EQUAL);
-        }
-        gl.drawElements(gl.TRIANGLES,atlas.manifest.triangles*3,gl.UNSIGNED_INT,0);
-        gl.depthFunc(gl.LESS);
+    if(!atlas.isolate||!item){
+      for(const layer of layers){
+        if(layer.vao&&layer.visible)drawOverlay(layer,pick);
       }
     }
-    if(item&&(!item.bone||showBones)){
-      if(!item.bone){gl.disable(gl.BLEND);gl.bindVertexArray(null);}
+    // Draw and pick the selection last, including soft tissue under both overlays.
+    const selected=item?.layer&&atlasLayers[item.layer];
+    if(item&&(!selected||selected.visible&&selected.vao)){
+      if(selected){
+        gl.bindVertexArray(selected.vao);
+        gl.uniform1f(u('layerOpacity'),selected.opacity/100);
+        if(!pick&&selected.opacity<100){
+          gl.enable(gl.BLEND);
+          gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+        }
+      }
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.uniform1i(u('highlight'),true);
       gl.drawElements(gl.TRIANGLES,item.count,gl.UNSIGNED_INT,4*item.start);
@@ -511,7 +546,7 @@ const atlasScene=(()=>{
     refresh();
   };
   new ResizeObserver(refresh).observe(canvas);
-  canvas.onwebglcontextlost=e=>{e.preventDefault();program=loading=boneLoading=boneVAO=null;};
+  canvas.onwebglcontextlost=e=>{e.preventDefault();program=loading=null;for(const layer of layers)layer.loading=layer.vao=null;};
   canvas.onwebglcontextrestored=()=>{if(explore.detailed)renderAnatomy();};
   async function mount(host){
     canvas.setAttribute('aria-label',at('rotate'));
@@ -522,5 +557,5 @@ const atlasScene=(()=>{
     await loading;
     refresh();
   }
-  return {mount,select,zoom,turn,full,panMode,refresh,loadBones,available:()=>!!program};
+  return {mount,select,zoom,turn,full,panMode,refresh,loadLayer,available:()=>!!program};
 })();

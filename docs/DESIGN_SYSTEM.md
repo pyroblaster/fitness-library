@@ -106,3 +106,7 @@ Keep the journal controls and a dark model field in both themes. Pair each examp
 ### Detailed Atlas bone layer
 
 The Bones directory filter and Show bones checkbox share the existing atlas stage. The opacity slider controls the ivory overlay. A cyan highlight, pressed list row and named selection identify the selected bone. Zero opacity hides bones and clears a bone selection. Full body exits isolation, while camera reset preserves the layer settings. Controls and regions use HR/EN labels. The source model supplies English object names.
+
+### Detailed Atlas ligament layer
+
+Ligaments use a violet overlay and pink selection highlight. The directory row, stage tag and selection panel identify tissue in text. The highlighted structure is drawn and picked last across all four tissues. Changing another layer preserves the selection and isolation. Hiding the selected layer clears its selection and exits isolation. Full body retains layer settings.
