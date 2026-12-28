@@ -150,4 +150,8 @@ Implemented regional selection, four layers, Croatian and English profiles, link
 
 ### Functional atlas · Task 01
 
-Exported 210 independently indexed right, left and midline bone objects. Counts follow source grouping, including three sternum parts and one grouped sesamoid object per foot. The pilot directory excludes teeth, cartilage, sinus and ethmoid cavity surfaces, labels and landmarks. Additional structures without independent meshes remain unavailable. Next dependency is a viewer loader and picking integration for the [bone manifest](../data/atlas-bones.json).
+Exported 210 independently indexed right, left and midline bone objects. Counts follow source grouping, including three sternum parts and one grouped sesamoid object per foot. The pilot directory excludes teeth, cartilage, sinus and ethmoid cavity surfaces, labels and landmarks. Additional structures without independent meshes remain unavailable. See the [bone manifest](../data/atlas-bones.json).
+
+### Functional atlas · Task 02
+
+Detailed Atlas now exposes the 210 bone objects as an optional X-ray overlay. Enabling the layer or selecting a bone requests its compressed mesh. Search, side and region filters, mesh picking, focus, isolation and camera controls share the existing atlas. WebGL 2 is required for rendering. The source-name list remains available without it. Reviewed bilingual names beyond the source directory remain pending.

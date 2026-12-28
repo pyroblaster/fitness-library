@@ -76,6 +76,8 @@ In **Group overview**, select a region on the figure or use the dropdown. Muscle
 
 Open **Detailed atlas** for the [Z-Anatomy model](assets/Z-ANATOMY.md). It loads a separate compressed asset of about 20 MB on demand. Search by source name, filter by tissue, region or side, and click a structure to highlight it. Choose **Focus selection** for a close-up, **Isolate** to hide surrounding tissue or **Full body** to restore the figure. Use the arrow keys to rotate and tilt, + and − to zoom and Home to reset the camera. Select the pan button (✥) or hold Shift while dragging to move the body across the viewport; the reset button restores the original camera.
 
+Choose **Bones** in the [Detailed Atlas](#groups/atlas) or enable **Show bones** to load the 3.32 MB [bone layer](data/atlas-bones.json) on demand. Adjust opacity and select a bone on the model or in the directory. Use **Isolate** for an individual object and **Full body** to leave isolation. Without WebGL 2 the searchable list remains available.
+
 The directory includes 462 muscle pieces and 237 tendon surfaces. These counts include sides and individual heads. They do not represent unique muscles or tendons. The source labels remain in English and anatomical terminology. Only existing group profiles provide localized explanations and exercise links. Deep selections are drawn over surrounding tissue.
 
 The 3D model loads on entry to the explorer (about 14 MB). [Écorché](https://github.com/Charleeh/ecorche) is licensed under [CC BY-SA 4.0](assets/CC-BY-SA-4.0.txt). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. See the [full credits](assets/ECORCHE-ATTRIBUTION.md).

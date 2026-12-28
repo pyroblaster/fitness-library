@@ -57,6 +57,15 @@ figcaption,.credit {font-family:var(--journal-mono)}
 .atlas-actions,.directory .tools {flex-wrap:wrap}
 .atlas-actions button,.directory .tools button {flex:1 1 auto}
 .directory [data-tissue=tendon][aria-pressed=true] {background:var(--anatomy-gold);color:var(--on-anatomy-gold);border-color:var(--anatomy-gold)}
+.bone-layer,.bone-layer label {display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap}
+.bone-layer {justify-content:space-between;font-size:14px}
+.bone-layer label {min-height:44px}
+.bone-layer input {accent-color:var(--accent);cursor:pointer}
+.bone-layer input[type=checkbox] {width:20px;height:20px}
+.bone-layer input[type=range] {width:clamp(95px,18vw,180px);height:34px;padding:0}
+.bone-layer output {min-width:4ch;font-variant-numeric:tabular-nums}
+#atlasBoneStatus:empty {display:none}
+#atlasList .tissue-bone[aria-pressed=true] {font-weight:700}
 #atlasStage {position:relative;overflow:hidden;border-radius:var(--radius-panel);background:var(--media-bg);min-height:180px}
 #atlasTag {position:absolute;top:10px;left:10px;max-width:38%;pointer-events:none;padding:7px 10px;background:var(--media-overlay);color:var(--on-media);border:1px solid var(--media-border);border-radius:var(--radius-panel);font-size:13px;overflow-wrap:anywhere}
 #atlasTag .primary {color:var(--anatomy-primary)}
