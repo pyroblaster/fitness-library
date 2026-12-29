@@ -45,11 +45,130 @@ const functionalAtlas=(()=>{
   function returning(){
     return directoryOrigin!==undefined&&(location.hash===directoryOrigin||location.hash==='#groups/atlas');
   }
+  function citations(db,keys){
+    return [...new Set(keys)].map(key=>{
+      const [title,url]=db.sources[key];
+      return '<a href="'+safe(url)+'" target="_blank" rel="noopener">'+safe(title)+' ↗</a>';
+    }).join(' · ');
+  }
+  function profileFields(db,p,link){
+    const L=label,local=v=>v?.[language];
+    const pending='<em>'+L('Pending documentation')+'</em>';
+    const rows=[];
+    function field(key,title,value){
+      rows.push('<dt data-field="'+key+'">'+L(title)+'</dt><dd>'+(value||pending)+'</dd>');
+    }
+    const headings={primary:'Primary actions',secondary:'Secondary actions',position:'Position dependence',
+                    transmits:'Transmitted actions',restraint:'Constraint',attachment:'insertion'};
+    function prose(...fields){
+      for(const key of fields){
+        const value=p[key];
+        const text=Array.isArray(value)?value.map(local).filter(Boolean).join(' · '):local(value);
+        field(key,headings[key]||key,safe(text));
+      }
+    }
+    function related(key,title){
+      field(key,title,p[key]?.map(link).join(' '));
+    }
+    if(p.type==='muscle'){
+      prose('origin','insertion','innervation','primary','secondary');
+      related('tendons','Tendons');
+      related('crosses','Crosses');
+      related('originBones','Bone of origin');
+      related('insertionBones','Bone of insertion');
+    }else if(p.type==='tendon'){
+      related('muscles','Owner muscles');
+      prose('path','attachment');
+      related('insertionBones','Bone of insertion');
+      related('crosses','Crosses');
+      prose('transmits');
+    }else if(p.type==='ligament'){
+      prose('attachments','restraint');
+      related('attachmentBones','Attachment bones');
+      related('stabilizes','Stability');
+      prose('position');
+    }else if(p.type==='bone'){
+      prose('landmarks','function');
+      related('articulates','Articulations');
+      related('joints','Joint membership');
+      related('attachments','attachments');
+    }else if(p.type==='joint'){
+      const moves=db.movements.filter(m=>m.joint===p.id);
+      const names=moves.map(m=>safe(local(m.name))).join(' · ');
+      field('actions','Joint actions',names&&names+'<br>'+citations(db,moves.flatMap(m=>m.sources)));
+      prose('function','planes','axes');
+      related('bones','Participating bones');
+      related('associated','Associated structures');
+      const rom=p.rom;
+      // Only the cited pilot provides sex-specific passive group means.
+      if(rom?.type==='passive'&&rom.means){
+        const means=moves.map(m=>{
+          const v=rom.means[m.id];
+          if(!v)return safe(local(m.name))+' · '+L('Pending documentation');
+          const degrees=n=>Number.isFinite(n)?n.toLocaleString(language)+'°':L('Pending documentation');
+          return safe(local(m.name))+' '+degrees(v.female)+' / '+degrees(v.male);
+        }).filter(Boolean);
+        field('rom','Passive range of motion',[
+          L('Group means')+' · '+L('Women / men')+' · '+rom.age.join('–')+' '+L('years'),
+          ...means,
+          (rom.instrument==='goniometer'?L('Goniometry'):L('Pending documentation'))+' · '+L('All participants')+' '+rom.nStudy+' ('+rom.agesStudy.join('–')+' '+L('years')+')',
+          L('Group means are not individual limits.'),citations(db,rom.sources)
+        ].join('<br>'));
+      }else field('rom','Passive range of motion',pending);
+      field('active','Active range of motion',pending);
+    }
+    if(p.note)prose('note');
+    return '<dl class="fa-record">'+rows.join('')+'</dl>';
+  }
+  function profileSources(db,p){
+    const status=p.review==='independently-reviewed'?'Independent review complete':'Source summary · independent review pending';
+    return '<h3>'+label('Sources')+'</h3><small>'+label(status)+
+      ' · '+safe(p.reviewed||label('Pending review'))+'</small><p>'+citations(db,p.sources)+'</p>';
+  }
+  function directoryProfile(host,db,selected){
+    const L=label;
+    const link=id=>'<button type="button" data-related-profile="'+id+'">'+safe(db.structures[id].name[language])+'</button>';
+    function show(p){
+      const related=p!==selected;
+      const title=related?L('Related profile · model selection retained'):coverage(p);
+      // Exercises are authored on movements only. A tissue role alone cannot verify a prescription.
+      const verified=db.movements.filter(m=>m.joint===p.id&&m.review==='independently-reviewed'&&
+        m.reviewed&&m.sources.length&&m.exercises.length);
+      const keys=new Set(verified.flatMap(m=>m.exercises));
+      const exercises=keys.size?data.filter(e=>keys.has(e.id)).map(e=>
+        '<button type="button" data-profile-exercise="'+e.id+'">'+safe(e.name[language])+'</button>'):[];
+      host.dataset.profileId=p.id;
+      host.innerHTML=`<small>${title}</small>
+        <h3 tabindex="-1">${safe(p.name[language])}</h3>
+        <small>${L('Right side')} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
+        ${related?'<button type="button" data-selected-profile>'+L('Selected profile')+'</button> '+profileLink(p):''}
+        ${related&&p.status==='context'?'<p>'+coverage(p)+'</p>':''}
+        ${profileFields(db,p,link)}
+        <h3>${L('Exercises')}</h3>
+        ${exercises.length?exercises.join(' ')+' '+citations(db,verified.flatMap(m=>m.sources)):'<em>'+L('Exercise links pending verification')+'</em>'}
+        ${profileSources(db,p)}`;
+    }
+    host.onclick=e=>{
+      const control=e.target.closest('button');
+      if(!control)return;
+      const exercise=control.dataset.profileExercise;
+      if(exercise){
+        const record=data.find(x=>x.id===exercise);
+        if(record)details(record);
+        return;
+      }
+      const next=control.hasAttribute('data-selected-profile')?selected:db.structures[control.dataset.relatedProfile];
+      if(!next)return;
+      show(next);
+      host.querySelector('h3').focus();
+    };
+    show(selected);
+  }
   async function linkFromDirectory(item){
     const panel=$('#atlasSelection');
     const [db,manifest]=await Promise.all([loadProfiles(),
       directory??=loadJSON('atlas-ankle').catch(()=>{directory=null;return null;})]);
-    if(!panel.isConnected||atlas.chosen!==item)return;
+    if(!panel.isConnected||atlas.chosen!==item||panel.querySelector('.atlas-functional'))return;
     const nav=$('#atlasJoints');
     if(db&&nav&&!nav.childElementCount){
       const joints=Object.values(db.structures).filter(p=>p.type==='joint');
@@ -57,7 +176,7 @@ const functionalAtlas=(()=>{
         label('Right side only')+'</small>'+joints.map(profileLink).join(' ');
     }
     const unavailable=label('Functional detail unavailable for this structure.');
-    let content=unavailable;
+    let content=unavailable,selectedProfile;
     const side=item.pairSide||item.side;
     const right=side==='right'?item:atlasOther(item);
     if(!db||!manifest){
@@ -69,6 +188,7 @@ const functionalAtlas=(()=>{
         :p.atlasId===right.id);
       const id=part?.id,profile=part&&db.structures[id];
       if(profile){
+        if((side==='right'||atlas.both)&&profile.type===atlasTissue(right))selectedProfile=profile;
         const grouped=manifest.parts.filter(p=>p.id===id).length>1;
         const scope=profile.type!==atlasTissue(right)?label('Related muscle profile only'):
           grouped?label('Grouped regional profile'):coverage(profile);
@@ -81,6 +201,13 @@ const functionalAtlas=(()=>{
       }
     }
     panel.insertAdjacentHTML('beforeend','<div class="atlas-functional">'+content+'</div>');
+    if(selectedProfile){
+      const host=document.createElement('section');
+      host.className='atlas-functional atlas-profile';
+      host.setAttribute('aria-label',label('Functional profile'));
+      panel.append(host);
+      directoryProfile(host,db,selectedProfile);
+    }
   }
   async function mount(root){
     suspend();
@@ -100,10 +227,7 @@ const functionalAtlas=(()=>{
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
     const button=(key,value,title)=>'<button data-'+key+'="'+value+'">'+title+'</button>';
     const link=id=>button('pick',id,name(id));
-    const refs=keys=>[...new Set(keys)].map(k=>{
-      const [title,url]=db.sources[k];
-      return '<a href="'+safe(url)+'" target="_blank" rel="noopener">'+safe(title)+' ↗</a>';
-    }).join(' · ');
+    const refs=keys=>citations(db,keys);
     // Language changes remount the same route. Only carry stable IDs into the new graph.
     const previous=active;
     const state={route:location.hash,graph,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
@@ -193,23 +317,12 @@ const functionalAtlas=(()=>{
         if(!state.layers[k]){state.layers[k]=1;q('[data-layer="'+k+'"]').checked=true;q('[data-alpha="'+k+'"]').value=100;}
       }
       filter();
-      const fields=['origin','insertion','innervation','primary','secondary','attachment','attachments','path','transmits','restraint','position','landmarks','axes','planes','function','note'];
-      const value=v=>Array.isArray(v)?v.map(local).join(' · '):local(v);
-      const other=p.links.filter(k=>![p.articulates,p.crosses,p.stabilizes,p.attachments].flat().includes(k));
       const profile=q('#fa-profile');
       profile.innerHTML=`<small>${coverage(p)} · ${L('Right side')} · ${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
         ${moves.filter(supported).map(m=>'<button data-motion="'+m.id+'" aria-pressed="'+(move===m)+'">'+local(m.name)+'</button>').join('')}
-        <dl>${fields.filter(k=>Object.hasOwn(p,k)&&!Array.isArray(p[k]?.[0])&&typeof p[k]?.[0]!=='string').map(k=>'<dt>'+L(k)+'</dt><dd>'+safe(value(p[k])||L('Pending review'))+'</dd>').join('')}</dl>
+        ${profileFields(db,p,link)}
         ${id==='ehlT'||id==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
-        ${p.type==='joint'?'<p>'+L(p.rom?Object.keys(functionalLabels).find(k=>k.startsWith('Passive ankle')):'ROM unavailable')+'</p>':''}
-
-        ${[['Articulations',p.articulates],['Crosses',p.crosses],['Stabilizes',p.stabilizes],['attachments',Array.isArray(p.attachments)?p.attachments:null]].map(([title,ids])=>{
-          if(!ids)return '';
-          const related=Array.isArray(ids)?ids:[ids];
-          return '<h3>'+L(title)+'</h3>'+(related.length?related.map(link).join(''):L('No pilot attachment recorded'));
-        }).join('')}
-        ${other.length?'<h3>'+L('Related structures')+'</h3>'+other.map(link).join(''):''}
-        <h3>${L('Sources')}</h3><small>${L('Source summary · independent review pending')} · ${p.reviewed}</small><p>${refs(p.sources)}</p>`;
+        ${profileSources(db,p)}`;
       q('#fa-caption').innerHTML=link(move.joint)+' '+safe(local(move.description))+' '+refs(move.sources);
       q('#fa-roles').innerHTML='<b data-role="selected">'+L('Selected')+' · '+name(id)+'</b>'+Object.entries(move.roles).filter(([,ids])=>ids.length).map(([role,ids])=>'<div><b data-role="'+role+'">'+L(role)+'</b> '+ids.map(link).join('')+'</div>').join('');
       for(const key of move.exercises){

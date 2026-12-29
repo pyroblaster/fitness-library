@@ -210,3 +210,9 @@ Use the same pinned Blender Python setup as the bone exporter. Run `python scrip
 ### Task 10 · Functional Atlas navigation
 
 The canonical route remains `#groups/functional`. A third segment identifies an exact [regional structure](../data/functional-atlas.json) including joints. Directory links use [regional parts](../data/atlas-ankle.json) and one-based atlasId for soft tissue. Bone and ligament links require both regionalId and original source object. Left selections require a verified [right counterpart](../data/atlas-pairs.json) and state the right-only scope. Related joints use existing graph references. Navigation retains the originating selection, pair mode and filters in page memory. A fresh deep link has no prior selection.
+
+#### Task 12 · selection profiles
+
+The [shared reader](../js/functional-atlas.js) uses the existing v2 field names, typed IDs and citations for both atlas views. The Detailed Atlas follows the regional manifest bindings described above. Related profile buttons browse the graph in place and preserve model selection, including joint profiles without a selectable mesh. Grouped records, context-only surfaces and related muscle aliases keep their coverage labels. Missing fields are pending. Joint ROM uses only cited passive group means from the record, with active values pending. No animation endpoints are used.
+
+Detailed profile exercise links require an explicit movement–joint match, completed independent movement review with date and citations, and a resolvable exercise ID from that movement. A role or shared muscle alone is insufficient. None currently qualifies.

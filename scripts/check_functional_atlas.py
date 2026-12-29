@@ -188,8 +188,37 @@ try:
             page.wait_for_selector('#atlasStage canvas')
             page.wait_for_function("key=>document.querySelector('#atlasList [aria-pressed=true]')?.dataset.sourceId===key",arg=key)
 
+        def check_record(key, lang, fields):
+            panel=page.locator(f'#atlasSelection .atlas-profile[data-profile-id="{key}"]')
+            panel.wait_for()
+            profile_data=graph[key]
+            assert panel.locator("h3").first.inner_text()==profile_data["name"][lang]
+            assert profile_data['name']['latin'] in panel.inner_text()
+            for field in fields:
+                dd=panel.locator(f'[data-field="{field}"] + dd')
+                assert dd.count()==1 and dd.inner_text().strip(),(key,field)
+                value=profile_data.get(field)
+                if isinstance(value,dict) and lang in value:
+                    assert value[lang] in dd.inner_text(),(key,field)
+            refs=set(panel.locator('a[href^="https:"]').evaluate_all("aa=>aa.map(a=>a.getAttribute('href'))"))
+            assert {catalogue['sources'][k][1] for k in profile_data['sources']}<=refs
+            assert not panel.locator('[data-profile-exercise]').count()
+            assert ('pending verification' if lang=='en' else 'čekaju provjeru') in panel.inner_text()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            return panel
+
         page.go_back()
         restored('207')
+        fhl_panel=check_record('fhl','en',['origin','insertion','innervation','primary','secondary'])
+        fhl_panel.locator('[data-related-profile="fhlT"]').press('Enter')
+        tendon_panel=check_record('fhlT','en',['muscles','path','attachment','crosses','transmits'])
+        assert graph['fhl']['name']['en'] in tendon_panel.inner_text()
+        assert graph['fhlT']['transmits'][0]['en'] in tendon_panel.inner_text()
+        assert page.evaluate('atlas.chosen.id')==207
+        # A structure relationship is not an exercise endorsement.
+        assert not page.locator('#atlasSelection [data-profile-exercise]').count()
+        tendon_panel.locator('[data-selected-profile]').press('Space')
+        check_record('fhl','en',['originBones'])
         page.click('[data-pick-side=both]')
         assert 'Right side only' in page.inner_text('.atlas-functional')
         profile('fhl').press('Enter')
@@ -199,13 +228,36 @@ try:
         assert page.evaluate('atlas.both&&atlas.chosen.id===207')
         page.click('[data-pick-side=left]')
         assert 'Left-side detail unavailable' in page.inner_text('.atlas-functional')
+        assert not page.locator('.atlas-profile').count()
         profile('fhl').click()
         page.wait_for_selector('#fa-host canvas')
         page.click('#fa-back')
         restored('205')
+        select_entry('tendon','208')
+        check_record('fhlT','en',['muscles','path','attachment','crosses','transmits'])
         select_entry('tendon','296')
+        assert not page.locator('.atlas-profile').count()
         assert 'Related muscle profile only' in page.inner_text('.atlas-functional')
         assert profile('gastro').count()==1
+        select_entry('bone','bone.tibia.r')
+        tibia=check_record('tibia','en',['landmarks','articulates','attachments','joints'])
+        tibia.locator('[data-related-profile="ankle"]').click()
+        ankle=check_record('ankle','en',['actions','planes','axes','rom','active'])
+        assert '13.8°' in ankle.inner_text() and '62.1°' in ankle.inner_text()
+        assert 'Pending documentation' in ankle.locator('[data-field=active] + dd').inner_text()
+        assert 'Plantarflexion' in ankle.inner_text()
+        assert '20–44' in ankle.inner_text() and '674' in ankle.inner_text()
+        assert graph['ankle']['rom']['active'] is None
+        assert ankle.locator('[data-field=rom]+dd a').count()==len(graph['ankle']['rom']['sources'])
+        ankle.locator('[data-related-profile="talus"]').click()
+        talus=check_record('talus','en',['articulates','landmarks'])
+        talus.locator('[data-related-profile="hindfoot"]').click()
+        no_rom=check_record('hindfoot','en',['rom','active'])
+        assert '°' not in no_rom.locator('[data-field=rom]+dd').inner_text()
+        no_rom.locator('[data-selected-profile]').click()
+        tibia.locator('[data-related-profile="ankle"]').click()
+        ankle.locator('[data-related-profile="atfl"]').click()
+        check_record('atfl','en',['attachments','restraint','stabilizes','position'])
         select_entry('bone','bone.talus.r')
         profile('talus').click()
         page.wait_for_selector('#fa-host canvas')
@@ -214,6 +266,7 @@ try:
         restored('bone.talus.r')
         select_entry('ligament','ligament.anterior-talofibular-ligament.r')
         assert profile('ankle').count()==1
+        check_record('atfl','en',['attachments','restraint','stabilizes','position'])
         profile('atfl').click()
         page.wait_for_selector('#fa-host canvas')
         selected('atfl','en')
@@ -227,8 +280,11 @@ try:
         select_entry('ligament','ligament.tibiocalcaneal-ligament.r')
         assert 'Grouped regional profile' in page.inner_text('.atlas-functional')
         assert profile('deltoid').count()==1
+        check_record('deltoid','en',['attachments','restraint','stabilizes','position'])
         select_entry('bone','bone.second-metatarsal-bone.r')
         assert 'Context only' in page.inner_text('.atlas-functional')
+        context=check_record('mt2','en',['landmarks'])
+        assert 'Pending documentation' in context.locator('[data-field=landmarks] + dd').inner_text()
         profile('mt2').click()
         page.wait_for_selector('#fa-host canvas')
         selected('mt2','en')
@@ -260,6 +316,13 @@ try:
             page.locator(f'#anatomyMatches a[href="#groups/functional/{key}"]').click()
             page.wait_for_selector('#fa-host canvas')
             selected(key,lang)
+        page.click('#fa-back')
+        page.wait_for_selector('#atlasStage canvas')
+        select_entry('muscle','207')
+        hr=check_record('fhl','hr',['origin','insertion','innervation','primary'])
+        hr.locator('[data-related-profile="ankle"]').press('Enter')
+        joint=check_record('ankle','hr',['actions','axes','planes','rom'])
+        assert '13,8°' in joint.inner_text()
         page.goto(base+'#groups/functional/bad-id')
         page.wait_for_selector('#groups a[href="#groups/functional"]')
         assert not page.locator('#fa-host canvas').count()
@@ -272,7 +335,7 @@ try:
         selected("atfl","en")
         page.locator("#fa-phase").press("ArrowRight")
         assert not errors,errors
-        print("Regional links, Back, search, coverage, controls, HR/EN, reduced motion, fallback and mobile passed")
+        print("Five profile types, citations, ROM gaps, linked records, navigation, HR/EN, mobile, motion and fallback passed")
         browser.close()
 finally:
     server.shutdown()

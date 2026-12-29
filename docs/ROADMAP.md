@@ -187,3 +187,7 @@ Detailed Atlas selection, four joint regions and bilingual global search now lin
 ### Functional atlas · Task 11
 
 The [v2 data contract](DATA_SCHEMA.md) supports multiple regions and multipart surfaces. The only populated region remains the right foot and ankle. The [schema check](../scripts/check_functional_schema.py) verifies the pilot and a second-region fixture. New regions require sourced anatomy, reviewed attachment references and verified manifest bindings before viewer integration.
+
+### Functional atlas · Task 12
+
+The Detailed Atlas selection panel now displays [source-backed records](../data/functional-atlas.json) for the right ankle pilot. Linked structures and joints open in place with a return to the selected record. The next dependency for contextual exercise links is independent review of the specific movement–exercise references. Unrecorded ROM and attachment details remain pending.
