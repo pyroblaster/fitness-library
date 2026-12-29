@@ -43,6 +43,23 @@
           "hr": "Glava lisne kosti hvatište je lateralne kolateralne sveze. Ne tvori zglobnu plohu tibiofemoralnog zgloba."
         }
       }
+    },
+    "right-hip": {
+      "side": "right",
+      "manifest": null,
+      "sources": [
+        "OS83",
+        "S2b",
+        "S3b"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "landmarks": {
+        "femur": {
+          "en": "The femoral head meets the acetabulum. Capsular ligaments attach around the base of the femoral neck.",
+          "hr": "Glava bedrene kosti uzglobljava se s acetabulom. Sveze zglobne čahure hvataju se oko baze vrata bedrene kosti."
+        }
+      }
     }
   },
   "actionTerms": {
@@ -175,6 +192,10 @@
     "lig": [
       "Ankle ligament attachments",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/"
+    ],
+    "OS83": [
+      "OpenStax · 8.3",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis"
     ]
   },
   "romStudies": {
@@ -1294,7 +1315,8 @@
       "review": "source-summary-pending-independent-review",
       "articulates": [
         "tibia",
-        "patella"
+        "patella",
+        "hipBone"
       ],
       "function": {
         "en": "Proximal context for gastrocnemius. Knee fixed in this model.",
@@ -1306,7 +1328,10 @@
         "acl",
         "pcl",
         "mcl",
-        "lcl"
+        "lcl",
+        "iliofemoral",
+        "pubofemoral",
+        "ischiofemoral"
       ],
       "reviewed": "2026-12-28",
       "links": [
@@ -1317,7 +1342,12 @@
         "acl",
         "pcl",
         "mcl",
-        "lcl"
+        "lcl",
+        "hipBone",
+        "hip",
+        "iliofemoral",
+        "pubofemoral",
+        "ischiofemoral"
       ],
       "region": "right-ankle",
       "side": "right",
@@ -1326,7 +1356,8 @@
         "id": "left-femur"
       },
       "joints": [
-        "knee"
+        "knee",
+        "hip"
       ]
     },
     "mt2": {
@@ -7480,7 +7511,8 @@
         "pcl",
         "mcl",
         "lcl",
-        "rectusFemoris"
+        "rectusFemoris",
+        "semitendinosus"
       ],
       "bones": [
         "femur",
@@ -7494,7 +7526,8 @@
         "pcl",
         "mcl",
         "lcl",
-        "rectusFemoris"
+        "rectusFemoris",
+        "semitendinosus"
       ],
       "rom": null,
       "planes": null,
@@ -7889,6 +7922,667 @@
       "insertion": {
         "en": "Patella via the common quadriceps tendon.",
         "hr": "Iver preko zajedničke tetive kvadricepsa."
+      },
+      "actions": []
+    },
+    "hipBone": {
+      "id": "hipBone",
+      "type": "bone",
+      "name": {
+        "en": "Hip bone (pelvic bone)",
+        "hr": "Zdjelična kost",
+        "latin": "Os coxae"
+      },
+      "sources": [
+        "OS83",
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.hip-bone.r"
+          }
+        ]
+      },
+      "links": [
+        "hip",
+        "femur",
+        "iliopsoas",
+        "gluteMax",
+        "gluteMed",
+        "gluteMin",
+        "adductorLongus",
+        "semitendinosus",
+        "iliofemoral",
+        "pubofemoral",
+        "ischiofemoral"
+      ],
+      "articulates": [
+        "femur"
+      ],
+      "joints": [
+        "hip"
+      ],
+      "attachments": [
+        "iliopsoas",
+        "gluteMax",
+        "gluteMed",
+        "gluteMin",
+        "adductorLongus",
+        "semitendinosus",
+        "iliofemoral",
+        "pubofemoral",
+        "ischiofemoral"
+      ],
+      "landmarks": {
+        "en": "Ilium, ischium and pubis meet at the acetabulum. The ischial tuberosity provides a proximal attachment for the hamstrings.",
+        "hr": "Crijevna, sjedna i preponska kost sastaju se u acetabulu. Sjedna kvrga mjesto je proksimalnog hvatišta stražnje skupine mišića natkoljenice."
+      },
+      "function": {
+        "en": "The acetabulum receives the femoral head. Both hip bones, the sacrum and the coccyx form the bony pelvis.",
+        "hr": "Glava bedrene kosti ulazi u acetabul. Dvije zdjelične kosti, križna i trtična kost čine koštanu zdjelicu."
+      },
+      "actions": [],
+      "note": {
+        "en": "This profile covers the right hip bone. The entire pelvis is not a single bone.",
+        "hr": "Profil prikazuje desnu zdjeličnu kost. Zdjelicu čini više kostiju."
+      }
+    },
+    "hip": {
+      "id": "hip",
+      "type": "joint",
+      "name": {
+        "en": "Hip joint",
+        "hr": "Zglob kuka",
+        "latin": "Articulatio coxae"
+      },
+      "sources": [
+        "OS83",
+        "S2b",
+        "S3b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "hipBone",
+        "femur",
+        "iliopsoas",
+        "gluteMax",
+        "gluteMed",
+        "gluteMin",
+        "adductorLongus",
+        "semitendinosus",
+        "iliofemoral",
+        "pubofemoral",
+        "ischiofemoral"
+      ],
+      "bones": [
+        "hipBone",
+        "femur"
+      ],
+      "associated": [
+        "iliopsoas",
+        "gluteMax",
+        "gluteMed",
+        "gluteMin",
+        "adductorLongus",
+        "semitendinosus",
+        "iliofemoral",
+        "pubofemoral",
+        "ischiofemoral"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "The femoral head turns in the acetabulum. This ball-and-socket joint transfers body weight from the pelvis to the thigh.",
+        "hr": "Glava bedrene kosti okreće se u acetabulu. Ovaj kuglasti zglob prenosi težinu tijela sa zdjelice na natkoljenicu."
+      },
+      "flexion": {
+        "en": "Iliopsoas brings the thigh toward the trunk. Adductor longus can assist.",
+        "hr": "Slabinsko-crijevni mišić približava natkoljenicu trupu. Dugi primicač može pomoći."
+      },
+      "extension": {
+        "en": "Gluteus maximus draws the thigh backward. Semitendinosus contributes from the back of the thigh.",
+        "hr": "Veliki stražnjični mišić pomiče natkoljenicu unatrag. Polutetivni mišić pomaže sa stražnje strane natkoljenice."
+      },
+      "rotation": {
+        "en": "Medial rotation turns the thigh inward and lateral rotation turns it outward. Adductor longus, brevis and magnus can assist either direction depending on foot position.",
+        "hr": "Pri unutarnjoj rotaciji natkoljenica se okreće prema unutra, a pri vanjskoj prema van. Dugi, kratki i veliki primicač mogu pomoći u oba smjera ovisno o položaju stopala."
+      },
+      "abduction": {
+        "en": "Gluteus medius draws the thigh away from the midline.",
+        "hr": "Srednji stražnjični mišić odmiče natkoljenicu od središnje ravnine."
+      },
+      "adduction": {
+        "en": "Adductor longus, brevis and magnus bring the thigh toward the midline.",
+        "hr": "Dugi, kratki i veliki primicač približavaju natkoljenicu središnjoj ravnini."
+      },
+      "stability": {
+        "en": "Active support includes the deep rotators. Piriformis, for example, helps stabilize the hip during postural control.",
+        "hr": "Duboki rotatori sudjeluju u aktivnoj stabilizaciji. Primjerice, kruškoliki mišić pomaže stabilizirati kuk pri održavanju položaja tijela."
+      },
+      "passive": {
+        "en": "The deep socket and acetabular labrum support the femoral head. The three capsular ligaments tighten in extension and help maintain upright stance.",
+        "hr": "Duboka čašica i zglobna usna podupiru glavu bedrene kosti. Tri sveze čahure napinju se u ekstenziji i pomažu pri uspravnom stajanju."
+      }
+    },
+    "iliopsoas": {
+      "id": "iliopsoas",
+      "type": "muscle",
+      "name": {
+        "en": "Iliopsoas (iliacus and psoas major)",
+        "hr": "Slabinsko-crijevni mišić",
+        "latin": "Musculus iliopsoas"
+      },
+      "sources": [
+        "S3b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 249
+          },
+          {
+            "id": 465
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "hip"
+      ],
+      "originBones": [
+        "hipBone"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "hip"
+      ],
+      "origin": {
+        "en": "Iliacus arises in the iliac fossa. Psoas major arises from the vertebrae T12 to L5.",
+        "hr": "Crijevni mišić polazi iz jame crijevne kosti. Veliki slabinski mišić polazi s kralježaka od T12 do L5."
+      },
+      "primary": {
+        "en": "Flexes the thigh at the hip.",
+        "hr": "Savija natkoljenicu u zglobu kuka."
+      },
+      "secondary": {
+        "en": "Assists lateral rotation and helps maintain posture.",
+        "hr": "Pomaže vanjskoj rotaciji i održavanju posture."
+      },
+      "insertion": null,
+      "innervation": null,
+      "actions": [],
+      "note": {
+        "en": "The hip bone link refers to iliacus. The vertebrae are outside this batch.",
+        "hr": "Poveznica na zdjeličnu kost odnosi se na crijevni mišić. Profili kralježaka nisu uključeni u ovu skupinu."
+      }
+    },
+    "gluteMax": {
+      "id": "gluteMax",
+      "type": "muscle",
+      "name": {
+        "en": "Gluteus maximus",
+        "hr": "Veliki stražnjični mišić",
+        "latin": "Musculus gluteus maximus"
+      },
+      "sources": [
+        "S3b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 222
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "hip"
+      ],
+      "originBones": [
+        "hipBone"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "hip"
+      ],
+      "origin": {
+        "en": "Posterior ilium, sacrum and coccyx.",
+        "hr": "Stražnji dio crijevne kosti, križna i trtična kost."
+      },
+      "primary": {
+        "en": "Extends the thigh at the hip.",
+        "hr": "Opruža natkoljenicu u zglobu kuka."
+      },
+      "secondary": null,
+      "insertion": null,
+      "innervation": null,
+      "actions": []
+    },
+    "gluteMed": {
+      "id": "gluteMed",
+      "type": "muscle",
+      "name": {
+        "en": "Gluteus medius",
+        "hr": "Srednji stražnjični mišić",
+        "latin": "Musculus gluteus medius"
+      },
+      "sources": [
+        "S3b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 225
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "hip"
+      ],
+      "originBones": [
+        "hipBone"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "hip"
+      ],
+      "origin": {
+        "en": "Lateral surface of the ilium.",
+        "hr": "Lateralna ploha crijevne kosti."
+      },
+      "primary": {
+        "en": "Abducts the thigh at the hip.",
+        "hr": "Odmiče natkoljenicu u zglobu kuka."
+      },
+      "secondary": null,
+      "insertion": null,
+      "innervation": null,
+      "actions": []
+    },
+    "gluteMin": {
+      "id": "gluteMin",
+      "type": "muscle",
+      "name": {
+        "en": "Gluteus minimus",
+        "hr": "Mali stražnjični mišić",
+        "latin": "Musculus gluteus minimus"
+      },
+      "sources": [
+        "S3b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 228
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "hip"
+      ],
+      "originBones": [
+        "hipBone"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "hip"
+      ],
+      "origin": {
+        "en": "Outer surface of the ilium.",
+        "hr": "Vanjska ploha crijevne kosti."
+      },
+      "primary": null,
+      "secondary": null,
+      "insertion": null,
+      "innervation": null,
+      "actions": [],
+      "note": {
+        "en": "Deep to gluteus medius. The action label in the cited figure requires independent verification before assigning a role.",
+        "hr": "Leži ispod srednjeg stražnjičnog mišića. Oznaka djelovanja na citiranoj slici zahtijeva neovisnu provjeru prije dodjele uloge."
+      }
+    },
+    "adductorLongus": {
+      "id": "adductorLongus",
+      "type": "muscle",
+      "name": {
+        "en": "Adductor longus",
+        "hr": "Dugi primicač",
+        "latin": "Musculus adductor longus"
+      },
+      "sources": [
+        "S3b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 35
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "hip"
+      ],
+      "originBones": [
+        "hipBone"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "hip"
+      ],
+      "origin": {
+        "en": "Pubis near the pubic symphysis.",
+        "hr": "Preponska kost uz preponsku simfizu."
+      },
+      "primary": {
+        "en": "Adducts the thigh.",
+        "hr": "Primicanje natkoljenice."
+      },
+      "secondary": {
+        "en": "Assists hip flexion. Its contribution to rotation depends on foot position.",
+        "hr": "Pomaže fleksiji kuka. Doprinos rotaciji ovisi o položaju stopala."
+      },
+      "insertion": null,
+      "innervation": null,
+      "actions": [],
+      "note": {
+        "en": "Adductor longus helps flex the thigh. Adductor magnus can help extend it. Both can adduct the thigh.",
+        "hr": "Dugi primicač pomaže pri fleksiji natkoljenice, a veliki primicač pri ekstenziji. Oba sudjeluju u primicanju natkoljenice."
+      }
+    },
+    "semitendinosus": {
+      "id": "semitendinosus",
+      "type": "muscle",
+      "name": {
+        "en": "Semitendinosus",
+        "hr": "Polutetivni mišić",
+        "latin": "Musculus semitendinosus"
+      },
+      "sources": [
+        "S3b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 537
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "hip",
+        "knee"
+      ],
+      "originBones": [
+        "hipBone"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "hip",
+        "knee"
+      ],
+      "origin": {
+        "en": "Ischial tuberosity.",
+        "hr": "Sjedna kvrga."
+      },
+      "primary": {
+        "en": "Extends the hip and flexes the knee.",
+        "hr": "Opruža kuk i savija koljeno."
+      },
+      "secondary": null,
+      "insertion": null,
+      "innervation": null,
+      "actions": [],
+      "note": {
+        "en": "One of the proximal hamstrings. Semimembranosus and the long head of biceps femoris do not yet have individual profiles here.",
+        "hr": "Pripada stražnjoj skupini mišića natkoljenice. Poluopnasti mišić i duga glava dvoglavog bedrenog mišića još nemaju zasebne profile."
+      }
+    },
+    "iliofemoral": {
+      "id": "iliofemoral",
+      "type": "ligament",
+      "name": {
+        "en": "Iliofemoral ligament",
+        "hr": "Iliofemoralna sveza",
+        "latin": "Ligamentum iliofemorale"
+      },
+      "sources": [
+        "S2b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "hipBone",
+        "femur",
+        "hip"
+      ],
+      "attachmentBones": [
+        "hipBone",
+        "femur"
+      ],
+      "stabilizes": [
+        "hip"
+      ],
+      "attachments": {
+        "en": "From the hip bone near the acetabular rim to the femur near the base of its neck. Individual attachment footprints are unverified.",
+        "hr": "Od zdjelične kosti uz rub acetabula do bedrene kosti uz bazu njezina vrata. Točne plohe pojedinih hvatišta nisu potvrđene."
+      },
+      "restraint": {
+        "en": "Passive capsular support helps keep the femoral head seated in the socket.",
+        "hr": "Pasivna potpora čahure pomaže zadržati glavu bedrene kosti u čašici."
+      },
+      "position": {
+        "en": "Tightens with hip extension in upright stance.",
+        "hr": "Napinje se pri ekstenziji kuka u uspravnom stavu."
+      },
+      "actions": []
+    },
+    "pubofemoral": {
+      "id": "pubofemoral",
+      "type": "ligament",
+      "name": {
+        "en": "Pubofemoral ligament",
+        "hr": "Pubofemoralna sveza",
+        "latin": "Ligamentum pubofemorale"
+      },
+      "sources": [
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.pubofemoral-ligament.r"
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "femur",
+        "hip"
+      ],
+      "attachmentBones": [
+        "hipBone",
+        "femur"
+      ],
+      "stabilizes": [
+        "hip"
+      ],
+      "attachments": {
+        "en": "From the hip bone near the acetabular rim to the femur near the base of its neck. Individual attachment footprints are unverified.",
+        "hr": "Od zdjelične kosti uz rub acetabula do bedrene kosti uz bazu njezina vrata. Točne plohe pojedinih hvatišta nisu potvrđene."
+      },
+      "restraint": {
+        "en": "Passive capsular support helps keep the femoral head seated in the socket.",
+        "hr": "Pasivna potpora čahure pomaže zadržati glavu bedrene kosti u čašici."
+      },
+      "position": {
+        "en": "Tightens with hip extension in upright stance.",
+        "hr": "Napinje se pri ekstenziji kuka u uspravnom stavu."
+      },
+      "actions": []
+    },
+    "ischiofemoral": {
+      "id": "ischiofemoral",
+      "type": "ligament",
+      "name": {
+        "en": "Ischiofemoral ligament",
+        "hr": "Ishiofemoralna sveza",
+        "latin": "Ligamentum ischiofemorale"
+      },
+      "sources": [
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hip",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.ischiofemoral-ligament.r"
+          }
+        ]
+      },
+      "links": [
+        "hipBone",
+        "femur",
+        "hip"
+      ],
+      "attachmentBones": [
+        "hipBone",
+        "femur"
+      ],
+      "stabilizes": [
+        "hip"
+      ],
+      "attachments": {
+        "en": "From the hip bone near the acetabular rim to the femur near the base of its neck. Individual attachment footprints are unverified.",
+        "hr": "Od zdjelične kosti uz rub acetabula do bedrene kosti uz bazu njezina vrata. Točne plohe pojedinih hvatišta nisu potvrđene."
+      },
+      "restraint": {
+        "en": "Passive capsular support helps keep the femoral head seated in the socket.",
+        "hr": "Pasivna potpora čahure pomaže zadržati glavu bedrene kosti u čašici."
+      },
+      "position": {
+        "en": "Tightens with hip extension in upright stance.",
+        "hr": "Napinje se pri ekstenziji kuka u uspravnom stavu."
       },
       "actions": []
     }

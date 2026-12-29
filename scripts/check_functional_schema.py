@@ -295,6 +295,34 @@ if __name__ == '__main__':
     assert all(not graph[key]['geometry']['parts'] for key in ('mcl','patellarT','quadT','knee'))
     assert graph['quadT']['insertionBones']==graph['patellarT']['originBones']==['patella']
     assert graph['patellarT']['insertionBones']==['tibia']
+    hip_region = data['regions']['right-hip']
+    hip = graph['hip']
+    hip_records = [p for p in graph.values() if p['region']=='right-hip']
+    assert len(hip_records)==11 and set(hip_region['landmarks'])=={'femur'}
+    localized(hip_region['landmarks']['femur'],LANGUAGES,'hip.femur')
+    assert set(hip_region['sources'])<=set(data['sources'])
+    assert set(hip['bones'])=={'hipBone','femur'} and hip_region['manifest'] is None
+    assert hip['rom'] is None and not any(m['joint']=='hip' for m in data['movements'])
+    for field in ('flexion','extension','rotation','abduction','adduction','stability','passive'):
+        localized(hip[field],LANGUAGES,field)
+    surfaces=set()
+    for entry in hip_records:
+        assert entry['side']=='right' and entry['reviewed'] is None and not entry.get('actions')
+        assert entry['sources'] and entry['review']=='pending-independent-review'
+        if entry['type']=='ligament':
+            assert set(entry['attachmentBones'])==set(hip['bones'])
+            assert entry['stabilizes']==['hip'] and entry['sources'][0]=='S2b'
+        if entry['type']=='muscle':
+            assert 'hip' in entry['crosses'] and 'S3b' in entry['sources']
+        for part in entry['geometry']['parts']:
+            target=pairs[part['id']]
+            assert target['side']=='right' and target['type']==entry['type']
+            assert part['id'] not in surfaces
+            surfaces.add(part['id'])
+    assert len(surfaces)==10 and not graph['iliofemoral']['geometry']['parts']
+    assert len(graph['iliopsoas']['geometry']['parts'])==2
+    assert graph['semitendinosus']['originBones']==['hipBone']
+    assert 'semitendinosus' in graph['knee']['associated']
     from build_left_ankle import generate
     assert sum(p['side']=='left' for p in data['structures'].values())==52
     assert {p['id'] for p in data['structures'].values() if p['type']=='joint' and p['side']=='left'}=={

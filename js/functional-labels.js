@@ -1,4 +1,12 @@
 const functionalLabels={
+ 'Capsular support':'Potpora zglobne čahure',
+ 'Active stability':'Aktivna stabilizacija',
+ 'Rotation':'Rotacija',
+ 'Adduction':'Adukcija',
+ 'Abduction':'Abdukcija',
+ 'Hip landmarks':'Orijentiri kuka',
+ 'Hip profiles':'Profili kuka',
+ 'Right hip and pelvis':'Desni kuk i zdjelica',
  'Right knee':'Desno koljeno',
  'Knee landmarks':'Orijentiri koljena',
  'Active flexion':'Aktivna fleksija',

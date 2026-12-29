@@ -199,3 +199,7 @@ Source keys follow the [regional catalogue](../data/functional-atlas.json). Open
 ### Right knee - Task 18
 
 [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) supports the joint, bone relationships and ligament restraints. [OpenStax 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) (S3b) supports quadriceps and hamstring actions and the extensor pathway. The patellar tendon profile uses the synonym patellar ligament for the portion below the patella. Source summaries await independent review. Atlas surfaces identify structures only. No component tendon or meniscopatellar ligament was substituted for a missing standalone mesh.
+
+### Task 19 - Right hip and pelvis
+
+[OpenStax 8.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis) (OS83) covers pelvic composition and landmarks. [OpenStax 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) (S3b) supports the muscle summaries. The gluteus minimus action in Figure 11.30 needs independent verification. Its role remains pending. [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) supports the acetabular labrum and shared capsular attachments and tension in extension. Exact band footprints are unverified. S1 identifies the original model and its mesh IDs.

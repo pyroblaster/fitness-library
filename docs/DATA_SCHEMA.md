@@ -238,3 +238,7 @@ The [shared rig](../js/motion-pose.js) uses +X anatomical left, +Y superior and 
 The [catalogue](../data/functional-atlas.json) shares the existing right femur, tibia and fibula with the ankle. Region landmarks add localized knee details and sources to those three records. Only the original regional relations are eligible for copying into the left ankle. The fibular head anchors the LCL outside the joint surfaces. The optional tendon originBones field connects the patellar tendon to the patella.
 
 The nine right-knee IDs use the existing functional profile route. There is no regional mesh or action rig. geometry.parts stores exact typed IDs in the [pair index](../data/atlas-pairs.json) where verified. The joint uses separate flexion, extension and passive summaries. Exercises, strain values and joint ROM are unassigned.
+
+### Task 19 - Hip and pelvis
+
+The [catalogue](../data/functional-atlas.json) reuses the femur and its existing ankle and knee relationships. The right-hip region adds a localized proximal landmark description for that bone. Eleven new records share the static knee profile reader. Hip action text has separate rotation, abduction, adduction, active stability and passive fields. No animation, ROM or exercise mapping is assigned. Both verified muscle IDs for iliacus and psoas major resolve to one iliopsoas profile. The ischial attachment of semitendinosus links to the hip bone. Its reciprocal joint links include the knee.

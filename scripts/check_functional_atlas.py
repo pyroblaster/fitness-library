@@ -434,7 +434,47 @@ try:
                 assert profile(key).count()==1
                 check_record(key,'en',['attachments','restraint'] if p['type']=='ligament' else [])
                 assert profile('knee').count()==1
-        page.click('#atlasJoints [href$="/knee"]')
+        for key,p in graph.items():
+            if p['region']!='right-hip':
+                continue
+            for mesh in p['geometry']['parts']:
+                select_entry(p['type'],str(mesh['id']))
+                assert profile(key).count()==1
+                check_record(key,'en',['attachments','restraint'] if p['type']=='ligament' else [])
+                assert profile('hip').count()==1
+        page.click('#atlasJoints [href$="/hip"]')
+        def check_hip(lang):
+            page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['hip']['name'][lang])
+            assert page.locator('#fa-list option').count()==11
+            for field in ('flexion','extension','rotation','abduction','adduction','stability','passive'):
+                assert graph['hip'][field][lang] in page.inner_text(f'[data-field={field}]+dd')
+            for key,record in graph.items():
+                if record['region']!='right-hip':
+                    continue
+                page.select_option('#fa-list',key)
+                page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=record['name'][lang])
+                assert record['name']['latin'] in page.inner_text('#fa-profile')
+                assert not page.locator('#fa-host canvas,#fa-play').count()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][k][1]+'"]').count() for k in record['sources'])
+            page.select_option('#fa-list','iliofemoral')
+            page.wait_for_selector('#fa-profile [data-field=geometry]')
+            assert page.inner_text('[data-field=geometry]+dd').strip()
+        check_hip('en')
+        page.goto(base+'#groups/functional/hip')
+        page.set_viewport_size(dict(width=1440,height=900))
+        page.click('button[lang="hr"]')
+        page.click('#themeToggle')
+        check_hip('hr')
+        page.locator('#fa-profile a[href$="/femur"]').first.press('Enter')
+        page.wait_for_selector('#fa-host canvas')
+        assert catalogue['regions']['right-hip']['landmarks']['femur']['hr'] in page.inner_text('[data-field=hip]+dd')
+        page.locator('#fa-profile a[href$="/knee"]').first.click()
+        page.wait_for_selector('#fa-profile [data-field=passive]')
+        page.click('button[lang="en"]')
+        page.click('#themeToggle')
+        page.set_viewport_size(dict(width=390,height=844))
+        page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['knee']['name']['en'])
         page.wait_for_selector('#fa-profile [data-field=passive]')
         assert page.locator('#fa-list option').count()==9
         assert not page.locator('#fa-play,#fa-host canvas').count()

@@ -217,3 +217,7 @@ The [regional viewer](../js/functional-atlas.js) now shares all eight authored a
 ### Functional atlas - Task 18
 
 Twelve right knee structures are covered, including three existing shared bones. Standalone MCL, patellar tendon and common quadriceps tendon surfaces await exact source mapping. Hamstrings and the three vasti have group context only. Independent review and source-verified IDs are the next dependencies for additional profiles.
+
+### Functional atlas - Task 19
+
+The right hip batch contains 11 new records and the shared femur. Ten existing surfaces are linked. The iliofemoral ligament is text-only. Next gaps are independent review, a confirmed iliofemoral surface, gluteus minimus action and insertion evidence, then the remaining proximal hamstrings and adductors.
