@@ -1,0 +1,251 @@
+"""Validate functional catalogue v2 and the inverse fields used by the static pilot."""
+import copy
+import datetime
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import urlparse
+
+if not __debug__:
+    raise RuntimeError('Run validation with assertions enabled')
+
+ROOT = Path(__file__).resolve().parents[1]
+PENDING = 'source-summary-pending-independent-review'
+ROLE_TYPES = {'prime': 'muscle', 'assist': 'muscle', 'opposing': 'muscle',
+              'transfer': 'tendon', 'support': 'bone', 'passive': 'ligament'}
+# Relation name -> expected target type(s). "attachments" on ligaments is localized prose.
+FIELDS = {
+    'muscle': {'originBones': 'bone', 'insertionBones': 'bone', 'tendons': 'tendon', 'crosses': 'joint'},
+    'tendon': {'muscles': 'muscle', 'insertionBones': 'bone', 'crosses': 'joint'},
+    'ligament': {'attachmentBones': 'bone', 'stabilizes': 'joint'},
+    'bone': {'joints': 'joint', 'articulates': 'bone', 'attachments': ('muscle', 'tendon', 'ligament')},
+    'joint': {'bones': 'bone', 'associated': ('muscle', 'tendon', 'ligament')},
+}
+ATTACHMENTS = ('originBones', 'insertionBones', 'attachmentBones')
+LANGUAGES = {'hr', 'en'}
+PILOT = set("""tibia fibula talus heel mt1 proximal distal sesamoids navicular cuboid medial
+intermediate lateral femur ankle hindfoot mtp ip fhl fhlT ehl ehlT gastro soleus achilles
+ta taT tp tpT fl flT fb fbT atfl cfl deltoid""".split())
+PILOT.update(f'{base}{n}' for base in ('mt', 'proximal', 'middle', 'distal') for n in range(2, 6))
+
+
+def read(name):
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError(f'Duplicate key in {name}')
+        return obj
+    return json.loads((ROOT/'data'/f'{name}.json').read_text(encoding='utf8'), object_pairs_hook=unique)
+
+
+def identifiers(values, valid, field):
+    assert isinstance(values, list) and all(isinstance(v, str) for v in values), field
+    assert len(set(values)) == len(values) and set(values) <= valid, field
+    return set(values)
+
+
+def localized(value, keys, field):
+    assert isinstance(value, dict) and set(value) == keys, field
+    assert all(isinstance(v, str) and v.strip() for v in value.values()), field
+
+
+def validate(db, manifests, exercises):
+    assert type(db['version']) is int and db['version'] == 2 and db['region'] == 'right-ankle'
+    assert db['regions'][db['region']]['manifest'] == 'atlas-ankle'
+    graph, regions, sources = db['structures'], db['regions'], db['sources']
+    assert PILOT <= graph.keys() and db['roleTypes'] == ROLE_TYPES
+    for code, (title, url) in sources.items():
+        assert code and title.strip() and urlparse(url).scheme == 'https' and urlparse(url).netloc, code
+
+    def evidence(record):
+        assert identifiers(record['sources'], sources.keys(), 'sources')
+        assert record['review'] in {PENDING, 'pending-independent-review', 'independently-reviewed'}
+        if record['reviewed'] is None:
+            assert record['review'] == 'pending-independent-review'
+        else:
+            assert datetime.date.fromisoformat(record['reviewed'])
+
+    # IDs identify catalogue nodes. A manifest can repeat an ID across distinct source parts.
+    bound = set()
+    atlas = read('atlas')
+    aliases = set()
+    for region, entry in regions.items():
+        assert re.fullmatch('[a-z][a-z0-9-]*', region)
+        assert entry['side'] in {'left', 'right', 'midline', 'mixed'}
+        assert entry['attachmentScope'] == 'bone-only' and entry['landmarkIds'] is None
+        assert identifiers(entry['sources'], sources.keys(), region)
+        if entry['manifest'] is None:
+            continue
+        assert re.fullmatch('atlas-[a-z0-9-]+', entry['manifest']), region
+        manifest = manifests[entry['manifest']]
+        assert manifest['region'] == region and manifest['parts']
+        parts = set()
+        for part in manifest['parts']:
+            key = part['id']
+            assert graph[key]['region'] == region and graph[key]['type'] != 'joint', key
+            assert part['source'] and (part['source'], part['atlasId']) not in parts, key
+            if region == db['region']:
+                assert part['source'].endswith('.r'), key
+            if part['atlasId'] is not None:
+                code = part['atlasId']
+                assert type(code) is int and code not in aliases and 1 <= code <= len(atlas), key
+                aliases.add(code)
+                row = atlas[code-1]
+                assert row['name'] == part['source'][:-2] and row['side'] == graph[key]['side'], key
+            parts.add((part['source'], part['atlasId']))
+            bound.add(key)
+
+    links = defaultdict(set)
+    actions = defaultdict(set)
+    attached = defaultdict(set)
+    associated = defaultdict(set)
+    relation_names = set().union(*FIELDS.values())
+    for key, p in graph.items():
+        kind = p['type']
+        if key in PILOT:
+            assert p['region'] == db['region'] and p['side'] == 'right', key
+        assert key == p['id'] and re.fullmatch('[A-Za-z][A-Za-z0-9_-]*', key), key
+        assert kind in FIELDS and p['region'] in regions, key
+        localized(p['name'], LANGUAGES | {'latin'}, key)
+        evidence(p)
+        assert p.get('status', 'profile') in {'profile', 'context'}
+        side = p['side']
+        assert side in {'right', 'left', 'midline'} and regions[p['region']]['side'] in {side, 'mixed'}, key
+        peer = p['counterpart']
+        assert set(peer) == {'status', 'id'}, key
+        if peer['status'] == 'paired':
+            other = graph[peer['id']]
+            assert other['type'] == kind and {side, other['side']} == {'left', 'right'}, key
+            assert other['counterpart'] == {'status':'paired', 'id':key}, key
+        else:
+            assert peer['status'] in {'midline', 'unilateral', 'not-catalogued', 'unknown'} and peer['id'] is None
+            assert (side == 'midline') == (peer['status'] == 'midline'), key
+
+        # No relation can silently migrate to another tissue type.
+        for field in relation_names - FIELDS[kind].keys():
+            if field in p:
+                assert field == 'attachments' and kind == 'ligament'
+        for field, targets in FIELDS[kind].items():
+            ids = identifiers(p[field], graph.keys(), f'{key}.{field}')
+            allowed = (targets, ) if isinstance(targets, str) else targets
+            for target in ids:
+                dest = graph[target]
+                assert key != target and dest['type'] in allowed, (key, field, target)
+                assert {side, dest['side']} != {'left', 'right'}, (key, field, target)
+                links[key].add(target)
+                links[target].add(key)
+                if field in ATTACHMENTS:
+                    attached[target].add(key)
+                if field in ('crosses', 'stabilizes'):
+                    associated[target].add(key)
+                if field in ('bones', 'joints'):
+                    reverse = 'bones' if field == 'joints' else 'joints'
+                    assert key in dest[reverse], (key, field, target)
+                if field == 'articulates':
+                    assert key in dest['articulates'], (key, target)
+                if field in ('muscles', 'tendons'):
+                    reverse = 'muscles' if field == 'tendons' else 'tendons'
+                    assert key in dest[reverse], (key, target)
+        if kind == 'joint':
+            assert len(p['bones']) >= 2
+            if p['rom'] is not None:
+                assert identifiers(p['rom']['sources'], sources.keys(), key)
+        if kind == 'ligament':
+            assert len(p['attachmentBones']) >= 2, key
+            localized(p['attachments'], LANGUAGES, key)
+        for field, value in p.items():
+            if isinstance(value, dict) and LANGUAGES.intersection(value) and field != 'name':
+                localized(value, LANGUAGES, key+'.'+field)
+
+    move_ids = set()
+    for movement in db['movements']:
+        key, joint = movement['id'], movement['joint']
+        assert re.fullmatch('[a-z][a-z0-9-]*', key) and key not in move_ids and key not in graph, key
+        move_ids.add(key)
+        assert graph[joint]['type'] == 'joint' and graph[joint]['region'] == movement['region'], key
+        if movement['region'] == db['region']:
+            assert movement['animation'] == 'right.'+key and movement['rig'] == joint, key
+        evidence(movement)
+        for field in ('name', 'description'):
+            localized(movement[field], LANGUAGES, key+'.'+field)
+        identifiers(movement['exercises'], exercises, key)
+        assert movement['roles'].keys() == ROLE_TYPES.keys(), key
+        assigned = set()
+        for role, ids in movement['roles'].items():
+            for member in identifiers(ids, graph.keys(), key+'.'+role):
+                assert graph[member]['type'] == ROLE_TYPES[role] and member not in assigned, (key, member)
+                assert {graph[joint]['side'], graph[member]['side']} != {'left', 'right'}
+                if ROLE_TYPES[role] == 'bone':
+                    assert member in graph[joint]['bones'], (key, member)
+                assigned.add(member)
+                actions[member].add((key, role))
+    assert {m['id'] for m in db['movements'] if m['region'] == db['region']} == {
+        'plantar', 'dorsi', 'invert', 'evert', 'mtp-flex', 'mtp-extend', 'ip-flex', 'ip-extend'
+    }
+    for key, p in graph.items():
+        assert identifiers(p['links'], graph.keys(), key+'.links') == links[key], key
+        if p['type'] == 'bone':
+            assert set(p['attachments']) == attached[key], key
+        if p['type'] == 'joint':
+            assert set(p['associated']) == associated[key], key
+        reverse = [(a['movement'], a['role']) for a in p.get('actions', [])]
+        assert len(set(reverse)) == len(reverse) and set(reverse) == actions[key], key
+        if p['region'] == 'right-ankle':
+            assert (key in bound) == (p['type'] != 'joint'), key
+    return sum(map(len, attached.values())), sum(map(len, actions.values()))
+
+
+def check_fixtures(data, assets, exercises):
+    # Synthetic copies exist only in this test. They exercise another region without a mesh.
+    example = copy.deepcopy(data)
+    example['regions']['test-region'] = dict(example['regions']['right-ankle'], manifest=None, side='mixed')
+    nodes = example['structures']
+    for side, other in [('left', 'right'), ('right', 'left')]:
+        nodes[side] = dict(nodes['fhl'], id=side, region='test-region', side=side,
+                           counterpart={'status':'paired', 'id':other}, links=[], actions=[],
+                           originBones=[], insertionBones=[], tendons=[], crosses=[])
+    validate(example, assets, exercises)
+
+    def rejected(name, change):
+        altered, meshes = copy.deepcopy(example), copy.deepcopy(assets)
+        change(altered['structures'], altered['movements'][0], meshes['atlas-ankle']['parts'])
+        try:
+            validate(altered, meshes, exercises)
+        except (AssertionError, KeyError, TypeError, ValueError):
+            return
+        raise AssertionError('Accepted malformed '+name)
+
+    rejected('counterpart', lambda g, m, p: g['left']['counterpart'].update(id='left'))
+    rejected('nonreciprocal side', lambda g, m, p: g['right']['counterpart'].update(status='unknown', id=None))
+    rejected('unknown source key', lambda g, m, p: g['fhl'].update(sources=['not-a-source']))
+    rejected('unnamed Latin label', lambda g, m, p: g['talus']['name'].update(latin=''))
+    rejected('invalid review', lambda g, m, p: g['atfl'].update(review='unverified-claim'))
+    rejected('incorrect attachment type', lambda g, m, p: g['fhl'].update(originBones=['ankle']))
+    rejected('orphan attachment ID', lambda g, m, p: g['fhl'].update(originBones=['missing']))
+    rejected('wrong side', lambda g, m, p: g['left'].update(side='right'))
+    rejected('missing attachment inverse', lambda g, m, p: g['fibula']['attachments'].remove('fhl'))
+    rejected('missing joint inverse', lambda g, m, p: g['talus']['joints'].remove('ankle'))
+    rejected('missing stabilizer inverse', lambda g, m, p: g['ankle']['associated'].remove('atfl'))
+    rejected('muscle tendon mismatch', lambda g, m, p: g['fhlT'].update(muscles=[]))
+    rejected('invalid role tissue', lambda g, m, p: m['roles']['prime'].append('talus'))
+    rejected('unrelated support bone', lambda g, m, p: m['roles']['support'].append('distal'))
+    rejected('stale movement inverse', lambda g, m, p: g['fhl'].update(actions=[]))
+    rejected('extra reverse edge', lambda g, m, p: g['mt2']['links'].append('atfl'))
+    rejected('duplicate part', lambda g, m, p: p.append(p[0]))
+    rejected('unknown structure', lambda g, m, p: p[0].update(id='missing'))
+    rejected('legacy animation', lambda g, m, p: m.update(animation='right.wrong'))
+    rejected('wrong joint', lambda g, m, p: m.update(joint='fhl'))
+    rejected('stale part alias', lambda g, m, p: p[0].update(atlasId=207))
+    rejected('unsupported landmark claim', lambda g, m, p: g['mt2'].update(landmarks={'hr':'x'}))
+    rejected('exercise reference', lambda g, m, p: m['exercises'].append('missing'))
+
+
+if __name__ == '__main__':
+    data = read('functional-atlas')
+    assets = {r['manifest']:read(r['manifest']) for r in data['regions'].values() if r['manifest']}
+    exercise_ids = {e['id'] for e in read('exercises')['exercises']}
+    attachments, roles = validate(data, assets, exercise_ids)
+    check_fixtures(data, assets, exercise_ids)
+    print(f"v2: {len(data['structures'])} structures, {attachments} checked bone attachments, "
+          f"{roles} reciprocal roles, multiple regions and malformed input checks passed.")

@@ -5,29 +5,24 @@ import json
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from check_functional_schema import read, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 import gzip
 import hashlib
 
-catalogue = json.loads((ROOT/"data/functional-atlas.json").read_text(encoding="utf-8"))
-manifest = json.loads((ROOT/"data/atlas-ankle.json").read_text(encoding="utf-8"))
+catalogue = read("functional-atlas")
+manifest = read("atlas-ankle")
 raw = gzip.decompress((ROOT/"assets/atlas-ankle.bin.gz").read_bytes())
 assert hashlib.sha256(raw).hexdigest()==manifest["sha256"]
 assert (ROOT/"assets/CC-BY-SA-4.0.txt").is_file()
 graph = catalogue["structures"]
-assert {p["id"] for p in manifest["parts"]}=={k for k,v in graph.items() if v["type"]!="joint"}
 exercises = {e["id"] for e in json.loads((ROOT/"data/exercises.json").read_text(encoding="utf-8"))["exercises"]}
-for key,entry in graph.items():
-    assert key==entry["id"] and entry["sources"]
-    assert set(entry["sources"])<=catalogue["sources"].keys()
-    assert all(key in graph[n]["links"] for n in entry["links"])
-    assert all(entry["name"][lang] for lang in ("hr","en","latin"))
-for m in catalogue["movements"]:
-    assert m["joint"] in graph and set(m["exercises"])<=exercises
-    assert set(m["sources"])<=catalogue["sources"].keys()
-    assert all(k in graph for ids in m["roles"].values() for k in ids)
-    assert all(m[key][lang] for key in ("description","name") for lang in ("hr","en"))
+assets = {"atlas-ankle": manifest}
+for region in catalogue["regions"].values():
+    if region["manifest"] and region["manifest"] not in assets:
+        assets[region["manifest"]] = read(region["manifest"])
+validate(catalogue, assets, exercises)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

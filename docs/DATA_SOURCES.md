@@ -183,3 +183,7 @@ The [pairing index](../data/atlas-pairs.json) combines the [tissue inventory](..
 A source check with Blender scripts disabled confirmed that the unsuffixed Iliocostalis colli object and its right peer share the same mesh data with opposite transform determinants. Row 253 lies entirely at positive atlas X and corresponds vertex by vertex to 254 within one 0.1 mm grid step. Its original mid tag remains in atlasSide. The two parietal bones have different mesh data blocks, corroborated as a pair by the bilateral bone export registration, head region, sided source IDs and corresponding bounds.
 
 No unilateral or unresolved **exported** objects remain. The ligament inventory excludes the unresolved head-of-rib and ulnopisiform pairs and the lateral temporomandibular pair with conflicting side evidence. They have no selectable IDs here. The pilot’s right-only joint profiles and grouped regional aliases are outside this directory.
+
+### Task 11 · functional relationships
+
+The [v2 records](../data/functional-atlas.json) retain the existing right-ankle summaries and citations. Bone-to-joint references invert the existing joint membership lists. Attachment checks establish that cited records reference existing bone IDs in both directions. Independent verification of the anatomical claims and insertion landmarks is pending. Movement roles remain illustrative and unreviewed. No new clinical source or left-side profile was introduced.

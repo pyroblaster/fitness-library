@@ -1,6 +1,25 @@
 {
-  "version": 1,
+  "version": 2,
   "region": "right-ankle",
+  "regions": {
+    "right-ankle": {
+      "side": "right",
+      "manifest": "atlas-ankle",
+      "sources": [
+        "S1"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null
+    }
+  },
+  "roleTypes": {
+    "prime": "muscle",
+    "assist": "muscle",
+    "opposing": "muscle",
+    "passive": "ligament",
+    "support": "bone",
+    "transfer": "tendon"
+  },
   "sources": {
     "S1": [
       "Z-Anatomy · BodyParts3D",
@@ -133,6 +152,15 @@
         "talus",
         "tp",
         "ankle"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
+        "ankle"
       ]
     },
     "fibula": {
@@ -197,6 +225,15 @@
         "talus",
         "tibia",
         "tp",
+        "ankle"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
         "ankle"
       ]
     },
@@ -264,6 +301,16 @@
         "tibia",
         "ankle",
         "hindfoot"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
+        "ankle",
+        "hindfoot"
       ]
     },
     "heel": {
@@ -322,6 +369,15 @@
         "gastro",
         "soleus",
         "talus",
+        "hindfoot"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
         "hindfoot"
       ]
     },
@@ -382,6 +438,15 @@
         "ta",
         "taT",
         "mtp"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
+        "mtp"
       ]
     },
     "proximal": {
@@ -439,6 +504,16 @@
         "mt1",
         "mtp",
         "ip"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
+        "mtp",
+        "ip"
       ]
     },
     "distal": {
@@ -494,6 +569,15 @@
         "fhlT",
         "proximal",
         "ip"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
+        "ip"
       ]
     },
     "sesamoids": {
@@ -540,6 +624,15 @@
       "links": [
         "mt1",
         "mtp"
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": [
+        "mtp"
       ]
     },
     "navicular": {
@@ -582,7 +675,14 @@
         "talus",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "cuboid": {
       "id": "cuboid",
@@ -622,7 +722,14 @@
         "mt5",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "medial": {
       "id": "medial",
@@ -668,7 +775,14 @@
         "taT",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "intermediate": {
       "id": "intermediate",
@@ -708,7 +822,14 @@
         "navicular",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "lateral": {
       "id": "lateral",
@@ -748,7 +869,14 @@
         "navicular",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "femur": {
       "id": "femur",
@@ -780,7 +908,14 @@
       "links": [
         "gastro",
         "tibia"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "mt2": {
       "id": "mt2",
@@ -816,7 +951,14 @@
         "proximal2",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "proximal2": {
       "id": "proximal2",
@@ -847,7 +989,14 @@
       "links": [
         "middle2",
         "mt2"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "middle2": {
       "id": "middle2",
@@ -878,7 +1027,14 @@
       "links": [
         "distal2",
         "proximal2"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "distal2": {
       "id": "distal2",
@@ -907,7 +1063,14 @@
       "reviewed": "2026-12-28",
       "links": [
         "middle2"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "mt3": {
       "id": "mt3",
@@ -943,7 +1106,14 @@
         "proximal3",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "proximal3": {
       "id": "proximal3",
@@ -974,7 +1144,14 @@
       "links": [
         "middle3",
         "mt3"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "middle3": {
       "id": "middle3",
@@ -1005,7 +1182,14 @@
       "links": [
         "distal3",
         "proximal3"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "distal3": {
       "id": "distal3",
@@ -1034,7 +1218,14 @@
       "reviewed": "2026-12-28",
       "links": [
         "middle3"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "mt4": {
       "id": "mt4",
@@ -1070,7 +1261,14 @@
         "proximal4",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "proximal4": {
       "id": "proximal4",
@@ -1101,7 +1299,14 @@
       "links": [
         "middle4",
         "mt4"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "middle4": {
       "id": "middle4",
@@ -1132,7 +1337,14 @@
       "links": [
         "distal4",
         "proximal4"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "distal4": {
       "id": "distal4",
@@ -1161,7 +1373,14 @@
       "reviewed": "2026-12-28",
       "links": [
         "middle4"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "mt5": {
       "id": "mt5",
@@ -1197,7 +1416,14 @@
         "fb",
         "fbT",
         "proximal5"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "proximal5": {
       "id": "proximal5",
@@ -1228,7 +1454,14 @@
       "links": [
         "middle5",
         "mt5"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "middle5": {
       "id": "middle5",
@@ -1259,7 +1492,14 @@
       "links": [
         "distal5",
         "proximal5"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "distal5": {
       "id": "distal5",
@@ -1288,7 +1528,14 @@
       "reviewed": "2026-12-28",
       "links": [
         "middle5"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "joints": []
     },
     "ankle": {
       "id": "ankle",
@@ -1396,7 +1643,13 @@
         "tibia",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "hindfoot": {
       "id": "hindfoot",
@@ -1461,7 +1714,13 @@
         "talus",
         "tp",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "mtp": {
       "id": "mtp",
@@ -1513,7 +1772,13 @@
         "mt1",
         "proximal",
         "sesamoids"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "ip": {
       "id": "ip",
@@ -1563,7 +1828,13 @@
         "fhl",
         "fhlT",
         "proximal"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "fhl": {
       "id": "fhl",
@@ -1655,7 +1926,13 @@
         "hindfoot",
         "ip",
         "mtp"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "fhlT": {
       "id": "fhlT",
@@ -1741,7 +2018,13 @@
         "hindfoot",
         "ip",
         "mtp"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "ehl": {
       "id": "ehl",
@@ -1830,7 +2113,13 @@
         "fibula",
         "ip",
         "mtp"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "ehlT": {
       "id": "ehlT",
@@ -1913,7 +2202,13 @@
         "ehl",
         "ip",
         "mtp"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "gastro": {
       "id": "gastro",
@@ -1982,7 +2277,13 @@
         "ankle",
         "femur",
         "heel"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "soleus": {
       "id": "soleus",
@@ -2050,7 +2351,13 @@
         "fibula",
         "heel",
         "tibia"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "achilles": {
       "id": "achilles",
@@ -2107,7 +2414,13 @@
         "gastro",
         "heel",
         "soleus"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "ta": {
       "id": "ta",
@@ -2185,7 +2498,13 @@
         "mt1",
         "taT",
         "tibia"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "taT": {
       "id": "taT",
@@ -2257,7 +2576,13 @@
         "medial",
         "mt1",
         "ta"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "tp": {
       "id": "tp",
@@ -2345,7 +2670,13 @@
         "navicular",
         "tibia",
         "tpT"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "tpT": {
       "id": "tpT",
@@ -2425,7 +2756,13 @@
         "mt4",
         "navicular",
         "tp"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "fl": {
       "id": "fl",
@@ -2499,7 +2836,13 @@
         "hindfoot",
         "medial",
         "mt1"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "flT": {
       "id": "flT",
@@ -2567,7 +2910,13 @@
         "hindfoot",
         "medial",
         "mt1"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "fb": {
       "id": "fb",
@@ -2639,7 +2988,13 @@
         "fibula",
         "hindfoot",
         "mt5"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "fbT": {
       "id": "fbT",
@@ -2705,7 +3060,13 @@
         "fb",
         "hindfoot",
         "mt5"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "atfl": {
       "id": "atfl",
@@ -2761,7 +3122,13 @@
         "ankle",
         "fibula",
         "talus"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "cfl": {
       "id": "cfl",
@@ -2820,7 +3187,13 @@
         "fibula",
         "heel",
         "hindfoot"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     },
     "deltoid": {
       "id": "deltoid",
@@ -2882,7 +3255,13 @@
         "navicular",
         "talus",
         "tibia"
-      ]
+      ],
+      "region": "right-ankle",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      }
     }
   },
   "movements": [
@@ -2946,7 +3325,10 @@
         "S8",
         "S4",
         "S5"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "dorsi",
@@ -2998,7 +3380,10 @@
         "leg",
         "S8",
         "S5"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "invert",
@@ -3051,7 +3436,10 @@
         "hind",
         "S4",
         "S5"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "evert",
@@ -3099,7 +3487,10 @@
         "S8",
         "hind",
         "medial"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "mtp-flex",
@@ -3142,7 +3533,10 @@
         "S8",
         "S4",
         "toe"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "mtp-extend",
@@ -3185,7 +3579,10 @@
         "S8",
         "S4",
         "toe"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "ip-flex",
@@ -3227,7 +3624,10 @@
         "S8",
         "S4",
         "toe"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "ip-extend",
@@ -3269,7 +3669,10 @@
         "S8",
         "S4",
         "toe"
-      ]
+      ],
+      "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
     }
   ]
 }

@@ -183,3 +183,7 @@ The [Detailed Atlas](../README.md) uses the [counterpart index](../data/atlas-pa
 ### Functional atlas · Task 10
 
 Detailed Atlas selection, four joint regions and bilingual global search now link directly to the regional viewer. The [current catalogue](../data/functional-atlas.json) covers the right foot and ankle, with 36 profiles including joints and 16 context-only structures. Wider coverage depends on reviewed profiles and explicit mesh references.
+
+### Functional atlas · Task 11
+
+The [v2 data contract](DATA_SCHEMA.md) supports multiple regions and multipart surfaces. The only populated region remains the right foot and ankle. The [schema check](../scripts/check_functional_schema.py) verifies the pilot and a second-region fixture. New regions require sourced anatomy, reviewed attachment references and verified manifest bindings before viewer integration.
