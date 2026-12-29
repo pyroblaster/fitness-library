@@ -76,6 +76,12 @@ try:
         page.select_option('#fa-list','fhl')
         page.locator('#fa-profile [data-pick="fhlT"]').press('Enter')
         selected("fhlT","hr")
+        page.check('#fa-browse')
+        page.select_option('#fa-motion','invert')
+        selected('hindfoot','hr')
+        assert 'Inverzija' in page.inner_text('#fa-caption')
+        page.uncheck('#fa-browse')
+        page.select_option('#fa-list','fhlT')
         page.locator('#fa-roles [data-pick="fhl"]').press('Space')
         selected("fhl","hr")
         page.locator('#fa-profile [data-pick="fhlT"]').click()
@@ -122,6 +128,17 @@ try:
             if(moves('heel')!==['ankle','hindfoot'].includes(m.rig)||moves('talus')!==(m.rig==='ankle')||moves('proximal')===(m.rig==='ip'))throw Error('pivot '+m.id);
           }
         }""")
+        page.locator('#fa-browse').press('Space')
+        for motion in catalogue["movements"]:
+            page.select_option('#fa-motion',motion['id'])
+            selected(motion['joint'],'en')
+            assert catalogue['actionTerms'][motion['term']]['en'] in page.inner_text('#fa-caption')
+            for role, ids in motion['roles'].items():
+                assert page.locator(f'#fa-roles [data-role="{role}"] + button').count()==int(bool(ids))
+        page.locator('#fa-roles [data-pick="fhl"]').first.click()
+        selected('fhl','en')
+        assert page.input_value('#fa-motion')=='ip-extend'
+        page.uncheck('#fa-browse')
         for motion in catalogue["movements"]:
             page.select_option("#fa-motion",motion["id"])
             page.locator("#fa-phase").press("End")

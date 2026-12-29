@@ -48,6 +48,9 @@ const functionalLabels={
  'Context geometry · detailed profile pending':'Kontekstualni model · detaljan profil čeka provjeru',
 
  'Foot & ankle':'Stopalo i gležanj','Right side':'Desna strana','Detailed atlas':'Detaljni atlas',
+ 'Browse by movement':'Pregled po pokretu',
+ 'Other actions have no regional profiles.':'Za ostale pokrete nema regionalnih profila.',
+ 'Example roles vary by task. Independent review pending.':'Uloge ovise o zadatku. Čeka se neovisna provjera.',
  'Search structures or joints':'Pretraži strukture ili zglobove','Structure':'Struktura','Movement':'Pokret',
  bone:'Kost',muscle:'Mišić',tendon:'Tetiva',ligament:'Ligament',joint:'Zglob',
  Layers:'Slojevi',Opacity:'Neprozirnost','Isolate with attachments':'Izdvoji s hvatištima',

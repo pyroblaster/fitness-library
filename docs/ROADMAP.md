@@ -191,3 +191,7 @@ The [v2 data contract](DATA_SCHEMA.md) supports multiple regions and multipart s
 ### Functional atlas · Task 12
 
 The Detailed Atlas selection panel now displays [source-backed records](../data/functional-atlas.json) for the right ankle pilot. Linked structures and joints open in place with a return to the selected record. The next dependency for contextual exercise links is independent review of the specific movement–exercise references. Unrecorded ROM and attachment details remain pending.
+
+### Functional atlas ? Task 13
+
+Browse by movement starts at the joint and retains the movement when following role links. Eight right foot and ankle records cover four joints. Additional terms require sourced regional records and review before becoming selectable.

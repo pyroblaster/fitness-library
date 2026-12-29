@@ -159,12 +159,18 @@ def validate(db, manifests, exercises):
                 localized(value, LANGUAGES, key+'.'+field)
 
     move_ids = set()
+    for term, names in db['actionTerms'].items():
+        localized(names, LANGUAGES, term)
+    pilot_terms = {'plantar':'plantarflexion', 'dorsi':'dorsiflexion', 'invert':'inversion',
+                   'evert':'eversion', 'mtp-flex':'flexion', 'mtp-extend':'extension',
+                   'ip-flex':'flexion', 'ip-extend':'extension'}
     for movement in db['movements']:
         key, joint = movement['id'], movement['joint']
         assert re.fullmatch('[a-z][a-z0-9-]*', key) and key not in move_ids and key not in graph, key
         move_ids.add(key)
         assert graph[joint]['type'] == 'joint' and graph[joint]['region'] == movement['region'], key
         if movement['region'] == db['region']:
+            assert movement['term'] in db['actionTerms'] and movement['term'] == pilot_terms[key]
             assert movement['animation'] == 'right.'+key and movement['rig'] == joint, key
         evidence(movement)
         for field in ('name', 'description'):

@@ -12,6 +12,56 @@
       "landmarkIds": null
     }
   },
+  "actionTerms": {
+    "flexion": {
+      "en": "Flexion",
+      "hr": "Fleksija"
+    },
+    "extension": {
+      "en": "Extension",
+      "hr": "Ekstenzija"
+    },
+    "abduction": {
+      "en": "Abduction",
+      "hr": "Abdukcija"
+    },
+    "adduction": {
+      "en": "Adduction",
+      "hr": "Adukcija"
+    },
+    "internal-rotation": {
+      "en": "Internal rotation",
+      "hr": "Unutarnja rotacija"
+    },
+    "external-rotation": {
+      "en": "External rotation",
+      "hr": "Vanjska rotacija"
+    },
+    "pronation": {
+      "en": "Pronation",
+      "hr": "Pronacija"
+    },
+    "supination": {
+      "en": "Supination",
+      "hr": "Supinacija"
+    },
+    "dorsiflexion": {
+      "en": "Dorsiflexion",
+      "hr": "Dorzalna fleksija"
+    },
+    "plantarflexion": {
+      "en": "Plantarflexion",
+      "hr": "Plantarna fleksija"
+    },
+    "inversion": {
+      "en": "Inversion",
+      "hr": "Inverzija"
+    },
+    "eversion": {
+      "en": "Eversion",
+      "hr": "Everzija"
+    }
+  },
   "roleTypes": {
     "prime": "muscle",
     "assist": "muscle",
@@ -3272,6 +3322,7 @@
         "hr": "Plantarna fleksija"
       },
       "joint": "ankle",
+      "term": "plantarflexion",
       "animation": "right.plantar",
       "rig": "ankle",
       "illustration": 20,
@@ -3337,6 +3388,7 @@
         "hr": "Dorzalna fleksija"
       },
       "joint": "ankle",
+      "term": "dorsiflexion",
       "animation": "right.dorsi",
       "rig": "ankle",
       "illustration": -12,
@@ -3392,6 +3444,7 @@
         "hr": "Inverzija"
       },
       "joint": "hindfoot",
+      "term": "inversion",
       "animation": "right.invert",
       "rig": "hindfoot",
       "illustration": 10,
@@ -3448,6 +3501,7 @@
         "hr": "Everzija"
       },
       "joint": "hindfoot",
+      "term": "eversion",
       "animation": "right.evert",
       "rig": "hindfoot",
       "illustration": -8,
@@ -3499,6 +3553,7 @@
         "hr": "Fleksija palca · MTP"
       },
       "joint": "mtp",
+      "term": "flexion",
       "animation": "right.mtp-flex",
       "rig": "mtp",
       "illustration": 16,
@@ -3545,6 +3600,7 @@
         "hr": "Ekstenzija palca · MTP"
       },
       "joint": "mtp",
+      "term": "extension",
       "animation": "right.mtp-extend",
       "rig": "mtp",
       "illustration": -16,
@@ -3591,6 +3647,7 @@
         "hr": "Fleksija palca · IP"
       },
       "joint": "ip",
+      "term": "flexion",
       "animation": "right.ip-flex",
       "rig": "ip",
       "illustration": 14,
@@ -3636,6 +3693,7 @@
         "hr": "Ekstenzija palca · IP"
       },
       "joint": "ip",
+      "term": "extension",
       "animation": "right.ip-extend",
       "rig": "ip",
       "illustration": -14,

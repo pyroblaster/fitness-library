@@ -242,6 +242,7 @@ const functionalAtlas=(()=>{
       <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join('')}</div>
       <div class="fa-stage"><div id="fa-host" data-label="${L('Rotate with arrows or drag')}"><small></small></div>
       <div class="fa-controls">
+      <label><input id="fa-browse" type="checkbox"> ${L('Browse by movement')}</label>
       <select aria-label="${L('Movement')}" id="fa-motion">${moves.map(m=>option(m.id,name(m.joint)+' · '+local(m.name))).join('')}</select>
       <div class="fa-tools"><button id="fa-play">${L('Play')}</button>
       <select id="fa-speed" aria-label="${L('Speed')}">${[.5,1,1.5,2].map(n=>option(n,n+'×')).join('')}</select>
@@ -299,14 +300,17 @@ const functionalAtlas=(()=>{
       play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
     };
     phase.oninput=()=>{pause();state.phase=phase.value/100;direction=state.phase===1?-1:1;update();};
+    const browse=q('#fa-browse');
+    const actionsByStructure=new Map(items.map(p=>[p.id,new Set((p.actions||[]).map(a=>a.movement))]));
     function select(id,requested){
+      state.browse=browse.checked;
       pause();
       const p=graph[id];
       if(!requested||state.selected!==id)q('#fa-search').value='';
       state.selected=id;
-      const supported=m=>m.joint===id||Object.values(m.roles).some(ids=>ids.includes(id));
+      const supported=m=>m.joint===id||actionsByStructure.get(id).has(m.id);
       const preferred={fhl:'ip-flex',fhlT:'ip-flex',ehl:'ip-extend',ehlT:'ip-extend',cfl:'dorsi',deltoid:'evert',tp:'invert',tpT:'invert'};
-      const move=requested||moves.find(m=>m.id===preferred[id])||moves.find(m=>m.roles.prime.includes(id))||moves.find(supported)||moves[0];
+      const move=requested||(browse.checked&&moves.find(supported))||moves.find(m=>m.id===preferred[id])||moves.find(m=>m.roles.prime.includes(id))||moves.find(supported)||moves[0];
       if(state.move!==move){state.phase=0;direction=1;}
       state.move=move;motion.value=move.id;
       state.roles=Object.fromEntries(Object.entries(move.roles).flatMap(([role,ids])=>ids.map(k=>[k,role])));
@@ -324,6 +328,12 @@ const functionalAtlas=(()=>{
         ${id==='ehlT'||id==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
         ${profileSources(db,p)}`;
       q('#fa-caption').innerHTML=link(move.joint)+' '+safe(local(move.description))+' '+refs(move.sources);
+      if(browse.checked){
+        const term=db.actionTerms[move.term];
+        const sources=['S2a',...(['ankle','hindfoot'].includes(move.joint)?['S2b']:[])];
+        q('#fa-caption').insertAdjacentHTML('beforeend',`<br><strong>${safe(local(term))}</strong> ${refs(sources)}
+          ${L('Other actions have no regional profiles.')} ${L('Example roles vary by task. Independent review pending.')}`);
+      }
       q('#fa-roles').innerHTML='<b data-role="selected">'+L('Selected')+' · '+name(id)+'</b>'+Object.entries(move.roles).filter(([,ids])=>ids.length).map(([role,ids])=>'<div><b data-role="'+role+'">'+L(role)+'</b> '+ids.map(link).join('')+'</div>').join('');
       for(const key of move.exercises){
         const e=data.find(x=>x.id===key);
@@ -342,9 +352,10 @@ const functionalAtlas=(()=>{
       scene.refresh();
     }
     function change(move){
-      select(state.selected,move);
+      select(browse.checked?move.joint:state.selected,move);
       if(scene)camera(true);
     }
+    browse.onchange=()=>browse.checked?change(state.move):select(state.selected,state.move);
     motion.onchange=()=>change(moves.find(m=>m.id===motion.value));
     root.addEventListener('click',e=>{
       const b=e.target.closest('button');
@@ -364,6 +375,7 @@ const functionalAtlas=(()=>{
     },{signal});
     const initial=location.hash.split('/')[2];
     const id=previous?.selected||initial;
+    browse.checked=previous?.browse===true;
     const previousMove=moves.find(m=>m.id===previous?.move?.id);
     if(id&&!Object.hasOwn(graph,id)){
       root.innerHTML='<p role="status">'+L('Profile unavailable for this link.')+'</p>'+

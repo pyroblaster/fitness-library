@@ -216,3 +216,7 @@ The canonical route remains `#groups/functional`. A third segment identifies an 
 The [shared reader](../js/functional-atlas.js) uses the existing v2 field names, typed IDs and citations for both atlas views. The Detailed Atlas follows the regional manifest bindings described above. Related profile buttons browse the graph in place and preserve model selection, including joint profiles without a selectable mesh. Grouped records, context-only surfaces and related muscle aliases keep their coverage labels. Missing fields are pending. Joint ROM uses only cited passive group means from the record, with active values pending. No animation endpoints are used.
 
 Detailed profile exercise links require an explicit movement–joint match, completed independent movement review with date and citations, and a resolvable exercise ID from that movement. A role or shared muscle alone is insufficient. None currently qualifies.
+
+### Task 13 ? Joint actions
+
+In [v2](../data/functional-atlas.json), actionTerms holds HR/EN vocabulary. Each regional movement retains its ID and links one term to one joint. Only movements populate the selector. The roles index maps prime (prime mover), assist (assistant), opposing (antagonist), passive (passive stabilizer), transfer (transmitting tendon) and support (participating bone) to IDs. Structure actions store reciprocal movement and role pairs. A missing mapping means undocumented participation. Roles are illustrative and task-dependent.

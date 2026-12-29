@@ -187,3 +187,7 @@ No unilateral or unresolved **exported** objects remain. The ligament inventory 
 ### Task 11 · functional relationships
 
 The [v2 records](../data/functional-atlas.json) retain the existing right-ankle summaries and citations. Bone-to-joint references invert the existing joint membership lists. Attachment checks establish that cited records reference existing bone IDs in both directions. Independent verification of the anatomical claims and insertion landmarks is pending. Movement roles remain illustrative and unreviewed. No new clinical source or left-side profile was introduced.
+
+### Movement terminology
+
+[OpenStax 9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) defines movement vocabulary, including forearm pronation and supination. [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) distinguishes ankle motion from combined intertarsal motion. Hindfoot is a regional illustration. Individual role assignments retain their existing movement references and await independent review.
