@@ -459,6 +459,10 @@ try:
                     assert not page.locator('.fa-rom').count()
             page.select_option('#fa-list','glenohumeral')
             page.wait_for_selector('#fa-profile [data-field=stability]')
+        # The evidence response can finish after the functional route replaces the muscle overview.
+        assert not page.locator('#profile').count()
+        page.evaluate('()=>science.load()')
+        assert page.input_value('#fa-list')=='glenohumeral'
         check_shoulder('en')
         page.set_viewport_size(dict(width=1440,height=900))
         page.click('button[lang="hr"]')
