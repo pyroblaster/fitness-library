@@ -223,3 +223,7 @@ Right elbow and forearm profiles use OpenStax [9.5](https://openstax.org/books/a
 ### Task 23 - Right wrist and hand
 
 Right hand profiles use OpenStax 8.2 and 9.4 for bones and joint types, [9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) for opposition and deviation, and [11.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs) for muscle actions. StatPearls records wrist23, handFlex and handExt in the atlas catalogue cover radial collateral support and tendon courses. Independent review pending.
+
+### Task 24 - Head and neck
+
+Head and neck profiles use OpenStax 7.2, 7.3, [9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements), 9.6 and [11.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back). The [dissection study](https://pubmed.ncbi.nlm.nih.gov/22968541/) supports dens and occipital attachments. [Biomechanical evidence](https://pubmed.ncbi.nlm.nih.gov/3357093/) supports rotational restraint. Exact footprints and individual segment angles remain unassigned.

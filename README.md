@@ -154,3 +154,7 @@ The [right elbow and forearm](https://pyroblaster.github.io/fitness-library/#gro
 ### Task 23 - Right wrist and hand
 
 The [right wrist and hand](https://pyroblaster.github.io/fitness-library/#groups/functional/radiocarpal) profiles compare wrist deviation, thumb opposition and index finger MCP and PIP movement.
+
+### Task 24 - Head and neck
+
+The [head and neck profiles](https://pyroblaster.github.io/fitness-library/#groups/functional/atlantoAxial) compare nodding, turning, tilting and jaw movement. Select C1 or C2 in the detailed atlas to open the individual bone or the cervical overview.

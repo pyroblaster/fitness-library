@@ -1,4 +1,6 @@
 const functionalLabels={
+ 'Head and neck':'Glava i vrat',
+ 'Head and neck profiles':'Profili glave i vrata',
  'Right wrist and hand':'Desno ručje i šaka',
  'Wrist and hand profiles':'Profili ručnog zgloba i šake',
  'Right elbow and forearm':'Desni lakat i podlaktica',

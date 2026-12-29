@@ -420,6 +420,15 @@ try:
         page.wait_for_selector('#fa-host canvas')
         selected('mt2','en')
         page.click('#fa-back')
+        head={k:p for k,p in graph.items() if p['region']=='head-neck'}
+        for key,p in head.items():
+            for part in p['geometry']['parts']:
+                select_entry(p['type'],str(part['id']))
+                assert profile(key).count()==1
+                if key in ('atlasC1','axisC2'):
+                    assert profile('cervical').count()==1
+                else:
+                    check_record(key,'en',['origin','primary'] if p['type']=='muscle' else ['landmarks'])
         hand={k:p for k,p in graph.items() if p['region']=='right-hand'}
         for key,p in hand.items():
             for part in p['geometry']['parts']:
@@ -475,6 +484,24 @@ try:
         assert not page.locator('#profile').count()
         page.evaluate('()=>science.load()')
         assert page.input_value('#fa-list')=='glenohumeral'
+        def check_head(lang):
+            page.goto(base+'#groups/functional/atlantoAxial')
+            page.wait_for_selector('#fa-profile [data-field=articularMotion]')
+            assert page.locator('#fa-list option').count()==12
+            for key,entry in head.items():
+                page.select_option('#fa-list',key)
+                page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=entry['name'][lang])
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert not page.locator('#fa-play,#fa-motion,#fa-host canvas').count()
+                for field in ('articularMotion','restraint','attachments','primary','secondary','function'):
+                    if entry.get(field) and isinstance(entry[field],dict):
+                        assert entry[field][lang] in page.inner_text(f'[data-field={field}]+dd')
+                assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][src][1]+'"]').count() for src in entry['sources'])
+            page.select_option('#fa-list','atlantoAxial')
+            page.locator('[data-field=associated]+dd a[href$="/alarLigament"]').press('Enter')
+            page.wait_for_selector('#fa-profile [data-field=restraint]')
+            assert page.locator('[data-field=attachmentBones]+dd a').count()==2
+            page.goto(base+'#groups/functional/glenohumeral')
         def check_hand(lang):
             page.goto(base+'#groups/functional/radiocarpal')
             page.wait_for_selector('#fa-profile [data-field=passive]')
@@ -510,12 +537,14 @@ try:
         check_shoulder('en')
         check_arm('en')
         check_hand('en')
+        check_head('en')
         page.set_viewport_size(dict(width=1440,height=900))
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
         check_arm('hr')
         check_hand('hr')
+        check_head('hr')
         page.keyboard.press('Control+k')
         page.fill('#globalQuery','rotatorna manšeta')
         page.press('#globalQuery','Enter')

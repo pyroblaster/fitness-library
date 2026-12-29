@@ -151,6 +151,22 @@
       "attachmentScope": "bone-only",
       "landmarkIds": null,
       "landmarks": {}
+    },
+    "head-neck": {
+      "side": "mixed",
+      "manifest": null,
+      "sources": [
+        "OS73",
+        "OS113",
+        "S2a",
+        "S2b",
+        "alar24",
+        "OS72",
+        "alarRotation"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "landmarks": {}
     }
   },
   "actionTerms": {
@@ -339,6 +355,18 @@
     "handExt": [
       "StatPearls · Wrist Extensor Muscles",
       "https://www.ncbi.nlm.nih.gov/books/NBK534805/"
+    ],
+    "alar24": [
+      "Alar ligaments · PMID 22968541",
+      "https://pubmed.ncbi.nlm.nih.gov/22968541/"
+    ],
+    "OS72": [
+      "OpenStax · 7.2",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull"
+    ],
+    "alarRotation": [
+      "Alar restraint · PMID 3357093",
+      "https://pubmed.ncbi.nlm.nih.gov/3357093/"
     ]
   },
   "romStudies": {
@@ -11798,6 +11826,678 @@
       "primary": {
         "en": "Extends digits II–V at the MCP joints and contributes to IP extension through the extensor expansions.",
         "hr": "Opruža prste II–V u MCP zglobovima i preko dorzalnih aponeuroza pridonosi opružanju IP zglobova."
+      },
+      "secondary": null,
+      "actions": []
+    },
+    "atlasC1": {
+      "id": "atlasC1",
+      "type": "bone",
+      "name": {
+        "en": "Atlas (C1)",
+        "hr": "Atlas (C1)",
+        "latin": "Atlas"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "S2a",
+        "S1"
+      ],
+      "region": "head-neck",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.atlas-c1",
+            "source": "Atlas (C1)"
+          }
+        ]
+      },
+      "links": [
+        "occipitalBone",
+        "atlantoOccipital",
+        "axisC2",
+        "atlantoAxial"
+      ],
+      "articulates": [
+        "occipitalBone",
+        "axisC2"
+      ],
+      "joints": [
+        "atlantoOccipital",
+        "atlantoAxial"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "Anterior and posterior arches join two lateral masses. The upper facets receive the occipital condyles.",
+        "hr": "Prednji i stražnji luk povezuju dvije bočne mase. Gornje zglobne plohe prihvaćaju zatiljne kondile."
+      },
+      "function": {
+        "en": "Supports the skull and turns with it around the dens of C2.",
+        "hr": "Nosi lubanju i s njom se okreće oko zuba drugog vratnog kralješka."
+      },
+      "actions": []
+    },
+    "axisC2": {
+      "id": "axisC2",
+      "type": "bone",
+      "name": {
+        "en": "Axis (C2)",
+        "hr": "Obrtač (C2)",
+        "latin": "Axis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "S2a",
+        "S1"
+      ],
+      "region": "head-neck",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.axis-c2",
+            "source": "Axis (C2)"
+          }
+        ]
+      },
+      "links": [
+        "atlasC1",
+        "atlantoAxial",
+        "alarLigament"
+      ],
+      "articulates": [
+        "atlasC1"
+      ],
+      "joints": [
+        "atlantoAxial"
+      ],
+      "attachments": [
+        "alarLigament"
+      ],
+      "landmarks": {
+        "en": "The dens projects upward from the body of C2.",
+        "hr": "Zub se pruža prema gore iz tijela drugog vratnog kralješka."
+      },
+      "function": {
+        "en": "The dens provides a pivot for the atlas during head turning.",
+        "hr": "Zub čini os oko koje se atlas okreće pri okretanju glave."
+      },
+      "actions": []
+    },
+    "occipitalBone": {
+      "id": "occipitalBone",
+      "type": "bone",
+      "name": {
+        "en": "Occipital bone",
+        "hr": "Zatiljna kost",
+        "latin": "Os occipitale"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "S2b",
+        "OS113",
+        "S1",
+        "OS72"
+      ],
+      "region": "head-neck",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.occipital-bone",
+            "source": "Occipital bone"
+          }
+        ]
+      },
+      "links": [
+        "atlasC1",
+        "atlantoOccipital",
+        "alarLigament",
+        "sternocleidomastoid",
+        "spleniusCapitis"
+      ],
+      "articulates": [
+        "atlasC1"
+      ],
+      "joints": [
+        "atlantoOccipital"
+      ],
+      "attachments": [
+        "alarLigament",
+        "sternocleidomastoid",
+        "spleniusCapitis"
+      ],
+      "landmarks": {
+        "en": "The occipital condyles flank the foramen magnum.",
+        "hr": "Zatiljni kondili leže uz veliki zatiljni otvor."
+      },
+      "function": {
+        "en": "The condyles meet C1 and allow the skull to nod.",
+        "hr": "Kondili se spajaju s atlasom i omogućuju klimanje glavom."
+      },
+      "actions": []
+    },
+    "temporalBone": {
+      "id": "temporalBone",
+      "type": "bone",
+      "name": {
+        "en": "Temporal bone",
+        "hr": "Sljepoočna kost",
+        "latin": "Os temporale"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "S2b",
+        "OS113",
+        "S1",
+        "OS72"
+      ],
+      "region": "head-neck",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.temporal-bone.r",
+            "source": "Temporal bone.r"
+          }
+        ]
+      },
+      "links": [
+        "mandible",
+        "jawJoint",
+        "sternocleidomastoid",
+        "spleniusCapitis"
+      ],
+      "articulates": [
+        "mandible"
+      ],
+      "joints": [
+        "jawJoint"
+      ],
+      "attachments": [
+        "sternocleidomastoid",
+        "spleniusCapitis"
+      ],
+      "landmarks": {
+        "en": "Mandibular fossa, articular tubercle and mastoid process.",
+        "hr": "Čeljusna jama, zglobna kvržica i sisasti nastavak."
+      },
+      "function": {
+        "en": "The fossa and tubercle form the skull side of the jaw joint. Neck muscles attach to the mastoid process.",
+        "hr": "Jama i kvržica tvore lubanjski dio čeljusnog zgloba. Vratni mišići hvataju se na sisasti nastavak."
+      },
+      "actions": []
+    },
+    "mandible": {
+      "id": "mandible",
+      "type": "bone",
+      "name": {
+        "en": "Mandible",
+        "hr": "Donja čeljust",
+        "latin": "Mandibula"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "S2b",
+        "OS113",
+        "S1",
+        "OS72"
+      ],
+      "region": "head-neck",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.mandible",
+            "source": "Mandible"
+          }
+        ]
+      },
+      "links": [
+        "temporalBone",
+        "jawJoint",
+        "masseter"
+      ],
+      "articulates": [
+        "temporalBone"
+      ],
+      "joints": [
+        "jawJoint"
+      ],
+      "attachments": [
+        "masseter"
+      ],
+      "landmarks": {
+        "en": "Body, angle, ramus and condylar process.",
+        "hr": "Tijelo, kut, grana i zglobni nastavak."
+      },
+      "function": {
+        "en": "Both ends of this single bone move together when the mouth opens. Only the right joint is catalogued here.",
+        "hr": "Oba kraja iste kosti pomiču se zajedno pri otvaranju usta. Ovdje je obrađen samo desni zglob."
+      },
+      "actions": []
+    },
+    "atlantoOccipital": {
+      "id": "atlantoOccipital",
+      "type": "joint",
+      "name": {
+        "en": "Atlanto-occipital joint",
+        "hr": "Zatiljno-atlasni zglob",
+        "latin": "Articulatio atlantooccipitalis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "S2a",
+        "S2b",
+        "OS73",
+        "OS113",
+        "OS72"
+      ],
+      "region": "head-neck",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "occipitalBone",
+        "atlasC1",
+        "alarLigament"
+      ],
+      "bones": [
+        "occipitalBone",
+        "atlasC1"
+      ],
+      "associated": [
+        "alarLigament"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Head flexion and extension.",
+        "hr": "Fleksija i ekstenzija glave."
+      },
+      "articularMotion": {
+        "en": "The occipital condyles move on the upper facets of C1 when nodding. Bending the neck forward or backward also involves lower cervical segments. Lateral flexion tilts the ear toward the shoulder.",
+        "hr": "Pri klimanju glavom zatiljni kondili pomiču se po gornjim plohama atlasa. U pregibanju i opružanju vrata sudjeluju i niži vratni segmenti. Bočna fleksija približava uho ramenu."
+      },
+      "passive": null
+    },
+    "atlantoAxial": {
+      "id": "atlantoAxial",
+      "type": "joint",
+      "name": {
+        "en": "Atlanto-axial joints",
+        "hr": "Atlantoaksijalni zglobovi",
+        "latin": "Articulationes atlantoaxiales"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "S2a",
+        "S2b",
+        "OS73",
+        "OS113"
+      ],
+      "region": "head-neck",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "atlasC1",
+        "axisC2",
+        "alarLigament"
+      ],
+      "bones": [
+        "atlasC1",
+        "axisC2"
+      ],
+      "associated": [
+        "alarLigament"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Upper cervical rotation.",
+        "hr": "Rotacija gornjeg dijela vrata."
+      },
+      "articularMotion": {
+        "en": "The atlas and skull turn together around the dens of C2. The paired lateral joints glide as the middle joint pivots. Turning the face differs from tilting the ear toward the shoulder.",
+        "hr": "Atlas i lubanja zajedno se okreću oko zuba obrtača. Bočni zglobovi klize dok se srednji zglob okreće. Pri rotaciji lice se okreće u stranu, a pri bočnom pregibu uho se približava ramenu."
+      },
+      "passive": null
+    },
+    "jawJoint": {
+      "id": "jawJoint",
+      "type": "joint",
+      "name": {
+        "en": "Temporomandibular joint",
+        "hr": "Čeljusni zglob",
+        "latin": "Articulatio temporomandibularis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "S2a",
+        "S2b",
+        "OS73",
+        "OS113",
+        "OS72"
+      ],
+      "region": "head-neck",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "temporalBone",
+        "mandible",
+        "masseter"
+      ],
+      "bones": [
+        "temporalBone",
+        "mandible"
+      ],
+      "associated": [
+        "masseter"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Elevation, depression, protraction, retraction and side-to-side excursion.",
+        "hr": "Podizanje, spuštanje, pomicanje naprijed i natrag te bočni pomaci donje čeljusti."
+      },
+      "articularMotion": {
+        "en": "Opening combines rotation below the disc with forward gliding of the disc and mandibular head along the temporal bone. Closing reverses these movements. The disc has no separate profile here.",
+        "hr": "Otvaranje usta spaja rotaciju ispod diska i klizanje diska i glave donje čeljusti prema naprijed po sljepoočnoj kosti. Pri zatvaranju smjer se obrće. Disk još nema zaseban profil."
+      },
+      "passive": null
+    },
+    "alarLigament": {
+      "id": "alarLigament",
+      "type": "ligament",
+      "name": {
+        "en": "Alar ligament",
+        "hr": "Krilna sveza",
+        "latin": "Ligamentum alare"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "alar24",
+        "OS73",
+        "alarRotation"
+      ],
+      "region": "head-neck",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "axisC2",
+        "occipitalBone",
+        "atlantoOccipital",
+        "atlantoAxial"
+      ],
+      "attachmentBones": [
+        "axisC2",
+        "occipitalBone"
+      ],
+      "stabilizes": [
+        "atlantoOccipital",
+        "atlantoAxial"
+      ],
+      "attachments": {
+        "en": "From the side of the dens of C2 to the occiput near the corresponding occipital condyle. Exact footprints vary across descriptions.",
+        "hr": "Od bočne strane zuba obrtača do zatiljne kosti uz odgovarajući zatiljni kondil. Opisi točnih hvatišta razlikuju se."
+      },
+      "restraint": {
+        "en": "Helps limit upper cervical rotation. The dens is its bony anchor. There is no C1 attachment mapped here.",
+        "hr": "Pomaže ograničiti rotaciju gornjeg dijela vrata. Koštano uporište je zub obrtača. Ovdje nije povezano hvatište na atlasu."
+      },
+      "position": null,
+      "note": {
+        "en": "No verified separate ligament surface.",
+        "hr": "Zasebna površina sveze nije potvrđena."
+      },
+      "actions": []
+    },
+    "sternocleidomastoid": {
+      "id": "sternocleidomastoid",
+      "type": "muscle",
+      "name": {
+        "en": "Sternocleidomastoid",
+        "hr": "Prsno-ključni sisasti mišić",
+        "latin": "Musculus sternocleidomastoideus"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS113",
+        "S2a",
+        "S1"
+      ],
+      "region": "head-neck",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 577,
+            "source": "Sternocleidomastoid muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "temporalBone",
+        "occipitalBone"
+      ],
+      "originBones": [],
+      "insertionBones": [
+        "temporalBone",
+        "occipitalBone"
+      ],
+      "tendons": [],
+      "crosses": [],
+      "origin": {
+        "en": "Sternum and clavicle.",
+        "hr": "Prsna i ključna kost."
+      },
+      "insertion": {
+        "en": "Mastoid process of the temporal bone and occipital bone.",
+        "hr": "Sisasti nastavak sljepoočne kosti i zatiljna kost."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "The right muscle turns the face left and tilts the head right.",
+        "hr": "Desni mišić okreće lice ulijevo i naginje glavu udesno."
+      },
+      "secondary": {
+        "en": "Together the two muscles help flex the neck. This describes the region as a whole.",
+        "hr": "Oba mišića zajedno pomažu pregibanju vrata. Opis se odnosi na vrat kao cjelinu."
+      },
+      "actions": []
+    },
+    "spleniusCapitis": {
+      "id": "spleniusCapitis",
+      "type": "muscle",
+      "name": {
+        "en": "Splenius capitis",
+        "hr": "Remeni mišić glave",
+        "latin": "Musculus splenius capitis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS113",
+        "S2a",
+        "S1"
+      ],
+      "region": "head-neck",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 571,
+            "source": "Splenius capitis muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "temporalBone",
+        "occipitalBone"
+      ],
+      "originBones": [],
+      "insertionBones": [
+        "temporalBone",
+        "occipitalBone"
+      ],
+      "tendons": [],
+      "crosses": [],
+      "origin": {
+        "en": "Spinous processes in the cervical and thoracic regions. Exact levels await review.",
+        "hr": "Trnasti nastavci vratnih i prsnih kralježaka. Točne razine čekaju provjeru."
+      },
+      "insertion": {
+        "en": "Mastoid process and occipital bone.",
+        "hr": "Sisasti nastavak i zatiljna kost."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "The right muscle turns and tilts the head to the right.",
+        "hr": "Desni mišić okreće i naginje glavu udesno."
+      },
+      "secondary": {
+        "en": "Together the two muscles extend the head and neck.",
+        "hr": "Oba mišića zajedno opružaju glavu i vrat."
+      },
+      "actions": []
+    },
+    "masseter": {
+      "id": "masseter",
+      "type": "muscle",
+      "name": {
+        "en": "Masseter",
+        "hr": "Žvakaći mišić",
+        "latin": "Musculus masseter"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS113",
+        "S2a",
+        "S2b",
+        "S1"
+      ],
+      "region": "head-neck",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 607,
+            "source": "Superficial part of masseter.r"
+          },
+          {
+            "id": 93,
+            "source": "Deep part of masseter.r"
+          }
+        ]
+      },
+      "links": [
+        "mandible",
+        "jawJoint"
+      ],
+      "originBones": [],
+      "insertionBones": [
+        "mandible"
+      ],
+      "tendons": [],
+      "crosses": [
+        "jawJoint"
+      ],
+      "origin": {
+        "en": "Zygomatic arch. The arch is not separately mapped here.",
+        "hr": "Jagodični luk. Luk još nema zasebnu poveznicu."
+      },
+      "insertion": {
+        "en": "Lateral ramus and angle of the mandible.",
+        "hr": "Vanjska strana grane i kut donje čeljusti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Elevates the mandible to close the mouth. The two surfaces represent parts of one muscle.",
+        "hr": "Podiže donju čeljust i zatvara usta. Dvije površine predstavljaju dijelove istog mišića."
       },
       "secondary": null,
       "actions": []

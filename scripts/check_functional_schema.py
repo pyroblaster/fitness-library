@@ -323,6 +323,27 @@ if __name__ == '__main__':
     assert len(graph['iliopsoas']['geometry']['parts'])==2
     assert graph['semitendinosus']['originBones']==['hipBone']
     assert 'semitendinosus' in graph['knee']['associated']
+    head = {k:p for k,p in graph.items() if p['region']=='head-neck'}
+    assert len(head)==12 and not any(m['joint'] in head for m in data['movements'])
+    contacts={'atlantoOccipital':{'atlasC1','occipitalBone'},'atlantoAxial':{'atlasC1','axisC2'},
+              'jawJoint':{'mandible','temporalBone'}}
+    assert {k:set(p['bones']) for k,p in head.items() if p['type']=='joint'}==contacts
+    assert set(head['alarLigament']['attachmentBones'])=={'axisC2','occipitalBone'}
+    assert head['alarLigament']['sources'][0]=='alar24'
+    assert head['masseter']['crosses']==['jawJoint'] and len(head['masseter']['geometry']['parts'])==2
+    assert not head['alarLigament']['geometry']['parts']
+    for key,p in head.items():
+        assert p['review']=='pending-independent-review' and p['reviewed'] is None
+        if key in contacts:
+            assert p['rom'] is None and not p['geometry']['parts']
+            localized(p['articularMotion'],LANGUAGES,key+'.articularMotion')
+        if p['type']=='muscle':
+            assert 'OS113' in p['sources']
+        for part in p['geometry']['parts']:
+            target=pairs[part['id']]
+            assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
+    assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
+
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
     assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},

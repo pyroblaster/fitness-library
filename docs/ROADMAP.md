@@ -237,3 +237,7 @@ Right elbow and forearm profiles reuse 12 existing surfaces across eight records
 ### Task 23 - Right wrist and hand
 
 Right wrist, thumb base and index profiles reuse nine surfaces. Before extending the batch, verify individual tendon slips, remaining carpal contacts and phalanx IDs for the thumb IP and index DIP joints.
+
+### Task 24 - Head and neck
+
+Head and neck profiles reuse nine surfaces. Independent review, a verified alar surface, the transverse ligament of the atlas, the jaw disc and left-side mappings remain pending.

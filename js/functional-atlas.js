@@ -110,7 +110,7 @@ const functionalAtlas=(()=>{
             {pronation:'Forearm pronation',supination:'Forearm supination'};
           for(const [key,title] of Object.entries(actions))field(key,title,roles[key].map(link).join(' '));
         }
-        if(p.region==='right-elbow'||p.region==='right-hand'){
+        if(['right-elbow','right-hand','head-neck'].includes(p.region)){
           field('compare','Compare joints',Object.values(db.structures)
             .filter(x=>x.region===p.region&&x.type==='joint'&&x.id!==p.id).map(x=>link(x.id)).join(' '));
         }
@@ -242,8 +242,9 @@ const functionalAtlas=(()=>{
     const unavailable=label('Functional detail unavailable for this structure.');
     let content=unavailable,selectedProfile;
     const side=item.pairSide||item.side;
-    const direct=db&&Object.values(db.structures).find(p=>p.geometry?.status==='detailed'&&
-      p.geometry.parts.some(mesh=>mesh.id===atlasKey(item)));
+    const matchesByMesh=db?Object.values(db.structures).filter(p=>p.geometry?.status==='detailed'&&
+      p.geometry.parts.some(mesh=>mesh.id===atlasKey(item))):[];
+    const direct=matchesByMesh[0];
     const right=side==='right'?item:side==='left'?atlasOther(item):null;
     if(!db||!manifest){
       content=label('Functional directory unavailable.');
@@ -269,6 +270,8 @@ const functionalAtlas=(()=>{
           const peer=db.structures[profile.counterpart.id];
           content+='<br>'+sideTitle(peer)+' · '+profileLink(peer);
         }
+        // C1 and C2 keep the regional spine selection and also expose their individual records.
+        for(const extra of matchesByMesh.slice(1))content+='<br>'+profileLink(extra);
         if(joints.length)content+='<br>'+label('Related joints')+' · '+joints.map(profileLink).join(' ');
       }
     }
@@ -286,6 +289,7 @@ const functionalAtlas=(()=>{
     'right-knee':{heading:'Right knee',list:'Knee profiles',home:'knee'},
     'right-hip':{heading:'Right hip and pelvis',list:'Hip profiles',home:'hip'},
     'spine-trunk':{heading:'Spine and trunk',list:'Spine and trunk profiles'},
+    'head-neck':{heading:'Head and neck',list:'Head and neck profiles',home:'atlantoAxial'},
     'right-hand':{heading:'Right wrist and hand',list:'Wrist and hand profiles',home:'radiocarpal'},
     'right-elbow':{heading:'Right elbow and forearm',list:'Elbow and forearm profiles',home:'elbow'},
     'right-shoulder':{heading:'Right shoulder and girdle',list:'Shoulder profiles',home:'glenohumeral'}
@@ -351,6 +355,7 @@ const functionalAtlas=(()=>{
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
       <a href="#groups/functional/interbody">${L('Spine and trunk')}</a>
+      <a href="#groups/functional/atlantoAxial">${L('Head and neck')}</a>
       <a href="#groups/functional/radiocarpal">${L("Right wrist and hand")}</a>
       <a href="#groups/functional/elbow">${L("Right elbow and forearm")}</a>
       <a href="#groups/functional/glenohumeral">${L('Right shoulder and girdle')}</a>

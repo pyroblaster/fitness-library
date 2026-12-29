@@ -262,3 +262,7 @@ The right-elbow region adds three joints, two bones and six muscles. The shared 
 ### Task 23 - Right wrist and hand
 
 The right-hand region has six bones, four joints and two muscles. Bone links cover the selected contacts only. The radius, ulna and humerus retain their original IDs. Crosses records anatomical span. The index middle phalanx illustrates one superficial flexor attachment. Extensor expansions have no separate tendon IDs here.
+
+### Task 24 - Head and neck
+
+The mixed head-neck region contains five bones, three joint records, three muscles and one ligament. C1 and C2 share existing mesh IDs with the cervical overview, which keeps first selection. The alar ligament attaches to C2 and the occiput. Joint support links describe a different relationship from bone attachments.
