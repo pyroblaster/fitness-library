@@ -16,7 +16,7 @@ const functionalAtlas=(()=>{
     if(profile.status==='context')return label('Context only · no functional profile');
     return label(profile.type==='joint'?'Regional joint profile':'Functional profile');
   }
-  const sideTitle=p=>label(p.side==='left'?'Left side':'Right side');
+  const sideTitle=p=>label(p.side==='midline'?'Midline':p.side==='left'?'Left side':'Right side');
   function profileLink(profile){
     return `<a href="#groups/functional/${profile.id}">${safe(profile.name[language])} ↗</a>`;
   }
@@ -86,7 +86,7 @@ const functionalAtlas=(()=>{
       prose('transmits');
     }else if(p.type==='ligament'){
       prose('attachments','restraint');
-      related('attachmentBones','Attachment bones');
+      related('attachmentBones',p.region==='spine-trunk'?'Regional examples':'Attachment bones');
       related('stabilizes','Stability');
       prose('position');
     }else if(p.type==='bone'){
@@ -101,7 +101,9 @@ const functionalAtlas=(()=>{
     }else if(p.type==='joint'){
       const moves=db.movements.filter(m=>m.joint===p.id);
       const names=moves.map(m=>safe(local(m.name))).join(' · ');
-      if(p.flexion){
+      if(p.segment){
+        field('stability','Segmental support',safe(local(p.stability)));
+      }else if(p.flexion){
         const actions={flexion:'Active flexion',extension:'Active extension',rotation:'Rotation',
           abduction:'Abduction',adduction:'Adduction',stability:'Active stability',passive:'Passive restraints'};
         for(const [key,title] of Object.entries(actions)){
@@ -109,7 +111,7 @@ const functionalAtlas=(()=>{
         }
       }else field('actions','Joint actions',names&&names+'<br>'+citations(db,moves.flatMap(m=>m.sources)));
       prose('function','planes','axes');
-      related('bones','Participating bones');
+      related('bones',p.region==='spine-trunk'?'Regional examples':'Participating bones');
       related('associated','Associated structures');
       const study=db.romStudies?.[p.rom?.study];
       const unknown=L('Unknown');
@@ -143,6 +145,15 @@ const functionalAtlas=(()=>{
     }
     if(p.geometry?.status==='missing'&&p.region!=='left-ankle'){
       field('geometry','Detailed atlas',L(p.type==='joint'?'No dedicated joint mesh or animation.':'No verified standalone atlas surface.'));
+    }
+    if(p.region==='spine-trunk'){
+      if(p.regional)field('regional','Regional movement',safe(local(p.regional)));
+      if(p.segment)field('segment','At a motion segment',safe(local(p.segment)));
+      if(p.whole)field('whole','Whole-trunk action',safe(local(p.whole)));
+      if(p.geometry.parts.length>1)field('surfaces','Grouped atlas surfaces',
+        p.geometry.parts.map(part=>safe(part.source)).join('<br>'));
+      const compare=db.regions[p.region].compare.filter(k=>k!==p.id);
+      field('compare','Compare profiles',compare.map(link).join(' '));
     }
     if(p.note)prose('note');
     return '<dl class="fa-record">'+rows.join('')+'</dl>';
@@ -202,7 +213,7 @@ const functionalAtlas=(()=>{
       nav.innerHTML='<small>'+label('Joint regions')+' · '+label('Foot & ankle')+' · '+
         label('Right side')+'</small>'+joints.map(profileLink).join(' ')+
         '<br><small>'+label('Left side')+'</small>'+joints.map(j=>profileLink(db.structures[j.counterpart.id])).join(' ');
-      for(const joint of [db.structures.knee,db.structures.hip]){
+      for(const joint of [db.structures.knee,db.structures.hip,db.structures.interbody,db.structures.facet]){
         nav.insertAdjacentHTML('beforeend','<br><small>'+sideTitle(joint)+'</small>'+profileLink(joint));
       }
 
@@ -210,23 +221,23 @@ const functionalAtlas=(()=>{
     const unavailable=label('Functional detail unavailable for this structure.');
     let content=unavailable,selectedProfile;
     const side=item.pairSide||item.side;
-    const right=side==='right'?item:atlasOther(item);
+    const direct=db&&Object.values(db.structures).find(p=>p.geometry?.status==='detailed'&&
+      p.geometry.parts.some(mesh=>mesh.id===atlasKey(item)));
+    const right=side==='right'?item:side==='left'?atlasOther(item):null;
     if(!db||!manifest){
       content=label('Functional directory unavailable.');
-    }else if(right?.side==='right'){
+    }else if(direct||right?.side==='right'){
       // Exact full-body mesh references only. A regional alias can group multiple parts.
-      const part=manifest.parts.find(p=>right.layer
+      const part=!direct&&manifest.parts.find(p=>right.layer
         ?p.id===right.regionalId&&p.source===right.source
         :p.atlasId===right.id);
-      const direct=Object.values(db.structures).find(p=>p.geometry?.status==='detailed'&&
-        p.geometry.parts.some(mesh=>mesh.id===atlasKey(item)));
       const paired=part&&db.structures[part.id];
       const id=direct?.id||(side==='left'?paired?.counterpart.id:paired?.id);
       const profile=db.structures[id];
-      const matches=side==='right'||profile?.geometry?.parts.some(x=>x.id===atlasKey(item));
+      const matches=direct||side==='right'||profile?.geometry?.parts.some(x=>x.id===atlasKey(item));
       if(profile&&matches){
         if(profile.type===atlasTissue(item))selectedProfile=profile;
-        const grouped=part&&manifest.parts.filter(p=>p.id===part.id).length>1;
+        const grouped=direct?.geometry.parts.length>1||part&&manifest.parts.filter(p=>p.id===part.id).length>1;
         const scope=profile.type!==atlasTissue(item)?label('Related muscle profile only'):
           grouped?label('Grouped regional profile'):coverage(profile);
         const joints=Object.values(db.structures).filter(j=>j.type==='joint'&&(
@@ -252,17 +263,19 @@ const functionalAtlas=(()=>{
   // Source profiles share one reader and do not start a movement scene.
   function regionalProfile(root,db,p){
     const L=label,local=v=>safe(v[language]);
-    const joint=p.region==='right-hip'?db.structures.hip:db.structures.knee;
-    const records=[joint,...Object.values(db.structures).filter(x=>x.region===p.region&&x.type!=='joint')];
+    const spine=p.region==='spine-trunk';
+    const joint=spine?db.structures.interbody:p.region==='right-hip'?db.structures.hip:db.structures.knee;
+    const records=Object.values(db.structures).filter(x=>x.region===p.region);
+    if(!spine)records.sort((a,b)=>Number(b===joint)-Number(a===joint));
     const options=records.map(x=>`<option value="${x.id}" ${x===p?'selected':''}>${local(x.name)}</option>`).join('');
     root.innerHTML=`<section class="fa-region">
       <div class="fa-tools"><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a>
       <a href="#groups/functional">${L('Foot & ankle')}</a></div>
-      <h1>${L(joint.id==='hip'?'Right hip and pelvis':'Right knee')}</h1>
-      <label>${L(joint.id==='hip'?'Hip profiles':'Knee profiles')}<select id="fa-list">${options}</select></label>
+      <h1>${L(spine?'Spine and trunk':joint.id==='hip'?'Right hip and pelvis':'Right knee')}</h1>
+      <label>${L(spine?'Spine and trunk profiles':joint.id==='hip'?'Hip profiles':'Knee profiles')}<select id="fa-list">${options}</select></label>
       <article id="fa-profile"><small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
         <h2 tabindex="-1">${local(p.name)}</h2>
-        ${p===joint?'':profileLink(joint)}
+        ${spine||p===joint?'':profileLink(joint)}
         ${profileFields(db,p,id=>profileLink(db.structures[id]))}
         ${profileSources(db,p)}
       </article></section>`;
@@ -283,7 +296,7 @@ const functionalAtlas=(()=>{
       return;
     }
     const requested=db.structures[location.hash.split('/')[2]];
-    if(requested&&['right-knee','right-hip'].includes(requested.region)){
+    if(requested&&['right-knee','right-hip','spine-trunk'].includes(requested.region)){
       regionalProfile(root,db,requested);
       return;
     }
@@ -309,6 +322,7 @@ const functionalAtlas=(()=>{
       <div class="fa-grid"><div>
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
+      <a href="#groups/functional/interbody">${L('Spine and trunk')}</a>
       <a href="#groups/functional/hip">${L('Right hip and pelvis')}</a>
       <a href="#groups/functional/knee">${L('Right knee')}</a>
       <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join('')}</div>

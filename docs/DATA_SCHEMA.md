@@ -242,3 +242,9 @@ The nine right-knee IDs use the existing functional profile route. There is no r
 ### Task 19 - Hip and pelvis
 
 The [catalogue](../data/functional-atlas.json) reuses the femur and its existing ankle and knee relationships. The right-hip region adds a localized proximal landmark description for that bone. Eleven new records share the static knee profile reader. Hip action text has separate rotation, abduction, adduction, active stability and passive fields. No animation, ROM or exercise mapping is assigned. Both verified muscle IDs for iliacus and psoas major resolve to one iliopsoas profile. The ischial attachment of semitendinosus links to the hip bone. Its reciprocal joint links include the knee.
+
+### Task 20 - Spine and trunk
+
+The [catalogue](../data/functional-atlas.json) uses the profile reader for spine-trunk (mixed side, null manifest). Cervical, thoracic and lumbar records group 24 existing bone IDs. Interbody and facet are repeated joint types. Their bone references and the longitudinal ligament attachmentBones arrays denote regional examples. They do not identify a single articulation spanning all regions or point attachments. Only exact IDs from the [pair register](../data/atlas-pairs.json) resolve to the 42 existing surfaces. Muscle examples and the facet profile use the right side. Midline records retain midline status.
+
+Localized segment, regional, whole and stability fields separate adjacent-level behavior from the combined movement. The region compare list is reading navigation. It creates no attachment, movement role, activation estimate or pose. Missing level-specific evidence remains pending.

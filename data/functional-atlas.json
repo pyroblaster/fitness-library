@@ -60,6 +60,27 @@
           "hr": "Glava bedrene kosti uzglobljava se s acetabulom. Sveze zglobne čahure hvataju se oko baze vrata bedrene kosti."
         }
       }
+    },
+    "spine-trunk": {
+      "side": "mixed",
+      "manifest": null,
+      "sources": [
+        "OS73",
+        "OS93",
+        "OS94",
+        "S2a",
+        "S2b",
+        "OS113",
+        "OS114"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "compare": [
+        "interbody",
+        "facet",
+        "multifidus",
+        "abdominalObliques"
+      ]
     }
   },
   "actionTerms": {
@@ -196,6 +217,26 @@
     "OS83": [
       "OpenStax · 8.3",
       "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis"
+    ],
+    "OS73": [
+      "OpenStax · 7.3",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column"
+    ],
+    "OS93": [
+      "OpenStax · 9.3",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-3-cartilaginous-joints"
+    ],
+    "OS94": [
+      "OpenStax · 9.4",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints"
+    ],
+    "OS113": [
+      "OpenStax · 11.3",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back"
+    ],
+    "OS114": [
+      "OpenStax · 11.4",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
     ]
   },
   "romStudies": {
@@ -8585,6 +8626,862 @@
         "hr": "Napinje se pri ekstenziji kuka u uspravnom stavu."
       },
       "actions": []
+    },
+    "cervical": {
+      "id": "cervical",
+      "type": "bone",
+      "name": {
+        "en": "Cervical vertebrae (C1–C7)",
+        "hr": "Vratni kralješci (C1–C7)",
+        "latin": "Vertebrae cervicales"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "OS94",
+        "S2a",
+        "S2b",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.atlas-c1",
+            "source": "Atlas (C1)"
+          },
+          {
+            "id": "bone.axis-c2",
+            "source": "Axis (C2)"
+          },
+          {
+            "id": "bone.vertebra-c3",
+            "source": "Vertebra C3"
+          },
+          {
+            "id": "bone.vertebra-c4",
+            "source": "Vertebra C4"
+          },
+          {
+            "id": "bone.vertebra-c5",
+            "source": "Vertebra C5"
+          },
+          {
+            "id": "bone.vertebra-c6",
+            "source": "Vertebra C6"
+          },
+          {
+            "id": "bone.vertebra-c7",
+            "source": "Vertebra C7"
+          }
+        ]
+      },
+      "links": [
+        "interbody",
+        "facet",
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "landmarks": {
+        "en": "C1 is the atlas. C2 is the axis. The dens of C2 projects into the ring of C1.",
+        "hr": "Prvi vratni kralježak je atlas, a drugi axis. Zub drugog kralješka ulazi u prsten atlasa."
+      },
+      "function": {
+        "en": "The neck supports the head and allows it to turn and tilt.",
+        "hr": "Vrat nosi glavu te omogućuje okretanje i naginjanje glave."
+      },
+      "regional": {
+        "en": "The neck can bend forward, backward and sideways and can rotate. Nodding also involves the joint between the skull and atlas.",
+        "hr": "Vrat se može savijati naprijed, natrag i u stranu te rotirati. Pri kimanju sudjeluje i zglob lubanje i atlasa."
+      },
+      "segment": {
+        "en": "The pivot at C1 and C2 helps turn the head. There is no disc between them. The first disc lies between C2 and C3.",
+        "hr": "Obrtni zglob između C1 i C2 pomaže pri okretanju glave. Između njih nema diska. Prvi disk nalazi se između C2 i C3."
+      },
+      "joints": [
+        "interbody",
+        "facet"
+      ],
+      "attachments": [
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "articulates": [],
+      "actions": []
+    },
+    "thoracic": {
+      "id": "thoracic",
+      "type": "bone",
+      "name": {
+        "en": "Thoracic vertebrae (T1–T12)",
+        "hr": "Prsni kralješci (T1–T12)",
+        "latin": "Vertebrae thoracicae"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "S2a",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.vertebra-t1",
+            "source": "Vertebra T1"
+          },
+          {
+            "id": "bone.vertebra-t2",
+            "source": "Vertebra T2"
+          },
+          {
+            "id": "bone.vertebra-t3",
+            "source": "Vertebra T3"
+          },
+          {
+            "id": "bone.vertebra-t4",
+            "source": "Vertebra T4"
+          },
+          {
+            "id": "bone.vertebra-t5",
+            "source": "Vertebra T5"
+          },
+          {
+            "id": "bone.vertebra-t6",
+            "source": "Vertebra T6"
+          },
+          {
+            "id": "bone.vertebra-t7",
+            "source": "Vertebra T7"
+          },
+          {
+            "id": "bone.vertebra-t8",
+            "source": "Vertebra T8"
+          },
+          {
+            "id": "bone.vertebra-t9",
+            "source": "Vertebra T9"
+          },
+          {
+            "id": "bone.vertebra-t10",
+            "source": "Vertebra T10"
+          },
+          {
+            "id": "bone.vertebra-t11",
+            "source": "Vertebra T11"
+          },
+          {
+            "id": "bone.vertebra-t12",
+            "source": "Vertebra T12"
+          }
+        ]
+      },
+      "links": [
+        "interbody",
+        "facet",
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "landmarks": {
+        "en": "The thoracic vertebrae meet the ribs. Many of their spinous processes slope downward and overlap.",
+        "hr": "Prsni kralješci uzglobljavaju se s rebrima. Mnogi trnasti nastavci usmjereni su prema dolje i preklapaju se."
+      },
+      "function": {
+        "en": "This region forms the posterior part of the thoracic cage.",
+        "hr": "Ovaj dio kralježnice tvori stražnji dio prsnog koša."
+      },
+      "regional": {
+        "en": "The rib cage and overlapping processes limit forward, backward and sideways bending.",
+        "hr": "Prsni koš i preklapanje nastavaka ograničavaju pregibanje prema naprijed, unatrag i u stranu."
+      },
+      "segment": {
+        "en": "Turning the trunk combines small rotations at adjacent levels. The angle of the chest alone cannot identify the contribution of one level.",
+        "hr": "Pri okretanju trupa zbrajaju se male rotacije susjednih razina. Sam kut prsnog koša ne otkriva doprinos pojedinog segmenta."
+      },
+      "joints": [
+        "interbody",
+        "facet"
+      ],
+      "attachments": [
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "articulates": [],
+      "actions": []
+    },
+    "lumbar": {
+      "id": "lumbar",
+      "type": "bone",
+      "name": {
+        "en": "Lumbar vertebrae (L1–L5)",
+        "hr": "Slabinski kralješci (L1–L5)",
+        "latin": "Vertebrae lumbales"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "S2a",
+        "OS113",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.vertebra-l1",
+            "source": "Vertebra L1"
+          },
+          {
+            "id": "bone.vertebra-l2",
+            "source": "Vertebra L2"
+          },
+          {
+            "id": "bone.vertebra-l3",
+            "source": "Vertebra L3"
+          },
+          {
+            "id": "bone.vertebra-l4",
+            "source": "Vertebra L4"
+          },
+          {
+            "id": "bone.vertebra-l5",
+            "source": "Vertebra L5"
+          }
+        ]
+      },
+      "links": [
+        "interbody",
+        "facet",
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "landmarks": {
+        "en": "The lumbar vertebrae have large bodies. Their articular processes guide the motion of neighboring vertebrae.",
+        "hr": "Slabinski kralješci imaju velika tijela. Njihovi zglobni nastavci usmjeravaju gibanje susjednih kralježaka."
+      },
+      "function": {
+        "en": "The lumbar region supports the weight of the trunk.",
+        "hr": "Slabinski dio nosi težinu trupa."
+      },
+      "regional": {
+        "en": "Flexion, extension and lateral flexion are available. Facet orientation strongly limits axial rotation.",
+        "hr": "Moguće su fleksija, ekstenzija i bočna fleksija. Položaj zglobnih ploha znatno ograničava rotaciju oko uzdužne osi."
+      },
+      "segment": {
+        "en": "During a forward bend, the trunk angle alone cannot show how much movement occurred between two neighboring lumbar vertebrae.",
+        "hr": "Pri pretklonu se iz samog kuta trupa ne može odrediti koliko su se pomaknula dva susjedna slabinska kralješka."
+      },
+      "joints": [
+        "interbody",
+        "facet"
+      ],
+      "attachments": [
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "articulates": [],
+      "actions": []
+    },
+    "interbody": {
+      "id": "interbody",
+      "type": "joint",
+      "name": {
+        "en": "Intervertebral symphyses and discs",
+        "hr": "Međukralježni spojevi tijela i diskovi",
+        "latin": "Symphyses intervertebrales"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "OS93",
+        "S2a"
+      ],
+      "region": "spine-trunk",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "cervical",
+        "thoracic",
+        "lumbar",
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "bones": [
+        "cervical",
+        "thoracic",
+        "lumbar"
+      ],
+      "associated": [
+        "anteriorLongitudinal",
+        "posteriorLongitudinal"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "segment": {
+        "en": "A fibrocartilaginous disc joins two adjacent vertebral bodies and allows limited movement between them. The disc is part of the symphysis.",
+        "hr": "Vezivnohrskavični disk spaja tijela dvaju susjednih kralježaka i dopušta ograničeno gibanje između njih. Disk je dio simfize."
+      },
+      "whole": {
+        "en": "Small motions at many levels combine during bending and rotation. A trunk angle cannot be assigned to one disc.",
+        "hr": "Mali pokreti na više razina zbrajaju se tijekom pregibanja i rotacije. Kut trupa ne može se pripisati jednom disku."
+      },
+      "stability": {
+        "en": "The disc holds the bodies together. Longitudinal ligaments support the front and back of the vertebral bodies.",
+        "hr": "Disk povezuje tijela kralježaka. Uzdužne sveze podupiru tijela kralježaka sprijeda i straga."
+      },
+      "function": {
+        "en": "The outer fibrous ring surrounds a softer central nucleus. No disc lies between C1 and C2.",
+        "hr": "Vezivni prsten okružuje mekšu središnju jezgru. Između C1 i C2 nema diska."
+      },
+      "note": {
+        "en": "This is a series of joints. The bone links point to regions, not to the endpoints of one articulation. C1 and C2 have no disc between them.",
+        "hr": "Ovo je niz spojeva. Poveznice na kosti vode do regija, a ne do krajeva jednoga spoja. Između C1 i C2 nema diska."
+      }
+    },
+    "facet": {
+      "id": "facet",
+      "type": "joint",
+      "name": {
+        "en": "Facet joints (zygapophysial joints)",
+        "hr": "Fasetni zglobovi kralježnice",
+        "latin": "Articulationes zygapophysiales"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "OS94",
+        "S2a"
+      ],
+      "region": "spine-trunk",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "cervical",
+        "thoracic",
+        "lumbar"
+      ],
+      "bones": [
+        "cervical",
+        "thoracic",
+        "lumbar"
+      ],
+      "associated": [],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "segment": {
+        "en": "An inferior articular process meets the superior process of the next vertebra on the same side. These plane synovial joints permit small glides.",
+        "hr": "Donji zglobni nastavak uzglobljava se s gornjim nastavkom sljedećeg kralješka na istoj strani. Ovi ravni sinovijalni zglobovi dopuštaju mala klizanja."
+      },
+      "whole": {
+        "en": "Neck and trunk rotation combine motion at many joints. Facet orientation varies by region.",
+        "hr": "Rotacija vrata i trupa nastaje zbrajanjem pokreta više zglobova. Usmjerenje zglobnih ploha razlikuje se među regijama."
+      },
+      "stability": {
+        "en": "Facet orientation guides movement. In the lumbar region it restricts rotation.",
+        "hr": "Usmjerenje zglobnih ploha vodi pokret. U slabinskom dijelu ograničava rotaciju."
+      },
+      "function": {
+        "en": "A disc unites vertebral bodies. Facets guide motion behind them. This profile covers the right member of each pair.",
+        "hr": "Disk spaja tijela kralježaka. Fasetni zglobovi iza njih usmjeravaju gibanje. Profil opisuje desni zglob svakog para."
+      },
+      "note": {
+        "en": "This series covers the right joints between neighboring vertebrae. The links show examples by region. A level-by-level surface map is pending.",
+        "hr": "Prikaz obuhvaća desne zglobove između susjednih kralježaka. Poveznice vode do primjera po regijama. Prikaz pojedinih zglobnih ploha po razinama još nije potvrđen."
+      }
+    },
+    "erectorSpinae": {
+      "id": "erectorSpinae",
+      "type": "muscle",
+      "name": {
+        "en": "Erector spinae group",
+        "hr": "Mišići uspravljači kralježnice",
+        "latin": "Musculus erector spinae"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS113",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 254,
+            "source": "Iliocostalis colli muscle.r"
+          },
+          {
+            "id": 256,
+            "source": "Iliocostalis lumborum muscle.r"
+          },
+          {
+            "id": 258,
+            "source": "Iliocostalis thoracis muscle.r"
+          },
+          {
+            "id": 338,
+            "source": "Longissimus capitis muscle.r"
+          },
+          {
+            "id": 340,
+            "source": "Longissimus colli muscle.r"
+          },
+          {
+            "id": 342,
+            "source": "Longissimus thoracis muscle.r"
+          },
+          {
+            "id": 563,
+            "source": "Spinalis capitis muscle.r"
+          },
+          {
+            "id": 566,
+            "source": "Spinalis colli muscle.r"
+          },
+          {
+            "id": 568,
+            "source": "Spinalis thoracis muscle.r"
+          }
+        ]
+      },
+      "links": [],
+      "originBones": [],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [],
+      "origin": null,
+      "insertion": null,
+      "innervation": null,
+      "primary": {
+        "en": "Extends the vertebral column.",
+        "hr": "Opruža kralježnicu."
+      },
+      "secondary": {
+        "en": "Helps control forward bending, side bending and rotation.",
+        "hr": "Pomaže nadzirati pretklon, bočno pregibanje i rotaciju."
+      },
+      "segment": {
+        "en": "Iliocostalis, longissimus and spinalis have regional subdivisions. Their individual contributions at each joint are unverified.",
+        "hr": "Iliokostalni, najduži i trnasti mišić imaju regionalne dijelove. Doprinos pojedinih dijelova svakom zglobu nije potvrđen."
+      },
+      "whole": {
+        "en": "The group helps straighten the back and maintain the lumbar curve.",
+        "hr": "Skupina pomaže pri uspravljanju leđa i održavanju slabinske krivine."
+      },
+      "actions": [],
+      "note": {
+        "en": "This profile groups the right iliocostalis, longissimus and spinalis surfaces. Exact attachments differ by subdivision and remain unverified here.",
+        "hr": "Profil objedinjuje desne dijelove iliokostalnog, najdužeg i trnastog mišića. Točna hvatišta razlikuju se među dijelovima i ovdje još nisu potvrđena."
+      }
+    },
+    "multifidus": {
+      "id": "multifidus",
+      "type": "muscle",
+      "name": {
+        "en": "Multifidus",
+        "hr": "Mnogodijelni mišić",
+        "latin": "Musculus multifidus"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS113",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 374,
+            "source": "Multifidus colli muscle.r"
+          },
+          {
+            "id": 376,
+            "source": "Multifidus lumborum muscle.r"
+          },
+          {
+            "id": 378,
+            "source": "Multifidus thoracis muscle.r"
+          }
+        ]
+      },
+      "links": [],
+      "originBones": [],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [],
+      "origin": {
+        "en": "Transverse processes are the starting landmarks described for the transversospinal group.",
+        "hr": "Poprečni nastavci navedeni su kao polazišta skupine poprečno-trnastih mišića."
+      },
+      "insertion": {
+        "en": "Fibers in this group run toward spinous processes. Exact slips remain undocumented.",
+        "hr": "Vlakna ove skupine pružaju se prema trnastim nastavcima. Pojedini snopovi nisu dokumentirani."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Lumbar multifidus assists extension and lateral flexion.",
+        "hr": "Slabinski dio mnogodijelnog mišića pomaže pri ekstenziji i bočnoj fleksiji."
+      },
+      "secondary": null,
+      "segment": {
+        "en": "At a motion segment, stability means controlling motion between adjacent vertebrae. The source identifies interspinales and intertransversarii as examples. The contribution of each multifidus slip remains unverified.",
+        "hr": "Segmentalna stabilnost znači kontrolu gibanja između susjednih kralježaka. Izvor kao primjere navodi međutrnaste i međupoprečne mišiće. Doprinos pojedinih snopova mnogodijelnog mišića ostaje nepotvrđen."
+      },
+      "whole": {
+        "en": "A visible back movement cannot isolate the contribution of a single deep muscle.",
+        "hr": "Iz vidljivog pokreta leđa ne može se izdvojiti doprinos pojedinoga dubokog mišića."
+      },
+      "actions": []
+    },
+    "rectusAbdominis": {
+      "id": "rectusAbdominis",
+      "type": "muscle",
+      "name": {
+        "en": "Rectus abdominis",
+        "hr": "Ravni trbušni mišić",
+        "latin": "Musculus rectus abdominis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS114",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 485,
+            "source": "Rectus abdominis muscle.r"
+          }
+        ]
+      },
+      "links": [],
+      "originBones": [],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [],
+      "origin": {
+        "en": "Pubic region.",
+        "hr": "Područje preponske kosti."
+      },
+      "insertion": {
+        "en": "Sternum and costal region.",
+        "hr": "Prsna kost i područje rebara."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Flexes the trunk.",
+        "hr": "Pregiba trup."
+      },
+      "secondary": null,
+      "segment": {
+        "en": "The cited record does not assign flexion to one lumbar articulation.",
+        "hr": "Citirani zapis ne pripisuje fleksiju pojedinom slabinskom zglobu."
+      },
+      "whole": {
+        "en": "During a sit-up, the rib cage approaches the pelvis as the trunk bends.",
+        "hr": "Pri podizanju trupa iz ležećeg položaja prsni koš se približava zdjelici."
+      },
+      "actions": []
+    },
+    "abdominalObliques": {
+      "id": "abdominalObliques",
+      "type": "muscle",
+      "name": {
+        "en": "External and internal abdominal obliques",
+        "hr": "Vanjski i unutarnji kosi trbušni mišić",
+        "latin": "Musculi obliqui externus et internus abdominis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS114",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 164,
+            "source": "External abdominal oblique muscle.r"
+          },
+          {
+            "id": 280,
+            "source": "Internal abdominal oblique muscle.r"
+          }
+        ]
+      },
+      "links": [],
+      "originBones": [],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [],
+      "origin": null,
+      "insertion": null,
+      "innervation": null,
+      "primary": {
+        "en": "Contribute to trunk rotation and side bending.",
+        "hr": "Pridonose rotaciji i bočnom pregibanju trupa."
+      },
+      "secondary": null,
+      "segment": {
+        "en": "No specific vertebral level or activation share is assigned to either layer.",
+        "hr": "Pojedinim slojevima nije dodijeljena razina kralješka ni udio aktivacije."
+      },
+      "whole": {
+        "en": "External oblique is superficial to internal oblique. The two layers have different fiber directions and act across the abdominal wall.",
+        "hr": "Vanjski kosi mišić nalazi se iznad unutarnjega. Vlakna dvaju slojeva imaju različite smjerove i djeluju preko trbušne stijenke."
+      },
+      "actions": [],
+      "note": {
+        "en": "The right external and internal obliques share this profile. Individual rotation directions and relative contributions are pending verification.",
+        "hr": "Ovaj profil obuhvaća desni vanjski i unutarnji kosi trbušni mišić. Pojedinačni smjerovi rotacije i relativni doprinosi čekaju provjeru."
+      }
+    },
+    "transversusAbdominis": {
+      "id": "transversusAbdominis",
+      "type": "muscle",
+      "name": {
+        "en": "Transversus abdominis",
+        "hr": "Poprečni trbušni mišić",
+        "latin": "Musculus transversus abdominis"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS114",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 667,
+            "source": "Transversus abdominis muscle.r"
+          }
+        ]
+      },
+      "links": [],
+      "originBones": [],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [],
+      "origin": {
+        "en": "Ilium and ribs.",
+        "hr": "Crijevna kost i rebra."
+      },
+      "insertion": {
+        "en": "Sternum, linea alba and pubic region.",
+        "hr": "Prsna kost, bijela linija i područje preponske kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Compresses the abdominal contents.",
+        "hr": "Stlačuje sadržaj trbušne šupljine."
+      },
+      "secondary": null,
+      "segment": {
+        "en": "The cited table describes compression. It does not quantify stiffness at an individual spinal level.",
+        "hr": "Citirana tablica opisuje kompresiju. Ne navodi krutost pojedinog segmenta kralježnice."
+      },
+      "whole": {
+        "en": "The deepest flat abdominal layer assists forced expiration by compressing the abdomen.",
+        "hr": "Najdublji plosnati sloj trbušne stijenke kompresijom trbuha pomaže pri forsiranom izdisaju."
+      },
+      "actions": []
+    },
+    "anteriorLongitudinal": {
+      "id": "anteriorLongitudinal",
+      "type": "ligament",
+      "name": {
+        "en": "Anterior longitudinal ligament",
+        "hr": "Prednja uzdužna sveza",
+        "latin": "Ligamentum longitudinale anterius"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.anterior-longitudinal-ligament",
+            "source": "Anterior longitudinal ligament"
+          }
+        ]
+      },
+      "links": [
+        "cervical",
+        "thoracic",
+        "lumbar",
+        "interbody"
+      ],
+      "attachmentBones": [
+        "cervical",
+        "thoracic",
+        "lumbar"
+      ],
+      "stabilizes": [
+        "interbody"
+      ],
+      "attachments": {
+        "en": "Runs along the anterior surfaces of the vertebral bodies.",
+        "hr": "Pruža se duž prednjih ploha tijela kralježaka."
+      },
+      "restraint": {
+        "en": "Provides passive support during extension.",
+        "hr": "Pruža pasivnu potporu pri ekstenziji."
+      },
+      "position": {
+        "en": "This is a passive restraint. It does not actively bend the trunk.",
+        "hr": "Ovo je pasivno ograničenje. Sveza ne pokreće trup aktivno."
+      },
+      "actions": [],
+      "note": {
+        "en": "The bone links show regional coverage. Individual attachment footprints and strain are unverified.",
+        "hr": "Poveznice na kosti označavaju područja. Pojedina hvatišta i deformacija nisu potvrđeni."
+      }
+    },
+    "posteriorLongitudinal": {
+      "id": "posteriorLongitudinal",
+      "type": "ligament",
+      "name": {
+        "en": "Posterior longitudinal ligament",
+        "hr": "Stražnja uzdužna sveza",
+        "latin": "Ligamentum longitudinale posterius"
+      },
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "sources": [
+        "OS73",
+        "S1"
+      ],
+      "region": "spine-trunk",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.posterior-longitudinal-ligament",
+            "source": "Posterior longitudinal ligament"
+          }
+        ]
+      },
+      "links": [
+        "cervical",
+        "thoracic",
+        "lumbar",
+        "interbody"
+      ],
+      "attachmentBones": [
+        "cervical",
+        "thoracic",
+        "lumbar"
+      ],
+      "stabilizes": [
+        "interbody"
+      ],
+      "attachments": {
+        "en": "Runs along the posterior surfaces of the vertebral bodies.",
+        "hr": "Pruža se duž stražnjih ploha tijela kralježaka."
+      },
+      "restraint": {
+        "en": "Provides passive support during flexion.",
+        "hr": "Pruža pasivnu potporu pri fleksiji."
+      },
+      "position": {
+        "en": "This is a passive restraint. It does not actively bend the trunk.",
+        "hr": "Ovo je pasivno ograničenje. Sveza ne pokreće trup aktivno."
+      },
+      "actions": [],
+      "note": {
+        "en": "The bone links show regional coverage. Individual attachment footprints and strain are unverified.",
+        "hr": "Poveznice na kosti označavaju područja. Pojedina hvatišta i deformacija nisu potvrđeni."
+      }
     }
   },
   "movements": [

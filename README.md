@@ -141,4 +141,6 @@ Each side has 52 records including contextual bones, four joints and eight actio
 
 Open the [right knee](#groups/functional/knee) from the Detailed Atlas joint links or search. The nine new profiles share the existing femur, tibia and fibula. Active actions and passive ligament restraints are listed separately. Records are awaiting independent review. This region has no animation.
 
+Open [Spine and trunk](#groups/functional/interbody) from the Detailed Atlas joint links or search. Compare movement between adjacent vertebrae with motion of the neck or trunk. The 12 profiles use existing midline surfaces and right-side muscle examples. The two joint entries describe repeated joints. No individual lumbar angles or pain predictions are provided.
+
 The [right hip and pelvis](#groups/functional/hip) covers the acetabulum, shared femur, six muscle profiles and three capsular ligaments. Switch between the existing atlas surfaces and the bilingual profiles via the Detailed Atlas. The descriptions distinguish active movements and muscle support from passive restraint. Verification gaps are marked in each record.

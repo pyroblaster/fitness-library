@@ -203,3 +203,9 @@ Source keys follow the [regional catalogue](../data/functional-atlas.json). Open
 ### Task 19 - Right hip and pelvis
 
 [OpenStax 8.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis) (OS83) covers pelvic composition and landmarks. [OpenStax 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) (S3b) supports the muscle summaries. The gluteus minimus action in Figure 11.30 needs independent verification. Its role remains pending. [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) supports the acetabular labrum and shared capsular attachments and tension in extension. Exact band footprints are unverified. S1 identifies the original model and its mesh IDs.
+
+### Spine and trunk - Task 20
+
+[OpenStax 11.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back) (OS113) covers back muscle groups and segmental support. The text identifies interspinales and intertransversarii as examples. The stabilizing contribution of a single multifidus slip remains unverified. [11.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax) (OS114) supports abdominal wall actions and compression.
+
+[7.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column) (OS73) covers vertebral landmarks and longitudinal ligaments. [9.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-3-cartilaginous-joints) (OS93) describes interbody symphyses. [9.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints) (OS94) distinguishes regional constraints and plane joints. Existing 9.5 (S2a) and 9.6 (S2b) support combined movements and upper cervical rotation. S1 provides surface identity. Summaries await independent review.

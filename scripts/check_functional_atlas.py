@@ -442,6 +442,42 @@ try:
                 assert profile(key).count()==1
                 check_record(key,'en',['attachments','restraint'] if p['type']=='ligament' else [])
                 assert profile('hip').count()==1
+        spine={k:p for k,p in graph.items() if p['region']=='spine-trunk'}
+        for key,p in spine.items():
+            for mesh in p['geometry']['parts']:
+                select_entry(p['type'],str(mesh['id']))
+                assert profile(key).count()==1
+                check_record(key,'en',['attachments','restraint'] if p['type']=='ligament' else ['segment'])
+                if p['side']=='midline':
+                    assert 'Midline' in page.inner_text('.atlas-profile')
+        page.click('#atlasJoints [href$="/interbody"]')
+        def check_spine(lang):
+            page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['interbody']['name'][lang])
+            assert page.locator('#fa-list option').count()==12
+            for key,record in spine.items():
+                page.select_option('#fa-list',key)
+                page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=record['name'][lang])
+                assert record['name']['latin'] in page.inner_text('#fa-profile')
+                assert not page.locator('#fa-host canvas,#fa-play,#fa-motion').count()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][src][1]+'"]').count() for src in record['sources'])
+                for field in ('segment','whole','regional','restraint','stability'):
+                    if record.get(field):
+                        assert record[field][lang] in page.inner_text(f'[data-field={field}]+dd')
+                assert '\u00b0' not in page.inner_text('#fa-profile')
+                assert all(href.split('/')[-1] in spine for href in page.locator('#fa-profile a[href^="#groups/functional/"]').evaluate_all('a=>a.map(x=>x.hash)'))
+        check_spine('en')
+        page.locator('#fa-profile a[href$="/interbody"]').first.press('Enter')
+        page.wait_for_selector('#fa-profile [data-field=stability]')
+        page.set_viewport_size(dict(width=1440,height=900))
+        page.click('button[lang="hr"]')
+        page.click('#themeToggle')
+        check_spine('hr')
+        page.click('button[lang="en"]')
+        page.click('#themeToggle')
+        page.set_viewport_size(dict(width=390,height=844))
+        page.click('#fa-back')
+        page.wait_for_selector('#atlasStage canvas')
         page.click('#atlasJoints [href$="/hip"]')
         def check_hip(lang):
             page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['hip']['name'][lang])

@@ -221,3 +221,7 @@ Twelve right knee structures are covered, including three existing shared bones.
 ### Functional atlas - Task 19
 
 The right hip batch contains 11 new records and the shared femur. Ten existing surfaces are linked. The iliofemoral ligament is text-only. Next gaps are independent review, a confirmed iliofemoral surface, gluteus minimus action and insertion evidence, then the remaining proximal hamstrings and adductors.
+
+### Functional atlas - Task 20
+
+Twelve [spine and trunk profiles](DATA_SCHEMA.md) cover the three mobile vertebral regions, two joint families, five muscle records and two longitudinal ligaments. No motion rig is assigned. Next dependency: independently sourced segment-level muscle attachments, verified disc and facet surface identities, and review of the remaining joint-specific descriptions.

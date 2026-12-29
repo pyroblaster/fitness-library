@@ -323,6 +323,38 @@ if __name__ == '__main__':
     assert len(graph['iliopsoas']['geometry']['parts'])==2
     assert graph['semitendinosus']['originBones']==['hipBone']
     assert 'semitendinosus' in graph['knee']['associated']
+    spine = {k:p for k,p in graph.items() if p['region']=='spine-trunk'}
+    spine_region = data['regions']['spine-trunk']
+    assert len(spine)==12 and spine_region['manifest'] is None
+    assert spine_region['side']=='mixed' and set(spine_region['sources'])<=set(data['sources'])
+    identifiers(spine_region['compare'],spine.keys(),'spine comparisons')
+    ids=set()
+    for k,p in spine.items():
+        assert p['reviewed'] is None and p['review']=='pending-independent-review'
+        assert p['sources'] and not p.get('actions')
+        if p['type']=='joint':
+            assert not p['geometry']['parts'] and p['rom'] is None
+            assert set(p['bones'])=={'cervical','thoracic','lumbar'}
+            for f in ('segment','whole','stability'):
+                localized(p[f],LANGUAGES,k+'.'+f)
+        if p['type']=='muscle':
+            assert p['side']=='right' and p['segment'] and p['whole']
+            assert 'OS113' in p['sources'] or 'OS114' in p['sources']
+            assert not p['crosses']
+        if p['type']=='ligament':
+            assert p['stabilizes']==['interbody'] and 'OS73' in p['sources']
+            assert p['restraint'] and set(p['attachmentBones'])==set(spine['interbody']['bones'])
+        if p['type']=='bone':
+            localized(p['regional'],LANGUAGES,k+'.regional')
+            assert set(p['joints'])=={'interbody','facet'}
+        for part in p['geometry']['parts']:
+            target=pairs[part['id']]
+            assert target['side']==p['side'] and target['type']==p['type']
+            assert target['source']==part['source'] and part['id'] not in ids
+            ids.add(part['id'])
+    assert len(ids)==42 and not any(m['joint'] in spine for m in data['movements'])
+    assert set(spine['interbody']['associated'])=={'anteriorLongitudinal','posteriorLongitudinal'}
+    assert not spine['facet']['associated']
     from build_left_ankle import generate
     assert sum(p['side']=='left' for p in data['structures'].values())==52
     assert {p['id'] for p in data['structures'].values() if p['type']=='joint' and p['side']=='left'}=={
