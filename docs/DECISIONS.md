@@ -113,4 +113,4 @@ The latest usability refinement adds a compact weekly calendar, day agenda, role
 
 ## Regional anatomy rendering
 
-Load a separate right regional mesh only on demand. Share mesh decompression, motion math and fullscreen behavior with existing viewers. Use a single pose for rendering, hit testing and projected fallback. Preserve exercise poses, routes and storage.
+Load the requested side’s regional mesh on demand and share the existing foot rig. Use native counterpart parts and explicit per-side pivots and axes. Share mesh decompression, motion math and fullscreen behavior with existing viewers. Use a single pose for rendering, hit testing and projected fallback. Preserve exercise poses, routes and storage.

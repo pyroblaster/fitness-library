@@ -1,4 +1,4 @@
-"""Generate text profiles from verified atlas pairs, without producing pose data."""
+"""Bind verified left profiles and authored actions to the native regional asset."""
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -36,14 +36,14 @@ def generate(db):
     def peer(key):
         return 'left-'+key
 
-    db['regions'][REGION] = dict(db['regions'][pilot],side='left',manifest=None)
+    db['regions'][REGION] = dict(db['regions'][pilot],side='left',manifest='atlas-ankle-left')
     for key,p in original.items():
         joint = p['type']=='joint'
         assert joint == (not parts[key]), key
         p['counterpart'] = {'status':'paired','id':peer(key)}
         other = deepcopy(p)
         other.update(id=peer(key),side='left',region=REGION,counterpart={'status':'paired','id':key},
-                     geometry={'status':'missing' if joint else 'atlas-only','parts':parts[key]},
+                     geometry={'status':'missing' if joint else 'regional','parts':parts[key]},
                      derivedFrom=key)
         for field in [*FIELDS[p['type']], 'links']:
             other[field] = [peer(ref) for ref in p[field]]
@@ -57,13 +57,14 @@ def generate(db):
     for m in moves:
         other = deepcopy(m)
         other.update(id=peer(m['id']),joint=peer(m['joint']),region=REGION,derivedFrom=m['id'],
-                     animation=None,rig=None,illustration=None,exercises=[])
+                     animation='left.'+m['id'],rig=peer(m['joint']),illustration=m['illustration'],exercises=[])
         other['roles'] = {role:list(map(peer,ids)) for role,ids in m['roles'].items()}
         db['movements'].append(other)
     return db
 
 
 if __name__=='__main__':
+    assert read('atlas-ankle-left')['region']==REGION, 'Build and verify the left pack first'
     path = ROOT/'data/functional-atlas.json'
     data = generate(read('functional-atlas'))
     path.write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode())

@@ -13,7 +13,7 @@
     },
     "left-ankle": {
       "side": "left",
-      "manifest": null,
+      "manifest": "atlas-ankle-left",
       "sources": [
         "S1"
       ],
@@ -3678,7 +3678,7 @@
         "left-ankle"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.tibia.l",
@@ -3763,7 +3763,7 @@
         "left-ankle"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.fibula.l",
@@ -3850,7 +3850,7 @@
         "left-hindfoot"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.talus.l",
@@ -3929,7 +3929,7 @@
         "left-hindfoot"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.calcaneus.l",
@@ -4008,7 +4008,7 @@
         "left-mtp"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.first-metatarsal-bone.l",
@@ -4086,7 +4086,7 @@
         "left-ip"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.proximal-phalanx-of-first-finger-of-foot.l",
@@ -4161,7 +4161,7 @@
         "left-ip"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.distal-phalanx-of-first-finger-of-foot.l",
@@ -4227,7 +4227,7 @@
         "left-mtp"
       ],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.sesamoid-bones-of-foot.l",
@@ -4287,7 +4287,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.navicular-bone.l",
@@ -4345,7 +4345,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.cuboid-bone.l",
@@ -4409,7 +4409,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.medial-cuneiform-bone.l",
@@ -4467,7 +4467,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.intermediate-cuneiform-bone.l",
@@ -4525,7 +4525,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.lateral-cuneiform-bone.l",
@@ -4575,7 +4575,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.femur.l",
@@ -4629,7 +4629,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.second-metatarsal-bone.l",
@@ -4678,7 +4678,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.proximal-phalanx-of-second-finger-of-foot.l",
@@ -4727,7 +4727,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.middle-phalanx-of-second-finger-of-foot.l",
@@ -4774,7 +4774,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.distal-phalanx-of-second-finger-of-foot.l",
@@ -4828,7 +4828,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.third-metatarsal-bone.l",
@@ -4877,7 +4877,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.proximal-phalanx-of-third-finger-of-foot.l",
@@ -4926,7 +4926,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.middle-phalanx-of-third-finger-of-foot.l",
@@ -4973,7 +4973,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.distal-phalanx-of-third-finger-of-foot.l",
@@ -5027,7 +5027,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.fourth-metatarsal-bone.l",
@@ -5076,7 +5076,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.proximal-phalanx-of-fourth-finger-of-foot.l",
@@ -5125,7 +5125,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.middle-phalanx-of-fourth-finger-of-foot.l",
@@ -5172,7 +5172,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.distal-phalanx-of-fourth-finger-of-foot.l",
@@ -5226,7 +5226,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.fifth-metatarsal-bone.l",
@@ -5275,7 +5275,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.proximal-phalanx-of-fifth-finger-of-foot.l",
@@ -5324,7 +5324,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.middle-phalanx-of-fifth-finger-of-foot.l",
@@ -5371,7 +5371,7 @@
       },
       "joints": [],
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "bone.distal-phalanx-of-fifth-finger-of-foot.l",
@@ -5779,7 +5779,7 @@
         "id": "fhl"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 205,
@@ -5882,7 +5882,7 @@
         "id": "fhlT"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 206,
@@ -5988,7 +5988,7 @@
         "id": "ehl"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 147,
@@ -6088,7 +6088,7 @@
         "id": "ehlT"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 148,
@@ -6174,7 +6174,7 @@
         "id": "gastro"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 293,
@@ -6274,7 +6274,7 @@
         "id": "soleus"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 557,
@@ -6357,7 +6357,7 @@
         "id": "achilles"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 63,
@@ -6452,7 +6452,7 @@
         "id": "ta"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 647,
@@ -6541,7 +6541,7 @@
         "id": "taT"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 648,
@@ -6646,7 +6646,7 @@
         "id": "tp"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 651,
@@ -6743,7 +6743,7 @@
         "id": "tpT"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 652,
@@ -6834,7 +6834,7 @@
         "id": "fl"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 175,
@@ -6919,7 +6919,7 @@
         "id": "flT"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 176,
@@ -7008,7 +7008,7 @@
         "id": "fb"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 171,
@@ -7091,7 +7091,7 @@
         "id": "fbT"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": 172,
@@ -7164,7 +7164,7 @@
         "id": "atfl"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "ligament.anterior-talofibular-ligament.l",
@@ -7240,7 +7240,7 @@
         "id": "cfl"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "ligament.calcaneofibular-ligament.l",
@@ -7319,7 +7319,7 @@
         "id": "deltoid"
       },
       "geometry": {
-        "status": "atlas-only",
+        "status": "regional",
         "parts": [
           {
             "id": "ligament.posterior-tibiotalar-ligament.l",
@@ -7767,9 +7767,9 @@
       },
       "joint": "left-ankle",
       "term": "plantarflexion",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.plantar",
+      "rig": "left-ankle",
+      "illustration": 20,
       "roles": {
         "prime": [
           "left-gastro",
@@ -7831,9 +7831,9 @@
       },
       "joint": "left-ankle",
       "term": "dorsiflexion",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.dorsi",
+      "rig": "left-ankle",
+      "illustration": -12,
       "roles": {
         "prime": [
           "left-ta"
@@ -7886,9 +7886,9 @@
       },
       "joint": "left-hindfoot",
       "term": "inversion",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.invert",
+      "rig": "left-hindfoot",
+      "illustration": 10,
       "roles": {
         "prime": [
           "left-tp",
@@ -7944,9 +7944,9 @@
       },
       "joint": "left-hindfoot",
       "term": "eversion",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.evert",
+      "rig": "left-hindfoot",
+      "illustration": -8,
       "roles": {
         "prime": [
           "left-fl",
@@ -7997,9 +7997,9 @@
       },
       "joint": "left-mtp",
       "term": "flexion",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.mtp-flex",
+      "rig": "left-mtp",
+      "illustration": 16,
       "roles": {
         "prime": [
           "left-fhl"
@@ -8045,9 +8045,9 @@
       },
       "joint": "left-mtp",
       "term": "extension",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.mtp-extend",
+      "rig": "left-mtp",
+      "illustration": -16,
       "roles": {
         "prime": [
           "left-ehl"
@@ -8093,9 +8093,9 @@
       },
       "joint": "left-ip",
       "term": "flexion",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.ip-flex",
+      "rig": "left-ip",
+      "illustration": 14,
       "roles": {
         "prime": [
           "left-fhl"
@@ -8140,9 +8140,9 @@
       },
       "joint": "left-ip",
       "term": "extension",
-      "animation": null,
-      "rig": null,
-      "illustration": null,
+      "animation": "left.ip-extend",
+      "rig": "left-ip",
+      "illustration": -14,
       "roles": {
         "prime": [
           "left-ehl"

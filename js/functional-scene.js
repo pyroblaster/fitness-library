@@ -1,9 +1,9 @@
 // Regional renderer. One shared projection and pose for WebGL, CPU picking and the 2D fallback.
 const functionalScene=(()=>{
-  let regional;
-  async function load(){
-    const [manifest,bytes]=await Promise.all([loadJSON('atlas-ankle'),fetch('assets/atlas-ankle.bin.gz').then(movement.meshBytes)]);
-    if(bytes.byteLength!==manifest.bytes)throw Error('Regional mesh size');
+  const regional=new Map();
+  async function load(key,region){
+    const [manifest,bytes]=await Promise.all([loadJSON(key),fetch('assets/'+key+'.bin.gz').then(movement.meshBytes)]);
+    if(manifest.region!==region||bytes.byteLength!==manifest.bytes)throw Error('Regional mesh size');
     if(globalThis.crypto?.subtle){
       const hash=await crypto.subtle.digest('SHA-256',bytes);
       if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!==manifest.sha256)throw Error('Regional mesh version');
@@ -14,7 +14,14 @@ const functionalScene=(()=>{
     if(manifest.parts.at(-1).start+manifest.parts.at(-1).count!==faces.length)throw Error('Regional mesh indices');
     return {...manifest,points,faces};
   }
-  const asset=()=>regional??=load().catch(err=>{regional=null;throw err;});
+  function asset(side='right'){
+    const key=side==='left'?'atlas-ankle-left':'atlas-ankle';
+    if(!regional.has(key))regional.set(key,load(key,side+'-ankle').catch(error=>{
+      regional.delete(key);
+      throw error;
+    }));
+    return regional.get(key);
+  }
 
   function gpu(canvas,faces,length){
     const gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
@@ -92,10 +99,23 @@ const functionalScene=(()=>{
   }
   const palette={bone:[.90,.84,.72],muscle:[.77,.28,.21],tendon:[1,.79,.43],ligament:[.63,.47,.91],prime:[.69,.99,.17],assist:[.24,.75,1],opposing:[1,.49,.5],passive:[.8,.56,1],support:[.87,.85,.77],transfer:[1,.77,.24]};
   async function mount(host,state,onPick,signal,fallback){
-    const mesh=await asset();
+    const mesh=await asset(state.side);
     if(signal.aborted)return;
+    if(state.side==='left'){
+      // Bind only the verified per-surface IDs, including grouped calf and ligament parts.
+      const expected=new Map();
+      for(const entry of Object.values(state.graph)){
+        if(entry.region!==mesh.region)continue;
+        for(const part of entry.geometry.parts)expected.set(part.id,entry.id);
+      }
+      for(const part of mesh.parts){
+        if(expected.get(part.pairId)!==part.id)throw Error('Left regional counterpart mismatch');
+        expected.delete(part.pairId);
+      }
+      if(expected.size)throw Error('Incomplete left regional mesh');
+    }
     const points=mesh.points.slice(),projected=new Float32Array(points.length);
-    const rig=motionPose.footRig(mesh.parts,points);
+    const rig=motionPose.footRig(mesh.parts,points,state.side);
     let canvas,engine,visible=[],drag,frame=0;
     const view=state.view;
     function create(software){
@@ -182,7 +202,7 @@ const functionalScene=(()=>{
     }
     function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
     function zoom(factor){view.zoom=Math.max(.35,Math.min(8,view.zoom*factor));refresh();}
-    function reset(){Object.assign(view,{center:[-.082,.197,0],span:.51,zoom:1,yaw:1.19,tilt:.24});refresh();}
+    function reset(){Object.assign(view,{center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24});refresh();}
     function fit(ids){
       const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
       const pose=rig.deform(state.move.rig,state.move.illustration*state.phase);

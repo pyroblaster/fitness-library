@@ -125,7 +125,7 @@ const functionalAtlas=(()=>{
         ].join('<br>'));
       }else field('rom','Passive range of motion',unknown);
       field('active','Active range of motion',unknown);
-      if(p.side==='left')field('illustration','Animation limits',L('No regional animation available.'));
+      if(!moves.length||moves.some(m=>!m.rig))field('illustration','Animation limits',L('No regional animation available.'));
       else field('illustration','Animation limits',moves.map(m=>safe(local(m.name))+' · '+
         (Number.isFinite(m.illustration)?Math.abs(m.illustration)+'°':unknown)).join('<br>')+
         '<br>'+L('Illustration only. These angles do not measure joint mobility.'));
@@ -229,38 +229,6 @@ const functionalAtlas=(()=>{
       directoryProfile(host,db,selectedProfile);
     }
   }
-  function renderLeft(root,db,p){
-    const L=label,local=v=>safe(v[language]);
-    const link=id=>profileLink(db.structures[id]);
-    const items=Object.values(db.structures).filter(x=>x.region===p.region);
-    const moves=db.movements.filter(m=>m.region===p.region);
-    const parts=p.geometry.parts;
-    const actions=moves.filter(m=>m.joint===p.id||p.actions?.some(a=>a.movement===m.id));
-    root.innerHTML=`<section class="fa-region">
-      <div class="fa-tools"><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a>
-        <a href="#groups/functional/${p.counterpart.id}">${L('Right side')} · ${local(p.name)}</a></div>
-      <h1>${L('Foot & ankle')} · ${sideTitle(p)}</h1>
-      <label>${L('Structure')}<select id="fa-list">${items.map(x=>`<option value="${x.id}" ${x===p?'selected':''}>${local(x.name)}</option>`).join('')}</select></label>
-      <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join(' ')}</div>
-      <article id="fa-profile"><small>${coverage(p)} · ${sideTitle(p)} · ${L(p.type)} · ${safe(p.name.latin)}</small>
-      <h2>${local(p.name)}</h2>
-      <p>${L('No regional animation available.')} ${parts.length?L('Detailed atlas only'):L('Joint geometry unavailable.')}</p>
-      ${parts.map((part,i)=>`<button data-geometry="${i}">${L('Detailed atlas')} · ${safe(part.source)} · ${safe(String(part.id))}</button>`).join(' ')}
-      ${profileFields(db,p,link)}
-      ${actions.map(m=>`<h3>${local(m.name)}</h3><p>${link(m.joint)} · ${local(m.description)}</p>
-        ${Object.entries(m.roles).filter(([,ids])=>ids.length).map(([role,ids])=>'<p><b>'+L(role)+'</b> '+ids.map(link).join(' ')+'</p>').join('')}
-        ${citations(db,m.sources)}`).join('')}
-      ${profileSources(db,p)}</article></section>`;
-    root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
-    root.querySelector('#fa-back').onclick=()=>{explore.detailed=true;};
-    for(const button of root.querySelectorAll('[data-geometry]')){
-      button.onclick=()=>{
-        atlas.pendingLeftPart=parts[button.dataset.geometry].id;
-        explore.detailed=true;
-        location.hash='#groups/atlas';
-      };
-    }
-  }
   async function mount(root){
     suspend();
     controller=new AbortController();
@@ -275,13 +243,11 @@ const functionalAtlas=(()=>{
       return;
     }
     const requested=db.structures[location.hash.split('/')[2]];
-    if(requested?.side==='left'){
-      renderLeft(root,db,requested);
-      return;
-    }
-    // Only the authored right-side rig may receive animation records.
-    const graph=db.structures,moves=db.movements.filter(m=>m.region===db.region);
-    const items=Object.values(graph).filter(p=>p.region===db.region);
+    const region=requested?.region||db.region;
+    const side=db.regions[region].side,left=side==='left',sign=left?-1:1;
+    const keyOf=id=>left?db.structures[id].derivedFrom:id;
+    const graph=db.structures,moves=db.movements.filter(m=>m.region===region);
+    const items=Object.values(graph).filter(p=>p.region===region);
     const name=id=>safe(local(graph[id].name));
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
     const button=(key,value,title)=>'<button data-'+key+'="'+value+'">'+title+'</button>';
@@ -289,13 +255,13 @@ const functionalAtlas=(()=>{
     const refs=keys=>citations(db,keys);
     // Language changes remount the same route. Only carry stable IDs into the new graph.
     const previous=active;
-    const state={route:location.hash,graph,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
+    const state={route:location.hash,graph,side,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
     active=state;
     const layers=Object.keys(state.layers);
     root.innerHTML=`<section class="fa-region">
       <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L(directoryOrigin!==undefined?'Return to selection':'Detailed atlas')}</a></div>
-      <h1>${L('Foot & ankle')} · ${L('Right side')}</h1>
-      <a id="fa-peer" href="#groups/functional/left-ankle">${L('Left side')}</a>
+      <h1>${L('Foot & ankle')} · ${L(left?'Left side':'Right side')}</h1>
+      <a id="fa-peer">${L(left?'Right side':'Left side')}</a>
       <div class="fa-grid"><div>
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
@@ -370,7 +336,7 @@ const functionalAtlas=(()=>{
       state.selected=id;
       const supported=m=>m.joint===id||actionsByStructure.get(id).has(m.id);
       const preferred={fhl:'ip-flex',fhlT:'ip-flex',ehl:'ip-extend',ehlT:'ip-extend',cfl:'dorsi',deltoid:'evert',tp:'invert',tpT:'invert'};
-      const move=requested||(browse.checked&&moves.find(supported))||moves.find(m=>m.id===preferred[id])||moves.find(m=>m.roles.prime.includes(id))||moves.find(supported)||moves[0];
+      const move=requested||(browse.checked&&moves.find(supported))||moves.find(m=>(m.derivedFrom||m.id)===preferred[keyOf(id)])||moves.find(m=>m.roles.prime.includes(id))||moves.find(supported)||moves[0];
       if(state.move!==move){state.phase=0;direction=1;}
       state.move=move;motion.value=move.id;
       state.roles=Object.fromEntries(Object.entries(move.roles).flatMap(([role,ids])=>ids.map(k=>[k,role])));
@@ -382,16 +348,18 @@ const functionalAtlas=(()=>{
       }
       filter();
       q('#fa-peer').href='#groups/functional/'+p.counterpart.id;
+      const parts=p.geometry?.parts||[];
       const profile=q('#fa-profile');
-      profile.innerHTML=`<small>${coverage(p)} · ${L('Right side')} · ${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
+      profile.innerHTML=`<small>${coverage(p)} · ${sideTitle(p)} · ${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
         ${moves.filter(supported).map(m=>'<button data-motion="'+m.id+'" aria-pressed="'+(move===m)+'">'+local(m.name)+'</button>').join('')}
+        ${parts.map((part,i)=>`<button data-geometry="${i}">${L('Detailed atlas')} · ${safe(part.source)} · ${safe(String(part.id))}</button>`).join(' ')}
         ${profileFields(db,p,link)}
-        ${id==='ehlT'||id==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
+        ${keyOf(id)==='ehlT'||keyOf(id)==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
         ${profileSources(db,p)}`;
       q('#fa-caption').innerHTML=link(move.joint)+' '+safe(local(move.description))+' '+refs(move.sources);
       if(browse.checked){
         const term=db.actionTerms[move.term];
-        const sources=['S2a',...(['ankle','hindfoot'].includes(move.joint)?['S2b']:[])];
+        const sources=['S2a',...(['ankle','hindfoot'].includes(keyOf(move.joint))?['S2b']:[])];
         q('#fa-caption').insertAdjacentHTML('beforeend',`<br><strong>${safe(local(term))}</strong> ${refs(sources)}
           ${L('Other actions have no regional profiles.')} ${L('Example roles vary by task. Independent review pending.')}`);
       }
@@ -408,8 +376,8 @@ const functionalAtlas=(()=>{
     }
     function camera(closeToe=false){
       scene.reset();
-      if(['ip','mtp'].includes(state.move.joint)&&(closeToe||!['muscle','tendon'].includes(graph[state.selected].type)))Object.assign(state.view,{center:[-.078,.024,.094],span:.126});
-      else if(!['muscle','tendon'].includes(graph[state.selected].type))Object.assign(state.view,{center:[-.08,.078,.01],span:.27});
+      if(['ip','mtp'].includes(keyOf(state.move.joint))&&(closeToe||!['muscle','tendon'].includes(graph[state.selected].type)))Object.assign(state.view,{center:[-sign*.078,.024,.094],span:.126});
+      else if(!['muscle','tendon'].includes(graph[state.selected].type))Object.assign(state.view,{center:[-sign*.08,.078,.01],span:.27});
       scene.refresh();
     }
     function change(move){
@@ -432,6 +400,11 @@ const functionalAtlas=(()=>{
         }
       }
       if(motion){change(moves.find(m=>m.id===motion));q('[data-motion="'+motion+'"]').focus({preventScroll:true});}
+      if(b.dataset.geometry!==undefined&&left){
+        atlas.pendingLeftPart=graph[state.selected].geometry.parts[b.dataset.geometry].id;
+        explore.detailed=true;
+        location.hash='#groups/atlas';
+      }
       if(exercise)details(data.find(x=>x.id===exercise));
     },{signal});
     const initial=location.hash.split('/')[2];
@@ -443,7 +416,7 @@ const functionalAtlas=(()=>{
         '<a href="#groups/functional">'+L('Foot & ankle')+'</a> · <a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
       return;
     }
-    select(id||'fhl',previousMove);
+    select(id||(left?'left-fhl':'fhl'),previousMove);
     const host=q('#fa-host');
     try{
       scene=await functionalScene.mount(host,state,id=>{select(id);},signal,()=>host.querySelector('small').textContent=L('2D projection'));
@@ -451,7 +424,7 @@ const functionalAtlas=(()=>{
       setupAnatomyViewport(q('.fa-stage'),scene.zoom);
       camera();
       q('#fa-focus').onclick=()=>scene.fit([...state.path,...graph[state.selected].bones||[]]);
-      q('#fa-sole').onclick=()=>{Object.assign(state.view,{center:[-.08,.04,.027],span:.255,zoom:1,yaw:0,tilt:-1.55});scene.refresh();};
+      q('#fa-sole').onclick=()=>{Object.assign(state.view,{center:[-sign*.08,.04,.027],span:.255,zoom:1,yaw:0,tilt:-1.55});scene.refresh();};
       q('#fa-reset').onclick=()=>{pause();state.phase=0;scene.reset();update();};
       q('#fa-in').onclick=()=>scene.zoom(1.2);
       q('#fa-out').onclick=()=>scene.zoom(1/1.2);
@@ -464,7 +437,7 @@ const functionalAtlas=(()=>{
     }catch(error){
       if(signal.aborted)return;
       console.error(error);host.textContent=L('Model unavailable');
-      root.querySelectorAll('.fa-controls button,.fa-controls input,.fa-tools button,fieldset input,#fa-solo').forEach(el=>el.disabled=true);
+      root.querySelectorAll('.fa-controls button,.fa-controls input,.fa-tools button,fieldset input,#fa-solo,#fa-play,#fa-phase,#fa-speed').forEach(el=>el.disabled=true);
     }
   }
   return {mount,suspend,label,linkFromDirectory,searchLinks,rememberDirectory,returning};

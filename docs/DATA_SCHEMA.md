@@ -223,6 +223,12 @@ In [v2](../data/functional-atlas.json), actionTerms holds HR/EN vocabulary. Each
 
 ### Task 16 - Left foot and ankle
 
-Run `python -B scripts/build_left_ankle.py` from the repository root after changing pilot records or pair inputs. The [builder](../scripts/build_left_ankle.py) resolves each right manifest part by exact source and numeric atlas ID where present, then requires a reciprocal typed [pair](../data/atlas-pairs.json). A grouped structure retains all part IDs. Left geometry.parts links only to Detailed Atlas tissue; four joints use paired participating bones and have no discrete mesh. The regional manifest is null.
+Run `python -B scripts/build_left_ankle.py` from the repository root after changing pilot records or pair inputs. The [builder](../scripts/build_left_ankle.py) resolves each right manifest part by exact source and numeric atlas ID where present, then requires a reciprocal typed [pair](../data/atlas-pairs.json). A grouped structure retains all part IDs. Left geometry.parts retains the original Detailed Atlas IDs; four joints use paired participating bones and have no discrete mesh. The left regional manifest is described below.
 
-Structure counterpart IDs connect the original ID to its left- prefixed peer. Left movements retain the source term and HR/EN names via derivedFrom, with side-local joint, roles and reverse actions. The animation, rig and signed illustration are null. No left pose or coordinate signs are inferred. ROM remains a shared study reference. Validate with `python -B scripts/check_functional_schema.py`.
+Structure counterpart IDs connect the original ID to its left- prefixed peer. Left movements retain the source term and HR/EN names via derivedFrom, with side-local joint, roles and reverse actions. Task 17 binds those records to the left rig. ROM remains a shared study reference. Validate with `python -B scripts/check_functional_schema.py`.
+
+### Task 17 - Regional movement parity
+
+Run `python -B scripts/build_left_ankle_mesh.py` with the existing export environment before publishing updated bindings. The [exporter](../scripts/build_left_ankle_mesh.py) reads the three full-body geometry layers and checks every native left part against its paired right reference within one coordinate storage unit. The [left manifest](../data/atlas-ankle-left.json) uses pairId for the stable Detailed Atlas key. Joint records have no standalone joint surface.
+
+The [shared rig](../js/motion-pose.js) uses +X anatomical left, +Y superior and +Z anterior. The left pivot changes X sign. The sagittal axes remain +X. The oblique hindfoot axis retains X and reverses Y and Z. Signed illustration endpoints keep the pilot convention. Lateral ligament weights and the illustrative EHL registration use side-local X. These are teaching poses with no measured subject-specific axes or loads.

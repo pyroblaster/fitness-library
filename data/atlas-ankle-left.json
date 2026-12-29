@@ -1,0 +1,548 @@
+{
+  "region": "left-ankle",
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "parts": [
+    {
+      "id": "left-tibia",
+      "source": "Tibia.l",
+      "atlasId": null,
+      "pairId": "bone.tibia.l",
+      "first": 0,
+      "size": 837,
+      "start": 0,
+      "count": 5010
+    },
+    {
+      "id": "left-fibula",
+      "source": "Fibula.l",
+      "atlasId": null,
+      "pairId": "bone.fibula.l",
+      "first": 837,
+      "size": 653,
+      "start": 5010,
+      "count": 3792
+    },
+    {
+      "id": "left-talus",
+      "source": "Talus.l",
+      "atlasId": null,
+      "pairId": "bone.talus.l",
+      "first": 1490,
+      "size": 677,
+      "start": 8802,
+      "count": 4050
+    },
+    {
+      "id": "left-heel",
+      "source": "Calcaneus.l",
+      "atlasId": null,
+      "pairId": "bone.calcaneus.l",
+      "first": 2167,
+      "size": 726,
+      "start": 12852,
+      "count": 4344
+    },
+    {
+      "id": "left-mt1",
+      "source": "First metatarsal bone.l",
+      "atlasId": null,
+      "pairId": "bone.first-metatarsal-bone.l",
+      "first": 2893,
+      "size": 546,
+      "start": 17196,
+      "count": 3264
+    },
+    {
+      "id": "left-proximal",
+      "source": "Proximal phalanx of first finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.proximal-phalanx-of-first-finger-of-foot.l",
+      "first": 3439,
+      "size": 268,
+      "start": 20460,
+      "count": 1596
+    },
+    {
+      "id": "left-distal",
+      "source": "Distal phalanx of first finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.distal-phalanx-of-first-finger-of-foot.l",
+      "first": 3707,
+      "size": 235,
+      "start": 22056,
+      "count": 1398
+    },
+    {
+      "id": "left-sesamoids",
+      "source": "Sesamoid bones of foot.l",
+      "atlasId": null,
+      "pairId": "bone.sesamoid-bones-of-foot.l",
+      "first": 3942,
+      "size": 149,
+      "start": 23454,
+      "count": 870
+    },
+    {
+      "id": "left-navicular",
+      "source": "Navicular bone.l",
+      "atlasId": null,
+      "pairId": "bone.navicular-bone.l",
+      "first": 4091,
+      "size": 368,
+      "start": 24324,
+      "count": 2196
+    },
+    {
+      "id": "left-cuboid",
+      "source": "Cuboid bone.l",
+      "atlasId": null,
+      "pairId": "bone.cuboid-bone.l",
+      "first": 4459,
+      "size": 501,
+      "start": 26520,
+      "count": 2994
+    },
+    {
+      "id": "left-medial",
+      "source": "Medial cuneiform bone.l",
+      "atlasId": null,
+      "pairId": "bone.medial-cuneiform-bone.l",
+      "first": 4960,
+      "size": 498,
+      "start": 29514,
+      "count": 2976
+    },
+    {
+      "id": "left-intermediate",
+      "source": "Intermediate cuneiform bone.l",
+      "atlasId": null,
+      "pairId": "bone.intermediate-cuneiform-bone.l",
+      "first": 5458,
+      "size": 224,
+      "start": 32490,
+      "count": 1332
+    },
+    {
+      "id": "left-lateral",
+      "source": "Lateral cuneiform bone.l",
+      "atlasId": null,
+      "pairId": "bone.lateral-cuneiform-bone.l",
+      "first": 5682,
+      "size": 321,
+      "start": 33822,
+      "count": 1914
+    },
+    {
+      "id": "left-femur",
+      "source": "Femur.l",
+      "atlasId": null,
+      "pairId": "bone.femur.l",
+      "first": 6003,
+      "size": 1899,
+      "start": 35736,
+      "count": 11376
+    },
+    {
+      "id": "left-mt2",
+      "source": "Second metatarsal bone.l",
+      "atlasId": null,
+      "pairId": "bone.second-metatarsal-bone.l",
+      "first": 7902,
+      "size": 347,
+      "start": 47112,
+      "count": 2070
+    },
+    {
+      "id": "left-proximal2",
+      "source": "Proximal phalanx of second finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.proximal-phalanx-of-second-finger-of-foot.l",
+      "first": 8249,
+      "size": 215,
+      "start": 49182,
+      "count": 1278
+    },
+    {
+      "id": "left-middle2",
+      "source": "Middle phalanx of second finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.middle-phalanx-of-second-finger-of-foot.l",
+      "first": 8464,
+      "size": 193,
+      "start": 50460,
+      "count": 1146
+    },
+    {
+      "id": "left-distal2",
+      "source": "Distal phalanx of second finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.distal-phalanx-of-second-finger-of-foot.l",
+      "first": 8657,
+      "size": 120,
+      "start": 51606,
+      "count": 708
+    },
+    {
+      "id": "left-mt3",
+      "source": "Third metatarsal bone.l",
+      "atlasId": null,
+      "pairId": "bone.third-metatarsal-bone.l",
+      "first": 8777,
+      "size": 409,
+      "start": 52314,
+      "count": 2442
+    },
+    {
+      "id": "left-proximal3",
+      "source": "Proximal phalanx of third finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.proximal-phalanx-of-third-finger-of-foot.l",
+      "first": 9186,
+      "size": 232,
+      "start": 54756,
+      "count": 1380
+    },
+    {
+      "id": "left-middle3",
+      "source": "Middle phalanx of third finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.middle-phalanx-of-third-finger-of-foot.l",
+      "first": 9418,
+      "size": 202,
+      "start": 56136,
+      "count": 1188
+    },
+    {
+      "id": "left-distal3",
+      "source": "Distal phalanx of third finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.distal-phalanx-of-third-finger-of-foot.l",
+      "first": 9620,
+      "size": 161,
+      "start": 57324,
+      "count": 954
+    },
+    {
+      "id": "left-mt4",
+      "source": "Fourth metatarsal bone.l",
+      "atlasId": null,
+      "pairId": "bone.fourth-metatarsal-bone.l",
+      "first": 9781,
+      "size": 419,
+      "start": 58278,
+      "count": 2502
+    },
+    {
+      "id": "left-proximal4",
+      "source": "Proximal phalanx of fourth finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.proximal-phalanx-of-fourth-finger-of-foot.l",
+      "first": 10200,
+      "size": 232,
+      "start": 60780,
+      "count": 1380
+    },
+    {
+      "id": "left-middle4",
+      "source": "Middle phalanx of fourth finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.middle-phalanx-of-fourth-finger-of-foot.l",
+      "first": 10432,
+      "size": 226,
+      "start": 62160,
+      "count": 1344
+    },
+    {
+      "id": "left-distal4",
+      "source": "Distal phalanx of fourth finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.distal-phalanx-of-fourth-finger-of-foot.l",
+      "first": 10658,
+      "size": 141,
+      "start": 63504,
+      "count": 834
+    },
+    {
+      "id": "left-mt5",
+      "source": "Fifth metatarsal bone.l",
+      "atlasId": null,
+      "pairId": "bone.fifth-metatarsal-bone.l",
+      "first": 10799,
+      "size": 449,
+      "start": 64338,
+      "count": 2682
+    },
+    {
+      "id": "left-proximal5",
+      "source": "Proximal phalanx of fifth finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.proximal-phalanx-of-fifth-finger-of-foot.l",
+      "first": 11248,
+      "size": 260,
+      "start": 67020,
+      "count": 1542
+    },
+    {
+      "id": "left-middle5",
+      "source": "Middle phalanx of fifth finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.middle-phalanx-of-fifth-finger-of-foot.l",
+      "first": 11508,
+      "size": 110,
+      "start": 68562,
+      "count": 648
+    },
+    {
+      "id": "left-distal5",
+      "source": "Distal phalanx of fifth finger of foot.l",
+      "atlasId": null,
+      "pairId": "bone.distal-phalanx-of-fifth-finger-of-foot.l",
+      "first": 11618,
+      "size": 120,
+      "start": 69210,
+      "count": 708
+    },
+    {
+      "id": "left-atfl",
+      "source": "Anterior talofibular ligament.l",
+      "atlasId": null,
+      "pairId": "ligament.anterior-talofibular-ligament.l",
+      "first": 11738,
+      "size": 18,
+      "start": 69918,
+      "count": 96
+    },
+    {
+      "id": "left-cfl",
+      "source": "Calcaneofibular ligament.l",
+      "atlasId": null,
+      "pairId": "ligament.calcaneofibular-ligament.l",
+      "first": 11756,
+      "size": 18,
+      "start": 70014,
+      "count": 96
+    },
+    {
+      "id": "left-deltoid",
+      "source": "Posterior tibiotalar ligament.l",
+      "atlasId": null,
+      "pairId": "ligament.posterior-tibiotalar-ligament.l",
+      "first": 11774,
+      "size": 30,
+      "start": 70110,
+      "count": 168
+    },
+    {
+      "id": "left-deltoid",
+      "source": "Tibiocalcaneal ligament.l",
+      "atlasId": null,
+      "pairId": "ligament.tibiocalcaneal-ligament.l",
+      "first": 11804,
+      "size": 30,
+      "start": 70278,
+      "count": 168
+    },
+    {
+      "id": "left-deltoid",
+      "source": "Tibionavicular ligament.l",
+      "atlasId": null,
+      "pairId": "ligament.tibionavicular-ligament.l",
+      "first": 11834,
+      "size": 120,
+      "start": 70446,
+      "count": 696
+    },
+    {
+      "id": "left-fhl",
+      "source": "Flexor hallucis longus.l",
+      "atlasId": 205,
+      "pairId": 205,
+      "first": 11954,
+      "size": 1896,
+      "start": 71142,
+      "count": 11262
+    },
+    {
+      "id": "left-fhlT",
+      "source": "Flexor hallucis longus.l",
+      "atlasId": 206,
+      "pairId": 206,
+      "first": 13850,
+      "size": 1081,
+      "start": 82404,
+      "count": 6372
+    },
+    {
+      "id": "left-ehl",
+      "source": "Extensor hallucis longus.l",
+      "atlasId": 147,
+      "pairId": 147,
+      "first": 14931,
+      "size": 671,
+      "start": 88776,
+      "count": 3963
+    },
+    {
+      "id": "left-ehlT",
+      "source": "Extensor hallucis longus.l",
+      "atlasId": 148,
+      "pairId": 148,
+      "first": 15602,
+      "size": 531,
+      "start": 92739,
+      "count": 3123
+    },
+    {
+      "id": "left-ta",
+      "source": "Tibialis anterior muscle.l",
+      "atlasId": 647,
+      "pairId": 647,
+      "first": 16133,
+      "size": 1306,
+      "start": 95862,
+      "count": 7803
+    },
+    {
+      "id": "left-taT",
+      "source": "Tibialis anterior muscle.l",
+      "atlasId": 648,
+      "pairId": 648,
+      "first": 17439,
+      "size": 472,
+      "start": 103665,
+      "count": 2775
+    },
+    {
+      "id": "left-tp",
+      "source": "Tibialis posterior muscle.l",
+      "atlasId": 651,
+      "pairId": 651,
+      "first": 17911,
+      "size": 1331,
+      "start": 106440,
+      "count": 7938
+    },
+    {
+      "id": "left-tpT",
+      "source": "Tibialis posterior muscle.l",
+      "atlasId": 652,
+      "pairId": 652,
+      "first": 19242,
+      "size": 1424,
+      "start": 114378,
+      "count": 8640
+    },
+    {
+      "id": "left-fl",
+      "source": "Fibularis longus muscle.l",
+      "atlasId": 175,
+      "pairId": 175,
+      "first": 20666,
+      "size": 1769,
+      "start": 123018,
+      "count": 10671
+    },
+    {
+      "id": "left-flT",
+      "source": "Fibularis longus muscle.l",
+      "atlasId": 176,
+      "pairId": 176,
+      "first": 22435,
+      "size": 993,
+      "start": 133689,
+      "count": 5895
+    },
+    {
+      "id": "left-fb",
+      "source": "Fibularis brevis muscle.l",
+      "atlasId": 171,
+      "pairId": 171,
+      "first": 23428,
+      "size": 1130,
+      "start": 139584,
+      "count": 6702
+    },
+    {
+      "id": "left-fbT",
+      "source": "Fibularis brevis muscle.l",
+      "atlasId": 172,
+      "pairId": 172,
+      "first": 24558,
+      "size": 617,
+      "start": 146286,
+      "count": 3636
+    },
+    {
+      "id": "left-soleus",
+      "source": "Soleus muscle.l",
+      "atlasId": 557,
+      "pairId": 557,
+      "first": 25175,
+      "size": 3192,
+      "start": 149922,
+      "count": 19011
+    },
+    {
+      "id": "left-soleus",
+      "source": "Soleus muscle.l",
+      "atlasId": 558,
+      "pairId": 558,
+      "first": 28367,
+      "size": 252,
+      "start": 168933,
+      "count": 1311
+    },
+    {
+      "id": "left-gastro",
+      "source": "Lateral head of gastrocnemius.l",
+      "atlasId": 293,
+      "pairId": 293,
+      "first": 28619,
+      "size": 1948,
+      "start": 170244,
+      "count": 11439
+    },
+    {
+      "id": "left-gastro",
+      "source": "Lateral head of gastrocnemius.l",
+      "atlasId": 294,
+      "pairId": 294,
+      "first": 30567,
+      "size": 587,
+      "start": 181683,
+      "count": 3285
+    },
+    {
+      "id": "left-gastro",
+      "source": "Medial head of gastrocnemius.l",
+      "atlasId": 355,
+      "pairId": 355,
+      "first": 31154,
+      "size": 2227,
+      "start": 184968,
+      "count": 13068
+    },
+    {
+      "id": "left-gastro",
+      "source": "Medial head of gastrocnemius.l",
+      "atlasId": 356,
+      "pairId": 356,
+      "first": 33381,
+      "size": 1102,
+      "start": 198036,
+      "count": 6318
+    },
+    {
+      "id": "left-achilles",
+      "source": "Calcaneal tendon.l",
+      "atlasId": 63,
+      "pairId": 63,
+      "first": 34483,
+      "size": 2190,
+      "start": 204354,
+      "count": 13131
+    }
+  ],
+  "bytes": 1089982,
+  "sha256": "34c8976cfd592cef3a2e9b26e711a0c74720e308424239cc0cda8ab3aff6a9f5"
+}

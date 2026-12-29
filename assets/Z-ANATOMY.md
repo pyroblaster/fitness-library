@@ -31,3 +31,7 @@ The [bone mesh](atlas-bones.bin.gz) and [manifest](../data/atlas-bones.json) use
 ## Tissue inventory
 
 The [surface inventory](../data/atlas-tissue-inventory.json) adapts object names, mesh identifiers and material assignments from the same credited archive under [CC BY-SA 4.0](CC-BY-SA-4.0.txt). It adds comparisons and uncertainty flags. It contains no geometry.
+
+## Left foot and ankle
+
+The [left regional pack](atlas-ankle-left.bin.gz) and [manifest](../data/atlas-ankle-left.json) share the right regional asset's archived source, credits and CC BY-SA 4.0 terms above. The [packing script](../scripts/build_left_ankle_mesh.py) selects 54 left parts from the existing bone, ligament and muscle/tendon layers, reindexes their triangles and compresses the result. No reflected right surfaces are exported. The viewer registers the short EHL surface for illustration on both sides.

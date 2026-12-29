@@ -2131,7 +2131,21 @@ const motionPose=(()=>{
   };
   const stationary=new Set(['femur','tibia','fibula']);
   const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
-  function footRig(parts,base){
+  // The regional packs use +X anatomical left, +Y superior, +Z anterior.
+  // Pivots are points. Rotation axes are axial vectors: det(S) S for S=diag(-1,1,1).
+  const leftAnchors={
+    'left-ankle':[.076,.075,-.042],'left-hindfoot':[.077,.055,-.05],
+    'left-mtp':[.073,.021,.077],'left-ip':[.079,.016,.110]
+  };
+  function footRig(parts,base,side='right'){
+    const left=side==='left',sign=left?-1:1;
+    const pivots=left?leftAnchors:anchors;
+    const oblique=unit([.34,sign*.62,sign*.78]);
+    // Only the binding keys are shared; vertex buffers and selection IDs stay side-specific.
+    if(left)parts=parts.map(part=>{
+      if(!part.id.startsWith('left-')||!part.source.endsWith('.l'))throw Error('Left ankle binding');
+      return {...part,id:part.id.slice(5)};
+    });
     const posed=base.slice(),weights=new Float32Array(base.length/3);
     for(const part of parts){
       const id=part.id;
@@ -2141,14 +2155,14 @@ const motionPose=(()=>{
         // No appended tube or new triangles. The atlas profile discloses this adjustment.
         if(id==='ehlT'){
           const u=smooth((z-.054)/.044);
-          base[j]-=.002*u;base[j+1]-=.0042*u;base[j+2]+=.0145*u;
+          base[j]-=sign*.002*u;base[j+1]-=.0042*u;base[j+2]+=.0145*u;
         }
         let w=1;
         if(stationary.has(id))w=0;
         else if(id==='atfl'||id==='cfl'||id==='deltoid'){
           // Bind extremities to their respective bones and interpolate across the sheet.
           if(id==='deltoid')w=smooth((.075-y)/.011);
-          else w=smooth((base[j]+.100)/.008);
+          else w=smooth((sign*base[j]+.100)/.008);
         }else if(id==='achilles')w=1-smooth((y-.06)/.073);
         else if(/T$/.test(id))w=1-smooth((y-.055)/.033);
         else if(['gastro','soleus','fhl','ehl','fl','fb','ta','tp'].includes(id))w=0;
@@ -2156,7 +2170,10 @@ const motionPose=(()=>{
       }
     }
     function deform(joint,degrees){
-      const pivot=anchors[joint],axis=joint==='hindfoot'?unit([.34,.62,.78]):[1,0,0];
+      const pivot=pivots[joint];
+      if(!pivot)throw Error('Unknown foot pivot: '+joint);
+      const axis=joint===(left?'left-hindfoot':'hindfoot')?oblique:[1,0,0];
+      if(left)joint=joint.slice(5);
       const c=cos(rad(degrees)),s=sin(rad(degrees)),d=1-c,[x,y,z]=axis;
       const r=[c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d];
       posed.set(base);
@@ -2179,7 +2196,7 @@ const motionPose=(()=>{
       }
       return posed;
     }
-    return {deform,anchors};
+    return {deform,anchors:pivots};
   }
   pose.footRig=footRig;
   return pose;

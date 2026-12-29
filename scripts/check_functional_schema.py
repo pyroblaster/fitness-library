@@ -207,7 +207,7 @@ def validate(db, manifests, exercises):
             assert set(p['associated']) == associated[key], key
         reverse = [(a['movement'], a['role']) for a in p.get('actions', [])]
         assert len(set(reverse)) == len(reverse) and set(reverse) == actions[key], key
-        if p['region'] == 'right-ankle':
+        if p['region'] in ('right-ankle','left-ankle'):
             assert (key in bound) == (p['type'] != 'joint'), key
     return sum(map(len, attached.values())), sum(map(len, actions.values()))
 
@@ -261,6 +261,14 @@ if __name__ == '__main__':
     data = read('functional-atlas')
     assets = {r['manifest']:read(r['manifest']) for r in data['regions'].values() if r['manifest']}
     exercise_ids = {e['id'] for e in read('exercises')['exercises']}
+    import gzip, hashlib
+    left_mesh = assets['atlas-ankle-left']
+    raw = gzip.decompress((ROOT/'assets/atlas-ankle-left.bin.gz').read_bytes())
+    assert len(raw)==left_mesh['bytes'] and hashlib.sha256(raw).hexdigest()==left_mesh['sha256']
+    expected_parts = {(k,x['id'],x['source']) for k,p in data['structures'].items() if p['side']=='left'
+                      for x in p['geometry']['parts']}
+    assert len(expected_parts)==len(left_mesh['parts'])==54
+    assert {(p['id'],p['pairId'],p['source']) for p in left_mesh['parts']}==expected_parts
     from build_left_ankle import generate
     assert sum(p['side']=='left' for p in data['structures'].values())==52
     assert {p['id'] for p in data['structures'].values() if p['type']=='joint' and p['side']=='left'}=={
@@ -268,7 +276,9 @@ if __name__ == '__main__':
     by_id = {m['id']: m for m in data['movements']}
     for move in data['movements']:
         if move['region']=='left-ankle':
-            assert move['animation'] is move['rig'] is move['illustration'] is None
+            right = by_id[move['derivedFrom']]
+            assert move['animation']=='left.'+right['id'] and move['rig']==move['joint']=='left-'+right['joint']
+            assert move['illustration']==right['illustration'] and move['illustration']!=0
             assert move['term']==by_id[move['derivedFrom']]['term']
     assert generate(copy.deepcopy(data))==data, 'Stale ankle counterpart or animation binding'
     attachments, roles = validate(data, assets, exercise_ids)

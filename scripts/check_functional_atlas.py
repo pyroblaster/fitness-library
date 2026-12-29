@@ -274,9 +274,71 @@ try:
         check_record('left-fhl','en',['originBones','insertionBones'])
         assert not profile('fhl').count()
         profile('left-fhl').click()
-        page.wait_for_selector('#fa-profile h2')
+        page.wait_for_selector('#fa-host canvas')
         assert page.input_value('#fa-list')=='left-fhl'
-        assert not page.locator('#fa-host canvas').count()
+        # The two exported surfaces were paired by source. Check signed displacements,
+        # not just the unsigned angle shown to readers.
+        page.evaluate("""async()=>{
+          const db=await loadJSON('functional-atlas');
+          const moves=db.movements.filter(m=>m.region==='left-ankle');
+          const [l,r]=await Promise.all(['left','right'].map(async side=>{
+            const mesh=await functionalScene.asset(side),rig=motionPose.footRig(mesh.parts,mesh.points.slice(),side);
+            const neutral=rig.deform(side==='left'?'left-ankle':'ankle',0).slice();
+            return {mesh,rig,neutral};
+          }));
+          if(moves.length!==8||l.mesh.parts.length!==54)throw Error('left coverage');
+          const part=id=>l.mesh.parts.find(p=>p.id==='left-'+id);
+          const vertices=p=>Array.from({length:p.size},(_,i)=>3*(p.first+i));
+          const end=(key,dim,dir)=>vertices(part(key)).reduce((a,b)=>dir*(l.neutral[a+dim]-l.neutral[b+dim])>0?a:b);
+          const distance=(v,i,j)=>Math.hypot(v[i]-v[j],v[i+1]-v[j+1],v[i+2]-v[j+2]);
+          const tip=end('distal',2,1);
+          for(const m of moves){
+            const ref=db.movements.find(t=>t.id===m.derivedFrom);
+            if(m.rig!=='left-'+ref.rig||m.illustration!==ref.illustration)throw Error('binding '+m.id);
+            for(const phase of [.25,.5,.75,1]){
+              const v=l.rig.deform(m.rig,m.illustration*phase);
+              const other=r.rig.deform(ref.rig,ref.illustration*phase);
+              for(let i=0;i<v.length;i++){
+                if(!(Math.abs(v[i]-(i%3===0?-other[i]:other[i]))<.0004))throw Error('parity '+m.id+' '+i);
+              }
+              const dy=i=>v[i+1]-l.neutral[i+1];
+              const moved=id=>vertices(part(id)).some(i=>[0,1,2].some(k=>Math.abs(v[i+k]-l.neutral[i+k])>1e-6));
+              if(moved('tibia')||moved('fibula')||!moved('distal')||
+                 moved('proximal')!==(ref.rig!=='ip')||moved('mt1')!==['ankle','hindfoot'].includes(ref.rig)||
+                 moved('talus')!==(ref.rig==='ankle'))throw Error('isolation '+m.id);
+              if(ref.rig==='hindfoot'){
+                if((dy(end('mt1',2,1))-dy(end('mt5',2,1)))*m.illustration<=0)throw Error('inversion sign');
+              }else if(dy(tip)*m.illustration>=0)throw Error('flexion sign '+m.id);
+              // The registered toe ends and heel end must follow the same rigid
+              // transform as the bone. The upper ends stay on the fixed calf.
+              for(const key of ['fhlT','ehlT','achilles']){
+                const heel=key==='achilles',dist=end(key,heel?1:2,heel?-1:1),top=end(key,1,1);
+                const bone=heel?'heel':'distal';
+                if([0,1,2].some(k=>Math.abs(v[top+k]-l.neutral[top+k])>1e-6))throw Error('proximal drift '+key);
+                for(const j of [end(bone,0,1),end(bone,1,1),end(bone,2,1)]){
+                  if(Math.abs(distance(v,dist,j)-distance(l.neutral,dist,j))>1e-6)throw Error('separation '+key+' '+m.id);
+                }
+              }
+            }
+          }
+        }""")
+        page.check('#fa-browse')
+        for move in catalogue['movements']:
+            if move['region']!='left-ankle':
+                continue
+            page.select_option('#fa-motion',move['id'])
+            page.locator('#fa-phase').press('End')
+            assert page.input_value('#fa-list')==move['joint']
+            assert page.input_value('#fa-phase')=='100'
+            assert page.inner_text('#fa-angle')==str(abs(move['illustration']))+'\u00b0'
+        page.select_option('#fa-motion','left-ip-flex')
+        page.locator('#fa-phase').press('Home')
+        page.click('#fa-play')
+        page.wait_for_function("document.querySelector('#fa-phase').value>0")
+        page.click('#fa-play')
+        page.click('#fa-reset')
+        assert page.input_value('#fa-phase')=='0'
+        page.uncheck('#fa-browse')
         assert page.locator('#fa-list option').count()==52
         for key,record in graph.items():
             if record['side']!='left':
@@ -290,9 +352,10 @@ try:
             page.wait_for_function('key=>document.querySelector("#fa-profile h2").textContent===key',arg=graph[key]['name']['en'])
             assert not page.locator('#fa-profile a[href^="#groups/functional/"]:not([href^="#groups/functional/left-"])').count()
             for move in catalogue['movements']:
-                if move['joint']==key:
+                if move['joint']=='left-'+key:
                     assert move['name']['en'] in page.inner_text('#fa-profile')
-            assert not page.locator('#fa-play, #fa-profile canvas').count()
+            assert page.locator('#fa-play:enabled').count()==1
+            assert page.locator('#fa-host canvas').count()==1
         page.select_option('#fa-list','left-fhl')
         page.click('[data-geometry="0"]')
         restored('205')
@@ -388,6 +451,10 @@ try:
         page.click('#fa-peer')
         page.wait_for_selector('#fa-profile [data-field=illustration]')
         assert page.input_value('#fa-list')=='left-ankle'
+        page.wait_for_selector('#fa-host canvas')
+        page.select_option('#fa-motion','left-plantar')
+        page.locator('#fa-phase').press('End')
+        assert page.inner_text('#fa-angle')==str(abs(next(m['illustration'] for m in catalogue['movements'] if m['id']=='plantar')))+'\u00b0'
         assert 'Lijeva strana' in page.inner_text('.fa-region h1')
         assert '13,8\u00b0' in page.inner_text('#fa-profile')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -413,8 +480,29 @@ try:
         assert page.locator("#fa-host canvas").evaluate("c=>!!c.getContext('2d')")
         selected("atfl","en")
         page.locator("#fa-phase").press("ArrowRight")
+        page.click('#fa-peer')
+        page.wait_for_selector('#fa-host canvas')
+        assert page.input_value('#fa-list')=='left-atfl'
+        assert page.locator('#fa-host canvas').evaluate("c=>!!c.getContext('2d')")
+        page.select_option('#fa-motion','left-ip-flex')
+        page.locator('#fa-phase').press('End')
+        assert page.input_value('#fa-motion')=='left-ip-flex'
+        page.click('#fa-peer')
+        page.wait_for_function("document.querySelector('#fa-list')?.value==='atfl' && document.querySelector('#fa-host canvas')")
         assert not errors,errors
         print("Five profile types, citations, ROM gaps, linked records, navigation, HR/EN, mobile, motion and fallback passed")
+        # A missing native mesh must never borrow a cached right rig.
+        missing=browser.new_page(viewport={'width':390,'height':844})
+        missing.route('**/assets/atlas-ankle-left.bin.gz',lambda route:route.abort())
+        missing.goto(base+'?missing-left#groups/functional/left-ip')
+        missing.wait_for_selector('#fa-play:disabled')
+        assert missing.locator('#fa-phase:disabled').count()==1
+        assert not missing.locator('#fa-host canvas').count()
+        assert missing.input_value('#fa-list')=='left-ip'
+        missing.click('#fa-peer')
+        missing.wait_for_selector('#fa-host canvas')
+        assert missing.input_value('#fa-list')=='ip'
+        missing.close()
         browser.close()
 finally:
     server.shutdown()

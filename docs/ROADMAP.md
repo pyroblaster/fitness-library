@@ -209,3 +209,7 @@ Open gaps: all 52 await independent review. The 16 lesser-toe context bones lack
 ### Functional atlas - Task 16
 
 The [bilateral catalogue](DATA_SCHEMA.md) includes 52 left profiles, four joints and eight textual actions. Left profiles link to 54 verified Detailed Atlas parts. Source review status and existing coverage gaps carry forward. A separate validated left regional asset and coordinate convention are required before any left movement playback.
+
+### Functional atlas - Task 17
+
+The [regional viewer](../js/functional-atlas.js) now shares all eight authored actions across the two native packs. [Pose checks](../scripts/check_functional_atlas.py) cover direction, isolation and registered endpoints. The gap at the original EHL insertion and incomplete deltoid coverage remain. Further attachment validation requires source landmarks and independent review.
