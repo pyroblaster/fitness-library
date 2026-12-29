@@ -162,7 +162,7 @@ The 18 supplied PMID/DOI pairs were matched to Europe PMC original publication m
 
 The [regional source dictionary](../data/functional-atlas.json) connects each profile and movement to its citations. [Model provenance and derivative terms](../assets/Z-ANATOMY.md) apply to the exported meshes. FIPAT is a terminology reference. OpenStax and supplemental anatomy texts inform action and joint summaries. [FHL anatomy](https://www.ncbi.nlm.nih.gov/books/NBK539776/) informs the plantar path. [Colville et al.](https://pubmed.ncbi.nlm.nih.gov/2343988/) describe position-dependent ligament behavior in ten cadaver ankles. Extrapolation to individual injury risk is outside scope.
 
-[Soucie et al.](https://pubmed.ncbi.nlm.nih.gov/21070485/) and the [CDC tables](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html) inform passive ankle references only. The study sample spans ages 2–69. The displayed means use the 20–44 age band. The illustrative rig has no calibrated force, strain, activation, length or moment-arm output. Profiles are educational summaries pending independent review.
+[Soucie et al.](https://pubmed.ncbi.nlm.nih.gov/21070485/) and the [CDC tables](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html) supply 11 passive motions across five joints ([DOI](https://doi.org/10.1111/j.1365-2516.2010.02399.x)). Physical therapists measured both sides with universal goniometers in 674 healthy participants aged 2-69. Only age/sex group means are stored. Confidence intervals describe uncertainty in the means and cannot define individual limits. The illustrative rig has no calibrated force, strain, activation, length or moment-arm output. Profiles are educational summaries pending independent review.
 
 ### Ligament inventory
 

@@ -195,3 +195,7 @@ The Detailed Atlas selection panel now displays [source-backed records](../data/
 ### Functional atlas ? Task 13
 
 Browse by movement starts at the joint and retains the movement when following role links. Eight right foot and ankle records cover four joints. Additional terms require sourced regional records and review before becoming selectable.
+
+### Functional atlas - Task 14
+
+The ankle profile includes passive ROM tables and expandable knee, hip, elbow and shoulder references. Active values require a separate sourced measurement protocol.

@@ -99,23 +99,34 @@ const functionalAtlas=(()=>{
       prose('function','planes','axes');
       related('bones','Participating bones');
       related('associated','Associated structures');
-      const rom=p.rom;
-      // Only the cited pilot provides sex-specific passive group means.
-      if(rom?.type==='passive'&&rom.means){
-        const means=moves.map(m=>{
-          const v=rom.means[m.id];
-          if(!v)return safe(local(m.name))+' · '+L('Pending documentation');
-          const degrees=n=>Number.isFinite(n)?n.toLocaleString(language)+'°':L('Pending documentation');
-          return safe(local(m.name))+' '+degrees(v.female)+' / '+degrees(v.male);
-        }).filter(Boolean);
+      const study=db.romStudies?.[p.rom?.study];
+      const unknown=L('Unknown');
+      if(study?.type==='passive'){
+        const table=key=>{
+          const record=study.motions[key];
+          if(!record)return unknown;
+          const rows=study.ages.map(([low,high],i)=>{
+            const cells=record.means[i].map(n=>Number.isFinite(n)?n.toLocaleString(language,{minimumFractionDigits:1})+'°':unknown);
+            return `<tr><th scope="row">${low}–${high}</th><td>${cells[0]}</td><td>${cells[1]}</td></tr>`;
+          });
+          return `<table class="fa-rom"><caption>${safe(local(record.name))}</caption>
+            <thead><tr>${['Age (years)','Females','Males'].map(t=>'<th scope="col">'+L(t)+'</th>').join('')}</tr></thead>
+            <tbody>${rows.join('')}</tbody></table>`;
+        };
+        const other=Object.keys(study.motions).filter(key=>!moves.some(m=>m.id===key));
         field('rom','Passive range of motion',[
-          L('Group means')+' · '+L('Women / men')+' · '+rom.age.join('–')+' '+L('years'),
-          ...means,
-          (rom.instrument==='goniometer'?L('Goniometry'):L('Pending documentation'))+' · '+L('All participants')+' '+rom.nStudy+' ('+rom.agesStudy.join('–')+' '+L('years')+')',
-          L('Group means are not individual limits.'),citations(db,rom.sources)
+          L('Group means')+' · '+L('Degrees')+' (°)',
+          L('Passive motion measured on both sides by physical therapists using universal goniometers.'),
+          L('All participants')+' '+study.nStudy+' ('+study.agesStudy.join('–')+' '+L('years')+')',
+          L('Group means are not individual limits.'),citations(db,study.sources),
+          moves.map(m=>table(m.id)).join(''),
+          '<details><summary>'+L('Knee, hip, elbow and shoulder')+'</summary>'+other.map(table).join('')+'</details>'
         ].join('<br>'));
-      }else field('rom','Passive range of motion',pending);
-      field('active','Active range of motion',pending);
+      }else field('rom','Passive range of motion',unknown);
+      field('active','Active range of motion',unknown);
+      field('illustration','Animation limits',moves.map(m=>safe(local(m.name))+' · '+
+        (Number.isFinite(m.illustration)?Math.abs(m.illustration)+'°':unknown)).join('<br>')+
+        '<br>'+L('Illustration only. These angles do not measure joint mobility.'));
     }
     if(p.note)prose('note');
     return '<dl class="fa-record">'+rows.join('')+'</dl>';

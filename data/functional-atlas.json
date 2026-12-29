@@ -144,6 +144,310 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/"
     ]
   },
+  "romStudies": {
+    "soucie2011": {
+      "type": "passive",
+      "unit": "deg",
+      "instrument": "universal-goniometer",
+      "nStudy": 674,
+      "agesStudy": [
+        2,
+        69
+      ],
+      "sources": [
+        "S6",
+        "CDC"
+      ],
+      "ages": [
+        [
+          2,
+          8
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          20,
+          44
+        ],
+        [
+          45,
+          69
+        ]
+      ],
+      "columns": [
+        "female",
+        "male"
+      ],
+      "motions": {
+        "hip-extension": {
+          "name": {
+            "hr": "Ekstenzija kuka",
+            "en": "Hip extension"
+          },
+          "means": [
+            [
+              26.2,
+              28.3
+            ],
+            [
+              20.5,
+              18.2
+            ],
+            [
+              18.1,
+              17.4
+            ],
+            [
+              16.7,
+              13.5
+            ]
+          ]
+        },
+        "hip-flexion": {
+          "name": {
+            "hr": "Fleksija kuka",
+            "en": "Hip flexion"
+          },
+          "means": [
+            [
+              140.8,
+              131.1
+            ],
+            [
+              134.9,
+              135.2
+            ],
+            [
+              133.8,
+              130.4
+            ],
+            [
+              130.8,
+              127.2
+            ]
+          ]
+        },
+        "knee-flexion": {
+          "name": {
+            "hr": "Fleksija koljena",
+            "en": "Knee flexion"
+          },
+          "means": [
+            [
+              152.6,
+              147.8
+            ],
+            [
+              142.3,
+              142.2
+            ],
+            [
+              141.9,
+              137.7
+            ],
+            [
+              137.8,
+              132.9
+            ]
+          ]
+        },
+        "knee-extension": {
+          "name": {
+            "hr": "Ekstenzija koljena",
+            "en": "Knee extension"
+          },
+          "means": [
+            [
+              5.4,
+              1.6
+            ],
+            [
+              2.4,
+              1.8
+            ],
+            [
+              1.6,
+              1
+            ],
+            [
+              1.2,
+              0.5
+            ]
+          ]
+        },
+        "dorsi": {
+          "name": {
+            "hr": "Dorzalna fleksija",
+            "en": "Ankle dorsiflexion"
+          },
+          "means": [
+            [
+              24.8,
+              22.8
+            ],
+            [
+              17.3,
+              16.3
+            ],
+            [
+              13.8,
+              12.7
+            ],
+            [
+              11.6,
+              11.9
+            ]
+          ]
+        },
+        "plantar": {
+          "name": {
+            "hr": "Plantarna fleksija",
+            "en": "Ankle plantarflexion"
+          },
+          "means": [
+            [
+              67.1,
+              55.8
+            ],
+            [
+              57.3,
+              52.8
+            ],
+            [
+              62.1,
+              54.6
+            ],
+            [
+              56.5,
+              49.4
+            ]
+          ]
+        },
+        "shoulder-flexion": {
+          "name": {
+            "hr": "Fleksija ramena",
+            "en": "Shoulder flexion"
+          },
+          "means": [
+            [
+              178.6,
+              177.8
+            ],
+            [
+              171.8,
+              170.9
+            ],
+            [
+              172,
+              168.8
+            ],
+            [
+              168.1,
+              164
+            ]
+          ]
+        },
+        "elbow-flexion": {
+          "name": {
+            "hr": "Fleksija lakta",
+            "en": "Elbow flexion"
+          },
+          "means": [
+            [
+              152.9,
+              151.4
+            ],
+            [
+              149.7,
+              148.3
+            ],
+            [
+              150,
+              144.6
+            ],
+            [
+              148.3,
+              143.5
+            ]
+          ]
+        },
+        "elbow-extension": {
+          "name": {
+            "hr": "Ekstenzija lakta",
+            "en": "Elbow extension"
+          },
+          "means": [
+            [
+              6.8,
+              2.2
+            ],
+            [
+              6.4,
+              5.3
+            ],
+            [
+              4.7,
+              0.8
+            ],
+            [
+              3.6,
+              -0.7
+            ]
+          ]
+        },
+        "elbow-pronation": {
+          "name": {
+            "hr": "Pronacija podlaktice",
+            "en": "Elbow pronation"
+          },
+          "means": [
+            [
+              84.6,
+              79.6
+            ],
+            [
+              81.2,
+              79.8
+            ],
+            [
+              82,
+              76.9
+            ],
+            [
+              80.8,
+              77.7
+            ]
+          ]
+        },
+        "elbow-supination": {
+          "name": {
+            "hr": "Supinacija podlaktice",
+            "en": "Elbow supination"
+          },
+          "means": [
+            [
+              93.7,
+              86.4
+            ],
+            [
+              90,
+              87.8
+            ],
+            [
+              90.6,
+              85
+            ],
+            [
+              87.2,
+              82.4
+            ]
+          ]
+        }
+      }
+    }
+  },
   "structures": {
     "tibia": {
       "id": "tibia",
@@ -1622,34 +1926,7 @@
         "en": "The talus moves in the mortise formed by tibia and fibula.",
         "hr": "Talus se pomiče u vilici koju tvore tibija i fibula."
       },
-      "rom": {
-        "type": "passive",
-        "active": null,
-        "age": [
-          20,
-          44
-        ],
-        "nStudy": 674,
-        "agesStudy": [
-          2,
-          69
-        ],
-        "instrument": "goniometer",
-        "means": {
-          "dorsi": {
-            "female": 13.8,
-            "male": 12.7
-          },
-          "plantar": {
-            "female": 62.1,
-            "male": 54.6
-          }
-        },
-        "sources": [
-          "S6",
-          "CDC"
-        ]
-      },
+      "rom": {"study": "soucie2011", "active": null, "sources": ["S6", "CDC"]},
       "associated": [
         "fhl",
         "fhlT",

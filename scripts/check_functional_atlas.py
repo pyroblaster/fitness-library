@@ -261,9 +261,14 @@ try:
         tibia.locator('[data-related-profile="ankle"]').click()
         ankle=check_record('ankle','en',['actions','planes','axes','rom','active'])
         assert '13.8°' in ankle.inner_text() and '62.1°' in ankle.inner_text()
-        assert 'Pending documentation' in ankle.locator('[data-field=active] + dd').inner_text()
+        assert 'Unknown' in ankle.locator('[data-field=active] + dd').inner_text()
         assert 'Plantarflexion' in ankle.inner_text()
         assert '20–44' in ankle.inner_text() and '674' in ankle.inner_text()
+        assert ankle.locator('.fa-rom:visible').count()==2
+        ankle.locator('[data-field=rom]+dd summary').press('Enter')
+        assert ankle.locator('.fa-rom:visible tbody tr').count()==44
+        assert '-0.7\u00b0' in ankle.inner_text()
+        assert '13.8' not in ankle.locator('[data-field=illustration]+dd').inner_text()
         assert graph['ankle']['rom']['active'] is None
         assert ankle.locator('[data-field=rom]+dd a').count()==len(graph['ankle']['rom']['sources'])
         ankle.locator('[data-related-profile="talus"]').click()
@@ -339,6 +344,9 @@ try:
         hr=check_record('fhl','hr',['origin','insertion','innervation','primary'])
         hr.locator('[data-related-profile="ankle"]').press('Enter')
         joint=check_record('ankle','hr',['actions','axes','planes','rom'])
+        joint.locator('[data-field=rom]+dd summary').click()
+        assert joint.locator('.fa-rom:visible').count()==11
+        assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         assert '13,8°' in joint.inner_text()
         page.goto(base+'#groups/functional/bad-id')
         page.wait_for_selector('#groups a[href="#groups/functional"]')

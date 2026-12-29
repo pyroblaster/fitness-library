@@ -59,3 +59,9 @@
 .fa-stage:fullscreen #fa-host,.fa-stage.anatomy-expanded #fa-host {height:0}
 
 .fa-region #fa-speed {width:auto}
+
+.fa-rom {width:100%;border-collapse:collapse;font:inherit;font-variant-numeric:tabular-nums;margin-block:.6rem}
+.fa-rom caption {text-align:start;font-weight:650;color:var(--text)}
+.fa-rom :is(th,td) {padding:.35rem .15rem;border-bottom:1px solid var(--line);text-align:end}
+.fa-rom tr>:first-child {text-align:start}
+.fa-record details:has(.fa-rom) summary {cursor:pointer;padding-block:.65rem;color:var(--accent)}

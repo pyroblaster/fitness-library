@@ -55,6 +55,15 @@ def validate(db, manifests, exercises):
     assert db['regions'][db['region']]['manifest'] == 'atlas-ankle'
     graph, regions, sources = db['structures'], db['regions'], db['sources']
     assert PILOT <= graph.keys() and db['roleTypes'] == ROLE_TYPES
+    study = db['romStudies']['soucie2011']
+    assert study['type']=='passive' and study['unit']=='deg' and study['instrument']=='universal-goniometer'
+    assert study['ages']==[[2,8],[9,19],[20,44],[45,69]] and study['columns']==['female','male']
+    assert study['sources']==['S6','CDC'] and study['nStudy']==674 and study['agesStudy']==[2,69]
+    for motion in study['motions'].values():
+        localized(motion['name'], LANGUAGES, 'ROM')
+        assert len(motion['means'])==4 and all(len(row)==2 for row in motion['means'])
+    values = [n for m in study['motions'].values() for pair in m['means'] for n in pair]
+    assert values == [26.2,28.3,20.5,18.2,18.1,17.4,16.7,13.5,140.8,131.1,134.9,135.2,133.8,130.4,130.8,127.2,152.6,147.8,142.3,142.2,141.9,137.7,137.8,132.9,5.4,1.6,2.4,1.8,1.6,1,1.2,0.5,24.8,22.8,17.3,16.3,13.8,12.7,11.6,11.9,67.1,55.8,57.3,52.8,62.1,54.6,56.5,49.4,178.6,177.8,171.8,170.9,172,168.8,168.1,164,152.9,151.4,149.7,148.3,150,144.6,148.3,143.5,6.8,2.2,6.4,5.3,4.7,0.8,3.6,-0.7,84.6,79.6,81.2,79.8,82,76.9,80.8,77.7,93.7,86.4,90,87.8,90.6,85,87.2,82.4]
     for code, (title, url) in sources.items():
         assert code and title.strip() and urlparse(url).scheme == 'https' and urlparse(url).netloc, code
 
@@ -150,6 +159,7 @@ def validate(db, manifests, exercises):
         if kind == 'joint':
             assert len(p['bones']) >= 2
             if p['rom'] is not None:
+                assert key=='ankle' and p['rom']['study']=='soucie2011' and p['rom']['active'] is None
                 assert identifiers(p['rom']['sources'], sources.keys(), key)
         if kind == 'ligament':
             assert len(p['attachmentBones']) >= 2, key
