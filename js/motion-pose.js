@@ -2137,6 +2137,66 @@ const motionPose=(()=>{
     'left-ankle':[.076,.075,-.042],'left-hindfoot':[.077,.055,-.05],
     'left-mtp':[.073,.021,.077],'left-ip':[.079,.016,.110]
   };
+  // S4 / toe establish the route and action. The drawing weights below are
+  // specific to the ankle packs, not measured fibre lengths or tendon strain.
+  function bindHalluxFlexor(parts,base,pivot,sign){
+    const belly=parts.find(p=>p.id==='fhl'),tendon=parts.find(p=>p.id==='fhlT');
+    if(!belly||!tendon)return null;
+    // In this pack +Z - Y increases along the tendon from calf to toe.
+    // Estimate path directions from the native surface once, outside playback.
+    const step=.020,stations=Array.from({length:14},()=>[0,0,0,0]);
+    const station=j=>(base[j+2]-base[j+1]+.160)/step;
+    let offset=0,count=0;
+    for(let j=3*tendon.first;j<3*(tendon.first+tendon.size);j+=3){
+      const row=stations[Math.round(station(j))];
+      if(!row)return null;
+      for(let k=0;k<3;k++)row[k]+=base[j+k];
+      row[3]++;
+      // Use the plantar run under the proximal phalanx as a visual scale.
+      if(base[j+2]>.084&&base[j+2]<.100){
+        offset+=pivot[1]-base[j+1];
+        count++;
+      }
+    }
+    if(!count||stations.some(row=>!row[3]))return null;
+    const centers=stations.map(row=>row.slice(0,3).map(x=>x/row[3]));
+    const directions=centers.map((p,i)=>{
+      const before=centers[i-1]||p,after=centers[i+1]||p;
+      return unit(after.map((v,k)=>v-before[k]));
+    });
+    const glide=new Float32Array(3*(belly.size+tendon.size));
+    const bend=new Float32Array(tendon.size);
+    for(const part of [belly,tendon]){
+      for(let i=0;i<part.size;i++){
+        const j=3*(part.first+i),y=base[j+1],z=base[j+2];
+        // Same spatial field on both sides of the native muscle/tendon seam.
+        // Leave the shaft attachment and upper belly fixed.
+        const free=smooth((.120-y)/.016)*smooth((sign*base[j]+.0885)/.009);
+        const t=Math.max(0,Math.min(station(j),directions.length-1));
+        const lo=Math.floor(t),hi=Math.ceil(t);
+        const start=3*(part===belly?i:belly.size+i);
+        for(let k=0;k<3;k++){
+          glide[start+k]=free*((1-(t-lo))*directions[lo][k]+(t-lo)*directions[hi][k]);
+        }
+        // Complete the bend before the first distal contact in these packs.
+        if(part===tendon)bend[i]=smooth((z-pivot[2]+.020)/.018);
+      }
+    }
+    const scale=offset/count;
+    return (out,sine,cosine)=>{
+      const travel=scale*sine;
+      for(const part of [belly,tendon]){
+        for(let i=0;i<part.size;i++){
+          const j=3*(part.first+i),start=3*(part===belly?i:belly.size+i);
+          const w=part===belly?0:bend[i],slide=travel*(1-w);
+          const y=base[j+1]-pivot[1],z=base[j+2]-pivot[2];
+          out[j]+=slide*glide[start];
+          out[j+1]+=slide*glide[start+1]+w*((cosine-1)*y-sine*z);
+          out[j+2]+=slide*glide[start+2]+w*(sine*y+(cosine-1)*z);
+        }
+      }
+    };
+  }
   function footRig(parts,base,side='right'){
     const left=side==='left',sign=left?-1:1;
     const pivots=left?leftAnchors:anchors;
@@ -2169,6 +2229,7 @@ const motionPose=(()=>{
         weights[i]=w;
       }
     }
+    const flexHallux=bindHalluxFlexor(parts,base,pivots[left?'left-ip':'ip'],sign);
     function deform(joint,degrees){
       const pivot=pivots[joint];
       if(!pivot)throw Error('Unknown foot pivot: '+joint);
@@ -2177,7 +2238,10 @@ const motionPose=(()=>{
       const c=cos(rad(degrees)),s=sin(rad(degrees)),d=1-c,[x,y,z]=axis;
       const r=[c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d];
       posed.set(base);
+      const flexing=joint==='ip'&&degrees>0&&flexHallux;
+      if(flexing)flexHallux(posed,s,c);
       for(const part of parts){
+        if(flexing&&part.id==='fhlT')continue;
         const id=part.id,toe=joint==='mtp'||joint==='ip',longToe=id==='fhlT'||id==='ehlT';
         if(stationary.has(id)||joint==='hindfoot'&&['talus','atfl'].includes(id))continue;
         if(toe&&!longToe&&id!=='distal'&&!(joint==='mtp'&&id==='proximal'))continue;

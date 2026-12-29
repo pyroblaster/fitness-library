@@ -266,3 +266,7 @@ The right-hand region has six bones, four joints and two muscles. Bone links cov
 ### Task 24 - Head and neck
 
 The mixed head-neck region contains five bones, three joint records, three muscles and one ligament. C1 and C2 share existing mesh IDs with the cervical overview, which keeps first selection. The alar ligament attaches to C2 and the occiput. Joint support links describe a different relationship from bone attachments.
+
+### Task 25 - Hallux IP flexion
+
+Only positive IP flexion uses the FHL drawing on each foot. The existing regional mesh supplies the path and seam. A smoothed direction field follows the tendon from calf to toe. The neutral plantar offset scaled by the sine of the illustrative angle drives glide. The distal contact follows the bone pivot. Returning to neutral restores source coordinates. No new movement or storage fields.

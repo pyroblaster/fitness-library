@@ -241,3 +241,7 @@ Right wrist, thumb base and index profiles reuse nine surfaces. Before extending
 ### Task 24 - Head and neck
 
 Head and neck profiles reuse nine surfaces. Independent review, a verified alar surface, the transverse ligament of the atlas, the jaw disc and left-side mappings remain pending.
+
+### Task 25 - Hallux IP flexion
+
+One FHL flexion illustration uses the existing ankle packs and phase control. Another motion requires independently checked native attachment continuity and a route specific to that action.

@@ -453,6 +453,9 @@ const functionalAtlas=(()=>{
         ${keyOf(id)==='ehlT'||keyOf(id)==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
         ${profileSources(db,p)}`;
       q('#fa-caption').innerHTML=link(move.joint)+' '+safe(local(move.description))+' '+refs(move.sources);
+      if((move.derivedFrom||move.id)==='ip-flex'){
+        q('#fa-caption').insertAdjacentHTML('beforeend',`<br><strong id="fa-fhl">${L('FHL schematic')}</strong> ${L('Move the slider from neutral to flexion to see the muscle belly shorten and the tendon glide. Return to lengthen the belly. This illustration does not estimate force, strain or activation.')}`);
+      }
       if(browse.checked){
         const term=db.actionTerms[move.term];
         const sources=['S2a',...(['ankle','hindfoot'].includes(keyOf(move.joint))?['S2b']:[])];

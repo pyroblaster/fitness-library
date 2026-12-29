@@ -121,6 +121,10 @@ try:
         selected("fhlT","hr")
         page.select_option('#fa-list','fhl')
         assert "Dugi" in page.inner_text("#fa-profile")
+        assert "Shematski" in page.inner_text("#fa-fhl")
+        page.locator('#fa-phase').press('End')
+        assert page.input_value('#fa-phase')=='100'
+        page.locator('#fa-phase').press('Home')
         assert page.input_value("#fa-phase") == "0"
         page.locator("#fa-host canvas").press("ArrowLeft")
         page.click(".fa-stage .anatomy-fullscreen")
@@ -139,6 +143,10 @@ try:
         page.wait_for_selector("#fa-host canvas")
         page.click("#themeToggle")
         assert "Flexor hallucis longus" in page.inner_text("#fa-profile")
+        assert "FHL schematic" in page.inner_text('#fa-fhl')
+        page.select_option('#fa-motion','ip-extend')
+        assert not page.locator('#fa-fhl').count()
+        page.select_option('#fa-motion','ip-flex')
         page.evaluate("""async()=>{
           const mesh=await functionalScene.asset(),rig=motionPose.footRig(mesh.parts,mesh.points.slice());
           const db=await loadJSON('functional-atlas');
@@ -286,6 +294,53 @@ try:
             const neutral=rig.deform(side==='left'?'left-ankle':'ankle',0).slice();
             return {mesh,rig,neutral};
           }));
+          // Bind only the native FHL seam. Measure changes relative to neutral,
+          // including any source gap at the plantar insertion.
+          for(const {mesh,rig,neutral} of [l,r]){
+            const prefix=mesh===l.mesh?'left-':'';
+            const ids=k=>mesh.parts.filter(p=>p.id===prefix+k)
+              .flatMap(p=>Array.from({length:p.size},(_,i)=>3*(p.first+i)));
+            const belly=ids('fhl'),tendon=ids('fhlT'),shaft=ids('fibula'),bone=ids('distal');
+            const distance=(v,i,j)=>Math.hypot(v[i]-v[j],v[i+1]-v[j+1],v[i+2]-v[j+2]);
+            const nearest=(i,points)=>points.reduce((a,b)=>distance(neutral,i,a)<distance(neutral,i,b)?a:b);
+            const seam=belly.filter(i=>neutral[i+1]<.108).map(i=>[i,nearest(i,tendon)])
+              .filter(([i,j])=>distance(neutral,i,j)===0);
+            const origins=belly.filter(i=>neutral[i+1]>=.120);
+            const contacts=belly.filter(i=>neutral[i+1]<.120&&distance(neutral,i,nearest(i,shaft))<.002);
+            const arch=tendon.filter(i=>neutral[i+2]>.065&&neutral[i+2]<.078);
+            if(!arch.length)throw Error('Missing plantar route');
+
+
+            const tip=tendon.filter(i=>neutral[i+2]>.105).map(i=>[i,nearest(i,bone)])
+              .filter(([i,j])=>distance(neutral,i,j)<.002);
+            const fixed=mesh.parts.filter(p=>db.structures[p.id].type==='bone'&&p.id!==prefix+'distal');
+            const angle=db.movements.find(m=>m.id===prefix+'ip-flex').illustration;
+            const pivot=rig.anchors[prefix+'ip'];
+            if(!seam.length||!tip.length||!origins.length||!shaft.length)throw Error('Missing native FHL anchors');
+            const center=(v,indices)=>indices.reduce((s,i)=>s+v[i+1],0)/indices.length;
+            const ends=seam.map(([i])=>i);
+            let previous=0;
+            for(const phase of [0,.25,.5,.75,1]){
+              const frame=rig.deform(prefix+'ip',angle*phase);
+              const still=i=>[0,1,2].every(k=>frame[i+k]===neutral[i+k]);
+              if(!contacts.every(still)||!origins.every(still)||fixed.some(p=>!ids(p.id.slice(prefix.length)).every(still)))throw Error('FHL support drift');
+              if(seam.some(([i,j])=>distance(frame,i,j)>1e-7))throw Error('FHL seam opened');
+              if(tip.some(([i,j])=>Math.abs(distance(frame,i,j)-distance(neutral,i,j))>1e-7))throw Error('FHL insertion drift');
+              const shortening=center(neutral,ends)-center(frame,ends);
+              if(phase&&!(shortening>previous))throw Error('FHL belly did not shorten');
+              const displacement=i=>Math.hypot(frame[i]-neutral[i],frame[i+1]-neutral[i+1],frame[i+2]-neutral[i+2]);
+              if(phase&&(!arch.some(i=>frame[i+2]>neutral[i+2])||shortening>=.002))throw Error('FHL glide');
+              if(tendon.some(i=>!Number.isFinite(displacement(i))))throw Error('Invalid FHL coordinates');
+              previous=shortening;
+              for(const i of bone){
+                const radius=v=>Math.hypot(v[i+1]-pivot[1],v[i+2]-pivot[2]);
+                if(Math.abs(radius(frame)-radius(neutral))>1e-7)throw Error('IP pivot drift');
+              }
+            }
+            if(!rig.deform(prefix+'ip',0).every((x,i)=>x===neutral[i]))throw Error('FHL reset');
+            const extension=rig.deform(prefix+'ip',-angle);
+            if(!belly.every(i=>extension[i+1]===neutral[i+1]))throw Error('FHL extension leak');
+          }
           if(moves.length!==8||l.mesh.parts.length!==54)throw Error('left coverage');
           const part=id=>l.mesh.parts.find(p=>p.id==='left-'+id);
           const vertices=p=>Array.from({length:p.size},(_,i)=>3*(p.first+i));
@@ -314,7 +369,9 @@ try:
               for(const key of ['fhlT','ehlT','achilles']){
                 const heel=key==='achilles',dist=end(key,heel?1:2,heel?-1:1),top=end(key,1,1);
                 const bone=heel?'heel':'distal';
-                if([0,1,2].some(k=>Math.abs(v[top+k]-l.neutral[top+k])>1e-6))throw Error('proximal drift '+key);
+                // IP flexion moves the shared FHL seam, checked against the belly above.
+                const sliding=key==='fhlT'&&ref.id==='ip-flex';
+                if(!sliding&&[0,1,2].some(k=>Math.abs(v[top+k]-l.neutral[top+k])>1e-6))throw Error('proximal drift '+key);
                 for(const j of [end(bone,0,1),end(bone,1,1),end(bone,2,1)]){
                   if(Math.abs(distance(v,dist,j)-distance(l.neutral,dist,j))>1e-6)throw Error('separation '+key+' '+m.id);
                 }
@@ -703,7 +760,7 @@ try:
         page.set_viewport_size(dict(width=390,height=844))
         page.click('#fa-peer')
         page.wait_for_selector('#fa-profile [data-field=illustration]')
-        assert page.input_value('#fa-list')=='left-ankle'
+        page.wait_for_function("()=>document.querySelector('#fa-list')?.value==='left-ankle'")
         page.wait_for_selector('#fa-host canvas')
         page.select_option('#fa-motion','left-plantar')
         page.locator('#fa-phase').press('End')
@@ -735,7 +792,7 @@ try:
         page.locator("#fa-phase").press("ArrowRight")
         page.click('#fa-peer')
         page.wait_for_selector('#fa-host canvas')
-        assert page.input_value('#fa-list')=='left-atfl'
+        page.wait_for_function("()=>document.querySelector('#fa-list')?.value==='left-atfl'")
         assert page.locator('#fa-host canvas').evaluate("c=>!!c.getContext('2d')")
         page.select_option('#fa-motion','left-ip-flex')
         page.locator('#fa-phase').press('End')

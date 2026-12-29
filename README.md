@@ -158,3 +158,7 @@ The [right wrist and hand](https://pyroblaster.github.io/fitness-library/#groups
 ### Task 24 - Head and neck
 
 The [head and neck profiles](https://pyroblaster.github.io/fitness-library/#groups/functional/atlantoAxial) compare nodding, turning, tilting and jaw movement. Select C1 or C2 in the detailed atlas to open the individual bone or the cervical overview.
+
+### Task 25 - Hallux IP flexion
+
+Open [FHL](https://pyroblaster.github.io/fitness-library/#groups/functional/fhl), isolate with attachments and move the angle slider from Home to End and back. The lower muscle belly shortens as the big toe bends. The tendon follows its existing route. Zoom in on the lower calf to see the small change.

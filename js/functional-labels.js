@@ -1,4 +1,6 @@
 const functionalLabels={
+ 'FHL schematic':'Shematski prikaz dugog pregibača palca',
+ 'Move the slider from neutral to flexion to see the muscle belly shorten and the tendon glide. Return to lengthen the belly. This illustration does not estimate force, strain or activation.':'Pomaknite klizač iz neutralnog položaja u fleksiju kako biste vidjeli skraćivanje trbuha mišića i klizanje tetive. Povratkom se trbuh mišića produljuje. Prikaz ne procjenjuje silu, deformaciju tetive ni aktivaciju.',
  'Head and neck':'Glava i vrat',
  'Head and neck profiles':'Profili glave i vrata',
  'Right wrist and hand':'Desno ručje i šaka',

@@ -227,3 +227,7 @@ Right hand profiles use OpenStax 8.2 and 9.4 for bones and joint types, [9.5](ht
 ### Task 24 - Head and neck
 
 Head and neck profiles use OpenStax 7.2, 7.3, [9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements), 9.6 and [11.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back). The [dissection study](https://pubmed.ncbi.nlm.nih.gov/22968541/) supports dens and occipital attachments. [Biomechanical evidence](https://pubmed.ncbi.nlm.nih.gov/3357093/) supports rotational restraint. Exact footprints and individual segment angles remain unassigned.
+
+### Task 25 - Hallux IP flexion
+
+Existing regional sources [S4](https://www.ncbi.nlm.nih.gov/books/NBK539776/) and toe support the FHL action, route and plantar insertion. Z-Anatomy surfaces supply the shape. The interpolation, anchor masks and apparent shortening are schematic. No measured excursion, activation, force or strain data are available here.
