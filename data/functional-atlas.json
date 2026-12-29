@@ -102,6 +102,41 @@
         "teresMinor",
         "subscapularis"
       ]
+    },
+    "right-elbow": {
+      "side": "right",
+      "manifest": null,
+      "sources": [
+        "S2b",
+        "OS115",
+        "S2a",
+        "OS82"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "landmarks": {
+        "humerus": {
+          "en": "The trochlea meets the trochlear notch of the ulna and the capitulum meets the radial head.",
+          "hr": "Kolotur se spaja s koloturnim urezom lakatne kosti, a glavica s glavom palčane kosti."
+        }
+      },
+      "roles": {
+        "flexion": [
+          "biceps",
+          "brachialis"
+        ],
+        "extension": [
+          "triceps"
+        ],
+        "pronation": [
+          "pronatorTeres",
+          "pronatorQuadratus"
+        ],
+        "supination": [
+          "supinator",
+          "biceps"
+        ]
+      }
     }
   },
   "actionTerms": {
@@ -270,6 +305,14 @@
     "OS82": [
       "OpenStax · 8.2",
       "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb"
+    ],
+    "distalBiceps": [
+      "AAOS · Distal biceps tendon",
+      "https://orthoinfo.aaos.org/en/diseases--conditions/biceps-tendon-tear-at-the-elbow/"
+    ],
+    "distalTriceps": [
+      "AAOS · Distal triceps tendon",
+      "https://orthoinfo.aaos.org/en/diseases--conditions/triceps-tendon-tear-at-the-elbow/"
     ]
   },
   "romStudies": {
@@ -9557,7 +9600,9 @@
         "supraspinatus",
         "infraspinatus",
         "teresMinor",
-        "subscapularis"
+        "subscapularis",
+        "biceps",
+        "triceps"
       ],
       "articulates": [
         "clavicle",
@@ -9572,7 +9617,9 @@
         "supraspinatus",
         "infraspinatus",
         "teresMinor",
-        "subscapularis"
+        "subscapularis",
+        "biceps",
+        "triceps"
       ],
       "landmarks": {
         "en": "The acromion continues from the scapular spine. The glenoid cavity faces the humeral head. The spine separates the supraspinous and infraspinous fossae.",
@@ -9692,20 +9739,34 @@
         "supraspinatus",
         "infraspinatus",
         "teresMinor",
-        "subscapularis"
+        "subscapularis",
+        "radius",
+        "ulna",
+        "elbow",
+        "brachialis",
+        "triceps",
+        "pronatorTeres",
+        "supinator"
       ],
       "articulates": [
-        "scapula"
+        "scapula",
+        "radius",
+        "ulna"
       ],
       "joints": [
-        "glenohumeral"
+        "glenohumeral",
+        "elbow"
       ],
       "attachments": [
         "deltoidMuscle",
         "supraspinatus",
         "infraspinatus",
         "teresMinor",
-        "subscapularis"
+        "subscapularis",
+        "brachialis",
+        "triceps",
+        "pronatorTeres",
+        "supinator"
       ],
       "landmarks": {
         "en": "The head articulates with the glenoid cavity. The tubercles receive the cuff tendons. The deltoid tuberosity lies farther down the lateral shaft.",
@@ -10304,6 +10365,716 @@
         "en": "Rotator cuff",
         "hr": "Rotatorna manšeta"
       }
+    },
+    "radius": {
+      "id": "radius",
+      "type": "bone",
+      "name": {
+        "en": "Radius",
+        "hr": "Palčana kost",
+        "latin": "Radius"
+      },
+      "sources": [
+        "OS82",
+        "S2a",
+        "OS115",
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.radius.r",
+            "source": "Radius.r"
+          }
+        ]
+      },
+      "links": [
+        "ulna",
+        "humerus",
+        "elbow",
+        "proximalRadioulnar",
+        "distalRadioulnar",
+        "biceps",
+        "pronatorTeres",
+        "pronatorQuadratus",
+        "supinator"
+      ],
+      "articulates": [
+        "ulna",
+        "humerus"
+      ],
+      "joints": [
+        "elbow",
+        "proximalRadioulnar",
+        "distalRadioulnar"
+      ],
+      "attachments": [
+        "biceps",
+        "pronatorTeres",
+        "pronatorQuadratus",
+        "supinator"
+      ],
+      "landmarks": {
+        "en": "Head, radial tuberosity and distal ulnar notch.",
+        "hr": "Glava, hrapavost palčane kosti i distalni lakatni urez."
+      },
+      "function": {
+        "en": "During free pronation the radius crosses in front of the ulna. Supination restores parallel alignment.",
+        "hr": "Pri slobodnoj pronaciji palčana kost prelazi ispred lakatne. Supinacijom ponovno postaju usporedne."
+      },
+      "actions": []
+    },
+    "ulna": {
+      "id": "ulna",
+      "type": "bone",
+      "name": {
+        "en": "Ulna",
+        "hr": "Lakatna kost",
+        "latin": "Ulna"
+      },
+      "sources": [
+        "OS82",
+        "S2b",
+        "S2a",
+        "OS115",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.ulna.r",
+            "source": "Ulna.r"
+          }
+        ]
+      },
+      "links": [
+        "radius",
+        "humerus",
+        "elbow",
+        "proximalRadioulnar",
+        "distalRadioulnar",
+        "brachialis",
+        "triceps",
+        "pronatorTeres",
+        "pronatorQuadratus",
+        "supinator"
+      ],
+      "articulates": [
+        "radius",
+        "humerus"
+      ],
+      "joints": [
+        "elbow",
+        "proximalRadioulnar",
+        "distalRadioulnar"
+      ],
+      "attachments": [
+        "brachialis",
+        "triceps",
+        "pronatorTeres",
+        "pronatorQuadratus",
+        "supinator"
+      ],
+      "landmarks": {
+        "en": "Olecranon, trochlear and radial notches, distal head.",
+        "hr": "Olekranon, koloturni i palčani urez te distalna glava."
+      },
+      "function": {
+        "en": "The ulna hinges against the humerus and serves as the reference for rotation of the radius in a free forearm.",
+        "hr": "Lakatna kost sudjeluje u pregibanju lakta i služi kao oslonac za rotaciju palčane kosti kad je šaka slobodna."
+      },
+      "actions": []
+    },
+    "elbow": {
+      "id": "elbow",
+      "type": "joint",
+      "name": {
+        "en": "Elbow joint",
+        "hr": "Lakatni zglob",
+        "latin": "Articulatio cubiti"
+      },
+      "sources": [
+        "S2b",
+        "S2a",
+        "OS115",
+        "OS82"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "humerus",
+        "radius",
+        "ulna",
+        "biceps",
+        "brachialis",
+        "triceps",
+        "pronatorTeres"
+      ],
+      "bones": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "associated": [
+        "biceps",
+        "brachialis",
+        "triceps",
+        "pronatorTeres"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Flexion and extension.",
+        "hr": "Fleksija i ekstenzija."
+      },
+      "articularMotion": {
+        "en": "Bending brings the forearm toward the arm. Straightening reverses this. The trochlea meets the ulna and the capitulum meets the radial head. Turning the palm uses both radioulnar joints.",
+        "hr": "Pregib približava podlakticu nadlaktici, a opružanje je udaljava. Kolotur se spaja s lakatnom kosti, a glavica s glavom palčane kosti. Okretanje dlana uključuje oba radioulnarna zgloba."
+      },
+      "passive": {
+        "en": "The ulnar collateral ligament runs from the medial epicondyle to the proximal ulna. The radial collateral ligament runs from the lateral epicondyle into the annular ligament.",
+        "hr": "Ulnarni kolateralni ligament povezuje medijalni epikondil s proksimalnim dijelom lakatne kosti. Radijalni kolateralni ligament polazi s lateralnog epikondila i spaja se s prstenastim ligamentom."
+      }
+    },
+    "proximalRadioulnar": {
+      "id": "proximalRadioulnar",
+      "type": "joint",
+      "name": {
+        "en": "Proximal radioulnar joint",
+        "hr": "Proksimalni radioulnarni zglob",
+        "latin": "Articulatio radioulnaris proximalis"
+      },
+      "sources": [
+        "S2b",
+        "S2a",
+        "OS115",
+        "OS82"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "radius",
+        "ulna",
+        "pronatorTeres",
+        "supinator"
+      ],
+      "bones": [
+        "radius",
+        "ulna"
+      ],
+      "associated": [
+        "pronatorTeres",
+        "supinator"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Forearm rotation near the elbow.",
+        "hr": "Rotacija podlaktice uz lakat."
+      },
+      "articularMotion": {
+        "en": "The radial head spins against the radial notch of the ulna as the distal radius moves around the ulnar head. The elbow angle can stay fixed.",
+        "hr": "Glava palčane kosti okreće se u palčanom urezu lakatne kosti dok distalni dio palčane kosti obilazi glavu lakatne kosti. Kut lakta može ostati isti."
+      },
+      "passive": {
+        "en": "The annular ligament holds the radial head against the ulna while allowing rotation. Exact attachment margins await review.",
+        "hr": "Prstenasti ligament pridržava glavu palčane kosti uz lakatnu i dopušta rotaciju. Rubovi hvatišta čekaju provjeru."
+      }
+    },
+    "distalRadioulnar": {
+      "id": "distalRadioulnar",
+      "type": "joint",
+      "name": {
+        "en": "Distal radioulnar joint",
+        "hr": "Distalni radioulnarni zglob",
+        "latin": "Articulatio radioulnaris distalis"
+      },
+      "sources": [
+        "S2b",
+        "S2a",
+        "OS115",
+        "OS82"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "radius",
+        "ulna",
+        "pronatorQuadratus"
+      ],
+      "bones": [
+        "radius",
+        "ulna"
+      ],
+      "associated": [
+        "pronatorQuadratus"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Forearm rotation near the wrist.",
+        "hr": "Rotacija podlaktice uz ručni zglob."
+      },
+      "articularMotion": {
+        "en": "With the hand free, the ulnar notch of the radius travels around the ulnar head. In pronation the radius crosses the ulna. In supination the bones lie parallel with the palm facing forward in anatomical position.",
+        "hr": "Kad je šaka slobodna, lakatni urez palčane kosti obilazi glavu lakatne kosti. U pronaciji se kosti križaju, a u supinaciji su usporedne i dlan u anatomskom položaju gleda naprijed."
+      },
+      "passive": null
+    },
+    "biceps": {
+      "id": "biceps",
+      "type": "muscle",
+      "name": {
+        "en": "Biceps brachii",
+        "hr": "Dvoglavi nadlaktični mišić",
+        "latin": "Musculus biceps brachii"
+      },
+      "sources": [
+        "OS115",
+        "S2a",
+        "OS82",
+        "distalBiceps",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 327,
+            "source": "Long head of biceps brachii.r"
+          },
+          {
+            "id": 551,
+            "source": "Short head of biceps brachii.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "radius",
+        "elbow"
+      ],
+      "originBones": [
+        "scapula"
+      ],
+      "insertionBones": [
+        "radius"
+      ],
+      "tendons": [],
+      "crosses": [
+        "elbow"
+      ],
+      "origin": {
+        "en": "Short head at the coracoid process and long head at the supraglenoid tubercle of the scapula.",
+        "hr": "Kratka glava na kljunastom nastavku, duga na nadzglobnoj kvržici lopatice."
+      },
+      "insertion": {
+        "en": "Distal biceps tendon to the radial tuberosity.",
+        "hr": "Distalna tetiva bicepsa na hrapavosti palčane kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Flexes the elbow.",
+        "hr": "Pregiba lakat."
+      },
+      "secondary": {
+        "en": "Supinates the forearm.",
+        "hr": "Supinira podlakticu."
+      },
+      "actions": [],
+      "anatomyId": "biceps"
+    },
+    "brachialis": {
+      "id": "brachialis",
+      "type": "muscle",
+      "name": {
+        "en": "Brachialis",
+        "hr": "Nadlaktični mišić",
+        "latin": "Musculus brachialis"
+      },
+      "sources": [
+        "OS115",
+        "S2a",
+        "OS82",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 55,
+            "source": "Brachialis muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "humerus",
+        "ulna",
+        "elbow"
+      ],
+      "originBones": [
+        "humerus"
+      ],
+      "insertionBones": [
+        "ulna"
+      ],
+      "tendons": [],
+      "crosses": [
+        "elbow"
+      ],
+      "origin": {
+        "en": "Anterior distal humerus.",
+        "hr": "Prednja strana distalnog dijela nadlaktične kosti."
+      },
+      "insertion": {
+        "en": "Proximal ulna.",
+        "hr": "Proksimalni dio lakatne kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Flexes the elbow.",
+        "hr": "Pregiba lakat."
+      },
+      "secondary": null,
+      "actions": []
+    },
+    "triceps": {
+      "id": "triceps",
+      "type": "muscle",
+      "name": {
+        "en": "Triceps brachii",
+        "hr": "Troglavi nadlaktični mišić",
+        "latin": "Musculus triceps brachii"
+      },
+      "sources": [
+        "OS115",
+        "S2a",
+        "OS82",
+        "distalTriceps",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 335,
+            "source": "Long head of triceps brachii.r"
+          },
+          {
+            "id": 361,
+            "source": "Medial head of triceps brachii.r"
+          },
+          {
+            "id": 299,
+            "source": "Lateral head of triceps brachii.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "humerus",
+        "ulna",
+        "elbow"
+      ],
+      "originBones": [
+        "scapula",
+        "humerus"
+      ],
+      "insertionBones": [
+        "ulna"
+      ],
+      "tendons": [],
+      "crosses": [
+        "elbow"
+      ],
+      "origin": {
+        "en": "Long head at the infraglenoid tubercle of the scapula. Lateral and medial heads on the posterior humerus.",
+        "hr": "Duga glava na podzglobnoj kvržici lopatice. Lateralna i medijalna glava na stražnjoj strani nadlaktične kosti."
+      },
+      "insertion": {
+        "en": "Distal triceps tendon to the olecranon of the ulna.",
+        "hr": "Distalna tetiva tricepsa na olekranonu lakatne kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Extends the elbow.",
+        "hr": "Opruža lakat."
+      },
+      "secondary": null,
+      "actions": [],
+      "anatomyId": "triceps"
+    },
+    "pronatorTeres": {
+      "id": "pronatorTeres",
+      "type": "muscle",
+      "name": {
+        "en": "Pronator teres",
+        "hr": "Obli pronator",
+        "latin": "Musculus pronator teres"
+      },
+      "sources": [
+        "OS115",
+        "S2a",
+        "OS82",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 89,
+            "source": "Deep head of pronator teres.r"
+          },
+          {
+            "id": 603,
+            "source": "Superficial head of pronator teres.r"
+          }
+        ]
+      },
+      "links": [
+        "humerus",
+        "ulna",
+        "radius",
+        "elbow",
+        "proximalRadioulnar"
+      ],
+      "originBones": [
+        "humerus",
+        "ulna"
+      ],
+      "insertionBones": [
+        "radius"
+      ],
+      "tendons": [],
+      "crosses": [
+        "elbow",
+        "proximalRadioulnar"
+      ],
+      "origin": {
+        "en": "Medial humeral epicondyle and ulnar coronoid process.",
+        "hr": "Medijalni epikondil nadlaktične kosti i vjenčasti nastavak lakatne kosti."
+      },
+      "insertion": {
+        "en": "Lateral radius.",
+        "hr": "Lateralna strana palčane kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Pronates the forearm.",
+        "hr": "Pronira podlakticu."
+      },
+      "secondary": null,
+      "actions": []
+    },
+    "pronatorQuadratus": {
+      "id": "pronatorQuadratus",
+      "type": "muscle",
+      "name": {
+        "en": "Pronator quadratus",
+        "hr": "Četverokutni pronator",
+        "latin": "Musculus pronator quadratus"
+      },
+      "sources": [
+        "OS115",
+        "S2a",
+        "OS82",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 461,
+            "source": "Pronator quadratus.r"
+          }
+        ]
+      },
+      "links": [
+        "ulna",
+        "radius",
+        "distalRadioulnar"
+      ],
+      "originBones": [
+        "ulna"
+      ],
+      "insertionBones": [
+        "radius"
+      ],
+      "tendons": [],
+      "crosses": [
+        "distalRadioulnar"
+      ],
+      "origin": {
+        "en": "Anterior distal ulna.",
+        "hr": "Prednja strana distalnog dijela lakatne kosti."
+      },
+      "insertion": {
+        "en": "Anterior distal radius.",
+        "hr": "Prednja strana distalnog dijela palčane kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Pronates the forearm.",
+        "hr": "Pronira podlakticu."
+      },
+      "secondary": null,
+      "actions": []
+    },
+    "supinator": {
+      "id": "supinator",
+      "type": "muscle",
+      "name": {
+        "en": "Supinator",
+        "hr": "Supinator",
+        "latin": "Musculus supinator"
+      },
+      "sources": [
+        "OS115",
+        "S2a",
+        "OS82",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-elbow",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 622,
+            "source": "Supinator.r"
+          }
+        ]
+      },
+      "links": [
+        "humerus",
+        "ulna",
+        "radius",
+        "proximalRadioulnar"
+      ],
+      "originBones": [
+        "humerus",
+        "ulna"
+      ],
+      "insertionBones": [
+        "radius"
+      ],
+      "tendons": [],
+      "crosses": [
+        "proximalRadioulnar"
+      ],
+      "origin": {
+        "en": "Lateral humeral epicondyle and proximal ulna.",
+        "hr": "Lateralni epikondil nadlaktične kosti i proksimalni dio lakatne kosti."
+      },
+      "insertion": {
+        "en": "Proximal radius.",
+        "hr": "Proksimalni dio palčane kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Supinates the forearm.",
+        "hr": "Supinira podlakticu."
+      },
+      "secondary": null,
+      "actions": []
     }
   },
   "movements": [

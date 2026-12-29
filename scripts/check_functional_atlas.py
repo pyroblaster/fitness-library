@@ -420,6 +420,12 @@ try:
         page.wait_for_selector('#fa-host canvas')
         selected('mt2','en')
         page.click('#fa-back')
+        arm={k:p for k,p in graph.items() if p['region']=='right-elbow'}
+        for key,p in arm.items():
+            for part in p['geometry']['parts']:
+                select_entry(p['type'],str(part['id']))
+                assert profile(key).count()==1
+                check_record(key,'en',['origin','primary'] if p['type']=='muscle' else ['landmarks'])
         shoulder={k:p for k,p in graph.items() if p['region']=='right-shoulder'}
         for key,p in shoulder.items():
             for part in p['geometry']['parts']:
@@ -452,7 +458,7 @@ try:
                     if record.get(field):
                         assert record[field][lang] in page.inner_text(f'[data-field={field}]+dd')
                 targets=set(page.locator('#fa-profile a[href^="#groups/functional/"]').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])"))
-                assert targets<=shoulder.keys()
+                assert targets<=shoulder.keys()|set(record['links'])
                 if key=='glenohumeral':
                     owners=page.locator('[data-field=cuff]+dd a').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])")
                     assert set(owners)==set(catalogue['regions']['right-shoulder']['cuff'])
@@ -463,11 +469,29 @@ try:
         assert not page.locator('#profile').count()
         page.evaluate('()=>science.load()')
         assert page.input_value('#fa-list')=='glenohumeral'
+        def check_arm(lang):
+            page.goto(base+'#groups/functional/elbow')
+            page.wait_for_selector('#fa-profile [data-field=flexion]')
+            for key,entry in arm.items():
+                page.select_option('#fa-list',key)
+                page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=entry['name'][lang])
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                if entry['type']=='joint':
+                    assert entry['articularMotion'][lang] in page.inner_text('[data-field=articularMotion]+dd')
+                    assert page.locator('[data-field=compare]+dd a').count()==2
+                    assert bool(page.locator('[data-field=pronation]').count())==(key!='elbow')
+            page.select_option('#fa-list','elbow')
+            page.wait_for_selector('[data-field=flexion]')
+            page.locator('[data-field=flexion]+dd a[href$="/biceps"]').press('Enter')
+            page.wait_for_selector('[data-field=secondary]')
+            page.goto(base+'#groups/functional/glenohumeral')
         check_shoulder('en')
+        check_arm('en')
         page.set_viewport_size(dict(width=1440,height=900))
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
+        check_arm('hr')
         page.keyboard.press('Control+k')
         page.fill('#globalQuery','rotatorna manšeta')
         page.press('#globalQuery','Enter')

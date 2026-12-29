@@ -254,3 +254,7 @@ Localized segment, regional, whole and stability fields separate adjacent-level 
 The [catalogue](../data/functional-atlas.json) uses right-shoulder with a shared midline manubrium and a null regional manifest. Scapula, clavicle and humerus connect through typed reciprocal links. Each joint has articularMotion and coordination. The scapula also has coordination text. The scapulothoracic interface has no joint ID. There is no motion or individual ROM assignment.
 
 Eleven typed [existing surfaces](../data/atlas-pairs.json) serve nine records. The three deltoid parts share deltoidMuscle and retain the anatomy.json key shoulders. The ankle ligament ID deltoid remains distinct. The cuff array is a reading group with four HR/EN search aliases. It carries no recruitment, loading or exercise ranking.
+
+### Task 22 - Right elbow and forearm
+
+The right-elbow region adds three joints, two bones and six muscles. The shared humerus retains its shoulder ID. Regional roles link muscles to actions at both ends of the forearm. The crosses field records anatomical span. Ligament and tendon descriptions do not create selectable tissue records.

@@ -229,3 +229,7 @@ Twelve [spine and trunk profiles](DATA_SCHEMA.md) cover the three mobile vertebr
 ### Functional atlas - Task 21
 
 The [right shoulder](../data/functional-atlas.json) has 12 source profiles. Scapulothoracic coordination is separate from the three synovial articulations. Next dependencies are verified per-tendon footprints, attachment records for pectoralis major and latissimus dorsi, and independently reviewed serratus anterior and trapezius roles.
+
+### Task 22 - Right elbow and forearm
+
+Right elbow and forearm profiles reuse 12 existing surfaces across eight records and link the shared humerus. Independent review, detailed ligament footprints and separate tissue mappings remain pending.

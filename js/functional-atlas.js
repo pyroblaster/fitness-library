@@ -91,7 +91,7 @@ const functionalAtlas=(()=>{
       prose('position');
     }else if(p.type==='bone'){
       prose('landmarks','function');
-      for(const [region,key,title] of [['right-knee','knee','Knee landmarks'],['right-hip','hip','Hip landmarks']]){
+      for(const [region,key,title] of [['right-knee','knee','Knee landmarks'],['right-hip','hip','Hip landmarks'],['right-elbow','elbow','Elbow landmarks']]){
         const record=db.regions[region],detail=record?.landmarks?.[p.id];
         if(detail)field(key,title,safe(local(detail))+'<br>'+citations(db,record.sources));
       }
@@ -104,6 +104,14 @@ const functionalAtlas=(()=>{
       if(p.articularMotion){
         field('articularMotion',p.id==='glenohumeral'?'Arm movement at the glenohumeral joint':'Motion at this joint',
           safe(local(p.articularMotion)));
+        if(p.region==='right-elbow'){
+          const roles=db.regions[p.region].roles;
+          const actions=p.id==='elbow'?{flexion:'Active flexion',extension:'Active extension'}:
+            {pronation:'Forearm pronation',supination:'Forearm supination'};
+          for(const [key,title] of Object.entries(actions))field(key,title,roles[key].map(link).join(' '));
+          field('compare','Compare joints',Object.values(db.structures)
+            .filter(x=>x.region===p.region&&x.type==='joint'&&x.id!==p.id).map(x=>link(x.id)).join(' '));
+        }
         if(p.stability)field('stability','Rotator cuff support',safe(local(p.stability))+'<br>'+citations(db,p.sources));
         if(p.passive)field('passive','Passive support',safe(local(p.passive)));
       }else if(p.segment){
@@ -276,6 +284,7 @@ const functionalAtlas=(()=>{
     'right-knee':{heading:'Right knee',list:'Knee profiles',home:'knee'},
     'right-hip':{heading:'Right hip and pelvis',list:'Hip profiles',home:'hip'},
     'spine-trunk':{heading:'Spine and trunk',list:'Spine and trunk profiles'},
+    'right-elbow':{heading:'Right elbow and forearm',list:'Elbow and forearm profiles',home:'elbow'},
     'right-shoulder':{heading:'Right shoulder and girdle',list:'Shoulder profiles',home:'glenohumeral'}
   };
   function regionalProfile(root,db,p){
@@ -339,6 +348,7 @@ const functionalAtlas=(()=>{
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
       <a href="#groups/functional/interbody">${L('Spine and trunk')}</a>
+      <a href="#groups/functional/elbow">${L("Right elbow and forearm")}</a>
       <a href="#groups/functional/glenohumeral">${L('Right shoulder and girdle')}</a>
       <a href="#groups/functional/hip">${L('Right hip and pelvis')}</a>
       <a href="#groups/functional/knee">${L('Right knee')}</a>

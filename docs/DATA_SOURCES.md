@@ -215,3 +215,7 @@ Source keys follow the [regional catalogue](../data/functional-atlas.json). Open
 [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) covers the glenoid, humeral head, capsule and cuff support. [11.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs) (OS115) supports the deltoid and cuff summaries, muscle origins and scapular positioning. The cuff insertion is described at the humeral tubercle group level. Individual footprints need review.
 
 [8.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle) (OS81) establishes clavicle connections and the lack of a scapula-to-rib articulation. [8.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb) (OS82) identifies the deltoid tuberosity. Existing 9.4 (OS94) and 9.5 (S2a) support synovial classes and movement directions. S1 provides model provenance. All summaries await independent review.
+
+### Task 22 - Right elbow and forearm
+
+Right elbow and forearm profiles use OpenStax [9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) for rotation, 11.5 for muscle roles, 8.2 for bones and 9.6 for collateral and annular support. Follow the section text and 9.5 for supination where figure wording conflicts. AAOS distalBiceps and distalTriceps links in the catalogue support the radial tuberosity and olecranon insertions.

@@ -323,6 +323,29 @@ if __name__ == '__main__':
     assert len(graph['iliopsoas']['geometry']['parts'])==2
     assert graph['semitendinosus']['originBones']==['hipBone']
     assert 'semitendinosus' in graph['knee']['associated']
+    arm = {k:p for k,p in graph.items() if p['region']=='right-elbow'}
+    roles = data['regions']['right-elbow']['roles']
+    assert roles=={'flexion':['biceps','brachialis'],'extension':['triceps'],
+                   'pronation':['pronatorTeres','pronatorQuadratus'],'supination':['supinator','biceps']}
+    assert len(arm)==11 and not any(m['joint'] in arm for m in data['movements'])
+    for key,p in arm.items():
+        assert p['side']=='right' and p['review']=='pending-independent-review'
+        assert 'OS115' in p['sources'] and 'S2a' in p['sources']
+        if p['type']=='joint':
+            assert not p['geometry']['parts'] and p['rom'] is None
+            assert set(p['bones'])==({'humerus'} if key=='elbow' else set())|{'radius','ulna'}
+            localized(p['articularMotion'],LANGUAGES,key+'.articularMotion')
+        for part in p['geometry']['parts']:
+            target=pairs[part['id']]
+            assert target['source']==part['source'] and target['side']=='right' and target['type']==p['type']
+    for muscle,bone in [('biceps','radius'),('triceps','ulna'),('brachialis','ulna'),
+                        ('pronatorQuadratus','radius'),('pronatorTeres','radius'),('supinator','radius')]:
+        assert arm[muscle]['insertionBones']==[bone] and muscle in graph[bone]['attachments']
+    for muscle,source in [('biceps','distalBiceps'),('triceps','distalTriceps')]:
+        assert source in arm[muscle]['sources'] and data['sources'][source][1]==read('anatomy')['tendons'][source]['url']
+    assert 'elbow' in graph['humerus']['joints']
+    assert {'biceps','triceps'}<=set(graph['scapula']['attachments'])
+
     shoulder = {k:p for k,p in graph.items() if p['region']=='right-shoulder'}
     region = data['regions']['right-shoulder']
     assert region['manifest'] is None and len(shoulder)==12

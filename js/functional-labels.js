@@ -1,4 +1,10 @@
 const functionalLabels={
+ 'Right elbow and forearm':'Desni lakat i podlaktica',
+ 'Elbow and forearm profiles':'Profili lakta i podlaktice',
+ 'Elbow landmarks':'Koštane oznake lakta',
+ 'Compare joints':'Usporedi zglobove',
+ 'Forearm pronation':'Pronacija podlaktice',
+ 'Forearm supination':'Supinacija podlaktice',
  'Rotator cuff':'Rotatorna manšeta',
  'Arm movement at the glenohumeral joint':'Gibanje nadlaktice u ramenom zglobu',
  'Right shoulder and girdle':'Desno rame i rameni obruč',
