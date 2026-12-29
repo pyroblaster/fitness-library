@@ -420,6 +420,12 @@ try:
         page.wait_for_selector('#fa-host canvas')
         selected('mt2','en')
         page.click('#fa-back')
+        hand={k:p for k,p in graph.items() if p['region']=='right-hand'}
+        for key,p in hand.items():
+            for part in p['geometry']['parts']:
+                select_entry(p['type'],str(part['id']))
+                assert profile(key).count()==1
+                check_record(key,'en',['origin','insertion'] if p['type']=='muscle' else ['landmarks'])
         arm={k:p for k,p in graph.items() if p['region']=='right-elbow'}
         for key,p in arm.items():
             for part in p['geometry']['parts']:
@@ -469,6 +475,22 @@ try:
         assert not page.locator('#profile').count()
         page.evaluate('()=>science.load()')
         assert page.input_value('#fa-list')=='glenohumeral'
+        def check_hand(lang):
+            page.goto(base+'#groups/functional/radiocarpal')
+            page.wait_for_selector('#fa-profile [data-field=passive]')
+            assert page.locator('#fa-list option').count()==12
+            for key,entry in hand.items():
+                page.select_option('#fa-list',key)
+                page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=entry['name'][lang])
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                if entry['type']=='joint':
+                    assert entry['articularMotion'][lang] in page.inner_text('[data-field=articularMotion]+dd')
+                    assert page.locator('[data-field=compare]+dd a').count()==3
+                    assert not page.locator('#fa-play,#fa-motion').count()
+            page.select_option('#fa-list','indexPIP')
+            page.locator('[data-field=compare]+dd a[href$="/thumbCMC"]').press('Enter')
+            page.wait_for_function("()=>document.querySelector('#fa-list').value==='thumbCMC'")
+            page.goto(base+'#groups/functional/glenohumeral')
         def check_arm(lang):
             page.goto(base+'#groups/functional/elbow')
             page.wait_for_selector('#fa-profile [data-field=flexion]')
@@ -487,11 +509,13 @@ try:
             page.goto(base+'#groups/functional/glenohumeral')
         check_shoulder('en')
         check_arm('en')
+        check_hand('en')
         page.set_viewport_size(dict(width=1440,height=900))
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
         check_arm('hr')
+        check_hand('hr')
         page.keyboard.press('Control+k')
         page.fill('#globalQuery','rotatorna manšeta')
         page.press('#globalQuery','Enter')

@@ -258,3 +258,7 @@ Eleven typed [existing surfaces](../data/atlas-pairs.json) serve nine records. T
 ### Task 22 - Right elbow and forearm
 
 The right-elbow region adds three joints, two bones and six muscles. The shared humerus retains its shoulder ID. Regional roles link muscles to actions at both ends of the forearm. The crosses field records anatomical span. Ligament and tendon descriptions do not create selectable tissue records.
+
+### Task 23 - Right wrist and hand
+
+The right-hand region has six bones, four joints and two muscles. Bone links cover the selected contacts only. The radius, ulna and humerus retain their original IDs. Crosses records anatomical span. The index middle phalanx illustrates one superficial flexor attachment. Extensor expansions have no separate tendon IDs here.

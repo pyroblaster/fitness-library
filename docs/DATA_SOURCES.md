@@ -219,3 +219,7 @@ Source keys follow the [regional catalogue](../data/functional-atlas.json). Open
 ### Task 22 - Right elbow and forearm
 
 Right elbow and forearm profiles use OpenStax [9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) for rotation, 11.5 for muscle roles, 8.2 for bones and 9.6 for collateral and annular support. Follow the section text and 9.5 for supination where figure wording conflicts. AAOS distalBiceps and distalTriceps links in the catalogue support the radial tuberosity and olecranon insertions.
+
+### Task 23 - Right wrist and hand
+
+Right hand profiles use OpenStax 8.2 and 9.4 for bones and joint types, [9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) for opposition and deviation, and [11.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs) for muscle actions. StatPearls records wrist23, handFlex and handExt in the atlas catalogue cover radial collateral support and tendon courses. Independent review pending.

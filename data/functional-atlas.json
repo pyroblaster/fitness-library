@@ -137,6 +137,20 @@
           "biceps"
         ]
       }
+    },
+    "right-hand": {
+      "side": "right",
+      "manifest": null,
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "landmarks": {}
     }
   },
   "actionTerms": {
@@ -313,6 +327,18 @@
     "distalTriceps": [
       "AAOS · Distal triceps tendon",
       "https://orthoinfo.aaos.org/en/diseases--conditions/triceps-tendon-tear-at-the-elbow/"
+    ],
+    "wrist23": [
+      "StatPearls · Wrist Joint",
+      "https://www.ncbi.nlm.nih.gov/books/NBK534779/"
+    ],
+    "handFlex": [
+      "StatPearls · Wrist Flexor Retinaculum",
+      "https://www.ncbi.nlm.nih.gov/books/NBK545198/"
+    ],
+    "handExt": [
+      "StatPearls · Wrist Extensor Muscles",
+      "https://www.ncbi.nlm.nih.gov/books/NBK534805/"
     ]
   },
   "romStudies": {
@@ -9746,7 +9772,9 @@
         "brachialis",
         "triceps",
         "pronatorTeres",
-        "supinator"
+        "supinator",
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
       ],
       "articulates": [
         "scapula",
@@ -9766,7 +9794,9 @@
         "brachialis",
         "triceps",
         "pronatorTeres",
-        "supinator"
+        "supinator",
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
       ],
       "landmarks": {
         "en": "The head articulates with the glenoid cavity. The tubercles receive the cuff tendons. The deltoid tuberosity lies farther down the lateral shaft.",
@@ -10407,22 +10437,28 @@
         "biceps",
         "pronatorTeres",
         "pronatorQuadratus",
-        "supinator"
+        "supinator",
+        "scaphoid",
+        "radiocarpal",
+        "flexorDigitorumSuperficialis"
       ],
       "articulates": [
         "ulna",
-        "humerus"
+        "humerus",
+        "scaphoid"
       ],
       "joints": [
         "elbow",
         "proximalRadioulnar",
-        "distalRadioulnar"
+        "distalRadioulnar",
+        "radiocarpal"
       ],
       "attachments": [
         "biceps",
         "pronatorTeres",
         "pronatorQuadratus",
-        "supinator"
+        "supinator",
+        "flexorDigitorumSuperficialis"
       ],
       "landmarks": {
         "en": "Head, radial tuberosity and distal ulnar notch.",
@@ -10476,7 +10512,8 @@
         "triceps",
         "pronatorTeres",
         "pronatorQuadratus",
-        "supinator"
+        "supinator",
+        "flexorDigitorumSuperficialis"
       ],
       "articulates": [
         "radius",
@@ -10492,7 +10529,8 @@
         "triceps",
         "pronatorTeres",
         "pronatorQuadratus",
-        "supinator"
+        "supinator",
+        "flexorDigitorumSuperficialis"
       ],
       "landmarks": {
         "en": "Olecranon, trochlear and radial notches, distal head.",
@@ -11072,6 +11110,694 @@
       "primary": {
         "en": "Supinates the forearm.",
         "hr": "Supinira podlakticu."
+      },
+      "secondary": null,
+      "actions": []
+    },
+    "scaphoid": {
+      "id": "scaphoid",
+      "type": "bone",
+      "name": {
+        "en": "Scaphoid bone",
+        "hr": "Čunasta kost šake",
+        "latin": "Os scaphoideum"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.scaphoid-bone.r",
+            "source": "Scaphoid bone.r"
+          }
+        ]
+      },
+      "links": [
+        "radius",
+        "radiocarpal"
+      ],
+      "articulates": [
+        "radius"
+      ],
+      "joints": [
+        "radiocarpal"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "Proximal carpal row on the thumb side.",
+        "hr": "Proksimalni red kostiju pešća na strani palca."
+      },
+      "function": {
+        "en": "Articulates with the distal radius at the wrist.",
+        "hr": "Spaja se s distalnim dijelom palčane kosti u ručnom zglobu."
+      },
+      "actions": []
+    },
+    "trapezium": {
+      "id": "trapezium",
+      "type": "bone",
+      "name": {
+        "en": "Trapezium bone",
+        "hr": "Velika mnogokutna kost",
+        "latin": "Os trapezium"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.trapezium-bone.r",
+            "source": "Trapezium bone.r"
+          }
+        ]
+      },
+      "links": [
+        "firstMetacarpal",
+        "thumbCMC"
+      ],
+      "articulates": [
+        "firstMetacarpal"
+      ],
+      "joints": [
+        "thumbCMC"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "Distal carpal row at the base of the thumb.",
+        "hr": "Distalni red kostiju pešća uz bazu palca."
+      },
+      "function": {
+        "en": "Forms the saddle joint with the first metacarpal.",
+        "hr": "S prvom kosti zapešća tvori sedlasti zglob."
+      },
+      "actions": []
+    },
+    "firstMetacarpal": {
+      "id": "firstMetacarpal",
+      "type": "bone",
+      "name": {
+        "en": "First metacarpal bone",
+        "hr": "Prva kost zapešća",
+        "latin": "Os metacarpale I"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.first-metacarpal-bone.r",
+            "source": "First metacarpal bone.r"
+          }
+        ]
+      },
+      "links": [
+        "trapezium",
+        "thumbCMC"
+      ],
+      "articulates": [
+        "trapezium"
+      ],
+      "joints": [
+        "thumbCMC"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "Base at the trapezium and head toward the proximal thumb phalanx.",
+        "hr": "Baza uz veliku mnogokutnu kost, glava prema proksimalnom članku palca."
+      },
+      "function": {
+        "en": "Moves at its base during opposition.",
+        "hr": "Pri opoziciji pomiče se u svojoj bazi."
+      },
+      "actions": []
+    },
+    "radiocarpal": {
+      "id": "radiocarpal",
+      "type": "joint",
+      "name": {
+        "en": "Radiocarpal joint",
+        "hr": "Radiokarpalni zglob",
+        "latin": "Articulatio radiocarpalis"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "radius",
+        "scaphoid",
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
+      ],
+      "bones": [
+        "radius",
+        "scaphoid"
+      ],
+      "associated": [
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Flexion, extension and radial and ulnar deviation.",
+        "hr": "Fleksija, ekstenzija te radijalna i ulnarna devijacija."
+      },
+      "articularMotion": {
+        "en": "Flexion moves the hand toward the palm side of the forearm and extension toward the back. Radial deviation tilts toward the thumb and ulnar deviation toward the little finger. The midcarpal joint also contributes. Lunate and triquetrum profiles are pending.",
+        "hr": "Fleksija pomiče šaku prema dlanskoj strani podlaktice, a ekstenzija prema hrptu. Radijalna devijacija usmjerava šaku prema palcu, a ulnarna prema malom prstu. Sudjeluje i srednji zglob pešća. Profili polumjesečaste i trokutaste kosti čekaju obradu."
+      },
+      "passive": {
+        "en": "The radial collateral ligament of the wrist connects the radial styloid to the scaphoid and trapezium.",
+        "hr": "Radijalni kolateralni ligament ručnog zgloba povezuje šiljasti nastavak palčane kosti s čunastom i velikom mnogokutnom kosti."
+      }
+    },
+    "thumbCMC": {
+      "id": "thumbCMC",
+      "type": "joint",
+      "name": {
+        "en": "Thumb base (CMC I)",
+        "hr": "Baza palca (CMC I)",
+        "latin": "Articulatio carpometacarpalis pollicis"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "trapezium",
+        "firstMetacarpal"
+      ],
+      "bones": [
+        "trapezium",
+        "firstMetacarpal"
+      ],
+      "associated": [],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Opposition and reposition.",
+        "hr": "Opozicija i repozicija."
+      },
+      "articularMotion": {
+        "en": "At this saddle joint the first metacarpal moves across the palm to bring the thumb pad toward a fingertip. Reposition returns the thumb.",
+        "hr": "U ovom sedlastom zglobu prva kost zapešća pomiče se preko dlana i približava jagodicu palca vrhu prsta. Repozicija vraća palac."
+      },
+      "passive": null
+    },
+    "secondMetacarpal": {
+      "id": "secondMetacarpal",
+      "type": "bone",
+      "name": {
+        "en": "Second metacarpal bone",
+        "hr": "Druga kost zapešća",
+        "latin": "Os metacarpale II"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.second-metacarpal-bone.r",
+            "source": "Second metacarpal bone.r"
+          }
+        ]
+      },
+      "links": [
+        "indexProximal",
+        "indexMCP"
+      ],
+      "articulates": [
+        "indexProximal"
+      ],
+      "joints": [
+        "indexMCP"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "Index ray in the palm.",
+        "hr": "U dlanu u osi kažiprsta."
+      },
+      "function": {
+        "en": "Its head meets the index proximal phalanx.",
+        "hr": "Glava se spaja s proksimalnim člankom kažiprsta."
+      },
+      "actions": []
+    },
+    "indexProximal": {
+      "id": "indexProximal",
+      "type": "bone",
+      "name": {
+        "en": "Proximal phalanx of second finger of hand",
+        "hr": "Proksimalni članak kažiprsta",
+        "latin": "Phalanx proximalis digiti II manus"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.proximal-phalanx-of-second-finger-of-hand.r",
+            "source": "Proximal phalanx of second finger of hand.r"
+          }
+        ]
+      },
+      "links": [
+        "secondMetacarpal",
+        "indexMiddle",
+        "indexMCP",
+        "indexPIP"
+      ],
+      "articulates": [
+        "secondMetacarpal",
+        "indexMiddle"
+      ],
+      "joints": [
+        "indexMCP",
+        "indexPIP"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "Between the index MCP and PIP joints.",
+        "hr": "Između MCP i PIP zgloba kažiprsta."
+      },
+      "function": {
+        "en": "Moves at the knuckle and meets the middle phalanx at the PIP joint.",
+        "hr": "Pomiče se u MCP zglobu i spaja sa srednjim člankom u PIP zglobu."
+      },
+      "actions": []
+    },
+    "indexMiddle": {
+      "id": "indexMiddle",
+      "type": "bone",
+      "name": {
+        "en": "Middle phalanx of second finger of hand",
+        "hr": "Srednji članak kažiprsta",
+        "latin": "Phalanx media digiti II manus"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.middle-phalanx-of-second-finger-of-hand.r",
+            "source": "Middle phalanx of second finger of hand.r"
+          }
+        ]
+      },
+      "links": [
+        "indexProximal",
+        "indexPIP",
+        "flexorDigitorumSuperficialis"
+      ],
+      "articulates": [
+        "indexProximal"
+      ],
+      "joints": [
+        "indexPIP"
+      ],
+      "attachments": [
+        "flexorDigitorumSuperficialis"
+      ],
+      "landmarks": {
+        "en": "Between the PIP and DIP joints.",
+        "hr": "Između PIP i DIP zgloba."
+      },
+      "function": {
+        "en": "Bends at the PIP joint. At the DIP joint the fingertip moves relative to this bone.",
+        "hr": "Pregiba se u PIP zglobu. U DIP zglobu vrh prsta pomiče se u odnosu na ovu kost."
+      },
+      "actions": []
+    },
+    "indexMCP": {
+      "id": "indexMCP",
+      "type": "joint",
+      "name": {
+        "en": "Index MCP",
+        "hr": "MCP kažiprsta",
+        "latin": "Articulatio metacarpophalangea II"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "indexProximal",
+        "secondMetacarpal",
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
+      ],
+      "bones": [
+        "indexProximal",
+        "secondMetacarpal"
+      ],
+      "associated": [
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Flexion, extension, abduction and adduction.",
+        "hr": "Fleksija, ekstenzija, abdukcija i adukcija."
+      },
+      "articularMotion": {
+        "en": "The proximal phalanx bends at the second metacarpal head. The index can also spread away from the middle finger and return.",
+        "hr": "Proksimalni članak pregiba se uz glavu druge kosti zapešća. Kažiprst se može i odmaknuti od srednjeg prsta te vratiti."
+      },
+      "passive": null
+    },
+    "indexPIP": {
+      "id": "indexPIP",
+      "type": "joint",
+      "name": {
+        "en": "Index PIP",
+        "hr": "PIP kažiprsta",
+        "latin": "Articulatio interphalangea proximalis II"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "indexProximal",
+        "indexMiddle",
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
+      ],
+      "bones": [
+        "indexProximal",
+        "indexMiddle"
+      ],
+      "associated": [
+        "flexorDigitorumSuperficialis",
+        "extensorDigitorum"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "Flexion and extension.",
+        "hr": "Fleksija i ekstenzija."
+      },
+      "articularMotion": {
+        "en": "The middle phalanx bends and straightens relative to the proximal phalanx.",
+        "hr": "Srednji članak pregiba se i opruža u odnosu na proksimalni."
+      },
+      "passive": null
+    },
+    "flexorDigitorumSuperficialis": {
+      "id": "flexorDigitorumSuperficialis",
+      "type": "muscle",
+      "name": {
+        "en": "Flexor digitorum superficialis",
+        "hr": "Površinski pregibač prstiju",
+        "latin": "Musculus flexor digitorum superficialis"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1",
+        "handFlex"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 243,
+            "source": "Humero-ulnar head of flexor digitorum superficialis.r"
+          },
+          {
+            "id": 481,
+            "source": "Radial head of flexor digitorum superficialis.r"
+          }
+        ]
+      },
+      "links": [
+        "humerus",
+        "ulna",
+        "radius",
+        "indexMiddle",
+        "radiocarpal",
+        "indexMCP",
+        "indexPIP"
+      ],
+      "originBones": [
+        "humerus",
+        "ulna",
+        "radius"
+      ],
+      "insertionBones": [
+        "indexMiddle"
+      ],
+      "tendons": [],
+      "crosses": [
+        "radiocarpal",
+        "indexMCP",
+        "indexPIP"
+      ],
+      "origin": {
+        "en": "Medial humeral epicondyle, coronoid process of the ulna and radius.",
+        "hr": "Medijalni epikondil nadlaktične kosti, vjenčasti nastavak lakatne kosti i palčana kost."
+      },
+      "insertion": {
+        "en": "Tendons pass through the carpal tunnel to the middle phalanges of digits II–V. Only the index attachment is linked.",
+        "hr": "Tetive prolaze kroz karpalni kanal do srednjih članaka prstiju II–V. Povezano je samo hvatište kažiprsta."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Flexes the PIP joints of digits II–V. The deep flexor reaches the distal phalanges for DIP flexion.",
+        "hr": "Pregiba PIP zglobove prstiju II–V. Duboki pregibač doseže distalne članke i pregiba DIP zglobove."
+      },
+      "secondary": null,
+      "actions": []
+    },
+    "extensorDigitorum": {
+      "id": "extensorDigitorum",
+      "type": "muscle",
+      "name": {
+        "en": "Extensor digitorum",
+        "hr": "Opružač prstiju",
+        "latin": "Musculus extensor digitorum"
+      },
+      "sources": [
+        "S2a",
+        "OS115",
+        "OS82",
+        "OS94",
+        "wrist23",
+        "S1",
+        "handExt"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-hand",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 141,
+            "source": "Extensor digitorum.r"
+          }
+        ]
+      },
+      "links": [
+        "humerus",
+        "radiocarpal",
+        "indexMCP",
+        "indexPIP"
+      ],
+      "originBones": [
+        "humerus"
+      ],
+      "insertionBones": [],
+      "tendons": [],
+      "crosses": [
+        "radiocarpal",
+        "indexMCP",
+        "indexPIP"
+      ],
+      "origin": {
+        "en": "Lateral epicondyle of the humerus.",
+        "hr": "Lateralni epikondil nadlaktične kosti."
+      },
+      "insertion": {
+        "en": "Dorsal expansions of digits II–V. Individual tendon slips await mapping.",
+        "hr": "Dorzalne aponeuroze prstiju II–V. Pojedinačni snopovi tetiva čekaju povezivanje."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Extends digits II–V at the MCP joints and contributes to IP extension through the extensor expansions.",
+        "hr": "Opruža prste II–V u MCP zglobovima i preko dorzalnih aponeuroza pridonosi opružanju IP zglobova."
       },
       "secondary": null,
       "actions": []

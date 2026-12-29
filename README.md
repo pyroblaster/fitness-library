@@ -150,3 +150,7 @@ The [right hip and pelvis](#groups/functional/hip) covers the acetabulum, shared
 ### Task 22 - Right elbow and forearm
 
 The [right elbow and forearm](https://pyroblaster.github.io/fitness-library/#groups/functional/elbow) profiles compare bending the elbow with turning the forearm at both radioulnar joints.
+
+### Task 23 - Right wrist and hand
+
+The [right wrist and hand](https://pyroblaster.github.io/fitness-library/#groups/functional/radiocarpal) profiles compare wrist deviation, thumb opposition and index finger MCP and PIP movement.

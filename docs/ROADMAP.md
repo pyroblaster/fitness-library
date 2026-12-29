@@ -233,3 +233,7 @@ The [right shoulder](../data/functional-atlas.json) has 12 source profiles. Scap
 ### Task 22 - Right elbow and forearm
 
 Right elbow and forearm profiles reuse 12 existing surfaces across eight records and link the shared humerus. Independent review, detailed ligament footprints and separate tissue mappings remain pending.
+
+### Task 23 - Right wrist and hand
+
+Right wrist, thumb base and index profiles reuse nine surfaces. Before extending the batch, verify individual tendon slips, remaining carpal contacts and phalanx IDs for the thumb IP and index DIP joints.

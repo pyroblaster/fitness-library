@@ -323,6 +323,24 @@ if __name__ == '__main__':
     assert len(graph['iliopsoas']['geometry']['parts'])==2
     assert graph['semitendinosus']['originBones']==['hipBone']
     assert 'semitendinosus' in graph['knee']['associated']
+    hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
+    assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
+    expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},
+                   'indexMCP':{'secondMetacarpal','indexProximal'},'indexPIP':{'indexProximal','indexMiddle'}}
+    assert {k:set(p['bones']) for k,p in hand.items() if p['type']=='joint'}==expected_hand
+    assert hand['flexorDigitorumSuperficialis']['insertionBones']==['indexMiddle']
+    assert hand['extensorDigitorum']['insertionBones']==[]
+    for key,p in hand.items():
+        assert p['side']=='right' and {'S2a','OS115'}<=set(p['sources'])
+        if key in expected_hand:
+            assert p['rom'] is None and not p['geometry']['parts']
+            localized(p['articularMotion'],LANGUAGES,key+'.articularMotion')
+        else:
+            assert p['geometry']['parts']
+            for part in p['geometry']['parts']:
+                target=pairs[part['id']]
+                assert target['source']==part['source'] and target['type']==p['type'] and target['side']=='right'
+
     arm = {k:p for k,p in graph.items() if p['region']=='right-elbow'}
     roles = data['regions']['right-elbow']['roles']
     assert roles=={'flexion':['biceps','brachialis'],'extension':['triceps'],

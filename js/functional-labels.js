@@ -1,4 +1,6 @@
 const functionalLabels={
+ 'Right wrist and hand':'Desno ručje i šaka',
+ 'Wrist and hand profiles':'Profili ručnog zgloba i šake',
  'Right elbow and forearm':'Desni lakat i podlaktica',
  'Elbow and forearm profiles':'Profili lakta i podlaktice',
  'Elbow landmarks':'Koštane oznake lakta',
