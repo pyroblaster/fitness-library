@@ -81,6 +81,27 @@
         "multifidus",
         "abdominalObliques"
       ]
+    },
+    "right-shoulder": {
+      "side": "mixed",
+      "manifest": null,
+      "sources": [
+        "S2b",
+        "OS115",
+        "S2a",
+        "OS94",
+        "OS81",
+        "OS82"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "landmarks": {},
+      "cuff": [
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ]
     }
   },
   "actionTerms": {
@@ -237,6 +258,18 @@
     "OS114": [
       "OpenStax · 11.4",
       "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+    ],
+    "OS115": [
+      "OpenStax · 11.5",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+    ],
+    "OS81": [
+      "OpenStax · 8.1",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle"
+    ],
+    "OS82": [
+      "OpenStax · 8.2",
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb"
     ]
   },
   "romStudies": {
@@ -9481,6 +9514,795 @@
       "note": {
         "en": "The bone links show regional coverage. Individual attachment footprints and strain are unverified.",
         "hr": "Poveznice na kosti označavaju područja. Pojedina hvatišta i deformacija nisu potvrđeni."
+      }
+    },
+    "scapula": {
+      "id": "scapula",
+      "type": "bone",
+      "name": {
+        "en": "Scapula (shoulder blade)",
+        "hr": "Lopatica",
+        "latin": "Scapula"
+      },
+      "sources": [
+        "OS81",
+        "S2b",
+        "S2a",
+        "OS115",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.scapula.r",
+            "source": "Scapula.r"
+          }
+        ]
+      },
+      "links": [
+        "clavicle",
+        "humerus",
+        "glenohumeral",
+        "acromioclavicular",
+        "deltoidMuscle",
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ],
+      "articulates": [
+        "clavicle",
+        "humerus"
+      ],
+      "joints": [
+        "glenohumeral",
+        "acromioclavicular"
+      ],
+      "attachments": [
+        "deltoidMuscle",
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ],
+      "landmarks": {
+        "en": "The acromion continues from the scapular spine. The glenoid cavity faces the humeral head. The spine separates the supraspinous and infraspinous fossae.",
+        "hr": "Akromion je nastavak grebena lopatice. Zglobna udubina lopatice okrenuta je prema glavi nadlaktične kosti. Greben odvaja nadgrebenu od podgrebene jame."
+      },
+      "function": {
+        "en": "The scapula provides the socket for the humerus and the acromion for the clavicle. It moves over the rib cage without articulating directly with the ribs.",
+        "hr": "Lopatica svojom udubinom prima glavu nadlaktične kosti, a akromionom se spaja s ključnom kosti. Pomiče se po prsnom košu bez izravnog zgloba s rebrima."
+      },
+      "actions": [],
+      "coordination": {
+        "en": "Scapulothoracic movement describes the blade sliding and rotating over the chest wall. It is a functional relationship rather than a fourth synovial joint. Protraction moves the scapula forward and retraction draws it back.",
+        "hr": "Skapulotorakalno gibanje opisuje klizanje i rotaciju lopatice po stijenci prsnog koša. To je funkcionalni odnos, a ne četvrti sinovijalni zglob. Pri protrakciji lopatica se pomiče naprijed, a pri retrakciji natrag."
+      },
+      "note": {
+        "en": "Serratus anterior links the ribs to the front of the medial scapular border and contributes to protraction. Trapezius attaches to the clavicle, acromion and scapular spine and contributes to retraction. Their separate profiles are pending.",
+        "hr": "Prednji nazupčani mišić povezuje rebra s prednjom plohom medijalnog ruba lopatice i sudjeluje u protrakciji. Trapezni mišić hvata se na ključnu kost, akromion i greben lopatice te sudjeluje u retrakciji. Zasebni profili tih mišića još su u pripremi."
+      }
+    },
+    "clavicle": {
+      "id": "clavicle",
+      "type": "bone",
+      "name": {
+        "en": "Clavicle (collarbone)",
+        "hr": "Ključna kost",
+        "latin": "Clavicula"
+      },
+      "sources": [
+        "OS81",
+        "OS115",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.clavicle.r",
+            "source": "Clavicle.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "manubrium",
+        "acromioclavicular",
+        "sternoclavicular",
+        "deltoidMuscle"
+      ],
+      "articulates": [
+        "scapula",
+        "manubrium"
+      ],
+      "joints": [
+        "acromioclavicular",
+        "sternoclavicular"
+      ],
+      "attachments": [
+        "deltoidMuscle"
+      ],
+      "landmarks": {
+        "en": "The sternal end is medial. The acromial end is lateral.",
+        "hr": "Prsni kraj nalazi se medijalno, a akromijalni lateralno."
+      },
+      "function": {
+        "en": "The clavicle connects the manubrium to the acromion. Its two ends move at different joints when the shoulder girdle changes position.",
+        "hr": "Ključna kost povezuje držak prsne kosti i akromion. Pri promjeni položaja ramenog obruča njezini se krajevi gibaju u različitim zglobovima."
+      },
+      "actions": [],
+      "note": {
+        "en": "The clavicle is an origin of pectoralis major and part of the deltoid. The pectoral attachment does not make pectoralis major a rotator cuff muscle.",
+        "hr": "Na ključnoj kosti polaze veliki prsni mišić i dio deltoidnog mišića. Veliki prsni mišić ne pripada rotatornoj manšeti."
+      }
+    },
+    "humerus": {
+      "id": "humerus",
+      "type": "bone",
+      "name": {
+        "en": "Humerus (upper arm bone)",
+        "hr": "Nadlaktična kost",
+        "latin": "Humerus"
+      },
+      "sources": [
+        "S2b",
+        "OS115",
+        "OS82",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.humerus.r",
+            "source": "Humerus.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "glenohumeral",
+        "deltoidMuscle",
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ],
+      "articulates": [
+        "scapula"
+      ],
+      "joints": [
+        "glenohumeral"
+      ],
+      "attachments": [
+        "deltoidMuscle",
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ],
+      "landmarks": {
+        "en": "The head articulates with the glenoid cavity. The tubercles receive the cuff tendons. The deltoid tuberosity lies farther down the lateral shaft.",
+        "hr": "Glava se uzglobljava sa zglobnom udubinom lopatice. Na kvržice se hvataju tetive rotatorne manšete. Hrapavost za deltoidni mišić nalazi se niže na lateralnoj strani tijela kosti."
+      },
+      "function": {
+        "en": "The humerus moves relative to the scapula. A change in arm position relative to the trunk can also reflect motion of the scapula.",
+        "hr": "Nadlaktična kost giba se u odnosu na lopaticu. Promjena položaja ruke u odnosu na trup može odražavati i gibanje lopatice."
+      },
+      "actions": [],
+      "note": {
+        "en": "Pectoralis major and latissimus dorsi also move the humerus. Their individual humeral attachment sites await verification.",
+        "hr": "Veliki prsni i najširi leđni mišić također pokreću nadlaktičnu kost. Njihova pojedinačna hvatišta na njoj još nisu potvrđena."
+      }
+    },
+    "manubrium": {
+      "id": "manubrium",
+      "type": "bone",
+      "name": {
+        "en": "Manubrium of sternum",
+        "hr": "Držak prsne kosti",
+        "latin": "Manubrium sterni"
+      },
+      "sources": [
+        "OS81",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "midline",
+      "counterpart": {
+        "status": "midline",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.manubrium-of-sternum",
+            "source": "Manubrium of sternum"
+          }
+        ]
+      },
+      "links": [
+        "clavicle",
+        "sternoclavicular"
+      ],
+      "articulates": [
+        "clavicle"
+      ],
+      "joints": [
+        "sternoclavicular"
+      ],
+      "attachments": [],
+      "landmarks": {
+        "en": "The upper part of the sternum meets the sternal end of the clavicle.",
+        "hr": "Gornji dio prsne kosti uzglobljava se s prsnim krajem ključne kosti."
+      },
+      "function": {
+        "en": "This midline bone participates in the sternoclavicular joint. Only its right joint is covered here.",
+        "hr": "Ova kost u središnjoj liniji sudjeluje u sternoklavikularnom zglobu. Ovdje je obrađen samo desni zglob."
+      },
+      "actions": []
+    },
+    "glenohumeral": {
+      "id": "glenohumeral",
+      "type": "joint",
+      "name": {
+        "en": "Glenohumeral joint (GH)",
+        "hr": "Rameni zglob (GH)",
+        "latin": "Articulatio glenohumeralis"
+      },
+      "sources": [
+        "S2b",
+        "OS115",
+        "S2a",
+        "OS81"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "scapula",
+        "humerus",
+        "deltoidMuscle",
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ],
+      "bones": [
+        "scapula",
+        "humerus"
+      ],
+      "associated": [
+        "deltoidMuscle",
+        "supraspinatus",
+        "infraspinatus",
+        "teresMinor",
+        "subscapularis"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "The humeral head moves in the shallow glenoid cavity. The glenoid labrum deepens the socket.",
+        "hr": "Glava nadlaktične kosti giba se u plitkoj zglobnoj udubini lopatice. Zglobna usna produbljuje udubinu."
+      },
+      "articularMotion": {
+        "en": "At this ball-and-socket joint, describe the upper arm relative to the scapula. Moving forward and back is flexion and extension. Movement away from and toward the body is abduction and adduction. Turning the humerus around its long axis is medial or lateral rotation.",
+        "hr": "U ovom kuglastom zglobu promatramo nadlakticu u odnosu na lopaticu. Pokreti naprijed i natrag su fleksija i ekstenzija. Odmicanje od tijela i primicanje tijelu su abdukcija i adukcija. Okretanje nadlaktične kosti oko uzdužne osi jest unutarnja ili vanjska rotacija."
+      },
+      "coordination": {
+        "en": "When the arm rises out to the side, the humerus abducts and the scapula rotates upward. The glenoid turns upward with the scapula. The total arm angle does not isolate glenohumeral motion.",
+        "hr": "Pri podizanju ruke u stranu nadlaktica se odmiče, a lopatica rotira prema gore. S lopaticom se prema gore okreće i zglobna udubina. Ukupni kut ruke ne pokazuje zasebno gibanje ramenog zgloba."
+      },
+      "stability": {
+        "en": "Supraspinatus, infraspinatus, teres minor and subscapularis form the rotator cuff. Their tendons blend with the capsule and help keep the humeral head in the socket while the arm moves.",
+        "hr": "Nadgrebeni, podgrebeni, mali obli i podlopatični mišić čine rotatornu manšetu. Njihove tetive srastaju s čahurom i pomažu zadržati glavu nadlaktične kosti u zglobnoj udubini tijekom pokreta."
+      },
+      "passive": {
+        "en": "The labrum adds depth. The capsule and its ligamentous thickenings provide passive support.",
+        "hr": "Zglobna usna povećava dubinu udubine. Čahura i njezina zadebljanja u obliku sveza daju pasivnu potporu."
+      },
+      "note": {
+        "en": "No fixed movement ratio between the scapula and humerus has been assigned. A personal joint angle cannot be inferred from these surfaces.",
+        "hr": "Nije zadan stalan omjer gibanja lopatice i nadlaktične kosti. Iz ovih ploha nije moguće zaključiti koliki je kut zgloba pojedine osobe."
+      }
+    },
+    "acromioclavicular": {
+      "id": "acromioclavicular",
+      "type": "joint",
+      "name": {
+        "en": "Acromioclavicular joint (AC)",
+        "hr": "Akromioklavikularni zglob (AC)",
+        "latin": "Articulatio acromioclavicularis"
+      },
+      "sources": [
+        "OS81",
+        "OS94",
+        "S2a"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "scapula",
+        "clavicle"
+      ],
+      "bones": [
+        "scapula",
+        "clavicle"
+      ],
+      "associated": [],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "The acromion and the lateral end of the clavicle form a plane synovial joint.",
+        "hr": "Akromion i lateralni kraj ključne kosti tvore ravni sinovijalni zglob."
+      },
+      "articularMotion": {
+        "en": "Small glides occur between the acromion and clavicle. The humeral head is outside this joint.",
+        "hr": "Između akromiona i ključne kosti moguća su mala klizanja. Glava nadlaktične kosti nije dio ovog zgloba."
+      },
+      "coordination": {
+        "en": "The scapula changes orientation relative to the clavicle as the girdle moves. Scapular upward rotation changes where the socket faces.",
+        "hr": "Pri gibanju obruča lopatica mijenja orijentaciju u odnosu na ključnu kost. Rotacija lopatice prema gore mijenja usmjerenje zglobne udubine."
+      },
+      "passive": {
+        "en": "The coracoclavicular ligament links the coracoid process to the underside of the lateral clavicle and supports the AC joint.",
+        "hr": "Korakoklavikularna sveza spaja kljunasti nastavak s donjom plohom lateralnog kraja ključne kosti i podupire akromioklavikularni zglob."
+      }
+    },
+    "sternoclavicular": {
+      "id": "sternoclavicular",
+      "type": "joint",
+      "name": {
+        "en": "Sternoclavicular joint (SC)",
+        "hr": "Sternoklavikularni zglob (SC)",
+        "latin": "Articulatio sternoclavicularis"
+      },
+      "sources": [
+        "OS81",
+        "OS94",
+        "S2a"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "manubrium",
+        "clavicle"
+      ],
+      "bones": [
+        "manubrium",
+        "clavicle"
+      ],
+      "associated": [],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "This saddle-shaped synovial joint is the bony connection between the shoulder girdle and the axial skeleton.",
+        "hr": "Ovaj sedlasti sinovijalni zglob koštana je veza ramenog obruča i aksijalnog kostura."
+      },
+      "articularMotion": {
+        "en": "The medial end of the clavicle meets the manubrium. Movement here allows the girdle to move up, down, forward and backward.",
+        "hr": "Medijalni kraj ključne kosti spaja se s drškom prsne kosti. Gibanje u tom zglobu omogućuje pomicanje obruča prema gore, dolje, naprijed i natrag."
+      },
+      "coordination": {
+        "en": "A shrug raises the girdle. It does not require the humerus to abduct relative to the scapula.",
+        "hr": "Slijeganjem ramenima podiže se rameni obruč. Za to nije nužno odmaknuti nadlakticu u odnosu na lopaticu."
+      },
+      "passive": {
+        "en": "The costoclavicular ligament connects the first rib and the clavicle and helps support this joint.",
+        "hr": "Kostoklavikularna sveza povezuje prvo rebro i ključnu kost te podupire zglob."
+      }
+    },
+    "deltoidMuscle": {
+      "id": "deltoidMuscle",
+      "type": "muscle",
+      "name": {
+        "en": "Deltoid muscle",
+        "hr": "Deltoidni mišić",
+        "latin": "Musculus deltoideus"
+      },
+      "sources": [
+        "OS115",
+        "OS82",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 71,
+            "source": "Clavicular part of deltoid muscle.r"
+          },
+          {
+            "id": 29,
+            "source": "Acromial part of deltoid muscle.r"
+          },
+          {
+            "id": 525,
+            "source": "Scapular spinal part of deltoid muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "clavicle",
+        "scapula",
+        "humerus",
+        "glenohumeral"
+      ],
+      "originBones": [
+        "clavicle",
+        "scapula"
+      ],
+      "insertionBones": [
+        "humerus"
+      ],
+      "tendons": [],
+      "crosses": [
+        "glenohumeral"
+      ],
+      "origin": {
+        "en": "Clavicle, acromion and scapular spine.",
+        "hr": "Ključna kost, akromion i greben lopatice."
+      },
+      "insertion": {
+        "en": "Deltoid tuberosity on the lateral humeral shaft.",
+        "hr": "Hrapavost za deltoidni mišić na lateralnoj strani tijela nadlaktične kosti."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Raises the upper arm away from the body at the shoulder.",
+        "hr": "Odmiče nadlakticu od tijela u ramenom zglobu."
+      },
+      "secondary": null,
+      "actions": [],
+      "anatomyId": "shoulders",
+      "note": {
+        "en": "All three surfaces belong to one muscle. Deltoid helps raise the arm but is separate from the four rotator cuff muscles. The contribution of each part at different positions remains unverified.",
+        "hr": "Sve tri plohe pripadaju istom mišiću. Deltoidni mišić pomaže pri podizanju ruke i ne pripada skupini četiriju mišića rotatorne manšete. Doprinos pojedinih dijelova u različitim položajima još nije potvrđen."
+      }
+    },
+    "supraspinatus": {
+      "id": "supraspinatus",
+      "type": "muscle",
+      "name": {
+        "en": "Supraspinatus",
+        "hr": "Nadgrebeni mišić",
+        "latin": "Musculus supraspinatus"
+      },
+      "sources": [
+        "OS115",
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 624,
+            "source": "Supraspinatus muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "humerus",
+        "glenohumeral"
+      ],
+      "originBones": [
+        "scapula"
+      ],
+      "insertionBones": [
+        "humerus"
+      ],
+      "tendons": [],
+      "crosses": [
+        "glenohumeral"
+      ],
+      "origin": {
+        "en": "Supraspinous fossa above the spine of the scapula.",
+        "hr": "Nadgrebena jama iznad grebena lopatice."
+      },
+      "insertion": {
+        "en": "Proximal humerus. The cuff attaches at the greater and lesser tubercles as a group. The individual footprint awaits verification.",
+        "hr": "Proksimalni dio nadlaktične kosti. Manšeta se kao skupina hvata na veliku i malu kvržicu. Pojedina ploha hvatišta čeka provjeru."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Assists abduction of the arm at the shoulder.",
+        "hr": "Pomaže pri odvođenju nadlaktice u ramenom zglobu."
+      },
+      "secondary": null,
+      "actions": [],
+      "note": {
+        "en": "As part of the rotator cuff, this muscle also helps keep the humeral head in the glenoid during movement.",
+        "hr": "Kao dio rotatorne manšete ovaj mišić pomaže zadržati glavu nadlaktične kosti u zglobnoj udubini tijekom pokreta."
+      },
+      "groupName": {
+        "en": "Rotator cuff",
+        "hr": "Rotatorna manšeta"
+      }
+    },
+    "infraspinatus": {
+      "id": "infraspinatus",
+      "type": "muscle",
+      "name": {
+        "en": "Infraspinatus",
+        "hr": "Podgrebeni mišić",
+        "latin": "Musculus infraspinatus"
+      },
+      "sources": [
+        "OS115",
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 273,
+            "source": "Infraspinatus muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "humerus",
+        "glenohumeral"
+      ],
+      "originBones": [
+        "scapula"
+      ],
+      "insertionBones": [
+        "humerus"
+      ],
+      "tendons": [],
+      "crosses": [
+        "glenohumeral"
+      ],
+      "origin": {
+        "en": "Infraspinous fossa below the spine of the scapula.",
+        "hr": "Podgrebena jama ispod grebena lopatice."
+      },
+      "insertion": {
+        "en": "Proximal humerus. The cuff attaches at the greater and lesser tubercles as a group. The individual footprint awaits verification.",
+        "hr": "Proksimalni dio nadlaktične kosti. Manšeta se kao skupina hvata na veliku i malu kvržicu. Pojedina ploha hvatišta čeka provjeru."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Rotates the upper arm laterally.",
+        "hr": "Rotira nadlakticu prema van."
+      },
+      "secondary": null,
+      "actions": [],
+      "note": {
+        "en": "As part of the rotator cuff, this muscle also helps keep the humeral head in the glenoid during movement.",
+        "hr": "Kao dio rotatorne manšete ovaj mišić pomaže zadržati glavu nadlaktične kosti u zglobnoj udubini tijekom pokreta."
+      },
+      "groupName": {
+        "en": "Rotator cuff",
+        "hr": "Rotatorna manšeta"
+      }
+    },
+    "teresMinor": {
+      "id": "teresMinor",
+      "type": "muscle",
+      "name": {
+        "en": "Teres minor",
+        "hr": "Mali obli mišić",
+        "latin": "Musculus teres minor"
+      },
+      "sources": [
+        "OS115",
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 642,
+            "source": "Teres minor muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "humerus",
+        "glenohumeral"
+      ],
+      "originBones": [
+        "scapula"
+      ],
+      "insertionBones": [
+        "humerus"
+      ],
+      "tendons": [],
+      "crosses": [
+        "glenohumeral"
+      ],
+      "origin": {
+        "en": "Posterior surface near the lateral border of the scapula.",
+        "hr": "Stražnja ploha uz lateralni rub lopatice."
+      },
+      "insertion": {
+        "en": "Proximal humerus. The cuff attaches at the greater and lesser tubercles as a group. The individual footprint awaits verification.",
+        "hr": "Proksimalni dio nadlaktične kosti. Manšeta se kao skupina hvata na veliku i malu kvržicu. Pojedina ploha hvatišta čeka provjeru."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Assists lateral rotation and extension of the upper arm.",
+        "hr": "Pomaže vanjskoj rotaciji i ekstenziji nadlaktice."
+      },
+      "secondary": null,
+      "actions": [],
+      "note": {
+        "en": "As part of the rotator cuff, this muscle also helps keep the humeral head in the glenoid during movement.",
+        "hr": "Kao dio rotatorne manšete ovaj mišić pomaže zadržati glavu nadlaktične kosti u zglobnoj udubini tijekom pokreta."
+      },
+      "groupName": {
+        "en": "Rotator cuff",
+        "hr": "Rotatorna manšeta"
+      }
+    },
+    "subscapularis": {
+      "id": "subscapularis",
+      "type": "muscle",
+      "name": {
+        "en": "Subscapularis",
+        "hr": "Podlopatični mišić",
+        "latin": "Musculus subscapularis"
+      },
+      "sources": [
+        "OS115",
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "region": "right-shoulder",
+      "side": "right",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 596,
+            "source": "Subscapularis muscle.r"
+          }
+        ]
+      },
+      "links": [
+        "scapula",
+        "humerus",
+        "glenohumeral"
+      ],
+      "originBones": [
+        "scapula"
+      ],
+      "insertionBones": [
+        "humerus"
+      ],
+      "tendons": [],
+      "crosses": [
+        "glenohumeral"
+      ],
+      "origin": {
+        "en": "Subscapular fossa on the anterior surface of the scapula.",
+        "hr": "Podlopatična jama na prednjoj plohi lopatice."
+      },
+      "insertion": {
+        "en": "Proximal humerus. The cuff attaches at the greater and lesser tubercles as a group. The individual footprint awaits verification.",
+        "hr": "Proksimalni dio nadlaktične kosti. Manšeta se kao skupina hvata na veliku i malu kvržicu. Pojedina ploha hvatišta čeka provjeru."
+      },
+      "innervation": null,
+      "primary": {
+        "en": "Rotates the upper arm medially.",
+        "hr": "Rotira nadlakticu prema unutra."
+      },
+      "secondary": null,
+      "actions": [],
+      "note": {
+        "en": "As part of the rotator cuff, this muscle also helps keep the humeral head in the glenoid during movement.",
+        "hr": "Kao dio rotatorne manšete ovaj mišić pomaže zadržati glavu nadlaktične kosti u zglobnoj udubini tijekom pokreta."
+      },
+      "groupName": {
+        "en": "Rotator cuff",
+        "hr": "Rotatorna manšeta"
       }
     }
   },

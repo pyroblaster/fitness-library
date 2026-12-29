@@ -143,4 +143,6 @@ Open the [right knee](#groups/functional/knee) from the Detailed Atlas joint lin
 
 Open [Spine and trunk](#groups/functional/interbody) from the Detailed Atlas joint links or search. Compare movement between adjacent vertebrae with motion of the neck or trunk. The 12 profiles use existing midline surfaces and right-side muscle examples. The two joint entries describe repeated joints. No individual lumbar angles or pain predictions are provided.
 
+Open the [right shoulder and girdle](#groups/functional/glenohumeral) to compare humeral motion relative to the scapula with scapulothoracic coordination. The 12 profiles include the GH, AC and SC joints. Search for **rotator cuff** or **rotatorna manšeta** to reach its four muscles. The three deltoid surfaces lead to one muscle profile.
+
 The [right hip and pelvis](#groups/functional/hip) covers the acetabulum, shared femur, six muscle profiles and three capsular ligaments. Switch between the existing atlas surfaces and the bilingual profiles via the Detailed Atlas. The descriptions distinguish active movements and muscle support from passive restraint. Verification gaps are marked in each record.

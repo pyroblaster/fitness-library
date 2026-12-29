@@ -323,6 +323,52 @@ if __name__ == '__main__':
     assert len(graph['iliopsoas']['geometry']['parts'])==2
     assert graph['semitendinosus']['originBones']==['hipBone']
     assert 'semitendinosus' in graph['knee']['associated']
+    shoulder = {k:p for k,p in graph.items() if p['region']=='right-shoulder'}
+    region = data['regions']['right-shoulder']
+    assert region['manifest'] is None and len(shoulder)==12
+    assert set(region['sources'])<=set(data['sources'])
+    joints = {'glenohumeral':{'scapula','humerus'}, 'acromioclavicular':{'clavicle','scapula'},
+              'sternoclavicular':{'clavicle','manubrium'}}
+    assert {k for k,p in shoulder.items() if p['type']=='joint'}==joints.keys()
+    assert not any(m['joint'] in shoulder for m in data['movements'])
+    cuff = {'supraspinatus','infraspinatus','teresMinor','subscapularis'}
+    assert identifiers(region['cuff'],shoulder.keys(),'cuff')==cuff
+    assert set(shoulder['glenohumeral']['associated'])==cuff|{'deltoidMuscle'}
+    assert graph['deltoid']['type']=='ligament' and graph['left-deltoid']['type']=='ligament'
+    surfaces=set()
+    for key,p in shoulder.items():
+        assert p['reviewed'] is None and p['review']=='pending-independent-review'
+        assert p['side']==('midline' if key=='manubrium' else 'right') and not p.get('actions')
+        if key in joints:
+            assert set(p['bones'])==joints[key] and p['rom'] is None and not p['geometry']['parts']
+            localized(p['coordination'],LANGUAGES,key+'.coordination')
+            localized(p['articularMotion'],LANGUAGES,key+'.articularMotion')
+            assert p['geometry']['status']=='missing'
+        else:
+            assert p['geometry']['status']=='detailed' and p['geometry']['parts']
+            assert 'S1' in p['sources']
+        if p['type']=='muscle':
+            assert p['crosses']==['glenohumeral'] and p['insertionBones']==['humerus']
+            assert p['primary'] and p['insertion'] and p['origin'] and 'OS115' in p['sources']
+            if key in cuff:
+                assert p['originBones']==['scapula'] and 'S2b' in p['sources']
+                localized(p['groupName'],LANGUAGES,key+'.groupName')
+                assert p['note']
+        for part in p['geometry']['parts']:
+            target=pairs[part['id']]
+            assert target['side']==p['side'] and target['type']==p['type']
+            assert target['source']==part['source'] and part['id'] not in surfaces
+            surfaces.add(part['id'])
+    assert {k for k,p in shoulder.items() if p.get('groupName')}==cuff
+    assert {k for k,p in shoulder.items() if p.get('coordination')}==set(joints)|{'scapula'}
+    assert set(shoulder['manubrium']['joints'])=={'sternoclavicular'}
+    assert shoulder['deltoidMuscle']['anatomyId']=='shoulders'
+    assert len(surfaces)==11 and len(shoulder['deltoidMuscle']['geometry']['parts'])==3
+    assert set(shoulder['deltoidMuscle']['originBones'])=={'clavicle','scapula'}
+    legacy=read('anatomy')['muscles'][shoulder['deltoidMuscle']['anatomyId']]
+    assert legacy['latin']==shoulder['deltoidMuscle']['name']['latin']
+    assert 'S2b' in shoulder['glenohumeral']['sources'] and shoulder['glenohumeral']['stability']
+    assert shoulder['scapula']['coordination'] and 'manubrium' not in shoulder['scapula']['articulates']
     spine = {k:p for k,p in graph.items() if p['region']=='spine-trunk'}
     spine_region = data['regions']['spine-trunk']
     assert len(spine)==12 and spine_region['manifest'] is None

@@ -225,3 +225,7 @@ The right hip batch contains 11 new records and the shared femur. Ten existing s
 ### Functional atlas - Task 20
 
 Twelve [spine and trunk profiles](DATA_SCHEMA.md) cover the three mobile vertebral regions, two joint families, five muscle records and two longitudinal ligaments. No motion rig is assigned. Next dependency: independently sourced segment-level muscle attachments, verified disc and facet surface identities, and review of the remaining joint-specific descriptions.
+
+### Functional atlas - Task 21
+
+The [right shoulder](../data/functional-atlas.json) has 12 source profiles. Scapulothoracic coordination is separate from the three synovial articulations. Next dependencies are verified per-tendon footprints, attachment records for pectoralis major and latissimus dorsi, and independently reviewed serratus anterior and trapezius roles.

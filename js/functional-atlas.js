@@ -29,7 +29,7 @@ const functionalAtlas=(()=>{
       return '';
     }
     const matches=Object.values(profiles).map(p=>({
-      p,score:relevance([p.id,...Object.values(p.name)],'',query)
+      p,score:relevance([p.id,...Object.values(p.name),...Object.values(p.groupName||{})],'',query)
     })).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,6);
     if(!matches.length)return '';
     return '<h3>'+label('Functional anatomy')+' · '+'</h3>'+
@@ -101,7 +101,12 @@ const functionalAtlas=(()=>{
     }else if(p.type==='joint'){
       const moves=db.movements.filter(m=>m.joint===p.id);
       const names=moves.map(m=>safe(local(m.name))).join(' · ');
-      if(p.segment){
+      if(p.articularMotion){
+        field('articularMotion',p.id==='glenohumeral'?'Arm movement at the glenohumeral joint':'Motion at this joint',
+          safe(local(p.articularMotion)));
+        if(p.stability)field('stability','Rotator cuff support',safe(local(p.stability))+'<br>'+citations(db,p.sources));
+        if(p.passive)field('passive','Passive support',safe(local(p.passive)));
+      }else if(p.segment){
         field('stability','Segmental support',safe(local(p.stability)));
       }else if(p.flexion){
         const actions={flexion:'Active flexion',extension:'Active extension',rotation:'Rotation',
@@ -155,6 +160,12 @@ const functionalAtlas=(()=>{
       const compare=db.regions[p.region].compare.filter(k=>k!==p.id);
       field('compare','Compare profiles',compare.map(link).join(' '));
     }
+    const cuff=db.regions[p.region].cuff;
+    if(cuff&&(p.id==='glenohumeral'||cuff.includes(p.id))){
+      field('cuff','Rotator cuff',cuff.filter(id=>id!==p.id).map(link).join(' '));
+    }
+    if(p.coordination)field('coordination','Scapulothoracic coordination',
+      safe(local(p.coordination))+'<br>'+citations(db,p.sources));
     if(p.note)prose('note');
     return '<dl class="fa-record">'+rows.join('')+'</dl>';
   }
@@ -213,7 +224,7 @@ const functionalAtlas=(()=>{
       nav.innerHTML='<small>'+label('Joint regions')+' · '+label('Foot & ankle')+' · '+
         label('Right side')+'</small>'+joints.map(profileLink).join(' ')+
         '<br><small>'+label('Left side')+'</small>'+joints.map(j=>profileLink(db.structures[j.counterpart.id])).join(' ');
-      for(const joint of [db.structures.knee,db.structures.hip,db.structures.interbody,db.structures.facet]){
+      for(const joint of Object.values(db.structures).filter(x=>x.type==='joint'&&!x.counterpart.id)){
         nav.insertAdjacentHTML('beforeend','<br><small>'+sideTitle(joint)+'</small>'+profileLink(joint));
       }
 
@@ -260,22 +271,27 @@ const functionalAtlas=(()=>{
       directoryProfile(host,db,selectedProfile);
     }
   }
-  // Source profiles share one reader and do not start a movement scene.
+  // Source-only regions share a reader without starting a movement scene.
+  const readers={
+    'right-knee':{heading:'Right knee',list:'Knee profiles',home:'knee'},
+    'right-hip':{heading:'Right hip and pelvis',list:'Hip profiles',home:'hip'},
+    'spine-trunk':{heading:'Spine and trunk',list:'Spine and trunk profiles'},
+    'right-shoulder':{heading:'Right shoulder and girdle',list:'Shoulder profiles',home:'glenohumeral'}
+  };
   function regionalProfile(root,db,p){
     const L=label,local=v=>safe(v[language]);
-    const spine=p.region==='spine-trunk';
-    const joint=spine?db.structures.interbody:p.region==='right-hip'?db.structures.hip:db.structures.knee;
+    const reader=readers[p.region],joint=db.structures[reader.home];
     const records=Object.values(db.structures).filter(x=>x.region===p.region);
-    if(!spine)records.sort((a,b)=>Number(b===joint)-Number(a===joint));
+    if(joint)records.sort((a,b)=>Number(b===joint)-Number(a===joint));
     const options=records.map(x=>`<option value="${x.id}" ${x===p?'selected':''}>${local(x.name)}</option>`).join('');
     root.innerHTML=`<section class="fa-region">
       <div class="fa-tools"><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a>
       <a href="#groups/functional">${L('Foot & ankle')}</a></div>
-      <h1>${L(spine?'Spine and trunk':joint.id==='hip'?'Right hip and pelvis':'Right knee')}</h1>
-      <label>${L(spine?'Spine and trunk profiles':joint.id==='hip'?'Hip profiles':'Knee profiles')}<select id="fa-list">${options}</select></label>
+      <h1>${L(reader.heading)}</h1>
+      <label>${L(reader.list)}<select id="fa-list">${options}</select></label>
       <article id="fa-profile"><small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
         <h2 tabindex="-1">${local(p.name)}</h2>
-        ${spine||p===joint?'':profileLink(joint)}
+        ${!joint||p===joint?'':profileLink(joint)}
         ${profileFields(db,p,id=>profileLink(db.structures[id]))}
         ${profileSources(db,p)}
       </article></section>`;
@@ -296,7 +312,7 @@ const functionalAtlas=(()=>{
       return;
     }
     const requested=db.structures[location.hash.split('/')[2]];
-    if(requested&&['right-knee','right-hip','spine-trunk'].includes(requested.region)){
+    if(requested&&Object.hasOwn(readers,requested.region)){
       regionalProfile(root,db,requested);
       return;
     }
@@ -323,6 +339,7 @@ const functionalAtlas=(()=>{
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
       <a href="#groups/functional/interbody">${L('Spine and trunk')}</a>
+      <a href="#groups/functional/glenohumeral">${L('Right shoulder and girdle')}</a>
       <a href="#groups/functional/hip">${L('Right hip and pelvis')}</a>
       <a href="#groups/functional/knee">${L('Right knee')}</a>
       <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join('')}</div>

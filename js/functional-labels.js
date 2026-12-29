@@ -1,4 +1,13 @@
 const functionalLabels={
+ 'Rotator cuff':'Rotatorna manšeta',
+ 'Arm movement at the glenohumeral joint':'Gibanje nadlaktice u ramenom zglobu',
+ 'Right shoulder and girdle':'Desno rame i rameni obruč',
+
+ 'Passive support':'Pasivna potpora',
+ 'Rotator cuff support':'Potpora rotatorne manšete',
+ 'Scapulothoracic coordination':'Skapulotorakalna koordinacija',
+ 'Motion at this joint':'Gibanje u ovom zglobu',
+ 'Shoulder profiles':'Profili ramena',
  'Compare profiles':'Usporedi profile',
  'Grouped atlas surfaces':'Grupirane plohe atlasa',
  'Regional examples':'Primjeri regija',

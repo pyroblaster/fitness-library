@@ -420,9 +420,67 @@ try:
         page.wait_for_selector('#fa-host canvas')
         selected('mt2','en')
         page.click('#fa-back')
-        select_entry('bone','bone.humerus.r')
-        assert 'unavailable for this structure' in page.inner_text('.atlas-functional')
-        assert not page.locator('#atlasSelection a[href^="#groups/functional"]').count()
+        shoulder={k:p for k,p in graph.items() if p['region']=='right-shoulder'}
+        for key,p in shoulder.items():
+            for part in p['geometry']['parts']:
+                select_entry(p['type'],str(part['id']))
+                assert profile(key).count()==1
+                check_record(key,'en',['origin','insertion','primary'] if p['type']=='muscle' else ['landmarks','function'])
+                assert not profile('deltoid').count()
+                if key=='manubrium':
+                    assert 'Midline' in page.inner_text('.atlas-profile')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.keyboard.press('Control+k')
+        page.fill('#globalQuery','rotator cuff')
+        page.press('#globalQuery','Enter')
+        for muscle in catalogue['regions']['right-shoulder']['cuff']:
+            page.wait_for_selector(f'#anatomyMatches a[href$="/{muscle}"]')
+        page.locator('#anatomyMatches a[href$="/teresMinor"]').click()
+        page.wait_for_selector('#fa-profile [data-field=primary]')
+        page.locator('#fa-profile a[href$="/glenohumeral"]').first.press('Enter')
+        def check_shoulder(lang):
+            page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['glenohumeral']['name'][lang])
+            assert page.locator('#fa-list option').count()==12
+            for key,record in shoulder.items():
+                page.select_option('#fa-list',key)
+                page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=record['name'][lang])
+                assert record['name']['latin'] in page.inner_text('#fa-profile')
+                assert not page.locator('#fa-host canvas,#fa-play,#fa-motion').count()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][src][1]+'"]').count() for src in record['sources'])
+                for field in ('coordination','articularMotion','stability','primary','insertion'):
+                    if record.get(field):
+                        assert record[field][lang] in page.inner_text(f'[data-field={field}]+dd')
+                targets=set(page.locator('#fa-profile a[href^="#groups/functional/"]').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])"))
+                assert targets<=shoulder.keys()
+                if key=='glenohumeral':
+                    owners=page.locator('[data-field=cuff]+dd a').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])")
+                    assert set(owners)==set(catalogue['regions']['right-shoulder']['cuff'])
+                    assert not page.locator('.fa-rom').count()
+            page.select_option('#fa-list','glenohumeral')
+            page.wait_for_selector('#fa-profile [data-field=stability]')
+        check_shoulder('en')
+        page.set_viewport_size(dict(width=1440,height=900))
+        page.click('button[lang="hr"]')
+        page.click('#themeToggle')
+        check_shoulder('hr')
+        page.keyboard.press('Control+k')
+        page.fill('#globalQuery','rotatorna manšeta')
+        page.press('#globalQuery','Enter')
+        page.locator('#anatomyMatches a[href$="/infraspinatus"]').click()
+        page.wait_for_selector('#fa-profile [data-field=origin]')
+        page.locator('#fa-profile a[href$="/glenohumeral"]').first.press('Enter')
+        page.wait_for_selector('#fa-profile [data-field=coordination]')
+        page.locator('[data-field=cuff]+dd a[href$="/supraspinatus"]').press('Enter')
+        page.wait_for_selector('#fa-profile [data-field=origin]')
+        page.locator('[data-field=originBones]+dd a[href$="/scapula"]').press('Enter')
+        page.wait_for_selector('[data-field=coordination]')
+        assert page.locator('#fa-profile a[href$="/acromioclavicular"]').count()
+        page.click('button[lang="en"]')
+        page.click('#themeToggle')
+        page.set_viewport_size(dict(width=390,height=844))
+        page.click('#fa-back')
+        page.wait_for_selector('#atlasStage canvas')
         expected={k for k,p in graph.items() if p['type']=='joint'}
         assert set(page.locator('#atlasJoints a').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])"))==expected
         assert page.evaluate("document.documentElement.scrollWidth<=390")

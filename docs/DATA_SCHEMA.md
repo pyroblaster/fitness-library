@@ -248,3 +248,9 @@ The [catalogue](../data/functional-atlas.json) reuses the femur and its existing
 The [catalogue](../data/functional-atlas.json) uses the profile reader for spine-trunk (mixed side, null manifest). Cervical, thoracic and lumbar records group 24 existing bone IDs. Interbody and facet are repeated joint types. Their bone references and the longitudinal ligament attachmentBones arrays denote regional examples. They do not identify a single articulation spanning all regions or point attachments. Only exact IDs from the [pair register](../data/atlas-pairs.json) resolve to the 42 existing surfaces. Muscle examples and the facet profile use the right side. Midline records retain midline status.
 
 Localized segment, regional, whole and stability fields separate adjacent-level behavior from the combined movement. The region compare list is reading navigation. It creates no attachment, movement role, activation estimate or pose. Missing level-specific evidence remains pending.
+
+### Task 21 - Right shoulder girdle
+
+The [catalogue](../data/functional-atlas.json) uses right-shoulder with a shared midline manubrium and a null regional manifest. Scapula, clavicle and humerus connect through typed reciprocal links. Each joint has articularMotion and coordination. The scapula also has coordination text. The scapulothoracic interface has no joint ID. There is no motion or individual ROM assignment.
+
+Eleven typed [existing surfaces](../data/atlas-pairs.json) serve nine records. The three deltoid parts share deltoidMuscle and retain the anatomy.json key shoulders. The ankle ligament ID deltoid remains distinct. The cuff array is a reading group with four HR/EN search aliases. It carries no recruitment, loading or exercise ranking.
