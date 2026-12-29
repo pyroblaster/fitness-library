@@ -89,6 +89,9 @@ figcaption,.credit {font-family:var(--journal-mono)}
 #atlasStage>span {position:absolute;inset:40% 12px auto;text-align:center}
 .camera {position:absolute;bottom:12px;right:10px;display:grid;gap:6px;margin:0}
 .camera button {font-size:18px;width:36px;height:36px;padding:0;background:var(--media-overlay);color:var(--on-media);border:1px solid var(--media-border)}
+.atlas-functional,#atlasJoints:not(:empty) {border-top:1px solid var(--line);margin-top:var(--space-md);padding-top:var(--space-sm);font-size:14px;overflow-wrap:anywhere}
+#atlasJoints small {display:block;margin:0}
+#groups .atlas-functional a,#groups #atlasJoints a {display:inline-block;max-width:100%;min-height:44px;padding:.65rem .65rem .65rem 0;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
 #atlasSelection h2 {margin:3px 0;font-size:21px;overflow-wrap:anywhere}
 #atlasSelection small {margin-top:14px}
 #atlasSelection button {font-size:13px;margin:8px 18px 0 0}

@@ -139,7 +139,7 @@ function atlasSelect(item,fit=false){
     ${mate?`<button id="mate">${at(mate.tendon?'tendon':'muscle')} ${icon('arrow')}</button>`:''}
     ${item.group?`<button id="toGroup">${at('group')} ${icon('arrow')}</button>`:''}
     ${respiratory?`<a class="source" href="#breathing">${t('respirationTitle')} ${icon('arrow')}</a>`:''}`;
-  if(!item.layer) functionalAtlas.linkFromDirectory(item);
+  functionalAtlas.linkFromDirectory(item);
   if(mate) $('#mate').onclick=()=>atlasReveal(mate,true);
   if(item.group) $('#toGroup').onclick=()=>{
     explore.tendons=!!anatomy.tendons[item.group];
@@ -234,7 +234,7 @@ function atlasLayerVisible(layer,enabled){
 }
 
 async function renderAtlas(root){
-  root.onclick=null;
+  root.onclick=functionalAtlas.rememberDirectory;
   root.innerHTML=`<div class="atlas detailed">
     ${atlasTabs()}
     <div class="tools atlas-actions">
@@ -252,6 +252,7 @@ async function renderAtlas(root){
       <button id="atlasPan" aria-label="${at('pan')}" title="${at('pan')}" aria-pressed="false">✥</button><button id="atlasReset" aria-label="${at('resetView')}" title="${at('resetView')}">↺</button><button id="out" aria-label="${t('zoomOut')}">−</button><button id="in" aria-label="${t('zoomIn')}">+</button></div>
     </div>
     <div id="atlasSelection" aria-live="polite"></div>
+    <nav id="atlasJoints" aria-label="${functionalAtlas.label('Joint regions')}"></nav>
     <small>${at('rotate')} ${at('xray')}</small>
     <small class="credit"><a href="assets/Z-ANATOMY.md">Z-Anatomy · Gauthier Kervyn · BodyParts3D © DBCLS · CC BY-SA 4.0 ↗</a></small>
     </div>

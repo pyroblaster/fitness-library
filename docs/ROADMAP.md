@@ -179,3 +179,7 @@ The [six-pair review](../data/atlas-tissue-review.json) classifies all twelve so
 ### Functional atlas · Task 09
 
 The [Detailed Atlas](../README.md) uses the [counterpart index](../data/atlas-pairs.json) for left, right and bilateral selection, picking, isolation and camera focus. A central entry or an unavailable or conflicting reference stays single. The next coverage dependency is verified sided source geometry for excluded structures.
+
+### Functional atlas · Task 10
+
+Detailed Atlas selection, four joint regions and bilingual global search now link directly to the regional viewer. The [current catalogue](../data/functional-atlas.json) covers the right foot and ankle, with 36 profiles including joints and 16 context-only structures. Wider coverage depends on reviewed profiles and explicit mesh references.

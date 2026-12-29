@@ -1,16 +1,86 @@
 const functionalAtlas=(()=>{
-  let controller, directory, active;
+  let controller, directory, active, catalogue, profiles, directoryOrigin, searchPending;
   const label=k=>language==='hr'?functionalLabels[k]||k:k;
   function suspend(){
     controller?.abort();
+    if(!location.hash.startsWith('#groups/functional'))directoryOrigin=undefined;
     if(active?.route!==location.hash)active=null;
   }
+  function loadProfiles(){
+    return catalogue??=loadJSON('functional-atlas').then(db=>{
+      profiles=db.structures;
+      return db;
+    }).catch(()=>{catalogue=null;return null;});
+  }
+  function coverage(profile){
+    if(profile.status==='context')return label('Context only · no functional profile');
+    return label(profile.type==='joint'?'Regional joint profile':'Functional profile');
+  }
+  function profileLink(profile){
+    return `<a href="#groups/functional/${profile.id}">${safe(profile.name[language])} ↗</a>`;
+  }
+  function searchLinks(query){
+    if(!profiles){
+      searchPending??=loadProfiles().then(db=>{
+        searchPending=null;
+        if(db&&page==='library'&&$('#query').value.trim())results();
+      });
+      return '';
+    }
+    const matches=Object.values(profiles).map(p=>({
+      p,score:relevance([p.id,...Object.values(p.name)],'',query)
+    })).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,6);
+    if(!matches.length)return '';
+    return '<h3>'+label('Functional anatomy')+' · '+label('Right side only')+'</h3>'+
+      '<div class="science-search-links">'+matches.map(({p})=>
+        `<a href="#groups/functional/${p.id}">${safe(p.name[language])} <small>${coverage(p)}</small></a>`
+      ).join('')+'</div>';
+  }
+  function rememberDirectory(e){
+    if(e.target.closest('a[href^="#groups/functional"]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+      directoryOrigin=location.hash;
+    }
+  }
+  // The detailed scene retains its selected object, camera and layer settings in memory.
+  function returning(){
+    return directoryOrigin!==undefined&&(location.hash===directoryOrigin||location.hash==='#groups/atlas');
+  }
   async function linkFromDirectory(item){
-    if(item.side!=='right')return;
     const panel=$('#atlasSelection');
-    const manifest=await (directory??=loadJSON('atlas-ankle').catch(()=>{directory=null;return null;}));
-    const part=manifest?.parts.find(p=>p.atlasId===item.id);
-    if(part&&panel.isConnected&&atlas.chosen===item)panel.insertAdjacentHTML('beforeend','<a href="#groups/functional/'+part.id+'">'+label('Foot & ankle')+' ↗</a>');
+    const [db,manifest]=await Promise.all([loadProfiles(),
+      directory??=loadJSON('atlas-ankle').catch(()=>{directory=null;return null;})]);
+    if(!panel.isConnected||atlas.chosen!==item)return;
+    const nav=$('#atlasJoints');
+    if(db&&nav&&!nav.childElementCount){
+      const joints=Object.values(db.structures).filter(p=>p.type==='joint');
+      nav.innerHTML='<small>'+label('Joint regions')+' · '+label('Foot & ankle')+' · '+
+        label('Right side only')+'</small>'+joints.map(profileLink).join(' ');
+    }
+    const unavailable=label('Functional detail unavailable for this structure.');
+    let content=unavailable;
+    const side=item.pairSide||item.side;
+    const right=side==='right'?item:atlasOther(item);
+    if(!db||!manifest){
+      content=label('Functional directory unavailable.');
+    }else if(right?.side==='right'){
+      // Exact full-body mesh references only. A regional alias can group multiple parts.
+      const part=manifest.parts.find(p=>right.layer
+        ?p.id===right.regionalId&&p.source===right.source
+        :p.atlasId===right.id);
+      const id=part?.id,profile=part&&db.structures[id];
+      if(profile){
+        const grouped=manifest.parts.filter(p=>p.id===id).length>1;
+        const scope=profile.type!==atlasTissue(right)?label('Related muscle profile only'):
+          grouped?label('Grouped regional profile'):coverage(profile);
+        const note=side==='left'&&!atlas.both?label('Left-side detail unavailable.')+' ':'';
+        const joints=Object.values(db.structures).filter(j=>j.type==='joint'&&(
+          j.bones?.includes(id)||j.associated?.includes(id)||
+          profile.crosses?.includes(j.id)||profile.stabilizes?.includes(j.id)));
+        content=note+scope+' · '+label('Right side only')+'<br>'+profileLink(profile);
+        if(joints.length)content+='<br>'+label('Related joints')+' · '+joints.map(profileLink).join(' ');
+      }
+    }
+    panel.insertAdjacentHTML('beforeend','<div class="atlas-functional">'+content+'</div>');
   }
   async function mount(root){
     suspend();
@@ -18,9 +88,13 @@ const functionalAtlas=(()=>{
     const {signal}=controller,L=label,local=x=>x?.[language];
     root.onclick=null;
     root.innerHTML='<p>'+L('Loading')+'</p>';
-    const db=await loadJSON('functional-atlas').catch(()=>null);
+    const db=await loadProfiles();
     if(signal.aborted)return;
-    if(!db){root.textContent=L('Model unavailable');return;}
+    if(!db){
+      root.innerHTML='<p role="status">'+L('Functional directory unavailable.')+'</p>'+
+        '<a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
+      return;
+    }
     const graph=db.structures,moves=db.movements,items=Object.values(graph);
     const name=id=>safe(local(graph[id].name));
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
@@ -36,7 +110,7 @@ const functionalAtlas=(()=>{
     active=state;
     const layers=Object.keys(state.layers);
     root.innerHTML=`<section class="fa-region">
-      <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a></div>
+      <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L(directoryOrigin!==undefined?'Return to selection':'Detailed atlas')}</a></div>
       <h1>${L('Foot & ankle')} · ${L('Right side')}</h1>
       <div class="fa-grid"><div>
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
@@ -123,12 +197,12 @@ const functionalAtlas=(()=>{
       const value=v=>Array.isArray(v)?v.map(local).join(' · '):local(v);
       const other=p.links.filter(k=>![p.articulates,p.crosses,p.stabilizes,p.attachments].flat().includes(k));
       const profile=q('#fa-profile');
-      profile.innerHTML=`<small>${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
+      profile.innerHTML=`<small>${coverage(p)} · ${L('Right side')} · ${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
         ${moves.filter(supported).map(m=>'<button data-motion="'+m.id+'" aria-pressed="'+(move===m)+'">'+local(m.name)+'</button>').join('')}
         <dl>${fields.filter(k=>Object.hasOwn(p,k)&&!Array.isArray(p[k]?.[0])&&typeof p[k]?.[0]!=='string').map(k=>'<dt>'+L(k)+'</dt><dd>'+safe(value(p[k])||L('Pending review'))+'</dd>').join('')}</dl>
         ${id==='ehlT'||id==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
         ${p.type==='joint'?'<p>'+L(p.rom?Object.keys(functionalLabels).find(k=>k.startsWith('Passive ankle')):'ROM unavailable')+'</p>':''}
-        ${p.status==='context'?'<p>'+L('Context geometry · detailed profile pending')+'</p>':''}
+
         ${[['Articulations',p.articulates],['Crosses',p.crosses],['Stabilizes',p.stabilizes],['attachments',Array.isArray(p.attachments)?p.attachments:null]].map(([title,ids])=>{
           if(!ids)return '';
           const related=Array.isArray(ids)?ids:[ids];
@@ -178,7 +252,12 @@ const functionalAtlas=(()=>{
     const initial=location.hash.split('/')[2];
     const id=previous?.selected||initial;
     const previousMove=moves.find(m=>m.id===previous?.move?.id);
-    select(Object.hasOwn(graph,id)?id:'fhl',previousMove);
+    if(id&&!Object.hasOwn(graph,id)){
+      root.innerHTML='<p role="status">'+L('Profile unavailable for this link.')+'</p>'+
+        '<a href="#groups/functional">'+L('Foot & ankle')+'</a> · <a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
+      return;
+    }
+    select(id||'fhl',previousMove);
     const host=q('#fa-host');
     try{
       scene=await functionalScene.mount(host,state,id=>{select(id);},signal,()=>host.querySelector('small').textContent=L('2D projection'));
@@ -202,5 +281,5 @@ const functionalAtlas=(()=>{
       root.querySelectorAll('.fa-controls button,.fa-controls input,.fa-tools button,fieldset input,#fa-solo').forEach(el=>el.disabled=true);
     }
   }
-  return {mount,suspend,label,linkFromDirectory};
+  return {mount,suspend,label,linkFromDirectory,searchLinks,rememberDirectory,returning};
 })();

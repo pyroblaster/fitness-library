@@ -191,3 +191,7 @@ Movements reference a joint, regional rig, animation key, signed illustrative en
 The [manifest](../data/atlas-ligaments.json) and [gzip geometry](../assets/atlas-ligaments.bin.gz) follow the bone binary format and coordinate frame above. Each part has an independent index range and a stable ligament-prefixed source key. Preserve the source name, side, region, original collections and material. Optional regionalId is a cross-reference to the existing right ankle directory. Several distinct objects can share a regionalId. Never key picking by that alias. Inventory rows are excluded source entries. Missing rows are explicit unsuccessful standalone queries. Neither owns geometry.
 
 Use the same pinned Blender Python setup as the bone exporter. Run `python scripts/build_ligaments.py --blend PATH_TO_VERIFIED_BLEND` then `python scripts/check_ligaments.py` with NumPy.
+
+### Task 10 · Functional Atlas navigation
+
+The canonical route remains `#groups/functional`. A third segment identifies an exact [regional structure](../data/functional-atlas.json) including joints. Directory links use [regional parts](../data/atlas-ankle.json) and one-based atlasId for soft tissue. Bone and ligament links require both regionalId and original source object. Left selections require a verified [right counterpart](../data/atlas-pairs.json) and state the right-only scope. Related joints use existing graph references. Navigation retains the originating selection, pair mode and filters in page memory. A fresh deep link has no prior selection.

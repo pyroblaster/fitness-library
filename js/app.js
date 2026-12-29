@@ -206,7 +206,8 @@ function results() {
   $('#painMatches').hidden=!painLinks;
   $('#painMatches').innerHTML=painLinks;
   $('#guideSearchHeading').hidden=!(breathingLinks||painLinks);
-  const anatomyLinks=active==='sports'?'':science.anatomySearch(query.value);
+  const anatomyLinks=active==='sports'?'':science.anatomySearch(query.value)+
+    (query.value.trim()?functionalAtlas.searchLinks(query.value):'');
   $('#anatomyMatches').hidden=!anatomyLinks;$('#anatomyMatches').innerHTML=anatomyLinks;
   const researchLinks=active==='sports'?'':science.searchLinks(query.value);
   $('#researchMatches').hidden=!researchLinks;$('#researchMatches').innerHTML=researchLinks;
@@ -320,7 +321,7 @@ function navigate(hash, preserveFilters=false) {
     explore.muscle=value==='tendons'?(['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'achilles'):value==='muscles'&&family&&(faces.front[family]||faces.rear[family])&&family!=='neutral'&&!['quadTendon','distalBiceps','distalTriceps','achilles'].includes(family)?family:'chest';
     explore.exercise=null;
     explore.zoom=1;
-    if(value==='atlas'){atlas.tissue='all';if(family){try{atlas.query=decodeURIComponent(family);}catch{atlas.query='';}atlas.area=atlas.side='';atlas.chosen=null;}}
+    if(value==='atlas'&&!functionalAtlas.returning()){atlas.tissue='all';if(family){try{atlas.query=decodeURIComponent(family);}catch{atlas.query='';}atlas.area=atlas.side='';atlas.chosen=null;}}
     if(value==='muscles')body3D.focus();
   }
   breathingSelection = route==='breathing'?value||'':'';
@@ -480,7 +481,8 @@ loadJSON('exercises').then(payload => {
   planner.setCatalogue(data);
   training.load();
   translate();
-  navigate(location.hash);
+  // The global form can submit before the exercise catalogue finishes loading.
+  navigate(location.hash,page==='library'&&location.hash==='#library'&&!!query.value);
 }).catch(error => {
   console.error(error);
   $('#error').hidden = false;

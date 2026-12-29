@@ -48,6 +48,15 @@ try:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda m: errors.append(m.text) if m.type=="error" and "404" not in m.text else None)
         page.set_default_timeout(10000)
+        # The profile catalogue must also resolve through global search on a cold home page.
+        page.goto(base)
+        page.keyboard.press('Control+k')
+        page.fill('#globalQuery','FHL')
+        page.press('#globalQuery','Enter')
+        page.locator('#anatomyMatches a[href="#groups/functional/fhl"]').click()
+        page.wait_for_selector('#fa-host canvas')
+        assert page.input_value('#fa-list')=='fhl'
+        assert 'desna strana' in page.locator('#fa-profile small').first.inner_text().lower()
         page.goto(base+"#groups/functional")
         page.wait_for_selector("#fa-host canvas")
         def selected(key, lang):
@@ -173,6 +182,93 @@ try:
         page.click('#atlasSelection a[href$="/functional/fhl"]')
         page.wait_for_selector("#fa-host canvas")
         selected('fhl','en')
+        def profile(key):
+            return page.locator(f'#atlasSelection a[href="#groups/functional/{key}"]')
+
+        def select_entry(tissue, key):
+            page.click(f'[data-tissue="{tissue}"]')
+            page.locator(f'#atlasList [data-source-id="{key}"]').click()
+
+        def restored(key):
+            page.wait_for_selector('#atlasStage canvas')
+            page.wait_for_function("key=>document.querySelector('#atlasList [aria-pressed=true]')?.dataset.sourceId===key",arg=key)
+
+        page.go_back()
+        restored('207')
+        page.click('[data-pick-side=both]')
+        assert 'Right side only' in page.inner_text('.atlas-functional')
+        profile('fhl').press('Enter')
+        page.wait_for_selector('#fa-host canvas')
+        page.click('#fa-back')
+        page.wait_for_function('document.querySelectorAll("#atlasList [aria-pressed=true]").length===2')
+        assert page.evaluate('atlas.both&&atlas.chosen.id===207')
+        page.click('[data-pick-side=left]')
+        assert 'Left-side detail unavailable' in page.inner_text('.atlas-functional')
+        profile('fhl').click()
+        page.wait_for_selector('#fa-host canvas')
+        page.click('#fa-back')
+        restored('205')
+        select_entry('tendon','296')
+        assert 'Related muscle profile only' in page.inner_text('.atlas-functional')
+        assert profile('gastro').count()==1
+        select_entry('bone','bone.talus.r')
+        profile('talus').click()
+        page.wait_for_selector('#fa-host canvas')
+        selected('talus','en')
+        page.click('#fa-back')
+        restored('bone.talus.r')
+        select_entry('ligament','ligament.anterior-talofibular-ligament.r')
+        assert profile('ankle').count()==1
+        profile('atfl').click()
+        page.wait_for_selector('#fa-host canvas')
+        selected('atfl','en')
+        page.go_back()
+        restored('ligament.anterior-talofibular-ligament.r')
+        page.click('#atlasJoints [href$="/ankle"]')
+        page.wait_for_selector('#fa-host canvas')
+        selected('ankle','en')
+        page.click('#fa-back')
+        restored('ligament.anterior-talofibular-ligament.r')
+        select_entry('ligament','ligament.tibiocalcaneal-ligament.r')
+        assert 'Grouped regional profile' in page.inner_text('.atlas-functional')
+        assert profile('deltoid').count()==1
+        select_entry('bone','bone.second-metatarsal-bone.r')
+        assert 'Context only' in page.inner_text('.atlas-functional')
+        profile('mt2').click()
+        page.wait_for_selector('#fa-host canvas')
+        selected('mt2','en')
+        page.click('#fa-back')
+        select_entry('bone','bone.humerus.r')
+        assert 'unavailable for this structure' in page.inner_text('.atlas-functional')
+        assert not page.locator('#atlasSelection a[href^="#groups/functional"]').count()
+        expected={k for k,p in graph.items() if p['type']=='joint'}
+        assert set(page.locator('#atlasJoints a').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])"))==expected
+        assert page.evaluate("document.documentElement.scrollWidth<=390")
+        page.goto(base+'#groups/atlas/Flexor%20hallucis%20longus')
+        page.wait_for_selector('#atlasQuery')
+        page.click('[data-source-id="207"]')
+        profile('fhl').click()
+        page.wait_for_selector('#fa-host canvas')
+        page.go_back()
+        restored('207')
+        assert page.input_value('#atlasQuery').lower()=='flexor hallucis longus'
+        for lang,term,key in [('en','FHL','fhl'),('en','Talus','talus'),
+                              ('en','Anterior talofibular ligament','atfl'),
+                              ('hr','Gornji nožni zglob','ankle')]:
+            if lang=='hr':
+                page.click('button[lang="hr"]')
+                page.click('#themeToggle')
+                page.set_viewport_size(dict(width=1440,height=900))
+            page.keyboard.press('Control+k')
+            page.fill('#globalQuery',term)
+            page.press('#globalQuery','Enter')
+            page.locator(f'#anatomyMatches a[href="#groups/functional/{key}"]').click()
+            page.wait_for_selector('#fa-host canvas')
+            selected(key,lang)
+        page.goto(base+'#groups/functional/bad-id')
+        page.wait_for_selector('#groups a[href="#groups/functional"]')
+        assert not page.locator('#fa-host canvas').count()
+        page.click('button[lang="en"]')
         page.add_init_script("""const context=HTMLCanvasElement.prototype.getContext;
           HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:context.call(this,type,...args)};""")
         page.goto(base+"?fallback#groups/functional/atfl")
@@ -181,7 +277,7 @@ try:
         selected("atfl","en")
         page.locator("#fa-phase").press("ArrowRight")
         assert not errors,errors
-        print("Regional data, pivots, controls, HR/EN, reduced motion, fallback and mobile passed")
+        print("Regional links, Back, search, coverage, controls, HR/EN, reduced motion, fallback and mobile passed")
         browser.close()
 finally:
     server.shutdown()
