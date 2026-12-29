@@ -16,6 +16,7 @@ const functionalAtlas=(()=>{
     if(profile.status==='context')return label('Context only · no functional profile');
     return label(profile.type==='joint'?'Regional joint profile':'Functional profile');
   }
+  const sideTitle=p=>label(p.side==='left'?'Left side':'Right side');
   function profileLink(profile){
     return `<a href="#groups/functional/${profile.id}">${safe(profile.name[language])} ↗</a>`;
   }
@@ -31,9 +32,9 @@ const functionalAtlas=(()=>{
       p,score:relevance([p.id,...Object.values(p.name)],'',query)
     })).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,6);
     if(!matches.length)return '';
-    return '<h3>'+label('Functional anatomy')+' · '+label('Right side only')+'</h3>'+
+    return '<h3>'+label('Functional anatomy')+' · '+'</h3>'+
       '<div class="science-search-links">'+matches.map(({p})=>
-        `<a href="#groups/functional/${p.id}">${safe(p.name[language])} <small>${coverage(p)}</small></a>`
+        `<a href="#groups/functional/${p.id}">${safe(p.name[language])} <small>${sideTitle(p)} · ${coverage(p)}</small></a>`
       ).join('')+'</div>';
   }
   function rememberDirectory(e){
@@ -113,18 +114,19 @@ const functionalAtlas=(()=>{
             <thead><tr>${['Age (years)','Females','Males'].map(t=>'<th scope="col">'+L(t)+'</th>').join('')}</tr></thead>
             <tbody>${rows.join('')}</tbody></table>`;
         };
-        const other=Object.keys(study.motions).filter(key=>!moves.some(m=>m.id===key));
+        const other=Object.keys(study.motions).filter(key=>!moves.some(m=>(m.derivedFrom||m.id)===key));
         field('rom','Passive range of motion',[
           L('Group means')+' · '+L('Degrees')+' (°)',
           L('Passive motion measured on both sides by physical therapists using universal goniometers.'),
           L('All participants')+' '+study.nStudy+' ('+study.agesStudy.join('–')+' '+L('years')+')',
           L('Group means are not individual limits.'),citations(db,study.sources),
-          moves.map(m=>table(m.id)).join(''),
+          moves.map(m=>table(m.derivedFrom||m.id)).join(''),
           '<details><summary>'+L('Knee, hip, elbow and shoulder')+'</summary>'+other.map(table).join('')+'</details>'
         ].join('<br>'));
       }else field('rom','Passive range of motion',unknown);
       field('active','Active range of motion',unknown);
-      field('illustration','Animation limits',moves.map(m=>safe(local(m.name))+' · '+
+      if(p.side==='left')field('illustration','Animation limits',L('No regional animation available.'));
+      else field('illustration','Animation limits',moves.map(m=>safe(local(m.name))+' · '+
         (Number.isFinite(m.illustration)?Math.abs(m.illustration)+'°':unknown)).join('<br>')+
         '<br>'+L('Illustration only. These angles do not measure joint mobility.'));
     }
@@ -151,7 +153,7 @@ const functionalAtlas=(()=>{
       host.dataset.profileId=p.id;
       host.innerHTML=`<small>${title}</small>
         <h3 tabindex="-1">${safe(p.name[language])}</h3>
-        <small>${L('Right side')} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
+        <small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
         ${related?'<button type="button" data-selected-profile>'+L('Selected profile')+'</button> '+profileLink(p):''}
         ${related&&p.status==='context'?'<p>'+coverage(p)+'</p>':''}
         ${profileFields(db,p,link)}
@@ -182,9 +184,10 @@ const functionalAtlas=(()=>{
     if(!panel.isConnected||atlas.chosen!==item||panel.querySelector('.atlas-functional'))return;
     const nav=$('#atlasJoints');
     if(db&&nav&&!nav.childElementCount){
-      const joints=Object.values(db.structures).filter(p=>p.type==='joint');
+      const joints=Object.values(db.structures).filter(p=>p.type==='joint'&&p.side==='right');
       nav.innerHTML='<small>'+label('Joint regions')+' · '+label('Foot & ankle')+' · '+
-        label('Right side only')+'</small>'+joints.map(profileLink).join(' ');
+        label('Right side')+'</small>'+joints.map(profileLink).join(' ')+
+        '<br><small>'+label('Left side')+'</small>'+joints.map(j=>profileLink(db.structures[j.counterpart.id])).join(' ');
     }
     const unavailable=label('Functional detail unavailable for this structure.');
     let content=unavailable,selectedProfile;
@@ -197,17 +200,23 @@ const functionalAtlas=(()=>{
       const part=manifest.parts.find(p=>right.layer
         ?p.id===right.regionalId&&p.source===right.source
         :p.atlasId===right.id);
-      const id=part?.id,profile=part&&db.structures[id];
-      if(profile){
-        if((side==='right'||atlas.both)&&profile.type===atlasTissue(right))selectedProfile=profile;
-        const grouped=manifest.parts.filter(p=>p.id===id).length>1;
-        const scope=profile.type!==atlasTissue(right)?label('Related muscle profile only'):
+      const paired=part&&db.structures[part.id];
+      const id=side==='left'?paired?.counterpart.id:paired?.id;
+      const profile=db.structures[id];
+      const matches=side==='right'||profile?.geometry.parts.some(x=>x.id===atlasKey(item));
+      if(profile&&matches){
+        if(profile.type===atlasTissue(item))selectedProfile=profile;
+        const grouped=manifest.parts.filter(p=>p.id===part.id).length>1;
+        const scope=profile.type!==atlasTissue(item)?label('Related muscle profile only'):
           grouped?label('Grouped regional profile'):coverage(profile);
-        const note=side==='left'&&!atlas.both?label('Left-side detail unavailable.')+' ':'';
         const joints=Object.values(db.structures).filter(j=>j.type==='joint'&&(
           j.bones?.includes(id)||j.associated?.includes(id)||
           profile.crosses?.includes(j.id)||profile.stabilizes?.includes(j.id)));
-        content=note+scope+' · '+label('Right side only')+'<br>'+profileLink(profile);
+        content=scope+' · '+sideTitle(profile)+'<br>'+profileLink(profile);
+        if(atlas.both){
+          const peer=db.structures[profile.counterpart.id];
+          content+='<br>'+sideTitle(peer)+' · '+profileLink(peer);
+        }
         if(joints.length)content+='<br>'+label('Related joints')+' · '+joints.map(profileLink).join(' ');
       }
     }
@@ -218,6 +227,38 @@ const functionalAtlas=(()=>{
       host.setAttribute('aria-label',label('Functional profile'));
       panel.append(host);
       directoryProfile(host,db,selectedProfile);
+    }
+  }
+  function renderLeft(root,db,p){
+    const L=label,local=v=>safe(v[language]);
+    const link=id=>profileLink(db.structures[id]);
+    const items=Object.values(db.structures).filter(x=>x.region===p.region);
+    const moves=db.movements.filter(m=>m.region===p.region);
+    const parts=p.geometry.parts;
+    const actions=moves.filter(m=>m.joint===p.id||p.actions?.some(a=>a.movement===m.id));
+    root.innerHTML=`<section class="fa-region">
+      <div class="fa-tools"><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a>
+        <a href="#groups/functional/${p.counterpart.id}">${L('Right side')} · ${local(p.name)}</a></div>
+      <h1>${L('Foot & ankle')} · ${sideTitle(p)}</h1>
+      <label>${L('Structure')}<select id="fa-list">${items.map(x=>`<option value="${x.id}" ${x===p?'selected':''}>${local(x.name)}</option>`).join('')}</select></label>
+      <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join(' ')}</div>
+      <article id="fa-profile"><small>${coverage(p)} · ${sideTitle(p)} · ${L(p.type)} · ${safe(p.name.latin)}</small>
+      <h2>${local(p.name)}</h2>
+      <p>${L('No regional animation available.')} ${parts.length?L('Detailed atlas only'):L('Joint geometry unavailable.')}</p>
+      ${parts.map((part,i)=>`<button data-geometry="${i}">${L('Detailed atlas')} · ${safe(part.source)} · ${safe(String(part.id))}</button>`).join(' ')}
+      ${profileFields(db,p,link)}
+      ${actions.map(m=>`<h3>${local(m.name)}</h3><p>${link(m.joint)} · ${local(m.description)}</p>
+        ${Object.entries(m.roles).filter(([,ids])=>ids.length).map(([role,ids])=>'<p><b>'+L(role)+'</b> '+ids.map(link).join(' ')+'</p>').join('')}
+        ${citations(db,m.sources)}`).join('')}
+      ${profileSources(db,p)}</article></section>`;
+    root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
+    root.querySelector('#fa-back').onclick=()=>{explore.detailed=true;};
+    for(const button of root.querySelectorAll('[data-geometry]')){
+      button.onclick=()=>{
+        atlas.pendingLeftPart=parts[button.dataset.geometry].id;
+        explore.detailed=true;
+        location.hash='#groups/atlas';
+      };
     }
   }
   async function mount(root){
@@ -233,7 +274,14 @@ const functionalAtlas=(()=>{
         '<a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
       return;
     }
-    const graph=db.structures,moves=db.movements,items=Object.values(graph);
+    const requested=db.structures[location.hash.split('/')[2]];
+    if(requested?.side==='left'){
+      renderLeft(root,db,requested);
+      return;
+    }
+    // Only the authored right-side rig may receive animation records.
+    const graph=db.structures,moves=db.movements.filter(m=>m.region===db.region);
+    const items=Object.values(graph).filter(p=>p.region===db.region);
     const name=id=>safe(local(graph[id].name));
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
     const button=(key,value,title)=>'<button data-'+key+'="'+value+'">'+title+'</button>';
@@ -247,6 +295,7 @@ const functionalAtlas=(()=>{
     root.innerHTML=`<section class="fa-region">
       <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L(directoryOrigin!==undefined?'Return to selection':'Detailed atlas')}</a></div>
       <h1>${L('Foot & ankle')} · ${L('Right side')}</h1>
+      <a id="fa-peer" href="#groups/functional/left-ankle">${L('Left side')}</a>
       <div class="fa-grid"><div>
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
@@ -332,6 +381,7 @@ const functionalAtlas=(()=>{
         if(!state.layers[k]){state.layers[k]=1;q('[data-layer="'+k+'"]').checked=true;q('[data-alpha="'+k+'"]').value=100;}
       }
       filter();
+      q('#fa-peer').href='#groups/functional/'+p.counterpart.id;
       const profile=q('#fa-profile');
       profile.innerHTML=`<small>${coverage(p)} · ${L('Right side')} · ${L(p.type)} · ${safe(p.name.latin)}</small><h2 tabindex="-1">${name(id)}</h2>
         ${moves.filter(supported).map(m=>'<button data-motion="'+m.id+'" aria-pressed="'+(move===m)+'">'+local(m.name)+'</button>').join('')}

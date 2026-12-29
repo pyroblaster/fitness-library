@@ -392,4 +392,4 @@ The initial evidence catalogue, comparison, functional anatomy and biomechanics 
 
 ## Functional anatomy pilot
 
-Right foot and ankle only. Four adjustable tissue layers, structure profiles and illustrative ankle, oblique hindfoot, first MTP and hallux IP motion are available through the atlas.
+Both feet and ankles have text profiles. The following regional viewer applies to the right only. Four adjustable tissue layers, structure profiles and illustrative ankle, oblique hindfoot, first MTP and hallux IP motion are available through the atlas.

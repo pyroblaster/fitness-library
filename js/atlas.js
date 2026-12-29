@@ -333,6 +333,16 @@ async function renderAtlas(root){
     $('#out').onclick=()=>atlasScene.zoom(.75);
     $('#in').onclick=()=>atlasScene.zoom(1.35);
     all('[data-turn]').forEach(btn=>btn.onclick=()=>atlasScene.turn(+btn.dataset.turn*.35));
+    if(atlas.pendingLeftPart!=null){
+      const target=atlas.items.find(item=>atlasKey(item)===atlas.pendingLeftPart&&item.pairSide==='left');
+      delete atlas.pendingLeftPart;
+      if(target){
+        atlas.both=false;
+        atlas.query=atlas.area=atlas.side='';
+        atlas.tissue='all';
+        atlas.chosen=target;
+      }
+    }
     atlasFilters();
     const matches=atlasList();
     const initialGroup={quadTendon:'quadriceps',distalBiceps:'biceps',distalTriceps:'triceps'}[explore.muscle] || explore.muscle;

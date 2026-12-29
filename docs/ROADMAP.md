@@ -205,3 +205,7 @@ The ankle profile includes passive ROM tables and expandable knee, hip, elbow an
 Checked all 52 right-side records for internal relationships and updated ten bilingual summaries. All eight muscle-to-tendon paths agree on insertion bones and crossed joints. All eight movement records match their participating bones and transmitting tendons. Passage beside a bone creates no attachment. See the [source audit](DATA_SOURCES.md).
 
 Open gaps: all 52 await independent review. The 16 lesser-toe context bones lack full profiles. Tibialis posterior slips need individual attachment evidence, fibularis paths need variant review, and the Achilles record covers only two modeled contributors. EHL and deltoid geometry remain incomplete. Role examples still need task-specific review.
+
+### Functional atlas - Task 16
+
+The [bilateral catalogue](DATA_SCHEMA.md) includes 52 left profiles, four joints and eight textual actions. Left profiles link to 54 verified Detailed Atlas parts. Source review status and existing coverage gaps carry forward. A separate validated left regional asset and coordinate convention are required before any left movement playback.

@@ -159,7 +159,7 @@ def validate(db, manifests, exercises):
         if kind == 'joint':
             assert len(p['bones']) >= 2
             if p['rom'] is not None:
-                assert key=='ankle' and p['rom']['study']=='soucie2011' and p['rom']['active'] is None
+                assert key in {'ankle','left-ankle'} and p['rom']['study']=='soucie2011' and p['rom']['active'] is None
                 assert identifiers(p['rom']['sources'], sources.keys(), key)
         if kind == 'ligament':
             assert len(p['attachmentBones']) >= 2, key
@@ -261,6 +261,16 @@ if __name__ == '__main__':
     data = read('functional-atlas')
     assets = {r['manifest']:read(r['manifest']) for r in data['regions'].values() if r['manifest']}
     exercise_ids = {e['id'] for e in read('exercises')['exercises']}
+    from build_left_ankle import generate
+    assert sum(p['side']=='left' for p in data['structures'].values())==52
+    assert {p['id'] for p in data['structures'].values() if p['type']=='joint' and p['side']=='left'}=={
+        'left-ankle','left-hindfoot','left-mtp','left-ip'}
+    by_id = {m['id']: m for m in data['movements']}
+    for move in data['movements']:
+        if move['region']=='left-ankle':
+            assert move['animation'] is move['rig'] is move['illustration'] is None
+            assert move['term']==by_id[move['derivedFrom']]['term']
+    assert generate(copy.deepcopy(data))==data, 'Stale ankle counterpart or animation binding'
     attachments, roles = validate(data, assets, exercise_ids)
     check_fixtures(data, assets, exercise_ids)
     print(f"v2: {len(data['structures'])} structures, {attachments} checked bone attachments, "

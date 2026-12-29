@@ -143,7 +143,7 @@ try:
           const mesh=await functionalScene.asset(),rig=motionPose.footRig(mesh.parts,mesh.points.slice());
           const db=await loadJSON('functional-atlas');
           const neutral=rig.deform('ankle',0).slice();
-          for(const m of db.movements){
+          for(const m of db.movements.filter(m=>m.region===db.region)){
             const v=rig.deform(m.rig,m.illustration);
             const moves=id=>mesh.parts.filter(p=>p.id===id).some(p=>v.subarray(3*p.first,3*(p.first+p.size)).some((x,i)=>Math.abs(x-neutral[i+3*p.first])>1e-6));
             if(moves('tibia')||moves('fibula')||!moves('distal')||!moves('fhlT')||!moves('ehlT'))throw Error(m.id);
@@ -152,6 +152,8 @@ try:
         }""")
         page.locator('#fa-browse').press('Space')
         for motion in catalogue["movements"]:
+            if motion["region"]!=catalogue["region"]:
+                continue
             page.select_option('#fa-motion',motion['id'])
             selected(motion['joint'],'en')
             assert catalogue['actionTerms'][motion['term']]['en'] in page.inner_text('#fa-caption')
@@ -162,6 +164,8 @@ try:
         assert page.input_value('#fa-motion')=='ip-extend'
         page.uncheck('#fa-browse')
         for motion in catalogue["movements"]:
+            if motion["region"]!=catalogue["region"]:
+                continue
             page.select_option("#fa-motion",motion["id"])
             page.locator("#fa-phase").press("End")
             assert page.input_value("#fa-phase")=="100"
@@ -177,6 +181,7 @@ try:
           const db=await loadJSON('functional-atlas');
           const list=document.querySelector('#fa-list');
           for(const [key,x] of Object.entries(db.structures)){
+            if(x.side!=='right')continue;
             list.value=key;
             list.dispatchEvent(new Event('change'));
             if(list.value!==key||!document.querySelector('#fa-profile h2').textContent.includes(x.name.en))throw Error(key);
@@ -259,18 +264,37 @@ try:
         tendon_panel.locator('[data-selected-profile]').press('Space')
         check_record('fhl','en',['originBones'])
         page.click('[data-pick-side=both]')
-        assert 'Right side only' in page.inner_text('.atlas-functional')
+        assert profile('left-fhl').count()==1 and profile('fhl').count()==1
         profile('fhl').press('Enter')
         page.wait_for_selector('#fa-host canvas')
         page.click('#fa-back')
         page.wait_for_function('document.querySelectorAll("#atlasList [aria-pressed=true]").length===2')
         assert page.evaluate('atlas.both&&atlas.chosen.id===207')
         page.click('[data-pick-side=left]')
-        assert 'Left-side detail unavailable' in page.inner_text('.atlas-functional')
-        assert not page.locator('.atlas-profile').count()
-        profile('fhl').click()
-        page.wait_for_selector('#fa-host canvas')
-        page.click('#fa-back')
+        check_record('left-fhl','en',['originBones','insertionBones'])
+        assert not profile('fhl').count()
+        profile('left-fhl').click()
+        page.wait_for_selector('#fa-profile h2')
+        assert page.input_value('#fa-list')=='left-fhl'
+        assert not page.locator('#fa-host canvas').count()
+        assert page.locator('#fa-list option').count()==52
+        for key,record in graph.items():
+            if record['side']!='left':
+                continue
+            page.select_option('#fa-list',key)
+            page.wait_for_function('title=>document.querySelector("#fa-profile h2").textContent===title',arg=record['name']['en'])
+            assert page.locator('[data-geometry]').count()==len(record['geometry']['parts'])
+            assert not page.locator('#fa-profile a[href^="#groups/functional/"]:not([href^="#groups/functional/left-"])').count()
+        for key in ('ankle','hindfoot','mtp','ip'):
+            page.select_option('#fa-list','left-'+key)
+            page.wait_for_function('key=>document.querySelector("#fa-profile h2").textContent===key',arg=graph[key]['name']['en'])
+            assert not page.locator('#fa-profile a[href^="#groups/functional/"]:not([href^="#groups/functional/left-"])').count()
+            for move in catalogue['movements']:
+                if move['joint']==key:
+                    assert move['name']['en'] in page.inner_text('#fa-profile')
+            assert not page.locator('#fa-play, #fa-profile canvas').count()
+        page.select_option('#fa-list','left-fhl')
+        page.click('[data-geometry="0"]')
         restored('205')
         select_entry('tendon','208')
         check_record('fhlT','en',['note','muscles','path','attachment','crosses','transmits'])
@@ -360,6 +384,14 @@ try:
             page.locator(f'#anatomyMatches a[href="#groups/functional/{key}"]').click()
             page.wait_for_selector('#fa-host canvas')
             selected(key,lang)
+        page.set_viewport_size(dict(width=390,height=844))
+        page.click('#fa-peer')
+        page.wait_for_selector('#fa-profile [data-field=illustration]')
+        assert page.input_value('#fa-list')=='left-ankle'
+        assert 'Lijeva strana' in page.inner_text('.fa-region h1')
+        assert '13,8\u00b0' in page.inner_text('#fa-profile')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.set_viewport_size(dict(width=1440,height=900))
         page.click('#fa-back')
         page.wait_for_selector('#atlasStage canvas')
         select_entry('muscle','207')

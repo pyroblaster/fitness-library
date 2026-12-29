@@ -176,7 +176,7 @@ Research records optionally reference exercise pairs through `comparison`; `comp
 
 ## Functional regions
 
-[Right ankle catalogue](../data/functional-atlas.json) keys structures by stable ID. A profile holds type, localized name, Latin name, source keys, review date and editorial status. Source summaries await independent review. Typed fields describe attachments, articulation, actions, tendon paths and supporting structures. Symmetric links permit reverse browsing. Attachment and role lists cover the pilot only. Empty lists mean no documented pilot link. Context bones can have null landmarks. Joint ROM is optional and separate from illustration angles.
+[Bilateral ankle catalogue](../data/functional-atlas.json) keys structures by stable ID. A profile holds type, localized name, Latin name, source keys, review date and editorial status. Source summaries await independent review. Typed fields describe attachments, articulation, actions, tendon paths and supporting structures. Symmetric links permit reverse browsing. Attachment and role lists cover the pilot only. Empty lists mean no documented pilot link. Context bones can have null landmarks. Joint ROM is optional and separate from illustration angles.
 
 #### Functional atlas v2 · Task 11
 
@@ -220,3 +220,9 @@ Detailed profile exercise links require an explicit movement–joint match, comp
 ### Task 13 ? Joint actions
 
 In [v2](../data/functional-atlas.json), actionTerms holds HR/EN vocabulary. Each regional movement retains its ID and links one term to one joint. Only movements populate the selector. The roles index maps prime (prime mover), assist (assistant), opposing (antagonist), passive (passive stabilizer), transfer (transmitting tendon) and support (participating bone) to IDs. Structure actions store reciprocal movement and role pairs. A missing mapping means undocumented participation. Roles are illustrative and task-dependent.
+
+### Task 16 - Left foot and ankle
+
+Run `python -B scripts/build_left_ankle.py` from the repository root after changing pilot records or pair inputs. The [builder](../scripts/build_left_ankle.py) resolves each right manifest part by exact source and numeric atlas ID where present, then requires a reciprocal typed [pair](../data/atlas-pairs.json). A grouped structure retains all part IDs. Left geometry.parts links only to Detailed Atlas tissue; four joints use paired participating bones and have no discrete mesh. The regional manifest is null.
+
+Structure counterpart IDs connect the original ID to its left- prefixed peer. Left movements retain the source term and HR/EN names via derivedFrom, with side-local joint, roles and reverse actions. The animation, rig and signed illustration are null. No left pose or coordinate signs are inferred. ROM remains a shared study reference. Validate with `python -B scripts/check_functional_schema.py`.
