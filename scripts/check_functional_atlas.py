@@ -309,10 +309,54 @@ try:
             const contacts=belly.filter(i=>neutral[i+1]<.120&&distance(neutral,i,nearest(i,shaft))<.002);
             const arch=tendon.filter(i=>neutral[i+2]>.065&&neutral[i+2]<.078);
             if(!arch.length)throw Error('Missing plantar route');
+            // The quantised packs have no landmark annotations. These are native
+            // vertex neighbourhoods in metres, not measured attachment footprints.
+            const mean=(v,list,k)=>{
+              if(!list.length)throw Error('Missing FHL landmark section');
+              return list.reduce((sum,i)=>sum+v[i+k],0)/list.length;
+            };
+            const minimum=(list,k)=>Math.min(...list.map(i=>neutral[i+k]));
+            const maximum=(list,k)=>Math.max(...list.map(i=>neutral[i+k]));
+            const baseZ=minimum(bone,2);
+            const end=tendon.filter(i=>neutral[i+2]>=baseZ);
+            const tip=tendon.map(i=>[i,nearest(i,bone)]).filter(([i,j])=>distance(neutral,i,j)<.002);
+            const originBand=belly.filter(i=>neutral[i+1]>.120&&distance(neutral,i,nearest(i,shaft))<.002);
+            if(!originBand.length||!tip.length||!end.length||
+               originBand.some(i=>neutral[i+1]>maximum(shaft,1))||
+               tip.some(([i])=>neutral[i+2]<baseZ||neutral[i+2]>baseZ+.011||neutral[i+1]>=mean(neutral,bone,1)))
+              throw Error('FHL fibular or plantar base neighbourhood');
+            const tibia=ids('tibia'),heel=ids('heel'),talus=ids('talus');
+            const malleolus=tibia.filter(i=>neutral[i+1]<minimum(tibia,1)+.006);
+            const behind=tendon.filter(i=>Math.abs(neutral[i+1]-mean(neutral,malleolus,1))<.004);
+            const section=z=>tendon.filter(i=>Math.abs(neutral[i+2]-z)<.003);
+            const shelf=heel.filter(i=>Math.abs(neutral[i+2]+.038)<.006&&Math.abs(neutral[i])<.064);
+            const tunnel=section(-.038),ip=section(rig.anchors[prefix+'ip'][2]);
+            const mtp=section(rig.anchors[prefix+'mtp'][2]);
+            // Recover the two sesamoids from the original indexed triangles.
+            const ses=mesh.parts.find(p=>p.id===prefix+'sesamoids');
+            const neighbors=new Map();
+            for(let f=ses.start;f<ses.start+ses.count;f+=3){
+              const tri=Array.from(mesh.faces.subarray(f,f+3),x=>3*x);
+              for(const i of tri){
+                if(!neighbors.has(i))neighbors.set(i,new Set());
+                for(const j of tri)neighbors.get(i).add(j);
+              }
+            }
+            const groups=[];
+            while(neighbors.size){
+              const group=new Set([neighbors.keys().next().value]);
+              for(const i of group){
+                for(const j of neighbors.get(i))group.add(j);
+                neighbors.delete(i);
+              }
+              groups.push([...group]);
+            }
+            if(groups.length!==2)throw Error('Expected two hallux sesamoids');
+            groups.sort((a,b)=>mean(neutral,a,0)-mean(neutral,b,0));
+            const channel=section((Math.max(...groups.map(x=>minimum(x,2)))+
+              Math.min(...groups.map(x=>maximum(x,2))))/2);
 
-
-            const tip=tendon.filter(i=>neutral[i+2]>.105).map(i=>[i,nearest(i,bone)])
-              .filter(([i,j])=>distance(neutral,i,j)<.002);
+            if(!tendon.some(i=>distance(neutral,i,nearest(i,talus))<.002)||!shelf.length||!mtp.length||!ip.length)throw Error('Missing FHL route samples');
             const fixed=mesh.parts.filter(p=>db.structures[p.id].type==='bone'&&p.id!==prefix+'distal');
             const angle=db.movements.find(m=>m.id===prefix+'ip-flex').illustration;
             const pivot=rig.anchors[prefix+'ip'];
@@ -324,6 +368,24 @@ try:
               const frame=rig.deform(prefix+'ip',angle*phase);
               const still=i=>[0,1,2].every(k=>frame[i+k]===neutral[i+k]);
               if(!contacts.every(still)||!origins.every(still)||fixed.some(p=>!ids(p.id.slice(prefix.length)).every(still)))throw Error('FHL support drift');
+              // Compare the same native samples throughout the movement.
+              if(!originBand.every(still))throw Error('FHL proximal anchor drift');
+              // The tendon glides at the ankle. Only its origin is fixed here.
+              if(mean(frame,behind,2)>=minimum(malleolus,2)||
+                 mean(frame,tunnel,1)>=minimum(shelf,1)||
+                 mean(frame,channel,0)<=mean(frame,groups[0],0)||
+                 mean(frame,channel,0)>=mean(frame,groups[1],0)||
+                 mean(frame,mtp,1)>=rig.anchors[prefix+'mtp'][1]||mean(frame,ip,1)>=pivot[1])
+                throw Error('FHL left its posterior or plantar corridor at '+phase);
+              // A single closest-point distance cannot detect tangential slip.
+              // Check every tip vertex against the prescribed IP rotation instead.
+              const theta=angle*phase*Math.PI/180;
+              for(const i of end){
+                const y=neutral[i+1]-pivot[1],z=neutral[i+2]-pivot[2];
+                if(Math.hypot(frame[i]-neutral[i],frame[i+1]-pivot[1]-Math.cos(theta)*y+Math.sin(theta)*z,
+                    frame[i+2]-pivot[2]-Math.sin(theta)*y-Math.cos(theta)*z)>1e-7)
+                  throw Error('FHL plantar base slip '+phase);
+              }
               if(seam.some(([i,j])=>distance(frame,i,j)>1e-7))throw Error('FHL seam opened');
               if(tip.some(([i,j])=>Math.abs(distance(frame,i,j)-distance(neutral,i,j))>1e-7))throw Error('FHL insertion drift');
               const shortening=center(neutral,ends)-center(frame,ends);
@@ -336,6 +398,18 @@ try:
                 const radius=v=>Math.hypot(v[i+1]-pivot[1],v[i+2]-pivot[2]);
                 if(Math.abs(radius(frame)-radius(neutral))>1e-7)throw Error('IP pivot drift');
               }
+            }
+            // Scrub backwards at every slider step. A discontinuity would be
+            // missed by inspecting just the five landmark frames.
+            const pathVertices=[...tendon,...ends];
+            let prior=rig.deform(prefix+'ip',angle).slice();
+            for(let step=99;step>=0;step--){
+              const sample=rig.deform(prefix+'ip',angle*step/100);
+              for(const i of pathVertices){
+                const jump=Math.hypot(sample[i]-prior[i],sample[i+1]-prior[i+1],sample[i+2]-prior[i+2]);
+                if(!(jump<.0001))throw Error('FHL slider discontinuity at '+step);
+              }
+              prior.set(sample);
             }
             if(!rig.deform(prefix+'ip',0).every((x,i)=>x===neutral[i]))throw Error('FHL reset');
             const extension=rig.deform(prefix+'ip',-angle);

@@ -231,3 +231,7 @@ Head and neck profiles use OpenStax 7.2, 7.3, [9.5](https://openstax.org/books/a
 ### Task 25 - Hallux IP flexion
 
 Existing regional sources [S4](https://www.ncbi.nlm.nih.gov/books/NBK539776/) and toe support the FHL action, route and plantar insertion. Z-Anatomy surfaces supply the shape. The interpolation, anchor masks and apparent shortening are schematic. No measured excursion, activation, force or strain data are available here.
+
+### Task 26 - FHL attachment and route
+
+[StatPearls S4](https://www.ncbi.nlm.nih.gov/books/NBK539776/) and [hallux sesamoids](https://pmc.ncbi.nlm.nih.gov/articles/PMC4017307/) describe the FHL route. The existing regional Z-Anatomy packs supply surface samples. The 2 mm vertex neighbourhood and coordinate slices in the regression check are pack-specific filters. Exact attachment boundaries, the membrane origin and clearance between surfaces remain unverified.

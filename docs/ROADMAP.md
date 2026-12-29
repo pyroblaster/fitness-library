@@ -245,3 +245,7 @@ Head and neck profiles reuse nine surfaces. Independent review, a verified alar 
 ### Task 25 - Hallux IP flexion
 
 One FHL flexion illustration uses the existing ankle packs and phase control. Another motion requires independently checked native attachment continuity and a route specific to that action.
+
+### Task 26 - FHL attachment and route
+
+FHL IP flexion checks cover the fibular shaft, posterior ankle, calcaneal shelf, paired sesamoids and plantar distal base on each side. The next dependency for finer placement is a source-labelled footprint and tendon guide landmarks registered to the regional surfaces.

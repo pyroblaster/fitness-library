@@ -2141,7 +2141,14 @@ const motionPose=(()=>{
   // specific to the ankle packs, not measured fibre lengths or tendon strain.
   function bindHalluxFlexor(parts,base,pivot,sign){
     const belly=parts.find(p=>p.id==='fhl'),tendon=parts.find(p=>p.id==='fhlT');
-    if(!belly||!tendon)return null;
+    const distal=parts.find(p=>p.id==='distal');
+    if(!belly||!tendon||!distal)return null;
+    // The proximal extent of the native distal phalanx bounds the insertion
+    // region. Keep the whole plantar end rigid without pulling it onto bone.
+    let baseZ=Infinity;
+    for(let i=distal.first;i<distal.first+distal.size;i++)baseZ=Math.min(baseZ,base[3*i+2]);
+    const bendStart=pivot[2]-.020;
+    if(baseZ<=bendStart)return null;
     // In this pack +Z - Y increases along the tendon from calf to toe.
     // Estimate path directions from the native surface once, outside playback.
     const step=.020,stations=Array.from({length:14},()=>[0,0,0,0]);
@@ -2179,7 +2186,7 @@ const motionPose=(()=>{
           glide[start+k]=free*((1-(t-lo))*directions[lo][k]+(t-lo)*directions[hi][k]);
         }
         // Complete the bend before the first distal contact in these packs.
-        if(part===tendon)bend[i]=smooth((z-pivot[2]+.020)/.018);
+        if(part===tendon)bend[i]=smooth((z-bendStart)/(baseZ-bendStart));
       }
     }
     const scale=offset/count;

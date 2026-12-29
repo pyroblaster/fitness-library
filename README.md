@@ -162,3 +162,7 @@ The [head and neck profiles](https://pyroblaster.github.io/fitness-library/#grou
 ### Task 25 - Hallux IP flexion
 
 Open [FHL](https://pyroblaster.github.io/fitness-library/#groups/functional/fhl), isolate with attachments and move the angle slider from Home to End and back. The lower muscle belly shortens as the big toe bends. The tendon follows its existing route. Zoom in on the lower calf to see the small change.
+
+### Task 26 - FHL attachment and route
+
+In the [FHL tendon profile](https://pyroblaster.github.io/fitness-library/#groups/functional/fhlT), compare the neutral and flexed positions with the slider. The plantar tendon end turns with the distal phalanx. The native mesh shows the insertion region only.

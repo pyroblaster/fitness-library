@@ -270,3 +270,7 @@ The mixed head-neck region contains five bones, three joint records, three muscl
 ### Task 25 - Hallux IP flexion
 
 Only positive IP flexion uses the FHL drawing on each foot. The existing regional mesh supplies the path and seam. A smoothed direction field follows the tendon from calf to toe. The neutral plantar offset scaled by the sine of the illustrative angle drives glide. The distal contact follows the bone pivot. Returning to neutral restores source coordinates. No new movement or storage fields.
+
+### Task 26 - FHL attachment and route
+
+For FHL IP flexion only, the smallest anterior coordinate of the distal phalanx in the neutral pack sets the end of the bend transition. Beyond that plane the native tendon end rotates rigidly with the phalanx. Preserve the source gap. A replacement pack must pass the bilateral surface checks before reuse.
