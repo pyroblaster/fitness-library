@@ -181,7 +181,7 @@ try:
           const db=await loadJSON('functional-atlas');
           const list=document.querySelector('#fa-list');
           for(const [key,x] of Object.entries(db.structures)){
-            if(x.side!=='right')continue;
+            if(x.region!==db.region)continue;
             list.value=key;
             list.dispatchEvent(new Event('change'));
             if(list.value!==key||!document.querySelector('#fa-profile h2').textContent.includes(x.name.en))throw Error(key);
@@ -426,6 +426,44 @@ try:
         expected={k for k,p in graph.items() if p['type']=='joint'}
         assert set(page.locator('#atlasJoints a').evaluate_all("aa=>aa.map(a=>a.hash.split('/')[2])"))==expected
         assert page.evaluate("document.documentElement.scrollWidth<=390")
+        for key,p in graph.items():
+            if p['region']!='right-knee':
+                continue
+            for mesh in p['geometry']['parts']:
+                select_entry(p['type'],str(mesh['id']))
+                assert profile(key).count()==1
+                check_record(key,'en',['attachments','restraint'] if p['type']=='ligament' else [])
+                assert profile('knee').count()==1
+        page.click('#atlasJoints [href$="/knee"]')
+        page.wait_for_selector('#fa-profile [data-field=passive]')
+        assert page.locator('#fa-list option').count()==9
+        assert not page.locator('#fa-play,#fa-host canvas').count()
+        assert 'hamstring' in page.inner_text('[data-field=flexion]+dd').lower()
+        assert 'quadriceps' in page.inner_text('[data-field=extension]+dd').lower()
+        assert 'cruciate' in page.inner_text('[data-field=passive]+dd').lower()
+        for key,p in graph.items():
+            if p['region']!='right-knee':
+                continue
+            page.select_option('#fa-list',key)
+            page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=p['name']['en'])
+            assert p['name']['latin'] in page.inner_text('#fa-profile')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert not page.locator('#fa-host canvas').count()
+            assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][src][1]+'"]').count() for src in p['sources'])
+        page.select_option('#fa-list','acl')
+        page.wait_for_selector('#fa-profile [data-field=restraint]')
+        page.locator('#fa-profile a[href$="/tibia"]').first.press('Enter')
+        page.wait_for_selector('#fa-host canvas')
+        page.locator('#fa-profile a[href$="/knee"]').first.click()
+        page.wait_for_selector('#fa-profile [data-field=passive]')
+        page.click('button[lang="hr"]')
+        page.click('#themeToggle')
+        page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['knee']['name']['hr'])
+        assert graph['knee']['flexion']['hr'] in page.inner_text('[data-field=flexion]+dd')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.inner_text('#fa-profile h2')==graph['knee']['name']['hr']
+        page.click('button[lang="en"]')
+        page.click('#themeToggle')
         page.goto(base+'#groups/atlas/Flexor%20hallucis%20longus')
         page.wait_for_selector('#atlasQuery')
         page.click('[data-source-id="207"]')

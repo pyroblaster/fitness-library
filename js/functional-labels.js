@@ -1,4 +1,12 @@
 const functionalLabels={
+ 'Right knee':'Desno koljeno',
+ 'Knee landmarks':'Orijentiri koljena',
+ 'Active flexion':'Aktivna fleksija',
+ 'Active extension':'Aktivna ekstenzija',
+ 'Passive restraints':'Pasivna ograničenja',
+ 'No verified standalone atlas surface.':'Nema potvrđene zasebne plohe u atlasu.',
+ 'No dedicated joint mesh or animation.':'Nema zasebne mreže zgloba ni animacije.',
+ 'Knee profiles':'Profili koljena',
  'Independent review complete':'Neovisna provjera završena',
  'Pending documentation':'Dokumentacija u pripremi',
  'Exercise links pending verification':'Poveznice na vježbe čekaju provjeru',

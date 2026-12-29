@@ -17,7 +17,7 @@ ROLE_TYPES = {'prime': 'muscle', 'assist': 'muscle', 'opposing': 'muscle',
 # Relation name -> expected target type(s). "attachments" on ligaments is localized prose.
 FIELDS = {
     'muscle': {'originBones': 'bone', 'insertionBones': 'bone', 'tendons': 'tendon', 'crosses': 'joint'},
-    'tendon': {'muscles': 'muscle', 'insertionBones': 'bone', 'crosses': 'joint'},
+    'tendon': {'muscles': 'muscle', 'originBones': 'bone', 'insertionBones': 'bone', 'crosses': 'joint'},
     'ligament': {'attachmentBones': 'bone', 'stabilizes': 'joint'},
     'bone': {'joints': 'joint', 'articulates': 'bone', 'attachments': ('muscle', 'tendon', 'ligament')},
     'joint': {'bones': 'bone', 'associated': ('muscle', 'tendon', 'ligament')},
@@ -136,6 +136,8 @@ def validate(db, manifests, exercises):
             if field in p:
                 assert field == 'attachments' and kind == 'ligament'
         for field, targets in FIELDS[kind].items():
+            if field=='originBones' and kind=='tendon' and field not in p:
+                continue
             ids = identifiers(p[field], graph.keys(), f'{key}.{field}')
             allowed = (targets, ) if isinstance(targets, str) else targets
             for target in ids:
@@ -269,6 +271,30 @@ if __name__ == '__main__':
                       for x in p['geometry']['parts']}
     assert len(expected_parts)==len(left_mesh['parts'])==54
     assert {(p['id'],p['pairId'],p['source']) for p in left_mesh['parts']}==expected_parts
+    knee = data['regions']['right-knee']
+    assert knee['manifest'] is None and knee['side']=='right'
+    graph = data['structures']
+    profiles = {k:p for k,p in graph.items() if p['region']=='right-knee'}
+    assert len(profiles)==9 and set(knee['landmarks'])=={'femur','tibia','fibula'}
+    pairs = {entry['id']:entry for entry in read('atlas-pairs')['entries']}
+    for bone,detail in knee['landmarks'].items():
+        localized(detail, LANGUAGES, bone)
+        assert graph[bone]['type']=='bone' and graph[bone]['side']=='right'
+    assert set(graph['knee']['bones'])=={'femur','tibia','patella'}
+    assert not any(m['joint']=='knee' for m in data['movements'])
+    assert set(graph['lcl']['attachmentBones'])=={'fibula','femur'}
+    assert set(graph['knee']['sources'])=={'S2b','S3b'}
+    for key,p in profiles.items():
+        assert p['reviewed'] is None and p['side']=='right' and not p.get('actions')
+        assert set(p['sources']) & {'S2b','S3b'}
+        if p['type']=='ligament':
+            assert p['stabilizes']==['knee'] and p['restraint'] and 'S2b' in p['sources']
+        for part in p['geometry']['parts']:
+            target=pairs[part['id']]
+            assert target['side']=='right' and target['type']==p['type']
+    assert all(not graph[key]['geometry']['parts'] for key in ('mcl','patellarT','quadT','knee'))
+    assert graph['quadT']['insertionBones']==graph['patellarT']['originBones']==['patella']
+    assert graph['patellarT']['insertionBones']==['tibia']
     from build_left_ankle import generate
     assert sum(p['side']=='left' for p in data['structures'].values())==52
     assert {p['id'] for p in data['structures'].values() if p['type']=='joint' and p['side']=='left'}=={

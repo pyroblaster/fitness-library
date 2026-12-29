@@ -195,3 +195,7 @@ The [v2 records](../data/functional-atlas.json) retain the existing right-ankle 
 ### Task 15 - right foot and ankle source audit
 
 Source keys follow the [regional catalogue](../data/functional-atlas.json). OpenStax 11.6 (S3b) supports the fibular shaft origin and calf actions. FHL (S4) and hallux sesamoids (toe) distinguish tendon passage from insertion. Colville et al. (S5) describe ATFL and CFL strain in ten cadaver ankles. Band-specific deltoid observations (medial) cannot be read from the three grouped surfaces in the [regional manifest](../data/atlas-ankle.json). The tibionavicular band is absent. The native EHL insertion surface is missing.
+
+### Right knee - Task 18
+
+[OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) supports the joint, bone relationships and ligament restraints. [OpenStax 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) (S3b) supports quadriceps and hamstring actions and the extensor pathway. The patellar tendon profile uses the synonym patellar ligament for the portion below the patella. Source summaries await independent review. Atlas surfaces identify structures only. No component tendon or meniscopatellar ligament was substituted for a missing standalone mesh.

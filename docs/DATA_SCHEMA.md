@@ -232,3 +232,9 @@ Structure counterpart IDs connect the original ID to its left- prefixed peer. Le
 Run `python -B scripts/build_left_ankle_mesh.py` with the existing export environment before publishing updated bindings. The [exporter](../scripts/build_left_ankle_mesh.py) reads the three full-body geometry layers and checks every native left part against its paired right reference within one coordinate storage unit. The [left manifest](../data/atlas-ankle-left.json) uses pairId for the stable Detailed Atlas key. Joint records have no standalone joint surface.
 
 The [shared rig](../js/motion-pose.js) uses +X anatomical left, +Y superior and +Z anterior. The left pivot changes X sign. The sagittal axes remain +X. The oblique hindfoot axis retains X and reverses Y and Z. Signed illustration endpoints keep the pilot convention. Lateral ligament weights and the illustrative EHL registration use side-local X. These are teaching poses with no measured subject-specific axes or loads.
+
+### Task 18 - right knee profiles
+
+The [catalogue](../data/functional-atlas.json) shares the existing right femur, tibia and fibula with the ankle. Region landmarks add localized knee details and sources to those three records. Only the original regional relations are eligible for copying into the left ankle. The fibular head anchors the LCL outside the joint surfaces. The optional tendon originBones field connects the patellar tendon to the patella.
+
+The nine right-knee IDs use the existing functional profile route. There is no regional mesh or action rig. geometry.parts stores exact typed IDs in the [pair index](../data/atlas-pairs.json) where verified. The joint uses separate flexion, extension and passive summaries. Exercises, strain values and joint ROM are unassigned.

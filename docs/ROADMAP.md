@@ -213,3 +213,7 @@ The [bilateral catalogue](DATA_SCHEMA.md) includes 52 left profiles, four joints
 ### Functional atlas - Task 17
 
 The [regional viewer](../js/functional-atlas.js) now shares all eight authored actions across the two native packs. [Pose checks](../scripts/check_functional_atlas.py) cover direction, isolation and registered endpoints. The gap at the original EHL insertion and incomplete deltoid coverage remain. Further attachment validation requires source landmarks and independent review.
+
+### Functional atlas - Task 18
+
+Twelve right knee structures are covered, including three existing shared bones. Standalone MCL, patellar tendon and common quadriceps tendon surfaces await exact source mapping. Hamstrings and the three vasti have group context only. Independent review and source-verified IDs are the next dependencies for additional profiles.

@@ -46,7 +46,9 @@ def generate(db):
                      geometry={'status':'missing' if joint else 'regional','parts':parts[key]},
                      derivedFrom=key)
         for field in [*FIELDS[p['type']], 'links']:
-            other[field] = [peer(ref) for ref in p[field]]
+            # A shared pilot bone may also point to a right-only region.
+            if field in p:
+                other[field] = [peer(ref) for ref in p[field] if ref in original]
         for action in other.get('actions',[]):
             action['movement'] = peer(action['movement'])
         if joint:

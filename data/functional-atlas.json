@@ -19,6 +19,30 @@
       ],
       "attachmentScope": "bone-only",
       "landmarkIds": null
+    },
+    "right-knee": {
+      "side": "right",
+      "manifest": null,
+      "sources": [
+        "S2b",
+        "S3b"
+      ],
+      "attachmentScope": "bone-only",
+      "landmarkIds": null,
+      "landmarks": {
+        "femur": {
+          "en": "The femoral condyles roll and glide on the tibia. The patella meets the front of the distal femur.",
+          "hr": "Kondili bedrene kosti kotrljaju se i klize po goljeničnoj kosti. Iver se sprijeda uzglobljava s donjim krajem bedrene kosti."
+        },
+        "tibia": {
+          "en": "The condyles receive the femur. The cruciate ligaments attach between them. The patellar ligament ends at the tibial tuberosity.",
+          "hr": "Kondili se uzglobljavaju s bedrenom kosti. Križne sveze vežu se između njih. Sveza ivera završava na hrapavosti goljenične kosti."
+        },
+        "fibula": {
+          "en": "The fibular head anchors the LCL. It is not a tibiofemoral articular surface.",
+          "hr": "Glava lisne kosti hvatište je lateralne kolateralne sveze. Ne tvori zglobnu plohu tibiofemoralnog zgloba."
+        }
+      }
     }
   },
   "actionTerms": {
@@ -493,7 +517,11 @@
         "soleus",
         "ta",
         "tp",
-        "deltoid"
+        "deltoid",
+        "patellarT",
+        "acl",
+        "pcl",
+        "mcl"
       ],
       "reviewed": "2026-12-28",
       "actions": [
@@ -514,7 +542,12 @@
         "ta",
         "talus",
         "tp",
-        "ankle"
+        "ankle",
+        "knee",
+        "patellarT",
+        "acl",
+        "pcl",
+        "mcl"
       ],
       "region": "right-ankle",
       "side": "right",
@@ -523,7 +556,8 @@
         "id": "left-tibia"
       },
       "joints": [
-        "ankle"
+        "ankle",
+        "knee"
       ]
     },
     "fibula": {
@@ -564,7 +598,8 @@
         "fl",
         "fb",
         "atfl",
-        "cfl"
+        "cfl",
+        "lcl"
       ],
       "reviewed": "2026-12-28",
       "actions": [
@@ -588,7 +623,8 @@
         "talus",
         "tibia",
         "tp",
-        "ankle"
+        "ankle",
+        "lcl"
       ],
       "region": "right-ankle",
       "side": "right",
@@ -1257,7 +1293,8 @@
       ],
       "review": "source-summary-pending-independent-review",
       "articulates": [
-        "tibia"
+        "tibia",
+        "patella"
       ],
       "function": {
         "en": "Proximal context for gastrocnemius. Knee fixed in this model.",
@@ -1265,12 +1302,22 @@
       },
       "landmarks": null,
       "attachments": [
-        "gastro"
+        "gastro",
+        "acl",
+        "pcl",
+        "mcl",
+        "lcl"
       ],
       "reviewed": "2026-12-28",
       "links": [
         "gastro",
-        "tibia"
+        "tibia",
+        "patella",
+        "knee",
+        "acl",
+        "pcl",
+        "mcl",
+        "lcl"
       ],
       "region": "right-ankle",
       "side": "right",
@@ -1278,7 +1325,9 @@
         "status": "paired",
         "id": "left-femur"
       },
-      "joints": []
+      "joints": [
+        "knee"
+      ]
     },
     "mt2": {
       "id": "mt2",
@@ -7339,6 +7388,509 @@
         ]
       },
       "derivedFrom": "deltoid"
+    },
+    "patella": {
+      "id": "patella",
+      "type": "bone",
+      "name": {
+        "en": "Patella",
+        "hr": "Iver",
+        "latin": "Patella"
+      },
+      "sources": [
+        "S1",
+        "S2b",
+        "S3b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "bone.patella.r"
+          }
+        ]
+      },
+      "links": [
+        "knee",
+        "femur",
+        "quadT",
+        "patellarT",
+        "rectusFemoris"
+      ],
+      "landmarks": {
+        "en": "The quadriceps tendon meets the patella superiorly. The patellar ligament continues below it.",
+        "hr": "Tetiva kvadricepsa dolazi na iver odozgo. Sveza ivera nastavlja se ispod njega."
+      },
+      "function": {
+        "en": "Glides against the femur during knee flexion and extension.",
+        "hr": "Klizi po bedrenoj kosti pri fleksiji i ekstenziji koljena."
+      },
+      "joints": [
+        "knee"
+      ],
+      "articulates": [
+        "femur"
+      ],
+      "attachments": [
+        "quadT",
+        "patellarT",
+        "rectusFemoris"
+      ],
+      "actions": []
+    },
+    "knee": {
+      "id": "knee",
+      "type": "joint",
+      "name": {
+        "en": "Knee joint",
+        "hr": "Koljenski zglob",
+        "latin": "Articulatio genus"
+      },
+      "sources": [
+        "S2b",
+        "S3b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "patella",
+        "femur",
+        "tibia",
+        "quadT",
+        "patellarT",
+        "acl",
+        "pcl",
+        "mcl",
+        "lcl",
+        "rectusFemoris"
+      ],
+      "bones": [
+        "femur",
+        "tibia",
+        "patella"
+      ],
+      "associated": [
+        "quadT",
+        "patellarT",
+        "acl",
+        "pcl",
+        "mcl",
+        "lcl",
+        "rectusFemoris"
+      ],
+      "rom": null,
+      "planes": null,
+      "axes": null,
+      "function": {
+        "en": "The tibiofemoral and patellofemoral articulations form the knee. The fibular head provides a ligament attachment outside the articular surfaces.",
+        "hr": "Koljeno čine tibiofemoralni i patelofemoralni zglob. Glava lisne kosti služi kao hvatište sveze izvan zglobnih ploha."
+      },
+      "flexion": {
+        "en": "The hamstrings bend the knee. Biceps femoris, semitendinosus and semimembranosus act together.",
+        "hr": "Stražnja skupina mišića natkoljenice savija koljeno. Sudjeluju dvoglavi bedreni mišić, polutetivni i poluopnasti mišić."
+      },
+      "extension": {
+        "en": "The quadriceps straighten the knee. This group includes rectus femoris and the three vasti. Their common tendon pulls on the patella. The patellar ligament continues to the tibia.",
+        "hr": "Ravni bedreni mišić i tri široka mišića opružaju koljeno. Zajednička tetiva povlači iver. Sveza ivera nastavlja se do goljenične kosti."
+      },
+      "passive": {
+        "en": "The cruciate ligaments check sliding between the tibia and femur. The collateral ligaments limit side-to-side motion, especially in extension.",
+        "hr": "Križne sveze ograničavaju klizanje goljenične i bedrene kosti. Kolateralne sveze ograničavaju bočne pomake, osobito pri ekstenziji."
+      }
+    },
+    "quadT": {
+      "id": "quadT",
+      "type": "tendon",
+      "name": {
+        "en": "Quadriceps tendon",
+        "hr": "Tetiva kvadricepsa",
+        "latin": "Tendo musculi quadricipitis femoris"
+      },
+      "sources": [
+        "S3b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "rectusFemoris",
+        "patella",
+        "knee"
+      ],
+      "muscles": [
+        "rectusFemoris"
+      ],
+      "insertionBones": [
+        "patella"
+      ],
+      "crosses": [
+        "knee"
+      ],
+      "path": {
+        "en": "The four quadriceps heads converge above the patella.",
+        "hr": "Četiri glave kvadricepsa spajaju se iznad ivera."
+      },
+      "attachment": {
+        "en": "Patella, above the patellar ligament.",
+        "hr": "Iver, iznad sveze ivera."
+      },
+      "transmits": {
+        "en": "Transmits quadriceps pull to the patella during extension.",
+        "hr": "Prenosi silu kvadricepsa na iver pri ekstenziji koljena."
+      },
+      "actions": [],
+      "note": {
+        "en": "Only rectus femoris has a linked profile here. Separate component surfaces do not establish a single common tendon mesh.",
+        "hr": "Ovdje je povezan samo profil ravnog bedrenog mišića. Zasebne plohe ne potvrđuju jedinstvenu mrežu zajedničke tetive."
+      }
+    },
+    "patellarT": {
+      "id": "patellarT",
+      "type": "tendon",
+      "name": {
+        "en": "Patellar tendon (patellar ligament)",
+        "hr": "Tetiva ivera (patelarna sveza)",
+        "latin": "Ligamentum patellae"
+      },
+      "sources": [
+        "S2b",
+        "S3b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "patella",
+        "tibia",
+        "knee"
+      ],
+      "muscles": [],
+      "originBones": [
+        "patella"
+      ],
+      "insertionBones": [
+        "tibia"
+      ],
+      "crosses": [
+        "knee"
+      ],
+      "path": {
+        "en": "From the patella to the front of the tibia.",
+        "hr": "Od ivera do prednje strane goljenične kosti."
+      },
+      "attachment": {
+        "en": "Tibial tuberosity.",
+        "hr": "Hrapavost goljenične kosti."
+      },
+      "transmits": {
+        "en": "Transfers the quadriceps pull from the patella to the tibia.",
+        "hr": "Prenosi silu kvadricepsa s ivera na goljeničnu kost."
+      },
+      "actions": [],
+      "note": {
+        "en": "OpenStax calls the segment below the patella the patellar ligament. The meniscopatellar ligament is a separate structure.",
+        "hr": "OpenStax dio ispod ivera naziva patelarnom svezom. Meniskopatelarna sveza zasebna je struktura."
+      }
+    },
+    "acl": {
+      "id": "acl",
+      "type": "ligament",
+      "name": {
+        "en": "Anterior cruciate ligament (ACL)",
+        "hr": "Prednja križna sveza (ACL)",
+        "latin": "Ligamentum cruciatum anterius"
+      },
+      "sources": [
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.anterior-cruciate-ligament.r"
+          }
+        ]
+      },
+      "links": [
+        "femur",
+        "tibia",
+        "knee"
+      ],
+      "attachmentBones": [
+        "femur",
+        "tibia"
+      ],
+      "stabilizes": [
+        "knee"
+      ],
+      "attachments": {
+        "en": "Anterior intercondylar area of the tibia to the inner surface of the lateral femoral condyle.",
+        "hr": "Od prednjeg međukondilarnog područja tibije do unutarnje plohe lateralnog kondila femura."
+      },
+      "restraint": {
+        "en": "Limits forward translation of the tibia relative to the femur and resists hyperextension.",
+        "hr": "Ograničava pomak tibije prema naprijed u odnosu na femur i pruža otpor hiperekstenziji."
+      },
+      "position": {
+        "en": "Tightens in extension.",
+        "hr": "Napinje se u ekstenziji."
+      },
+      "actions": []
+    },
+    "pcl": {
+      "id": "pcl",
+      "type": "ligament",
+      "name": {
+        "en": "Posterior cruciate ligament (PCL)",
+        "hr": "Stražnja križna sveza (PCL)",
+        "latin": "Ligamentum cruciatum posterius"
+      },
+      "sources": [
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.posterior-cruciate-ligament.r"
+          }
+        ]
+      },
+      "links": [
+        "femur",
+        "tibia",
+        "knee"
+      ],
+      "attachmentBones": [
+        "femur",
+        "tibia"
+      ],
+      "stabilizes": [
+        "knee"
+      ],
+      "attachments": {
+        "en": "Posterior intercondylar area of the tibia to the inner surface of the medial femoral condyle.",
+        "hr": "Od stražnjeg međukondilarnog područja tibije do unutarnje plohe medijalnog kondila femura."
+      },
+      "restraint": {
+        "en": "Limits forward sliding of the femur on the tibia when the bent knee bears weight.",
+        "hr": "Pri opterećenju savijenog koljena ograničava klizanje femura prema naprijed po tibiji."
+      },
+      "position": {
+        "en": "Supports the loaded knee in flexion.",
+        "hr": "Podupire opterećeno koljeno u fleksiji."
+      },
+      "actions": []
+    },
+    "mcl": {
+      "id": "mcl",
+      "type": "ligament",
+      "name": {
+        "en": "Tibial collateral ligament (MCL)",
+        "hr": "Tibijalna kolateralna sveza (MCL)",
+        "latin": "Ligamentum collaterale tibiale"
+      },
+      "sources": [
+        "S2b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "missing",
+        "parts": []
+      },
+      "links": [
+        "femur",
+        "tibia",
+        "knee"
+      ],
+      "attachmentBones": [
+        "femur",
+        "tibia"
+      ],
+      "stabilizes": [
+        "knee"
+      ],
+      "attachments": {
+        "en": "Medial epicondyle of the femur to the medial tibia. Its deep surface connects to the medial meniscus.",
+        "hr": "Od medijalnog epikondila femura do medijalne strane tibije. Duboka ploha povezana je s medijalnim meniskom."
+      },
+      "restraint": {
+        "en": "Resists opening of the medial side of the knee.",
+        "hr": "Ograničava razmicanje na medijalnoj strani koljena."
+      },
+      "position": {
+        "en": "The collateral ligaments tighten in full extension.",
+        "hr": "Kolateralne sveze napinju se u potpunoj ekstenziji."
+      },
+      "actions": []
+    },
+    "lcl": {
+      "id": "lcl",
+      "type": "ligament",
+      "name": {
+        "en": "Fibular collateral ligament (LCL)",
+        "hr": "Fibularna kolateralna sveza (LCL)",
+        "latin": "Ligamentum collaterale fibulare"
+      },
+      "sources": [
+        "S2b",
+        "S1"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": "ligament.fibular-collateral-ligament.r"
+          }
+        ]
+      },
+      "links": [
+        "femur",
+        "fibula",
+        "knee"
+      ],
+      "attachmentBones": [
+        "femur",
+        "fibula"
+      ],
+      "stabilizes": [
+        "knee"
+      ],
+      "attachments": {
+        "en": "Lateral epicondyle of the femur to the fibular head.",
+        "hr": "Od lateralnog epikondila femura do glave fibule."
+      },
+      "restraint": {
+        "en": "Provides lateral support against side-to-side motion.",
+        "hr": "S lateralne strane ograničava bočne pomake koljena."
+      },
+      "position": {
+        "en": "The collateral ligaments tighten in full extension.",
+        "hr": "Kolateralne sveze napinju se u potpunoj ekstenziji."
+      },
+      "actions": []
+    },
+    "rectusFemoris": {
+      "id": "rectusFemoris",
+      "type": "muscle",
+      "name": {
+        "en": "Rectus femoris",
+        "hr": "Ravni bedreni mišić",
+        "latin": "Musculus rectus femoris"
+      },
+      "sources": [
+        "S1",
+        "S3b"
+      ],
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "side": "right",
+      "region": "right-knee",
+      "counterpart": {
+        "status": "not-catalogued",
+        "id": null
+      },
+      "geometry": {
+        "status": "detailed",
+        "parts": [
+          {
+            "id": 491
+          }
+        ]
+      },
+      "links": [
+        "quadT",
+        "patella",
+        "knee"
+      ],
+      "originBones": [],
+      "insertionBones": [
+        "patella"
+      ],
+      "tendons": [
+        "quadT"
+      ],
+      "crosses": [
+        "knee"
+      ],
+      "primary": {
+        "en": "Extends the knee as one of the four quadriceps muscles.",
+        "hr": "Kao jedan od četiriju mišića kvadricepsa opruža koljeno."
+      },
+      "insertion": {
+        "en": "Patella via the common quadriceps tendon.",
+        "hr": "Iver preko zajedničke tetive kvadricepsa."
+      },
+      "actions": []
     }
   },
   "movements": [
