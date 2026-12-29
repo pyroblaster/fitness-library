@@ -960,8 +960,8 @@
         "mt1"
       ],
       "function": {
-        "en": "The pair supports the plantar MTP apparatus. FHL passes between them.",
-        "hr": "Par podupire plantarni dio MTP zgloba. FHL prolazi između njih."
+        "en": "The two sesamoids lie under the first metatarsal head. The FHL tendon passes between them and continues to the distal phalanx.",
+        "hr": "Dvije sezamske kosti leže ispod glave prve metatarzalne kosti. Tetiva FHL-a prolazi između njih i nastavlja do distalne falange palca."
       },
       "attachments": [],
       "reviewed": "2026-12-28",
@@ -2215,8 +2215,8 @@
         "ip"
       ],
       "note": {
-        "en": "Follow the tendon under the medial ankle in the sole view. The calf stays anchored while the two hallux joints bend.",
-        "hr": "Pratite tetivu ispod unutarnjeg gležnja u pogledu s tabana. Potkoljenica ostaje usidrena dok se dva zgloba palca savijaju."
+        "en": "The tendon crosses both hallux joints but attaches to the distal phalanx. In the IP view the proximal phalanx stays still while the distal one bends.",
+        "hr": "Tetiva prelazi oba zgloba palca, a hvata se na distalnu falangu. Pri prikazu fleksije IP zgloba proksimalna falanga miruje dok se distalna savija."
       },
       "reviewed": "2026-12-28",
       "actions": [
@@ -2285,8 +2285,8 @@
         "hr": "Plantarna baza distalne falange palca"
       },
       "path": {
-        "en": "From the posterior fibula behind the medial malleolus, along the posterior talar groove, beneath the sustentaculum tali and forward along the sole between the sesamoids.",
-        "hr": "Od stražnje strane fibule iza medijalnog maleola, kroz stražnji žlijeb talusa, ispod sustentakuluma tali i tabanom između sezamskih kostiju."
+        "en": "The tendon passes behind the medial malleolus through the tarsal tunnel, under the sustentaculum tali and between the hallux sesamoids.",
+        "hr": "Tetiva prolazi iza medijalnog maleola kroz tarzalni kanal, ispod koštanog izdanka sustentaculum tali i između sezamskih kostiju palca."
       },
       "crosses": [
         "ankle",
@@ -2308,8 +2308,8 @@
         }
       ],
       "note": {
-        "en": "Follow the tendon under the medial ankle in the sole view. The calf stays anchored while the two hallux joints bend.",
-        "hr": "Pratite tetivu ispod unutarnjeg gležnja u pogledu s tabana. Potkoljenica ostaje usidrena dok se dva zgloba palca savijaju."
+        "en": "The calcaneus guides the tendon under the sustentaculum tali. Its insertion is on the distal phalanx of the great toe.",
+        "hr": "Petna kost usmjerava tetivu ispod izdanka sustentaculum tali. Hvatište je na distalnoj falangi palca."
       },
       "reviewed": "2026-12-28",
       "actions": [
@@ -2403,8 +2403,8 @@
         "ip"
       ],
       "note": {
-        "en": "The source tendon ends over the proximal phalanx. The distal insertion is described anatomically; a complete native insertion surface is unavailable.",
-        "hr": "Izvorna tetiva završava iznad proksimalne falange. Distalno hvatište opisano je anatomski; potpuna izvorna površina hvatišta nije dostupna."
+        "en": "The native EHL mesh ends over the proximal phalanx. The illustration repositions the tip. The anatomical insertion is on the distal phalanx, but its native attachment surface is missing.",
+        "hr": "Izvorna mreža tetive EHL-a završava iznad proksimalne falange. Vrh je pomaknut radi prikaza. Anatomsko hvatište je na distalnoj falangi, ali nedostaje izvorna površina hvatišta."
       },
       "reviewed": "2026-12-28",
       "actions": [
@@ -2493,8 +2493,8 @@
         }
       ],
       "note": {
-        "en": "The source tendon ends over the proximal phalanx. The distal insertion is described anatomically; a complete native insertion surface is unavailable.",
-        "hr": "Izvorna tetiva završava iznad proksimalne falange. Distalno hvatište opisano je anatomski; potpuna izvorna površina hvatišta nije dostupna."
+        "en": "The native EHL mesh ends over the proximal phalanx. The illustration repositions the tip. The anatomical insertion is on the distal phalanx, but its native attachment surface is missing.",
+        "hr": "Izvorna mreža tetive EHL-a završava iznad proksimalne falange. Vrh je pomaknut radi prikaza. Anatomsko hvatište je na distalnoj falangi, ali nedostaje izvorna površina hvatišta."
       },
       "reviewed": "2026-12-28",
       "actions": [
@@ -2725,6 +2725,10 @@
           "hr": "Plantarna fleksija gležnja"
         }
       ],
+      "note": {
+        "en": "Gastrocnemius and soleus share this tendon. It transmits their pull to the calcaneus during plantarflexion. Only gastrocnemius of these two crosses the knee.",
+        "hr": "Gastroknemij i soleus imaju zajedničku tetivu. Pri plantarnoj fleksiji ona prenosi njihovu silu na petnu kost. Od ta dva mišića samo gastroknemij prelazi preko koljena."
+      },
       "reviewed": "2026-12-28",
       "actions": [
         {
@@ -3261,8 +3265,8 @@
       ],
       "review": "source-summary-pending-independent-review",
       "origin": {
-        "en": "Lower lateral fibula",
-        "hr": "Donji lateralni dio fibule"
+        "en": "Lateral surface of the distal fibular shaft",
+        "hr": "Lateralna ploha distalnog dijela tijela fibule"
       },
       "insertion": {
         "en": "Tuberosity of the fifth metatarsal",
@@ -3427,8 +3431,8 @@
         "hr": "Pasivno ograničava prednji pomak talusa i inverziju."
       },
       "position": {
-        "en": "In ten cadaver ankles, strain increased with plantarflexion, internal rotation and inversion.",
-        "hr": "U deset kadaverskih gležnjeva istezanje se povećalo pri plantarnoj fleksiji, unutarnjoj rotaciji i inverziji."
+        "en": "Colville et al. measured strain in ten cadaver ankles. ATFL strain increased with plantarflexion, internal rotation and inversion. The model does not measure strain.",
+        "hr": "Colville i suradnici mjerili su relativno istezanje na deset kadaverskih gležnjeva. Istezanje ATFL-a raslo je pri plantarnoj fleksiji, unutarnjoj rotaciji i inverziji. Model ne mjeri istezanje."
       },
       "reviewed": "2026-12-28",
       "actions": [
@@ -3491,8 +3495,8 @@
         "hr": "Pasivno ograničenje inverzije u području gležnja i subtalarnog zgloba."
       },
       "position": {
-        "en": "In the same ten cadaver ankles, strain increased with dorsiflexion and inversion.",
-        "hr": "U istih deset kadaverskih gležnjeva istezanje se povećalo pri dorzalnoj fleksiji i inverziji."
+        "en": "Colville et al. measured strain in ten cadaver ankles. CFL strain increased with dorsiflexion and inversion. The model does not measure strain.",
+        "hr": "Colville i suradnici mjerili su relativno istezanje na deset kadaverskih gležnjeva. Istezanje CFL-a raslo je pri dorzalnoj fleksiji i inverziji. Model ne mjeri istezanje."
       },
       "reviewed": "2026-12-28",
       "actions": [
@@ -3549,16 +3553,16 @@
         "hindfoot"
       ],
       "attachments": {
-        "en": "Medial malleolus to talus, calcaneus and navicular. Source bands shown: posterior tibiotalar, tibiocalcaneal and tibionavicular.",
-        "hr": "Od medijalnog maleola do talusa, petne i čunaste kosti. Prikazane izvorne sastavnice: stražnja tibiotalarna, tibiokalkanealna i tibionavikularna."
+        "en": "Medial malleolus to talus, calcaneus and navicular. The model is incomplete. It groups only the posterior tibiotalar, tibiocalcaneal and tibionavicular bands.",
+        "hr": "Od medijalnog maleola do talusa, petne i čunaste kosti. Prikaz je nepotpun. Obuhvaća samo stražnji tibiotalarni, tibiokalkanealni i tibionavikularni snop."
       },
       "restraint": {
         "en": "Medial passive support opposing excessive eversion.",
         "hr": "Medijalna pasivna potpora koja se suprotstavlja pretjeranoj everziji."
       },
       "position": {
-        "en": "Band behavior varies with position. Tibionavicular fibers were tensioned in plantarflexion in a cadaver study.",
-        "hr": "Ponašanje snopova ovisi o položaju. U kadaverskoj studiji tibionavikularna vlakna napinjala su se u plantarnoj fleksiji."
+        "en": "Position dependence varies by band. The cited study reports on tibionavicular fibers in plantarflexion. The model lacks that band, so its tension cannot be read from this view.",
+        "hr": "Učinak položaja ovisi o snopu. Citirana studija opisuje tibionavikularna vlakna pri plantarnoj fleksiji. Taj snop nedostaje u modelu pa se njegova napetost ne može očitati iz prikaza."
       },
       "reviewed": "2026-12-28",
       "actions": [

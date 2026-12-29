@@ -199,3 +199,9 @@ Browse by movement starts at the joint and retains the movement when following r
 ### Functional atlas - Task 14
 
 The ankle profile includes passive ROM tables and expandable knee, hip, elbow and shoulder references. Active values require a separate sourced measurement protocol.
+
+### Functional atlas - Task 15
+
+Checked all 52 right-side records for internal relationships and updated ten bilingual summaries. All eight muscle-to-tendon paths agree on insertion bones and crossed joints. All eight movement records match their participating bones and transmitting tendons. Passage beside a bone creates no attachment. See the [source audit](DATA_SOURCES.md).
+
+Open gaps: all 52 await independent review. The 16 lesser-toe context bones lack full profiles. Tibialis posterior slips need individual attachment evidence, fibularis paths need variant review, and the Achilles record covers only two modeled contributors. EHL and deltoid geometry remain incomplete. Role examples still need task-specific review.

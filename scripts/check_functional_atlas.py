@@ -24,6 +24,28 @@ for region in catalogue["regions"].values():
         assets[region["manifest"]] = read(region["manifest"])
 validate(catalogue, assets, exercises)
 
+# Right foot pilot: compare independently stored muscle, tendon and joint edges.
+for key, muscle in graph.items():
+    if muscle['region']!='right-ankle' or muscle['type']!='muscle':
+        continue
+    for tendon in muscle['tendons']:
+        assert key in graph[tendon]['muscles']
+        for field in ('insertionBones','crosses'):
+            assert set(muscle[field])==set(graph[tendon][field]), (key,tendon,field)
+for move in catalogue['movements']:
+    if move['region']!='right-ankle':
+        continue
+    roles=move['roles']
+    owners=roles['prime']+roles['assist']+roles['opposing']
+    assert {t for owner in owners for t in graph[owner]['tendons']}==set(roles['transfer'])
+    assert set(roles['support'])==set(graph[move['joint']]['bones'])
+for key in ('fhlT','ehlT'):
+    assert graph[key]['insertionBones']==['distal'] and set(graph[key]['crosses']) >= {'mtp','ip'}
+assert 'fhlT' not in graph['sesamoids']['attachments']
+assert {part['source'] for part in manifest['parts'] if part['id']=='deltoid'}=={
+    'Posterior tibiotalar ligament.r','Tibiocalcaneal ligament.r','Tibionavicular ligament.r'}
+
+
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
@@ -226,9 +248,9 @@ try:
 
         page.go_back()
         restored('207')
-        fhl_panel=check_record('fhl','en',['origin','insertion','innervation','primary','secondary'])
+        fhl_panel=check_record('fhl','en',['note','origin','insertion','innervation','primary','secondary'])
         fhl_panel.locator('[data-related-profile="fhlT"]').press('Enter')
-        tendon_panel=check_record('fhlT','en',['muscles','path','attachment','crosses','transmits'])
+        tendon_panel=check_record('fhlT','en',['note','muscles','path','attachment','crosses','transmits'])
         assert graph['fhl']['name']['en'] in tendon_panel.inner_text()
         assert graph['fhlT']['transmits'][0]['en'] in tendon_panel.inner_text()
         assert page.evaluate('atlas.chosen.id')==207
@@ -251,7 +273,7 @@ try:
         page.click('#fa-back')
         restored('205')
         select_entry('tendon','208')
-        check_record('fhlT','en',['muscles','path','attachment','crosses','transmits'])
+        check_record('fhlT','en',['note','muscles','path','attachment','crosses','transmits'])
         select_entry('tendon','296')
         assert not page.locator('.atlas-profile').count()
         assert 'Related muscle profile only' in page.inner_text('.atlas-functional')
@@ -302,7 +324,7 @@ try:
         select_entry('ligament','ligament.tibiocalcaneal-ligament.r')
         assert 'Grouped regional profile' in page.inner_text('.atlas-functional')
         assert profile('deltoid').count()==1
-        check_record('deltoid','en',['attachments','restraint','stabilizes','position'])
+        assert 'incomplete' in check_record('deltoid','en',['attachments','restraint','stabilizes','position']).inner_text()
         select_entry('bone','bone.second-metatarsal-bone.r')
         assert 'Context only' in page.inner_text('.atlas-functional')
         context=check_record('mt2','en',['landmarks'])
@@ -341,7 +363,7 @@ try:
         page.click('#fa-back')
         page.wait_for_selector('#atlasStage canvas')
         select_entry('muscle','207')
-        hr=check_record('fhl','hr',['origin','insertion','innervation','primary'])
+        hr=check_record('fhl','hr',['note','origin','insertion','innervation','primary'])
         hr.locator('[data-related-profile="ankle"]').press('Enter')
         joint=check_record('ankle','hr',['actions','axes','planes','rom'])
         joint.locator('[data-field=rom]+dd summary').click()

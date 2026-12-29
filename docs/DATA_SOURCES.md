@@ -191,3 +191,7 @@ The [v2 records](../data/functional-atlas.json) retain the existing right-ankle 
 ### Movement terminology
 
 [OpenStax 9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) defines movement vocabulary, including forearm pronation and supination. [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) distinguishes ankle motion from combined intertarsal motion. Hindfoot is a regional illustration. Individual role assignments retain their existing movement references and await independent review.
+
+### Task 15 - right foot and ankle source audit
+
+Source keys follow the [regional catalogue](../data/functional-atlas.json). OpenStax 11.6 (S3b) supports the fibular shaft origin and calf actions. FHL (S4) and hallux sesamoids (toe) distinguish tendon passage from insertion. Colville et al. (S5) describe ATFL and CFL strain in ten cadaver ankles. Band-specific deltoid observations (medial) cannot be read from the three grouped surfaces in the [regional manifest](../data/atlas-ankle.json). The tibionavicular band is absent. The native EHL insertion surface is missing.
