@@ -100,6 +100,7 @@ def validate(db, manifests, exercises):
             shared=(region in ('right-knee','right-hip') and graph[key]['type']=='bone' and
                     (owner=='right-ankle' or (region=='right-hip' and key=='patella')))
             # The right forearm follows the humerus without duplicating profiles.
+            shared |= region=='right-elbow' and key=='humerus'
             shared |= region=='right-shoulder' and owner=='right-elbow' and key in ('radius','ulna')
             assert (owner==region or shared) and graph[key]['type']!='joint', key
             assert part['source'] and (part['source'], part['atlasId']) not in parts, key
@@ -382,7 +383,7 @@ if __name__ == '__main__':
             assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
     assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
 
-    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip','right-shoulder'}
+    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip','right-shoulder','right-elbow'}
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
     assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},
@@ -405,7 +406,15 @@ if __name__ == '__main__':
     roles = data['regions']['right-elbow']['roles']
     assert roles=={'flexion':['biceps','brachialis'],'extension':['triceps'],
                    'pronation':['pronatorTeres','pronatorQuadratus'],'supination':['supinator','biceps']}
-    assert len(arm)==11 and not any(m['joint'] in arm for m in data['movements'])
+    assert len(arm)==11
+    from build_elbow import build as elbow_build
+    pack,raw=elbow_build()
+    assert assets['atlas-elbow']==pack and gzip.decompress((ROOT/'assets/atlas-elbow.bin.gz').read_bytes())==raw
+    moves=[m for m in data['movements'] if m['region']=='right-elbow']
+    assert [m['id'] for m in moves]==['elbow-flex','elbow-extend','forearm-pronate','forearm-supinate']
+    for m in moves:
+        assert m['joint']==m['rig']
+        assert [m['joint'],m.get('partnerJoint')]==(['elbow',None] if m['illustration']==60 else ['proximalRadioulnar','distalRadioulnar'])
     for key,p in arm.items():
         assert p['side']=='right' and p['review']=='pending-independent-review'
         assert 'OS115' in p['sources'] and 'S2a' in p['sources']

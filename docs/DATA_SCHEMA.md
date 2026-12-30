@@ -294,3 +294,5 @@ The joint ID stays `hip`. The two independent catalogue entries `hip-abduct` and
 ### Right shoulder - Task 31
 
 right-shoulder loads [atlas-shoulder](../data/atlas-shoulder.json) only on the glenohumeral profile. gh-flex and gh-extend use the existing glenohumeral ID and one fixed axis. The native radius and ulna retain their elbow IDs and share the humerus transform. Clinical ROM, exercise links and muscle roles are unset. Build with `python -B scripts/build_shoulder.py` from the existing bone pack.
+
+For right-elbow, partnerJoint makes the same two forearm clips accessible at the distal joint. The proximal joint owns the rig. The 60° hinge and 90° rotation reverse from their respective stops. Run python -B scripts/build_elbow.py to refit native sections and repack the three bones. probes are near-surface vertex checks against five insertion records, not measured footprints.

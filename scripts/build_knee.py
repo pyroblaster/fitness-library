@@ -13,7 +13,10 @@ def read(key):
 
 
 def extract(region='right-knee'):
-    if region=='right-shoulder':
+    if region=='right-elbow':
+        required={'humerus','radius','ulna'}
+        sources=[('atlas-bones',sorted(required))]
+    elif region=='right-shoulder':
         required={'manubrium','scapula','clavicle','humerus','ulna','radius'}
         sources=[('atlas-bones',sorted(required))]
     elif region in ('right-knee','right-hip'):

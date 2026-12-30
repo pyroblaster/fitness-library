@@ -269,3 +269,5 @@ Right hip abduction and adduction now play separately with a fixed pelvic refere
 ### Right shoulder - Task 31
 
 Right glenohumeral flexion and extension use the shared regional player. The scapula, clavicle and manubrium remain fixed. The next pair requires independent content and geometry checks for its own axis and scapular assumptions.
+
+Right elbow and forearm playback added. Moving joint axes and soft tissue paths still need independently verified landmarks and tracking.

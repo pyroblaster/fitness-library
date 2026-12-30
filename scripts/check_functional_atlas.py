@@ -161,7 +161,7 @@ try:
             const resolved=motionPose.regionalMovement(db,m);
             if(!resolved.supported)throw Error('Missing binding '+m.id);
             const {binding,controls}=resolved;
-            const reverse=m.id==='knee-extend';
+            const reverse=['knee-extend','elbow-extend','forearm-supinate'].includes(m.id);
             if(controls.angle(m,reverse?1:0)!==0||controls.angle(m,reverse?0:1)!==m.illustration||
                controls.steps!==Number(document.querySelector('#fa-phase').max)||
                String(controls.speeds)!==Array.from(document.querySelector('#fa-speed').options,o=>o.value).join())
@@ -727,6 +727,13 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 if entry['type']=='joint':
                     assert entry['articularMotion'][lang] in page.inner_text('[data-field=articularMotion]+dd')
+                    page.wait_for_selector('#fa-'+key+' canvas')
+                    actions=['elbow-flex','elbow-extend'] if key=='elbow' else ['forearm-pronate','forearm-supinate']
+                    for action in actions:
+                        page.select_option('#fa-motion',action)
+                        page.locator('#fa-phase').press('End')
+                        assert page.input_value('#fa-phase')=='100'
+                        page.locator('#fa-reset').click()
                     assert page.locator('[data-field=compare]+dd a').count()==2
                     assert bool(page.locator('[data-field=pronation]').count())==(key!='elbow')
             page.select_option('#fa-list','elbow')
@@ -734,6 +741,51 @@ try:
             page.locator('[data-field=flexion]+dd a[href$="/biceps"]').press('Enter')
             page.wait_for_selector('[data-field=secondary]')
             page.goto(base+'#groups/functional/glenohumeral')
+        page.evaluate("""async()=>{
+          const mesh=await functionalScene.asset('right-elbow'),rest=mesh.points;
+          const rig=motionPose.elbowRig(mesh.parts,rest.slice());
+          const part=id=>mesh.parts.find(p=>p.id===id);
+          const mm=name=>mesh.centersMM[name].map(x=>x/1000);
+          const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+          const pt=(v,j)=>Array.from(v.subarray(j,j+3));
+          const db=await loadJSON('functional-atlas');
+          for(const hinge of [true,false]){
+            const [forward,back]=db.movements.filter(m=>m.region==='right-elbow'&&(m.joint==='elbow')===hinge);
+            const {controls,binding}=motionPose.regionalMovement(db,forward);
+            const a=mm(hinge?'trochlea':'radialHead'),b=mm(hinge?'capitulum':'ulnarHead');
+            const axis=b.map((x,i)=>(hinge?1:-1)*(x-a[i])/dist(a,b));
+            if(dist(axis,binding.axis)>1e-6||dist(a,binding.anchor)>1e-6)throw Error('Axis fit');
+            const tip=part('radius');
+            let j=3*tip.first;
+            for(let k=j;k<3*(tip.first+tip.size);k+=3)if(rest[k+1]<rest[j+1])j=k;
+            let previous=pt(rest,j);
+            for(let step=0;step<=100;step++){
+              const angle=controls.angle(forward,step/100);
+              const frame=rig.deform(forward.rig,angle).slice();
+              const reverse=rig.deform(back.rig,controls.angle(back,1-step/100));
+              const end=pt(frame,j);
+              if(dist(previous,end)>.004||step===50&&end[2]<=rest[j+2])throw Error('Forearm direction or jump');
+              previous=end;
+              for(const p of mesh.parts){
+                const fixed=p.id==='humerus'||(!hinge&&p.id==='ulna');
+                for(let i=3*p.first;i<3*(p.first+p.size);i++){
+                  if(!Number.isFinite(frame[i])||Math.abs(frame[i]-reverse[i])>1e-6||
+                    ((fixed||!step)&&frame[i]!==rest[i]))throw Error('Incorrect return or reference '+p.id);
+                  if(i%3===0&&!fixed&&step%10===0){
+                    for(const pivot of [a,b])if(Math.abs(dist(pt(frame,i),pivot)-dist(pt(rest,i),pivot))>1e-6)
+                      throw Error('Axis drift');
+                  }
+                }
+              }
+              for(const sample of Object.values(mesh.probes)){
+                const k=3*(part(sample.bone).first+sample.vertex);
+                if(Math.abs(dist(pt(frame,k),end)-dist(pt(rest,k),pt(rest,j)))>1e-6&&
+                   (hinge||sample.bone==='radius'))throw Error('Insertion drift');
+              }
+            }
+            if(hinge?previous[2]<.14:previous[0]-rest[j]<.016)throw Error('Insufficient distal sweep');
+          }
+        }""")
         check_shoulder('en')
         page.evaluate('''async()=>{
           const db=await loadJSON('functional-atlas'),mesh=await functionalScene.asset('right-shoulder');

@@ -111,14 +111,17 @@
       ]
     },
     "right-elbow": {
-      "motionSupported": false,
+      "motionSupported": true,
       "side": "right",
-      "manifest": null,
+      "manifest": "atlas-elbow",
       "sources": [
         "S2b",
         "OS115",
         "S2a",
-        "OS82"
+        "OS82",
+        "S1",
+        "elbowAxis",
+        "forearmAxis"
       ],
       "attachmentScope": "bone-only",
       "landmarkIds": null,
@@ -377,6 +380,14 @@
     "alarRotation": [
       "Alar restraint · PMID 3357093",
       "https://pubmed.ncbi.nlm.nih.gov/3357093/"
+    ],
+    "elbowAxis": [
+      "Elbow flexion axis variation · PMID 12793560",
+      "https://pubmed.ncbi.nlm.nih.gov/12793560/"
+    ],
+    "forearmAxis": [
+      "Forearm rotation axis · PMID 20696507",
+      "https://pubmed.ncbi.nlm.nih.gov/20696507/"
     ]
   },
   "romStudies": {
@@ -13206,6 +13217,148 @@
       "region": "right-shoulder",
       "review": "pending-independent-review",
       "reviewed": null
+    },
+    {
+      "id": "elbow-flex",
+      "name": {
+        "en": "Elbow flexion",
+        "hr": "Fleksija lakta"
+      },
+      "joint": "elbow",
+      "term": "flexion",
+      "animation": "right.elbow-flex",
+      "rig": "elbow",
+      "illustration": 60,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The radius and ulna swing forward together relative to the fixed humerus.",
+        "hr": "Palčana i lakatna kost zajedno se pomiču naprijed u odnosu na nepomičnu nadlaktičnu kost."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "S2a",
+        "S2b",
+        "OS115",
+        "elbowAxis"
+      ],
+      "region": "right-elbow",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "elbow-extend",
+      "name": {
+        "en": "Elbow extension",
+        "hr": "Ekstenzija lakta"
+      },
+      "joint": "elbow",
+      "term": "extension",
+      "animation": "right.elbow-extend",
+      "rig": "elbow",
+      "illustration": 60,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "Both forearm bones return together from flexion to the starting pose.",
+        "hr": "Obje kosti podlaktice vraćaju se zajedno iz fleksije u početni položaj."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "S2a",
+        "S2b",
+        "OS115",
+        "elbowAxis"
+      ],
+      "region": "right-elbow",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "forearm-pronate",
+      "name": {
+        "en": "Forearm pronation",
+        "hr": "Pronacija podlaktice"
+      },
+      "joint": "proximalRadioulnar",
+      "term": "pronation",
+      "animation": "right.forearm-pronate",
+      "rig": "proximalRadioulnar",
+      "illustration": 90,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The radial head spins while the distal radius sweeps across the front of the ulna.",
+        "hr": "Glava palčane kosti se okreće dok se donji kraj palčane kosti pomiče ispred lakatne kosti."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "S2a",
+        "S2b",
+        "OS115",
+        "forearmAxis"
+      ],
+      "region": "right-elbow",
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "partnerJoint": "distalRadioulnar"
+    },
+    {
+      "id": "forearm-supinate",
+      "name": {
+        "en": "Forearm supination",
+        "hr": "Supinacija podlaktice"
+      },
+      "joint": "proximalRadioulnar",
+      "term": "supination",
+      "animation": "right.forearm-supinate",
+      "rig": "proximalRadioulnar",
+      "illustration": 90,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The radius turns back towards parallel alignment with the ulna.",
+        "hr": "Palčana kost vraća se prema usporednom položaju s lakatnom kosti."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "S2a",
+        "S2b",
+        "OS115",
+        "forearmAxis"
+      ],
+      "region": "right-elbow",
+      "review": "pending-independent-review",
+      "reviewed": null,
+      "partnerJoint": "distalRadioulnar"
     },
     {
       "id": "left-plantar",

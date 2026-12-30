@@ -1,0 +1,95 @@
+{
+  "region": "right-elbow",
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "sha256": "3314a9f78f440c804d7eba61cc6955728a865ececcc61b9457b6208bd08fc8f4",
+  "bytes": 89518,
+  "parts": [
+    {
+      "id": "humerus",
+      "source": "Humerus.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.humerus.r",
+      "atlasId": null,
+      "first": 0,
+      "size": 2143,
+      "start": 0,
+      "count": 12828
+    },
+    {
+      "id": "radius",
+      "source": "Radius.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.radius.r",
+      "atlasId": null,
+      "first": 2143,
+      "size": 394,
+      "start": 12828,
+      "count": 2352
+    },
+    {
+      "id": "ulna",
+      "source": "Ulna.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.ulna.r",
+      "atlasId": null,
+      "first": 2537,
+      "size": 454,
+      "start": 15180,
+      "count": 2712
+    }
+  ],
+  "centersMM": {
+    "trochlea": [
+      -208,
+      1100.1872,
+      -32.9935
+    ],
+    "capitulum": [
+      -238,
+      1106.2529,
+      -37.503
+    ],
+    "radialHead": [
+      -238.1293,
+      1083,
+      -31.5307
+    ],
+    "ulnarHead": [
+      -247.2923,
+      867,
+      14.4294
+    ]
+  },
+  "probes": {
+    "biceps": {
+      "atlasId": 328,
+      "bone": "radius",
+      "vertex": 361,
+      "gapMM": 0.583
+    },
+    "triceps": {
+      "atlasId": 336,
+      "bone": "ulna",
+      "vertex": 86,
+      "gapMM": 0.64
+    },
+    "brachialis": {
+      "atlasId": 56,
+      "bone": "ulna",
+      "vertex": 267,
+      "gapMM": 0.806
+    },
+    "pronatorTeres": {
+      "atlasId": 604,
+      "bone": "radius",
+      "vertex": 328,
+      "gapMM": 0.245
+    },
+    "pronatorQuadratus": {
+      "atlasId": 462,
+      "bone": "radius",
+      "vertex": 387,
+      "gapMM": 0.6
+    }
+  }
+}

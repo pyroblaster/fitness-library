@@ -2358,9 +2358,41 @@ const motionPose=(()=>{
     rig.layer=id=>binding.boneMoves(id)?'arm':'girdle';
     return rig;
   }
+  function axisMatrix(axis,degrees){
+    const c=cos(rad(degrees)),s=sin(rad(degrees)),d=1-c,[x,y,z]=axis;
+    return [c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d];
+  }
+  // Model-space fits from build_elbow.py. Both lines are schematic.
+  const trochlea=[-.208,1.1001872,-.0329935],capitulum=[-.238,1.1062529,-.037503];
+  const radialHead=[-.2381293,1.083,-.0315307],ulnarHead=[-.2472923,.867,.0144294];
+  const elbowDefinition=regionDefinition({elbow:trochlea,proximalRadioulnar:radialHead},
+    {...regionalControls,angle:(m,t)=>m.illustration*(['elbow-extend','forearm-supinate'].includes(m.id)?1-t:t)},[
+      {joint:'elbow',axis:unit(sub(capitulum,trochlea)),moves:['elbow-flex','elbow-extend'],
+        boneMoves:id=>id==='radius'||id==='ulna'},
+      {joint:'proximalRadioulnar',axis:unit(sub(radialHead,ulnarHead)),moves:['forearm-pronate','forearm-supinate'],
+        boneMoves:id=>id==='radius'}
+    ]);
+  function elbowRig(parts,base){
+    const posed=base.slice();
+    function deform(key,degrees){
+      const {axis,anchor,boneMoves}=elbowDefinition.joints.get(key);
+      const r=axisMatrix(axis,degrees);
+      posed.set(base);
+      for(const part of parts){
+        if(!boneMoves(part.id))continue;
+        for(let i=3*part.first;i<3*(part.first+part.size);i+=3){
+          const x=base[i]-anchor[0],y=base[i+1]-anchor[1],z=base[i+2]-anchor[2];
+          for(let k=0;k<3;k++)posed[i+k]=anchor[k]+r[k*3]*x+r[k*3+1]*y+r[k*3+2]*z;
+        }
+      }
+      return posed;
+    }
+    return {deform,anchors:elbowDefinition.anchors};
+  }
   const regionalDefinitions=new Map([['right-ankle',footDefinition('right')],['left-ankle',footDefinition('left')]]);
   regionalDefinitions.set('right-knee',kneeDefinition);
   regionalDefinitions.set('right-hip',hipDefinition);
+  regionalDefinitions.set('right-elbow',elbowDefinition);
   regionalDefinitions.set('right-shoulder',shoulderDefinition);
   function regionalMovement(db,move){
     const region=db.regions[move.region],definition=regionalDefinitions.get(move.region);
@@ -2413,8 +2445,8 @@ const motionPose=(()=>{
       const binding=definition.joints.get(joint);
       if(!binding)throw Error('Unknown foot pivot: '+joint);
       const {anchor:pivot,axis,boneMoves,tissue}=binding;
-      const c=cos(rad(degrees)),s=sin(rad(degrees)),d=1-c,[x,y,z]=axis;
-      const r=[c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d];
+      const c=cos(rad(degrees)),s=sin(rad(degrees));
+      const r=axisMatrix(axis,degrees);
       posed.set(base);
       const flexing=binding.flexor&&degrees>0&&flexHallux;
       if(flexing)flexHallux(posed,s,c);
@@ -2438,6 +2470,7 @@ const motionPose=(()=>{
     return {deform,anchors:pivots};
   }
   pose.regionalMovement=regionalMovement;
+  pose.elbowRig=elbowRig;
   pose.shoulderRig=shoulderRig;
   pose.hipRig=hipRig;
   pose.kneeRig=kneeRig;
