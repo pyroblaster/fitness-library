@@ -243,3 +243,7 @@ Regional bindings reuse the existing ankle packs and movement citations. Pivots,
 ### Right knee - Task 28
 
 [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) supports flexion, extension and the attachment bones. S3b supports the existing muscle descriptions. The [regional manifest](../data/atlas-knee.json) records the source parts. The schematic +X hinge at (−83, 455, −32) mm approximates the distal femoral condyles. It omits rolling and sliding. End patches use vertices within 3 mm of their named bone samples. This threshold, interpolation and 32° stop are display choices. Exact footprints, clinical angles and tissue loads are unverified.
+
+### Right hip - Task 29
+
+OS83 identifies the acetabulum. [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) and [11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) support the joint relationships and movement directions. The [builder](../scripts/build_hip.py) fits a sphere to 116 medial superior femoral vertices and checks 168 socket vertices in the same frame. The centres differ by about 1.28 mm. This is model agreement only. The socket sample window uses the head fit. The transverse axis and stops are illustrative. A 3 mm proximity filter within the terminal fifth of each projected band identifies display patches. Exact footprints and tissue behaviour remain unverified.

@@ -1,4 +1,9 @@
 const functionalLabels={
+ 'Right hip · pelvis fixed':'Desni kuk · zdjelica miruje',
+ 'Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.':'Zdjelicu predstavlja samo desna zdjelična kost. Koljeno, gležanj i stopalo zadržavaju početne kutove. Kralježnica nije prikazana.',
+ 'The pivot is fitted to the model. The fixed axis and stops at 30° forward and 8° back are illustrative, not measured mobility.':'Središte je određeno iz modela. Fiksna os i prikaz do 30° naprijed i 8° unatrag služe ilustraciji i nisu mjera pokretljivosti.',
+ 'Pubofemoral and ischiofemoral surfaces follow the two bones at their ends. The middle is interpolated. Exact footprints are unverified. No separate iliofemoral surface or muscle tracking is available.':'Krajevi pubofemoralne i ishiofemoralne sveze prate kosti. Sredina je interpolirana. Točne granice hvatišta nisu potvrđene. Nedostaje zasebna površina iliofemoralne sveze i prikaz gibanja mišića.',
+
  'The 32° stop is a drawing choice, not measured range of motion.':'Prikaz završava na 32° radi ilustracije. To nije izmjereni opseg pokreta.',
  'Illustrative hinge · right knee':'Shematski pregib · desno koljeno',
  'Whole leg':'Cijela noga',

@@ -241,7 +241,7 @@ The nine right-knee IDs use the existing functional profile route. The joint has
 
 ### Task 19 - Hip and pelvis
 
-The [catalogue](../data/functional-atlas.json) reuses the femur and its existing ankle and knee relationships. The right-hip region adds a localized proximal landmark description for that bone. Eleven new records share the static knee profile reader. Hip action text has separate rotation, abduction, adduction, active stability and passive fields. No animation, ROM or exercise mapping is assigned. Both verified muscle IDs for iliacus and psoas major resolve to one iliopsoas profile. The ischial attachment of semitendinosus links to the hip bone. Its reciprocal joint links include the knee.
+The [catalogue](../data/functional-atlas.json) reuses the femur and its existing ankle and knee relationships. The right-hip region adds a localized proximal landmark description for that bone. Eleven records share the lower-limb profile reader. Hip action text has separate rotation, abduction, adduction, active stability and passive fields. Only hip flexion and extension have playback. No ROM or exercise mapping is assigned. Both verified muscle IDs for iliacus and psoas major resolve to one iliopsoas profile. The ischial attachment of semitendinosus links to the hip bone. Its reciprocal joint links include the knee.
 
 ### Task 20 - Spine and trunk
 
@@ -277,8 +277,12 @@ For FHL IP flexion only, the smallest anterior coordinate of the distal phalanx 
 
 ### Task 27 - Regional movement definitions
 
-Each region declares motionSupported as a boolean. The two ankle regions and right-knee opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.
+Each region declares motionSupported as a boolean. The ankle regions, right-knee and right-hip opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.
 
 ### Right knee - Task 28
 
 The right-knee manifest reuses right-ankle bone IDs and existing patella, ACL, PCL and LCL IDs. Their profile ownership and pair IDs stay intact. The knee-flex and knee-extend records share the knee binding. Phase maps to 0–32° and back along the identical path. The endpoint is a drawing parameter. Clinical ROM stays unset.
+
+### Right hip - Task 29
+
+right-hip reuses the established right leg bone IDs and adds the existing hipBone, pubofemoral and ischiofemoral surfaces to the regional player. hip-flex and hip-extend use the hip rig with signed drawing stops of +30° and −8° from the source pose. Clinical ROM stays unset. Running `python -B scripts/build_hip.py` reproduces the [manifest](../data/atlas-hip.json) and compressed pack. The manifest stores fit coordinates in mm, binding indices local to each part and source identifiers. Runtime positions use metres.

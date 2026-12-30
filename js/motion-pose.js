@@ -2250,9 +2250,7 @@ const motionPose=(()=>{
   }]);
   function kneeRig(parts,base){
     const binding=kneeDefinition.joints.get('knee'),lookup=new Map(parts.map(p=>[p.id,p]));
-    const out=base.slice(),weights=new Float32Array(base.length/3);
-    const [,py,pz]=binding.anchor;
-    const [axisX]=binding.axis;
+    const weights=new Float32Array(base.length/3);
     function near(i,bone){
       for(let j=3*bone.first;j<3*(bone.first+bone.size);j+=3){
         if(Math.abs(base[j+1]-base[i+1])>.003)continue;
@@ -2277,27 +2275,71 @@ const motionPose=(()=>{
       if(!(Number.isFinite(upper)&&Number.isFinite(lower)&&upper>lower))throw Error('Knee attachment: '+part.id);
       for(let i=part.first;i<part.first+part.size;i++)weights[i]=smooth((upper-base[3*i+1])/(upper-lower));
     }
+    return sagittalRig(kneeDefinition,binding,base,weights);
+  }
+
+  // OS83 and S2b identify the socket and head. build_hip.py checks their fit
+  // in this pack. With +Z anterior, negative X brings the thigh forwards.
+  const hipDefinition=regionDefinition({hip:[-.084107,.860361,-.004960]},regionalControls,[{
+    joint:'hip',axis:[-1,0,0],boneMoves:id=>id!=='hipBone',
+    tissue:p=>p.id==='pubofemoral'||p.id==='ischiofemoral'
+  }]);
+  function hipRig(parts,base){
+    const binding=hipDefinition.joints.get('hip');
+    const weights=new Float32Array(base.length/3);
+    for(const part of parts){
+      if(!binding.tissue(part)){
+        if(binding.boneMoves(part.id))weights.fill(1,part.first,part.first+part.size);
+        continue;
+      }
+      // Pack-specific surface samples, not verified attachment footprints.
+      // Keep local end patches rigid; interpolate along the original band.
+      const {pelvis,femur,start,end}=part.binding;
+      const direction=sub(end,start);
+      const station=i=>{
+        const j=3*(part.first+i);
+        return (base[j]*1000-start[0])*direction[0]+(base[j+1]*1000-start[1])*direction[1]+
+               (base[j+2]*1000-start[2])*direction[2];
+      };
+      const fixed=Math.max(...pelvis.map(station)),mobile=Math.min(...femur.map(station));
+      if(!(Number.isFinite(fixed)&&Number.isFinite(mobile)&&mobile>fixed))throw Error('Hip binding: '+part.id);
+      for(let i=0;i<part.size;i++)weights[part.first+i]=smooth((station(i)-fixed)/(mobile-fixed));
+    }
+    return sagittalRig(hipDefinition,binding,base,weights);
+  }
+  function sagittalRig(definition,binding,base,weights){
+    const out=base.slice(),[,py,pz]=binding.anchor,[axisX]=binding.axis;
     function deform(joint,degrees){
-      if(joint!==binding.joint||!Number.isFinite(degrees))throw Error('Invalid knee binding');
+      if(joint!==binding.joint||!Number.isFinite(degrees))throw Error('Invalid sagittal binding');
       out.set(base);
       if(!degrees)return out;
-      const c=cos(rad(degrees)),s=axisX*sin(rad(degrees));
+      const theta=axisX*rad(degrees),c=cos(theta),s=sin(theta);
       for(let i=0;i<weights.length;i++){
         const w=weights[i];
         if(!w)continue;
         const j=3*i,y=base[j+1]-py,z=base[j+2]-pz;
-        out[j+1]+=w*((c-1)*y-s*z);
-        out[j+2]+=w*(s*y+(c-1)*z);
+        if(definition===hipDefinition&&w<1){
+          // Blend angles on the same arc to avoid collapsing the capsule
+          // toward the axis. End patches use the exact rigid transforms.
+          const cw=cos(theta*w),sw=sin(theta*w);
+          out[j+1]+=((cw-1)*y-sw*z);
+          out[j+2]+=(sw*y+(cw-1)*z);
+        }else{
+          out[j+1]+=w*((c-1)*y-s*z);
+          out[j+2]+=w*(s*y+(c-1)*z);
+        }
       }
       return out;
     }
-    return {deform,anchors:kneeDefinition.anchors};
+    return {deform,anchors:definition.anchors};
   }
   const regionalDefinitions=new Map([['right-ankle',footDefinition('right')],['left-ankle',footDefinition('left')]]);
   regionalDefinitions.set('right-knee',kneeDefinition);
+  regionalDefinitions.set('right-hip',hipDefinition);
   function regionalMovement(db,move){
     const region=db.regions[move.region],definition=regionalDefinitions.get(move.region);
     const binding=definition?.joints.get(move.rig);
+    if(move.region==='right-hip'&&!['hip-flex','hip-extend'].includes(move.id))return {supported:false};
     if(move.region==='right-knee'&&!['knee-flex','knee-extend'].includes(move.id))return {supported:false};
     if(region?.motionSupported!==true||!binding||binding.joint!==move.joint||
        db.structures[move.joint]?.region!==move.region||!Number.isFinite(move.illustration)){
@@ -2370,6 +2412,7 @@ const motionPose=(()=>{
     return {deform,anchors:pivots};
   }
   pose.regionalMovement=regionalMovement;
+  pose.hipRig=hipRig;
   pose.kneeRig=kneeRig;
   pose.footRig=footRig;
   return pose;

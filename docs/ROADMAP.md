@@ -257,3 +257,7 @@ The bilateral ankle packs established shared playback. Isolated IP flexion and h
 ### Right knee - Task 28
 
 Right knee flexion and extension share regional playback and both rendering paths. A verified patellofemoral trajectory and native extensor attachments are prerequisites for patellar tracking. MCL, patellar tendon and quadriceps tendon surfaces remain unmapped.
+
+### Right hip - Task 29
+
+Right hip flexion and extension use the shared leg controls. Pelvis, knee and ankle compensation are excluded. Further attachment refinement requires source-labelled capsular footprints and a verified independent iliofemoral surface.

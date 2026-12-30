@@ -97,7 +97,8 @@ def validate(db, manifests, exercises):
             key = part['id']
             # The knee reuses the original right leg and foot IDs without moving their profiles.
             owner=graph[key]['region']
-            shared=region=='right-knee' and owner=='right-ankle' and graph[key]['type']=='bone'
+            shared=(region in ('right-knee','right-hip') and graph[key]['type']=='bone' and
+                    (owner=='right-ankle' or (region=='right-hip' and key=='patella')))
             assert (owner==region or shared) and graph[key]['type']!='joint', key
             assert part['source'] and (part['source'], part['atlasId']) not in parts, key
             if region == db['region']:
@@ -317,8 +318,21 @@ if __name__ == '__main__':
     assert len(hip_records)==11 and set(hip_region['landmarks'])=={'femur'}
     localized(hip_region['landmarks']['femur'],LANGUAGES,'hip.femur')
     assert set(hip_region['sources'])<=set(data['sources'])
-    assert set(hip['bones'])=={'hipBone','femur'} and hip_region['manifest'] is None
-    assert hip['rom'] is None and not any(m['joint']=='hip' for m in data['movements'])
+    assert set(hip['bones'])=={'hipBone','femur'} and hip_region['manifest']=='atlas-hip'
+    assert hip['rom'] is None
+    from build_hip import build
+    hip_pack,hip_bytes=build()
+    assert assets['atlas-hip']==hip_pack
+    assert gzip.decompress((ROOT/'assets/atlas-hip.bin.gz').read_bytes())==hip_bytes
+    assert {p['id'] for p in hip_pack['parts']}=={p['id'] for p in assets['atlas-knee']['parts']
+        if graph[p['id']]['type']=='bone'}|{'hipBone','pubofemoral','ischiofemoral'}
+    hip_moves={m['id']:m for m in data['movements'] if m['region']=='right-hip'}
+    assert set(hip_moves)=={'hip-flex','hip-extend'}
+    for key,move in hip_moves.items():
+        assert move['joint']==move['rig']=='hip' and move['animation']=='right.'+key
+        assert move['term']==('flexion' if key=='hip-flex' else 'extension')
+        assert move['illustration']==(30 if key=='hip-flex' else -8)
+        assert set(move['sources'])=={'S1','OS83','S2b','S3b'}
     for field in ('flexion','extension','rotation','abduction','adduction','stability','passive'):
         localized(hip[field],LANGUAGES,field)
     surfaces=set()
@@ -360,7 +374,7 @@ if __name__ == '__main__':
             assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
     assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
 
-    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee'}
+    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip'}
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
     assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},

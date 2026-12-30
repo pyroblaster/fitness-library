@@ -48,9 +48,9 @@
       }
     },
     "right-hip": {
-      "motionSupported": false,
+      "motionSupported": true,
       "side": "right",
-      "manifest": null,
+      "manifest": "atlas-hip",
       "sources": [
         "OS83",
         "S2b",
@@ -12993,6 +12993,74 @@
         "S3b"
       ],
       "region": "right-knee",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "hip-flex",
+      "name": {
+        "en": "Hip flexion",
+        "hr": "Fleksija kuka"
+      },
+      "joint": "hip",
+      "term": "flexion",
+      "animation": "right.hip-flex",
+      "rig": "hip",
+      "illustration": 30,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The right thigh swings forward relative to the fixed pelvis.",
+        "hr": "Desna natkoljenica pomiče se prema naprijed u odnosu na nepomičnu zdjelicu."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS83",
+        "S2b",
+        "S3b"
+      ],
+      "region": "right-hip",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "hip-extend",
+      "name": {
+        "en": "Hip extension",
+        "hr": "Ekstenzija kuka"
+      },
+      "joint": "hip",
+      "term": "extension",
+      "animation": "right.hip-extend",
+      "rig": "hip",
+      "illustration": -8,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The right thigh swings backward from the starting pose. The pelvis remains still.",
+        "hr": "Desna natkoljenica pomiče se unatrag iz početnog položaja. Zdjelica miruje."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS83",
+        "S2b",
+        "S3b"
+      ],
+      "region": "right-hip",
       "review": "pending-independent-review",
       "reviewed": null
     },

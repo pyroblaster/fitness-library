@@ -174,3 +174,7 @@ The regional player shares playback controls for [isolated hallux IP flexion](ht
 ### Right knee - Task 28
 
 Open the [right knee](https://pyroblaster.github.io/fitness-library/#groups/functional/knee). Choose flexion or extension, then play or scrub. The femur stays fixed. The leg below the knee and the foot turn together. Use the bone opacity slider to see ACL, PCL and LCL. The optional patella stays at its neutral position.
+
+### Right hip - Task 29
+
+In the [right hip viewer](https://pyroblaster.github.io/fitness-library/#groups/functional/hip), choose flexion to move the thigh forward or extension to move it back. Both start at the same model pose. The right hip bone stays fixed and the leg moves as one piece. Use the bone opacity slider to inspect the two native ligament surfaces.

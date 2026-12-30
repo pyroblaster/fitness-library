@@ -794,6 +794,28 @@ try:
         def check_hip(lang):
             page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['hip']['name'][lang])
             assert page.locator('#fa-list option').count()==11
+            page.wait_for_selector('#fa-hip canvas')
+            assert page.locator('#fa-motion option').count()==2
+            assert '30°' in page.inner_text('#fa-hip') and '8°' in page.inner_text('#fa-hip')
+            assert not page.locator('#fa-hip [data-layer=reference]').count()
+            page.select_option('#fa-speed','1.5')
+            page.click('#fa-play')
+            page.wait_for_function("()=>Number(document.querySelector('#fa-phase').value)>0")
+            page.click('#fa-play')
+            for motion in [m for m in catalogue['movements'] if m['region']=='right-hip']:
+                page.select_option('#fa-motion',motion['id'])
+                assert page.inner_text('#fa-hip-action')==motion['description'][lang]
+                page.locator('#fa-phase').press('Home')
+                assert page.inner_text('#fa-angle')=='0°'
+                page.locator('#fa-phase').press('End')
+                assert page.inner_text('#fa-angle')==str(abs(motion['illustration']))+'°'
+                page.locator('#fa-host canvas').press('ArrowRight')
+                page.locator('[data-layer="ligament"]').press('Space')
+                page.locator('[data-layer="ligament"]').press('Space')
+                page.click('#fa-focus')
+                page.click('#fa-reset')
+                assert page.input_value('#fa-phase')=='0'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             for field in ('flexion','extension','rotation','abduction','adduction','stability','passive'):
                 assert graph['hip'][field][lang] in page.inner_text(f'[data-field={field}]+dd')
             for key,record in graph.items():
@@ -802,13 +824,87 @@ try:
                 page.select_option('#fa-list',key)
                 page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=record['name'][lang])
                 assert record['name']['latin'] in page.inner_text('#fa-profile')
-                assert not page.locator('#fa-host canvas,#fa-play').count()
+                if key=='hip':
+                    page.wait_for_selector('#fa-hip canvas')
+                else:
+                    assert not page.locator('#fa-host canvas,#fa-play').count()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][k][1]+'"]').count() for k in record['sources'])
             page.select_option('#fa-list','iliofemoral')
             page.wait_for_selector('#fa-profile [data-field=geometry]')
             assert page.inner_text('[data-field=geometry]+dd').strip()
         check_hip('en')
+        page.evaluate('''async()=>{
+          const mesh=await functionalScene.asset('right-hip');
+          const db=await loadJSON('functional-atlas');
+          const rig=motionPose.hipRig(mesh.parts,mesh.points.slice());
+          const base=mesh.points,parts=Object.fromEntries(mesh.parts.map(p=>[p.id,p]));
+          const [cx,cy,cz]=rig.anchors.hip;
+          const gap=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k]));
+          if(gap([cx,cy,cz],mesh.fit.head.map(v=>v/1000))>.000001||
+             gap(mesh.fit.head,mesh.fit.socket)>2)throw Error('Hip pivot disagreement');
+          const ids=k=>Array.from({length:parts[k].size},(_,i)=>3*(parts[k].first+i));
+          const dist=(i,j)=>Math.hypot(base[i]-base[j],base[i+1]-base[j+1],base[i+2]-base[j+2]);
+          const held=[],edges=[];
+          for(const k of ['pubofemoral','ischiofemoral']){
+            const band=parts[k];
+            for(const bone of db.structures[k].attachmentBones){
+              const samples=ids(bone);
+              const patch=band.binding[bone==='hipBone'?'pelvis':'femur'];
+              if(!patch.length||new Set(patch).size!==patch.length)throw Error('Missing native patch '+k+bone);
+              for(const index of patch){
+                const i=3*(band.first+index);
+                if(index<0||index>=band.size||!samples.some(j=>dist(i,j)<.003))throw Error('Hip contact '+k+bone);
+                held.push([i,bone==='hipBone']);
+              }
+            }
+            // Visual regression for this pack: detect local edge collapse or
+            // abrupt stretching, never use these thresholds as strain values.
+            for(let f=band.start;f<band.start+band.count;f+=3){
+              for(let k=0;k<3;k++){
+                const i=3*mesh.faces[f+k],j=3*mesh.faces[f+(k+1)%3],length=dist(i,j);
+                if(length>.0005)edges.push([i,j,length]);
+              }
+            }
+          }
+          if(!edges.length)throw Error('No capsular triangles');
+          const bony=mesh.parts.filter(p=>db.structures[p.id].type==='bone');
+          const head=ids('femur').filter(i=>base[i]>-.090&&base[i+1]>.852);
+          if(head.length!==mesh.fit.headSamples)throw Error('Head sample drift');
+          const knee=ids('femur').reduce((i,j)=>base[i+1]<base[j+1]?i:j);
+          for(const m of db.movements.filter(m=>m.region==='right-hip')){
+            const {controls,binding}=motionPose.regionalMovement(db,m);
+            if(binding.joint!=='hip'||String(binding.axis)!=='-1,0,0')throw Error('Hip axis');
+            const old=base.slice();
+            for(let step=0;step<=controls.steps;step++){
+              const deg=controls.angle(m,step/controls.steps);
+              const frame=rig.deform(m.rig,deg),theta=-deg*Math.PI/180;
+              if(!step&&!frame.every((v,i)=>v===base[i]))throw Error('Hip neutral');
+              if(step&&(frame[knee+2]-old[knee+2])*deg<=0)throw Error('Thigh direction');
+              if(frame.some((v,i)=>!Number.isFinite(v)||Math.abs(v-old[i])>.006))throw Error('Hip frame jump');
+              for(const [i,j,rest] of edges){
+                const d=Math.hypot(frame[i]-frame[j],frame[i+1]-frame[j+1],frame[i+2]-frame[j+2]);
+                if(d<rest*.5||d>rest*1.5)throw Error('Hip capsule continuity '+step);
+              }
+              if(step%25===0){
+                const c=Math.cos(theta),s=Math.sin(theta);
+                function check(i,fixed){
+                  const y=base[i+1]-cy,z=base[i+2]-cz;
+                  const Y=fixed?base[i+1]:cy+c*y-s*z,Z=fixed?base[i+2]:cz+s*y+c*z;
+                  if(frame[i]!==base[i]||Math.hypot(frame[i+1]-Y,frame[i+2]-Z)>1e-7)throw Error('Reference drift '+m.id);
+                }
+                for(const p of bony)for(const i of ids(p.id))check(i,p.id==='hipBone');
+                for(const [i,fixed] of held)check(i,fixed);
+                for(const i of head){
+                  const radius=v=>Math.hypot(v[i]-cx,v[i+1]-cy,v[i+2]-cz);
+                  if(Math.abs(radius(frame)-radius(base))>1e-7)throw Error('Hip head drift');
+                }
+              }
+              old.set(frame);
+            }
+            if(!rig.deform('hip',0).every((v,i)=>v===base[i]))throw Error('Hip reset');
+          }
+        }''')
         page.goto(base+'#groups/functional/hip')
         page.set_viewport_size(dict(width=1440,height=900))
         page.click('button[lang="hr"]')

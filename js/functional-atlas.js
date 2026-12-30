@@ -330,13 +330,14 @@ const functionalAtlas=(()=>{
     return {pause,update,restart};
   }
 
-  async function kneePlayer(root,db,signal){
+  async function legPlayer(root,db,signal,region){
+    const hip=region==='right-hip',key=hip?'hip':'knee';
     const L=label,q=sel=>root.querySelector(sel);
-    const moves=db.movements.filter(m=>m.region==='right-knee'&&motionPose.regionalMovement(db,m).supported);
+    const moves=db.movements.filter(m=>m.region===region&&motionPose.regionalMovement(db,m).supported);
     if(!moves.length){root.textContent=L('No regional animation available.');return;}
     const {controls}=motionPose.regionalMovement(db,moves[0]);
     const state={side:db.regions[moves[0].region].side,graph:db.structures,controls,move:moves[0],phase:0,view:{},
-      selected:'femur',roles:{},path:new Set(),layers:{bone:1,ligament:1,reference:0}};
+      selected:hip?'hipBone':'femur',roles:{},path:new Set(),layers:hip?{bone:1,ligament:1}:{bone:1,ligament:1,reference:0}};
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
     root.innerHTML=`<div class="fa-stage">
       <div id="fa-host" data-label="${L('Rotate with arrows or drag')}"><small></small></div>
@@ -345,10 +346,10 @@ const functionalAtlas=(()=>{
         ${playTools(controls,L,option)}
       </div></div>
       <div>
-        <strong>${L('Illustrative hinge · right knee')}</strong>
-        <p id="fa-knee-action"></p>
-        <p>${L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
-        <p>${L('Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.')}</p>
+        <strong>${hip?L('Right hip · pelvis fixed'):L('Illustrative hinge · right knee')}</strong>
+        <p id="fa-${key}-action"></p>
+        <p>${hip?L('The pivot is fitted to the model. The fixed axis and stops at 30° forward and 8° back are illustrative, not measured mobility.'):L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
+        <p>${hip?L('Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.'):L('Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.')}</p>
         <div class="fa-tools"><button id="fa-reset">${L('Reset view')}</button>
           <button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
           <button id="fa-focus">${L('Whole leg')}</button></div>
@@ -359,8 +360,8 @@ const functionalAtlas=(()=>{
               <input type="range" min="0" max="100" value="${v*100}" data-alpha="${key}" aria-label="${title} · ${L('Opacity')}"></div>`;
           }).join('')}
         </fieldset>
-        <p>${L('ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.')}</p>
-        <output id="fa-knee-picked"></output>
+        <p>${hip?L('Pubofemoral and ischiofemoral surfaces follow the two bones at their ends. The middle is interpolated. Exact footprints are unverified. No separate iliofemoral surface or muscle tracking is available.'):L('ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.')}</p>
+        <output id="fa-${key}-picked"></output>
         <p>${citations(db,moves[0].sources)}</p>
         <p><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a></p>
       </div>`;
@@ -368,18 +369,18 @@ const functionalAtlas=(()=>{
     const {restart,update}=playback(q,state,signal,()=>scene?.refresh());
     const pick=id=>{
       state.selected=id;
-      q('#fa-knee-picked').textContent=L('Selected')+' · '+db.structures[id].name[language];
+      q('#fa-'+key+'-picked').textContent=L('Selected')+' · '+db.structures[id].name[language];
       scene?.refresh();
     };
-    function changeKneeMove(id){
+    function changeLegMove(id){
       restart();
       state.move=moves.find(m=>m.id===id);
-      q('#fa-knee-action').textContent=state.move.description[language];
+      q('#fa-'+key+'-action').textContent=state.move.description[language];
       update();
     };
-    q('#fa-motion').onchange=e=>changeKneeMove(e.target.value);
-    changeKneeMove(state.move.id);
-    pick('femur');
+    q('#fa-motion').onchange=e=>changeLegMove(e.target.value);
+    changeLegMove(state.move.id);
+    pick(state.selected);
     const host=q('#fa-host');
     try{
       scene=await functionalScene.mount(host,state,pick,signal,()=>host.querySelector('small').textContent=L('2D projection'));
@@ -388,7 +389,7 @@ const functionalAtlas=(()=>{
       q('#fa-reset').onclick=()=>{restart();scene.reset();update();};
       q('#fa-in').onclick=()=>scene.zoom(1.2);
       q('#fa-out').onclick=()=>scene.zoom(1/1.2);
-      q('#fa-focus').onclick=()=>scene.fit(['femur','tibia','fibula','heel','distal']);
+      q('#fa-focus').onclick=()=>scene.fit(hip?['hipBone','femur','tibia','fibula','heel','distal']:['femur','tibia','fibula','heel','distal']);
       for(const key of Object.keys(state.layers)){
         const box=q('[data-layer="'+key+'"]'),slider=q('[data-alpha="'+key+'"]');
         box.onchange=()=>{
@@ -415,15 +416,15 @@ const functionalAtlas=(()=>{
       <a href="#groups/functional">${L('Foot & ankle')}</a></div>
       <h1>${L(reader.heading)}</h1>
       <label>${L(reader.list)}<select id="fa-list">${options}</select></label>
-      ${p.id==='knee'&&db.regions[p.region].motionSupported?'<div class="fa-grid" id="fa-knee"></div>':''}
+      ${p===joint&&db.regions[p.region].motionSupported?`<div class="fa-grid fa-leg" id="fa-${p.id}"></div>`:''}
       <article id="fa-profile"><small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
         <h2 tabindex="-1">${local(p.name)}</h2>
         ${!joint||p===joint?'':profileLink(joint)}
         ${profileFields(db,p,id=>profileLink(db.structures[id]))}
         ${profileSources(db,p)}
       </article></section>`;
-    const player=root.querySelector('#fa-knee');
-    if(player)kneePlayer(player,db,controller.signal);
+    const player=root.querySelector('.fa-leg');
+    if(player)legPlayer(player,db,controller.signal,p.region);
     root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
     root.querySelector('#fa-back').onclick=()=>{explore.detailed=true;};
   }

@@ -1,4 +1,4 @@
-'''Repack only native right knee surfaces. Run after the ankle, bone and ligament builders.'''
+'''Repack native right leg surfaces for the knee and hip viewers. Run after the ankle, bone and ligament builders.'''
 from pathlib import Path
 import gzip
 import hashlib
@@ -12,11 +12,16 @@ def read(key):
     return json.loads((ROOT/'data'/(key+'.json')).read_bytes())
 
 
-def extract():
+def extract(region='right-knee'):
+    if region not in ('right-knee','right-hip'):
+        raise ValueError(region)
+    hip = region=='right-hip'
+    bones = ['patella','hipBone'] if hip else ['patella']
+    bands = ['pubofemoral','ischiofemoral'] if hip else ['acl','pcl','lcl']
     graph = read('functional-atlas')['structures']
     xyz, faces, parts = bytearray(), [], []
     source_hash = read('atlas-ankle')['blendSha256']
-    for key, ids in [('atlas-ankle', None), ('atlas-bones', ['patella']), ('atlas-ligaments', ['acl', 'pcl', 'lcl'])]:
+    for key, ids in [('atlas-ankle', None), ('atlas-bones', bones), ('atlas-ligaments', bands)]:
         manifest = read(key)
         assert manifest['blendSha256'] == source_hash
         raw = gzip.decompress((ROOT/'assets'/(key+'.bin.gz')).read_bytes())
@@ -43,9 +48,9 @@ def extract():
                               first=start,size=size,start=len(faces),count=len(part_faces)))
             xyz.extend(raw[4+6*first:4+6*(first+size)])
             faces.extend(start+i-first for i in part_faces)
-    assert {p['id'] for p in parts} >= {'acl','pcl','lcl','patella','femur','tibia','fibula','talus','distal'}
+    assert {p['id'] for p in parts} >= set(bones+bands+['femur','tibia','fibula','talus','distal'])
     buffer = struct.pack('<I',len(xyz)//6)+xyz+struct.pack('<%dI'%len(faces),*faces)
-    return dict(region='right-knee',blendSha256=source_hash,sha256=hashlib.sha256(buffer).hexdigest(),
+    return dict(region=region,blendSha256=source_hash,sha256=hashlib.sha256(buffer).hexdigest(),
                 bytes=len(buffer),parts=parts),buffer
 
 
