@@ -412,6 +412,15 @@ if __name__ == '__main__':
     roles = data['regions']['right-elbow']['roles']
     assert roles=={'flexion':['biceps','brachialis'],'extension':['triceps'],
                    'pronation':['pronatorTeres','pronatorQuadratus'],'supination':['supinator','biceps']}
+    examples=[m for m in data['movements'] if 'explorer' in m]
+    assert [m['id'] for m in examples]==['elbow-flex']
+    spec=examples[0]['explorer']
+    assert spec['fixed']==['humerus'] and set(spec['moving'])=={'radius','ulna'}
+    assert set(spec['fixed']+spec['moving'])==set(graph['elbow']['bones'])
+    assert [s['at'] for s in spec['stages']]==[0,.5,1]
+    for stage in spec['stages']:
+        for field in ('label','note'):
+            assert all(stage[field][lang].strip() for lang in ('hr','en'))
     assert len(arm)==11
     from build_elbow import build as elbow_build
     pack,raw=elbow_build()

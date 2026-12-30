@@ -277,3 +277,5 @@ Right index PIP flexion and return extension use the shared player. Tip motion r
 Posterior chain guide published in Knowledge Center. A separate verified plantar fascia profile is needed for direct selection of that tissue.
 
 Anterior chain guide added. Individual muscle recruitment claims would require exercise-specific evidence beyond catalogue group tags.
+
+Movement Explorer now exposes right elbow flexion. Adding another movement requires validated regional bindings and a reviewed role map and cue set.

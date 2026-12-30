@@ -302,7 +302,7 @@ const functionalAtlas=(()=>{
       <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
       <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
   }
-  function playback(q,state,signal,refresh){
+  function playback(q,state,signal,refresh,once=false){
     const {controls}=state;
     const phase=q('#fa-phase'),play=q('#fa-play'),L=label;
     let frame,last,direction=1;
@@ -322,10 +322,13 @@ const functionalAtlas=(()=>{
       state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/controls.duration;
       last=now;
       if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
-      update();frame=requestAnimationFrame(tick);
+      update();
+      if(once&&state.phase===1)return pause();
+      frame=requestAnimationFrame(tick);
     }
     play.onclick=()=>{
       if(frame)return pause();
+      if(once&&state.phase===1){restart();update();}
       play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
     };
     phase.oninput=()=>{pause();state.phase=phase.value/controls.steps;direction=state.phase===1?-1:1;update();};
@@ -333,11 +336,52 @@ const functionalAtlas=(()=>{
     return {pause,update,restart};
   }
 
-  async function limbPlayer(root,db,signal,region,profile){
+  function explorerPanel(root,db,state,signal){
+    const L=label,q=s=>root.querySelector(s),spec=state.move.explorer;
+    const steps=spec.stages;
+    const names=ids=>ids.map(id=>profileLink(db.structures[id])).join(' · ');
+    const flexors=db.regions[state.move.region].roles[state.move.term];
+    q('#fa-phase').setAttribute('aria-describedby','me-stage');
+    q('.fa-controls').insertAdjacentHTML('beforeend',`
+      <div class="fa-tools me-stages">${steps.map((s,i)=>`<button data-stop="${i}">${safe(s.label[language])}</button>`).join('')}</div>
+      <strong id="me-stage"></strong>
+<p id="me-note" hidden>${L('Reduced motion · use the slider or stage buttons.')}</p>`);
+    q('fieldset').insertAdjacentHTML('beforebegin',`
+      <div class="fa-tools"><button data-camera="0">${L('Front view')}</button>
+      <button data-camera="-1.57">${L('Side view')}</button></div>
+      <h2>${L('Structures and roles')}</h2>
+      <p>${L('Fixed reference')} · ${names(spec.fixed)}</p>
+      <p>${L('Moving together')} · ${names(spec.moving)}</p>
+      <p>${L('Elbow flexors · profiles only')} · ${names(flexors)}</p>
+      <p>${L('Timeline stops are teaching cues. No measured phase timing or muscle activity is available.')}</p>`);
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    function preference(){
+      if(reduced.matches)q('#fa-phase').dispatchEvent(new Event('input'));
+      q('#fa-play').hidden=q('#fa-speed').hidden=reduced.matches;
+      q('#me-note').hidden=!reduced.matches;
+    }
+    reduced.addEventListener('change',preference,{signal});
+    preference();
+    for(const button of root.querySelectorAll('[data-stop]')){
+      button.onclick=()=>{
+        q('#fa-phase').value=steps[button.dataset.stop].at*state.controls.steps;
+        q('#fa-phase').dispatchEvent(new Event('input'));
+      };
+    }
+    return ()=>{
+      const tick=Number(q('#fa-phase').value);
+      const current=steps.findLastIndex(s=>tick>=s.at*state.controls.steps);
+      const stage=steps[current];
+      q('#me-stage').textContent=stage.label[language]+' · '+tick+'% · '+stage.note[language];
+      for(const button of root.querySelectorAll('[data-stop]'))
+        button.setAttribute('aria-pressed',String(Number(button.dataset.stop)===current));
+    };
+  }
+  async function limbPlayer(root,db,signal,region,profile,explorer=false){
     const pip=profile==='indexPIP',elbow=region==='right-elbow',hinge=profile==='elbow';
     const hip=region==='right-hip',shoulder=region==='right-shoulder';
     const L=label,q=sel=>root.querySelector(sel);
-    const moves=db.movements.filter(m=>m.region===region&&(m.joint===profile||m.partnerJoint===profile)&&motionPose.regionalMovement(db,m).supported);
+    const moves=db.movements.filter(m=>(!explorer||m.explorer)&&m.region===region&&(m.joint===profile||m.partnerJoint===profile)&&motionPose.regionalMovement(db,m).supported);
     if(!moves.length){root.textContent=L('No regional animation available.');return;}
     const {controls}=motionPose.regionalMovement(db,moves[0]);
     const key=profile;
@@ -372,10 +416,12 @@ const functionalAtlas=(()=>{
         <p><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a></p>
       </div>`;
     let scene;
-    const {restart,update}=playback(q,state,signal,()=>scene?.refresh());
+    const sync=explorer?explorerPanel(root,db,state,signal):null;
+    const {restart,update}=playback(q,state,signal,()=>{sync?.();scene?.refresh();},explorer);
     const pick=id=>{
       state.selected=id;
       q('#fa-'+key+'-picked').textContent=L('Selected')+' · '+db.structures[id].name[language];
+      if(explorer)q('#fa-'+key+'-picked').textContent+=' · '+L(state.move.explorer.fixed.includes(id)?'Fixed reference':'Moving together');
       scene?.refresh();
     };
     function changeLimbMove(id){
@@ -398,6 +444,9 @@ const functionalAtlas=(()=>{
     try{
       scene=await functionalScene.mount(host,state,pick,signal,()=>host.querySelector('small').textContent=L('2D projection'));
       if(signal.aborted)return;
+      if(explorer)for(const button of root.querySelectorAll('[data-camera]')){
+        button.onclick=()=>{state.view.yaw=Number(button.dataset.camera);state.view.tilt=0;scene.refresh();};
+      }
       setupAnatomyViewport(q('.fa-stage'),scene.zoom);
       q('#fa-reset').onclick=()=>{restart();scene.reset();update();};
       q('#fa-in').onclick=()=>scene.zoom(1.2);
@@ -413,7 +462,14 @@ const functionalAtlas=(()=>{
       }
     }catch(error){
       if(signal.aborted)return;
-      restart();q('.fa-stage').textContent=L('Model unavailable');
+      restart();
+      if(explorer){
+        q('#fa-host').textContent=L('Model unavailable');
+        q('#fa-play').disabled=q('#fa-speed').disabled=true;
+        root.querySelectorAll('fieldset,.fa-tools:has(#fa-reset),.fa-tools:has([data-camera])').forEach(el=>el.hidden=true);
+        return;
+      }
+      q('.fa-stage').textContent=L('Model unavailable');
       root.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);
       console.error(error);
     }
@@ -441,7 +497,7 @@ const functionalAtlas=(()=>{
     root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
     root.querySelector('#fa-back').onclick=()=>{explore.detailed=true;};
   }
-  async function mount(root){
+  async function mount(root,explorer=false){
     suspend();
     controller=new AbortController();
     const {signal}=controller,L=label,local=x=>x?.[language];
@@ -453,6 +509,14 @@ const functionalAtlas=(()=>{
       root.innerHTML='<p role="status">'+L('Functional directory unavailable.')+'</p>'+
         '<a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
       return;
+    }
+    if(explorer){
+      const move=db.movements.find(m=>m.explorer);
+      root.innerHTML=`<section class="fa-region">
+        <a href="#groups/functional/${move.joint}">${safe(db.structures[move.joint].name[language])} ↗</a>
+        <h1>${L('Movement Explorer')}</h1>
+        <div class="fa-grid fa-limb" id="fa-explorer"></div></section>`;
+      return limbPlayer(root.querySelector('#fa-explorer'),db,signal,move.region,move.joint,true);
     }
     const requested=db.structures[location.hash.split('/')[2]];
     if(requested&&Object.hasOwn(readers,requested.region)){
@@ -630,6 +694,9 @@ ${playTools(controls,L,option)}
     try{
       scene=await functionalScene.mount(host,state,id=>{select(id);},signal,()=>host.querySelector('small').textContent=L('2D projection'));
       if(signal.aborted)return;
+      if(explorer)for(const button of root.querySelectorAll('[data-camera]')){
+        button.onclick=()=>{state.view.yaw=Number(button.dataset.camera);state.view.tilt=0;scene.refresh();};
+      }
       setupAnatomyViewport(q('.fa-stage'),scene.zoom);
       camera();
       q('#fa-focus').onclick=()=>scene.fit([...state.path,...graph[state.selected].bones||[]]);

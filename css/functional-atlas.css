@@ -73,3 +73,9 @@
 .fa-region .fa-limb .fa-tools button {min-width:42px}
 /* Keep the hip camera framing steady when the direction text wraps. */
 #fa-indexPIP,#fa-hip,#fa-glenohumeral,#fa-elbow,#fa-proximalRadioulnar,#fa-distalRadioulnar {align-items:start}
+
+#fa-explorer .me-stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+#fa-explorer .me-stages button {min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#fa-explorer .me-stages [aria-pressed=true] {border-bottom:3px solid var(--accent);font-weight:700}
+#fa-explorer [hidden] {display:none}
+#me-stage {display:block;min-height:3lh;font-size:.95rem;line-height:1.5}

@@ -8,7 +8,7 @@ const navigation=(()=>{
   function contents(){
     return {
       anatomy:[
-        column(ui('anatomy'),[link('#groups/muscles',ui('muscleGroups')),link('#groups/atlas',ui('atlas')),link('#groups/tendons',ui('tendons'))]),
+        column(ui('anatomy'),[link('#groups/muscles',ui('muscleGroups')),link('#groups/atlas',ui('atlas')),link('#groups/explorer',functionalAtlas.label('Movement Explorer')),link('#groups/tendons',ui('tendons'))]),
         column(ui('related'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain'))])
       ],
       exercises:[

@@ -190,3 +190,5 @@ Select [right index PIP](index.html#groups/functional/indexPIP) to bend and stra
 [Posterior kinetic chain](index.html#knowledge/posterior-chain) links regional anatomy to the two reviews in the Evidence Library.
 
 [Anterior kinetic chain](index.html#knowledge/anterior-chain) pairs trunk, hip and knee roles with atlas links and three exercise examples.
+
+[Movement Explorer](index.html#groups/explorer) opens one right elbow flexion example under Anatomy. Choose a stop, scrub the angle, or play once. With reduced motion use manual controls.

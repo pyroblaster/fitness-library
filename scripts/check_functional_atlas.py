@@ -730,6 +730,45 @@ try:
             page.locator('[data-field=compare]+dd a[href$="/thumbCMC"]').press('Enter')
             page.wait_for_function("()=>document.querySelector('#fa-list').value==='thumbCMC'")
             page.goto(base+'#groups/functional/glenohumeral')
+        def check_explorer(lang,width):
+            page.set_viewport_size(dict(width=width,height=870))
+            page.goto(base+'#groups/explorer')
+            page.wait_for_selector('#fa-explorer canvas')
+            assert page.locator('#fa-motion option').count()==1
+            assert page.input_value('#fa-motion')=='elbow-flex'
+            assert page.locator('#fa-explorer h2').inner_text()==('Structures and roles' if lang=='en' else 'Strukture i uloge')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            for n,pct in enumerate([0,50,100]):
+                page.locator(f'[data-stop="{n}"]').press('Enter')
+                assert page.input_value('#fa-phase')==str(pct)
+                assert str(pct)+'%' in page.inner_text('#me-stage')
+                assert page.inner_text('#fa-angle')==str(60*pct//100)+chr(176)
+            for view in page.locator('[data-camera]').all():
+                view.click()
+            for bone in ('radius','ulna','humerus'):
+                layer=page.locator('[data-layer="'+bone+'"]')
+                layer.locator('..').click()
+                assert not layer.is_checked()
+                layer.locator('..').click()
+            assert page.locator('#me-note').is_visible()
+            page.emulate_media(reduced_motion='no-preference')
+            page.wait_for_selector('#fa-play')
+            page.select_option('#fa-speed','0.5')
+            page.click('#fa-play')
+            page.wait_for_function('Number(document.querySelector("#fa-phase").value)>0 && Number(document.querySelector("#fa-phase").value)<100')
+            page.click('#fa-play')
+            frozen=page.input_value('#fa-phase')
+            page.wait_for_timeout(120)
+            assert page.input_value('#fa-phase')==frozen
+            page.emulate_media(reduced_motion='reduce')
+            page.wait_for_selector('#me-note')
+            page.locator('#fa-explorer a[href$="/brachialis"]').first.click()
+            page.wait_for_function('document.querySelector("#fa-list")?.value==="brachialis"')
+            page.go_back()
+            page.wait_for_selector('#fa-explorer canvas')
+            page.goto(base+'#groups/functional/elbow')
+            page.wait_for_selector('#fa-elbow canvas')
+            assert page.locator('#fa-motion option').count()==2
         def check_arm(lang):
             page.goto(base+'#groups/functional/elbow')
             page.wait_for_selector('#fa-profile [data-field=flexion]')
@@ -861,6 +900,7 @@ try:
             if(!rig.deform(move.rig,0).every((v,i)=>v===base[i]))throw Error('Shoulder reset');
           }
         }''')
+        check_explorer('en',1440)
         check_arm('en')
         page.evaluate("""async()=>{
           const mesh=await functionalScene.asset('right-hand'),rest=mesh.points;
@@ -899,6 +939,7 @@ try:
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
+        check_explorer('hr',390)
         check_arm('hr')
         check_hand('hr')
         check_head('hr')

@@ -302,3 +302,5 @@ Only indexPIP enables right-hand playback. Run `python -B scripts/build_pip.py` 
 The posterior-chain knowledge article orders regions geographically. links reference functional atlas IDs, labels mirror profile names, and captions pair with refs in order. The links do not encode tissue adjacency.
 
 Anterior regions reuse the knowledge disclosures and functional profile IDs. Each exercise ID must include the stated group in primary muscles and anatomy. Source keys resolve to matching atlas citations. Ordered links within a region follow existing reciprocal structure links.
+
+Movement Explorer uses optional explorer metadata on elbow-flex only. fixed and moving contain existing bone IDs. stages contains ordered normalized at positions 0, 0.5 and 1 with bilingual label and note. Each cue applies until the next stop. The existing regional controller owns the illustrative angle and duration. Flexor names resolve through regional roles.

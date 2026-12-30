@@ -264,3 +264,5 @@ Native right flexor digitorum superficialis (244) and extensor digitorum (142) t
 Posterior chain. Wilke et al. [PMID 26281953](https://pubmed.ncbi.nlm.nih.gov/26281953/) covers dissection continuity. Krause et al. [PMID 27001027](https://pubmed.ncbi.nlm.nih.gov/27001027/) covers local tension experiments. The anatomical examples use heel, achilles, gastro, semitendinosus and erectorSpinae profile sources. No continuous force pathway or symptom prediction is inferred.
 
 Anterior chain uses the existing OpenStax 11.4 and 11.6 sources and right functional profiles. [Kinoshita et al.](https://pubmed.ncbi.nlm.nih.gov/41630124/) concerns knee extension versus leg press muscle growth only. Exercise group tags do not establish isolation, force transmission or fascial causation.
+
+Explorer reuses elbow-flex citations and right elbow flexion roles (OpenStax 11.5). The midpoint divides slider travel for teaching. Timing, muscle activation and force are undocumented.

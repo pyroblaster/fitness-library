@@ -13251,7 +13251,51 @@
       ],
       "region": "right-elbow",
       "review": "pending-independent-review",
-      "reviewed": null
+      "reviewed": null,
+      "explorer": {
+        "fixed": [
+          "humerus"
+        ],
+        "moving": [
+          "radius",
+          "ulna"
+        ],
+        "stages": [
+          {
+            "at": 0,
+            "label": {
+              "en": "First half",
+              "hr": "Prva polovica"
+            },
+            "note": {
+              "en": "Use the upper arm as a fixed reference.",
+              "hr": "Nadlaktična kost ostaje nepomično uporište."
+            }
+          },
+          {
+            "at": 0.5,
+            "label": {
+              "en": "Second half",
+              "hr": "Druga polovica"
+            },
+            "note": {
+              "en": "Watch both forearm bones approach the upper arm.",
+              "hr": "Pratite kako se obje kosti podlaktice približavaju nadlaktici."
+            }
+          },
+          {
+            "at": 1,
+            "label": {
+              "en": "End pose",
+              "hr": "Završni položaj"
+            },
+            "note": {
+              "en": "Compare the forearm with its starting position.",
+              "hr": "Usporedite podlakticu s početnim položajem."
+            }
+          }
+        ]
+      }
     },
     {
       "id": "elbow-extend",
