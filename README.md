@@ -177,4 +177,4 @@ Open the [right knee](https://pyroblaster.github.io/fitness-library/#groups/func
 
 ### Right hip - Task 29
 
-In the [right hip viewer](https://pyroblaster.github.io/fitness-library/#groups/functional/hip), choose flexion to move the thigh forward or extension to move it back. Both start at the same model pose. The right hip bone stays fixed and the leg moves as one piece. Use the bone opacity slider to inspect the two native ligament surfaces.
+In the [right hip viewer](https://pyroblaster.github.io/fitness-library/#groups/functional/hip), select **Hip abduction** to move the thigh away from the midline or **Hip adduction** to move it toward the midline. Both start at the original pose with the right hip bone fixed. The camera faces the model when you switch to this plane. The existing flexion and extension examples use the side view. Changing direction resets the phase.

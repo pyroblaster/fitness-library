@@ -795,7 +795,7 @@ try:
             page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['hip']['name'][lang])
             assert page.locator('#fa-list option').count()==11
             page.wait_for_selector('#fa-hip canvas')
-            assert page.locator('#fa-motion option').count()==2
+            assert page.locator('#fa-motion option').count()==4
             assert '30°' in page.inner_text('#fa-hip') and '8°' in page.inner_text('#fa-hip')
             assert not page.locator('#fa-hip [data-layer=reference]').count()
             page.select_option('#fa-speed','1.5')
@@ -804,11 +804,20 @@ try:
             page.click('#fa-play')
             for motion in [m for m in catalogue['movements'] if m['region']=='right-hip']:
                 page.select_option('#fa-motion',motion['id'])
+                assert page.input_value('#fa-phase')=='0'
+                frontal=motion['rig']=='hip-frontal'
+                assert ('18°' in page.inner_text('#fa-plane'))==frontal
+                assert page.locator('#fa-hip a[href="'+catalogue['sources']['S2a'][1]+'"]').count()
                 assert page.inner_text('#fa-hip-action')==motion['description'][lang]
                 page.locator('#fa-phase').press('Home')
                 assert page.inner_text('#fa-angle')=='0°'
                 page.locator('#fa-phase').press('End')
                 assert page.inner_text('#fa-angle')==str(abs(motion['illustration']))+'°'
+                if frontal:
+                    assert '5°' in page.inner_text('#fa-plane')
+                    page.locator('#fa-phase').press('Home')
+                    page.locator('#fa-phase').press('ArrowRight')
+                    assert page.input_value('#fa-phase')=='1'
                 page.locator('#fa-host canvas').press('ArrowRight')
                 page.locator('[data-layer="ligament"]').press('Space')
                 page.locator('[data-layer="ligament"]').press('Space')
@@ -872,15 +881,25 @@ try:
           const head=ids('femur').filter(i=>base[i]>-.090&&base[i+1]>.852);
           if(head.length!==mesh.fit.headSamples)throw Error('Head sample drift');
           const knee=ids('femur').reduce((i,j)=>base[i+1]<base[j+1]?i:j);
+          const rejected=db.movements.find(m=>m.id==='hip-abduct');
+          for(const bad of [{...rejected,rig:'hip'},{...rejected,id:'hip-rotate'},
+                            {...rejected,id:'hip-flex'},{...rejected,rig:'hip-rotate'}]){
+            if(motionPose.regionalMovement(db,bad).supported)throw Error('Cross-axis binding accepted');
+          }
           for(const m of db.movements.filter(m=>m.region==='right-hip')){
             const {controls,binding}=motionPose.regionalMovement(db,m);
-            if(binding.joint!=='hip'||String(binding.axis)!=='-1,0,0')throw Error('Hip axis');
+            const frontal=['hip-abduct','hip-adduct'].includes(m.id);
+            if(binding.joint!=='hip'||String(binding.axis)!==(frontal?'0,0,-1':'-1,0,0')||
+               gap(binding.anchor,rig.anchors.hip)>1e-8)throw Error('Hip axis or centre');
+            const moving=frontal?knee:knee+2;
+            rig.deform(frontal?'hip':'hip-frontal',12);
             const old=base.slice();
             for(let step=0;step<=controls.steps;step++){
               const deg=controls.angle(m,step/controls.steps);
               const frame=rig.deform(m.rig,deg),theta=-deg*Math.PI/180;
+              if(frontal&&!frame.every((v,i)=>i%3!==2||v===base[i]))throw Error('Hip depth changed');
               if(!step&&!frame.every((v,i)=>v===base[i]))throw Error('Hip neutral');
-              if(step&&(frame[knee+2]-old[knee+2])*deg<=0)throw Error('Thigh direction');
+              if(step&&(frame[moving]-old[moving])*deg*(frontal?-1:1)<=0)throw Error('Thigh direction');
               if(frame.some((v,i)=>!Number.isFinite(v)||Math.abs(v-old[i])>.006))throw Error('Hip frame jump');
               for(const [i,j,rest] of edges){
                 const d=Math.hypot(frame[i]-frame[j],frame[i+1]-frame[j+1],frame[i+2]-frame[j+2]);
@@ -889,9 +908,13 @@ try:
               if(step%25===0){
                 const c=Math.cos(theta),s=Math.sin(theta);
                 function check(i,fixed){
-                  const y=base[i+1]-cy,z=base[i+2]-cz;
-                  const Y=fixed?base[i+1]:cy+c*y-s*z,Z=fixed?base[i+2]:cz+s*y+c*z;
-                  if(frame[i]!==base[i]||Math.hypot(frame[i+1]-Y,frame[i+2]-Z)>1e-7)throw Error('Reference drift '+m.id);
+                  const x=base[i]-cx,y=base[i+1]-cy,z=base[i+2]-cz;
+                  let X=base[i],Y=base[i+1],Z=base[i+2];
+                  if(!fixed){
+                    if(frontal){X=cx+c*x-s*y;Y=cy+s*x+c*y;}
+                    else{Y=cy+c*y-s*z;Z=cz+s*y+c*z;}
+                  }
+                  if(Math.hypot(frame[i]-X,frame[i+1]-Y,frame[i+2]-Z)>1e-7)throw Error('Rigid hip reference drift '+m.id);
                 }
                 for(const p of bony)for(const i of ids(p.id))check(i,p.id==='hipBone');
                 for(const [i,fixed] of held)check(i,fixed);
@@ -902,7 +925,7 @@ try:
               }
               old.set(frame);
             }
-            if(!rig.deform('hip',0).every((v,i)=>v===base[i]))throw Error('Hip reset');
+            if(!rig.deform(m.rig,0).every((v,i)=>v===base[i]))throw Error('Hip reset');
           }
         }''')
         page.goto(base+'#groups/functional/hip')

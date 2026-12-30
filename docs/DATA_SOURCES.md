@@ -247,3 +247,7 @@ Regional bindings reuse the existing ankle packs and movement citations. Pivots,
 ### Right hip - Task 29
 
 OS83 identifies the acetabulum. [OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) and [11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) support the joint relationships and movement directions. The [builder](../scripts/build_hip.py) fits a sphere to 116 medial superior femoral vertices and checks 168 socket vertices in the same frame. The centres differ by about 1.28 mm. This is model agreement only. The socket sample window uses the head fit. The transverse axis and stops are illustrative. A 3 mm proximity filter within the terminal fifth of each projected band identifies display patches. Exact footprints and tissue behaviour remain unverified.
+
+### Right hip abduction and adduction - Task 30
+
+[OpenStax 9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) (S2a) defines movement away from and toward the midline in the coronal plane. OS83 and S2b identify the articulating bones. S3b supports the hip actions. The [existing fit](../data/atlas-hip.json) supplies the common pivot. The front-to-back axis through that point is an idealized teaching axis. The stops are drawing choices. No subject-specific axis or clinical mobility is established.

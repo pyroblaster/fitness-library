@@ -327,12 +327,18 @@ if __name__ == '__main__':
     assert {p['id'] for p in hip_pack['parts']}=={p['id'] for p in assets['atlas-knee']['parts']
         if graph[p['id']]['type']=='bone'}|{'hipBone','pubofemoral','ischiofemoral'}
     hip_moves={m['id']:m for m in data['movements'] if m['region']=='right-hip'}
-    assert set(hip_moves)=={'hip-flex','hip-extend'}
+    hip_bindings={'hip-flex':('hip','flexion',30),'hip-extend':('hip','extension',-8),
+                  'hip-abduct':('hip-frontal','abduction',18),'hip-adduct':('hip-frontal','adduction',-5)}
+    assert hip_moves.keys()==hip_bindings.keys()
     for key,move in hip_moves.items():
-        assert move['joint']==move['rig']=='hip' and move['animation']=='right.'+key
-        assert move['term']==('flexion' if key=='hip-flex' else 'extension')
-        assert move['illustration']==(30 if key=='hip-flex' else -8)
-        assert set(move['sources'])=={'S1','OS83','S2b','S3b'}
+        assert move['joint']=='hip' and move['animation']=='right.'+key
+        assert (move['rig'],move['term'],move['illustration'])==hip_bindings[key]
+        refs={'S1','OS83','S2b','S3b'}
+        if move['rig']=='hip-frontal':
+            refs.add('S2a')
+            assert move['review']=='pending-independent-review' and move['reviewed'] is None
+            assert not move['exercises'] and not any(move['roles'].values())
+        assert set(move['sources'])==refs
     for field in ('flexion','extension','rotation','abduction','adduction','stability','passive'):
         localized(hip[field],LANGUAGES,field)
     surfaces=set()

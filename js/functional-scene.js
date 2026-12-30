@@ -207,7 +207,13 @@ const functionalScene=(()=>{
     }
     function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
     function zoom(factor){view.zoom=Math.max(.35,Math.min(8,view.zoom*factor));refresh();}
-    function reset(){Object.assign(view,hip?{center:[-.084,.705,-.005],span:.70,zoom:1,yaw:-1.26,tilt:.05}:knee?{center:[-.083,.435,-.032],span:.36,zoom:1,yaw:-1.23,tilt:.11}:{center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24});refresh();}
+    function reset(){
+      const initial=hip?{center:[-.084,.705,-.005],span:.70,zoom:1,yaw:state.move.rig==='hip-frontal'?0:-1.26,tilt:state.move.rig==='hip-frontal'?0:.05}:
+        knee?{center:[-.083,.435,-.032],span:.36,zoom:1,yaw:-1.23,tilt:.11}:
+          {center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24};
+      Object.assign(view,initial);
+      refresh();
+    }
     function fit(ids){
       const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
       const pose=rig.deform(state.move.rig,state.controls.angle(state.move,state.phase));

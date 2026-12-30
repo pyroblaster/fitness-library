@@ -1,4 +1,5 @@
 const functionalLabels={
+ 'Front view · The thigh moves sideways around a front-to-back axis through the fitted head. Flexion and axial rotation stay fixed. The 18° and 5° stops are illustrative, not measured mobility.':'Pogled sprijeda · Natkoljenica se pomiče u stranu oko osi koja prolazi kroz središte glave bedrene kosti sprijeda prema natrag. Fleksija i rotacija oko uzdužne osi ostaju nepromijenjene. Kutovi od 18° i 5° služe prikazu i nisu mjera pokretljivosti.',
  'Right hip · pelvis fixed':'Desni kuk · zdjelica miruje',
  'Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.':'Zdjelicu predstavlja samo desna zdjelična kost. Koljeno, gležanj i stopalo zadržavaju početne kutove. Kralježnica nije prikazana.',
  'The pivot is fitted to the model. The fixed axis and stops at 30° forward and 8° back are illustrative, not measured mobility.':'Središte je određeno iz modela. Fiksna os i prikaz do 30° naprijed i 8° unatrag služe ilustraciji i nisu mjera pokretljivosti.',

@@ -54,7 +54,8 @@
       "sources": [
         "OS83",
         "S2b",
-        "S3b"
+        "S3b",
+        "S2a"
       ],
       "attachmentScope": "bone-only",
       "landmarkIds": null,
@@ -13057,6 +13058,76 @@
       "sources": [
         "S1",
         "OS83",
+        "S2b",
+        "S3b"
+      ],
+      "region": "right-hip",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "hip-abduct",
+      "name": {
+        "en": "Hip abduction",
+        "hr": "Abdukcija kuka"
+      },
+      "joint": "hip",
+      "term": "abduction",
+      "animation": "right.hip-abduct",
+      "rig": "hip-frontal",
+      "illustration": 18,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The right thigh moves sideways away from the midline. The pelvis stays fixed.",
+        "hr": "Desna natkoljenica odmiče se u stranu od središnje ravnine. Zdjelica miruje."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS83",
+        "S2a",
+        "S2b",
+        "S3b"
+      ],
+      "region": "right-hip",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "hip-adduct",
+      "name": {
+        "en": "Hip adduction",
+        "hr": "Adukcija kuka"
+      },
+      "joint": "hip",
+      "term": "adduction",
+      "animation": "right.hip-adduct",
+      "rig": "hip-frontal",
+      "illustration": -5,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "From the starting pose, the right thigh moves toward the midline. The pelvis stays fixed.",
+        "hr": "Iz početnog položaja desna natkoljenica primiče se središnjoj ravnini. Zdjelica miruje."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS83",
+        "S2a",
         "S2b",
         "S3b"
       ],

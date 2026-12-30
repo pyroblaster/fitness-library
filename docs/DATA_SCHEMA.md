@@ -241,7 +241,7 @@ The nine right-knee IDs use the existing functional profile route. The joint has
 
 ### Task 19 - Hip and pelvis
 
-The [catalogue](../data/functional-atlas.json) reuses the femur and its existing ankle and knee relationships. The right-hip region adds a localized proximal landmark description for that bone. Eleven records share the lower-limb profile reader. Hip action text has separate rotation, abduction, adduction, active stability and passive fields. Only hip flexion and extension have playback. No ROM or exercise mapping is assigned. Both verified muscle IDs for iliacus and psoas major resolve to one iliopsoas profile. The ischial attachment of semitendinosus links to the hip bone. Its reciprocal joint links include the knee.
+The [catalogue](../data/functional-atlas.json) reuses the femur and its existing ankle and knee relationships. The right-hip region adds a localized proximal landmark description for that bone. Eleven records share the lower-limb profile reader. Hip action text has separate rotation, abduction, adduction, active stability and passive fields. The right hip has isolated flexion, extension, abduction and adduction playback. No ROM or exercise mapping is assigned. Both verified muscle IDs for iliacus and psoas major resolve to one iliopsoas profile. The ischial attachment of semitendinosus links to the hip bone. Its reciprocal joint links include the knee.
 
 ### Task 20 - Spine and trunk
 
@@ -286,3 +286,7 @@ The right-knee manifest reuses right-ankle bone IDs and existing patella, ACL, P
 ### Right hip - Task 29
 
 right-hip reuses the established right leg bone IDs and adds the existing hipBone, pubofemoral and ischiofemoral surfaces to the regional player. hip-flex and hip-extend use the hip rig with signed drawing stops of +30° and −8° from the source pose. Clinical ROM stays unset. Running `python -B scripts/build_hip.py` reproduces the [manifest](../data/atlas-hip.json) and compressed pack. The manifest stores fit coordinates in mm, binding indices local to each part and source identifiers. Runtime positions use metres.
+
+### Task 30 - Right hip frontal plane
+
+The joint ID stays `hip`. The two independent catalogue entries `hip-abduct` and `hip-adduct` choose `hip-frontal` with the same pivot as `hip`. Regional bindings use the rig key for lookup and the joint ID for ownership. In the native frame +X points to anatomical left, +Y superior and +Z anterior. The negative Z axis swings the right thigh laterally for a positive angle. Both poses read from neutral. No other axis is applied. Signed drawing stops are +18° and −5°. The viewer shows the magnitude alongside the selected direction. Measured ROM remains unset.

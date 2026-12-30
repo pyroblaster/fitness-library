@@ -348,7 +348,7 @@ const functionalAtlas=(()=>{
       <div>
         <strong>${hip?L('Right hip · pelvis fixed'):L('Illustrative hinge · right knee')}</strong>
         <p id="fa-${key}-action"></p>
-        <p>${hip?L('The pivot is fitted to the model. The fixed axis and stops at 30° forward and 8° back are illustrative, not measured mobility.'):L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
+        <p id="fa-plane">${hip?'':L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
         <p>${hip?L('Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.'):L('Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.')}</p>
         <div class="fa-tools"><button id="fa-reset">${L('Reset view')}</button>
           <button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
@@ -362,7 +362,7 @@ const functionalAtlas=(()=>{
         </fieldset>
         <p>${hip?L('Pubofemoral and ischiofemoral surfaces follow the two bones at their ends. The middle is interpolated. Exact footprints are unverified. No separate iliofemoral surface or muscle tracking is available.'):L('ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.')}</p>
         <output id="fa-${key}-picked"></output>
-        <p>${citations(db,moves[0].sources)}</p>
+        <p>${citations(db,[...new Set(moves.flatMap(m=>m.sources))])}</p>
         <p><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a></p>
       </div>`;
     let scene;
@@ -373,9 +373,16 @@ const functionalAtlas=(()=>{
       scene?.refresh();
     };
     function changeLegMove(id){
+      const previousRig=state.move.rig;
       restart();
       state.move=moves.find(m=>m.id===id);
       q('#fa-'+key+'-action').textContent=state.move.description[language];
+      if(hip){
+        q('#fa-plane').textContent=state.move.rig==='hip-frontal'
+          ?L('Front view · The thigh moves sideways around a front-to-back axis through the fitted head. Flexion and axial rotation stay fixed. The 18° and 5° stops are illustrative, not measured mobility.')
+          :L('The pivot is fitted to the model. The fixed axis and stops at 30° forward and 8° back are illustrative, not measured mobility.');
+        if(state.move.rig!==previousRig)scene?.reset();
+      }
       update();
     };
     q('#fa-motion').onchange=e=>changeLegMove(e.target.value);

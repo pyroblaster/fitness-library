@@ -261,3 +261,7 @@ Right knee flexion and extension share regional playback and both rendering path
 ### Right hip - Task 29
 
 Right hip flexion and extension use the shared leg controls. Pelvis, knee and ankle compensation are excluded. Further attachment refinement requires source-labelled capsular footprints and a verified independent iliofemoral surface.
+
+### Right hip abduction and adduction - Task 30
+
+Right hip abduction and adduction now play separately with a fixed pelvic reference. Exact capsular footprints and a separate verified iliofemoral surface remain missing. Axial rotation remains a separate review milestone.
