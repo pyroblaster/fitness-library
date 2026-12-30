@@ -180,7 +180,7 @@ const functionalScene=(()=>{
       if(signal.aborted||!canvas.clientWidth)return;
       const ratio=Math.min(2,devicePixelRatio||1),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-      const posed=rig.deform(state.move.rig,state.move.illustration*state.phase);
+      const posed=rig.deform(state.move.rig,state.controls.angle(state.move,state.phase));
       const [px,py,pz]=view.center,cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),ct=Math.cos(view.tilt),st=Math.sin(view.tilt);
       const scale=1.84*view.zoom/view.span,dx=scale*Math.min(1,h/w),dy=scale*Math.min(1,w/h);
       visible=[];
@@ -205,7 +205,7 @@ const functionalScene=(()=>{
     function reset(){Object.assign(view,{center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24});refresh();}
     function fit(ids){
       const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
-      const pose=rig.deform(state.move.rig,state.move.illustration*state.phase);
+      const pose=rig.deform(state.move.rig,state.controls.angle(state.move,state.phase));
       for(const p of mesh.parts)if(ids.includes(p.id)){
         for(let i=3*p.first;i<3*(p.first+p.size);i+=3)for(let k=0;k<3;k++){
           min[k]=Math.min(min[k],pose[i+k]);max[k]=Math.max(max[k],pose[i+k]);

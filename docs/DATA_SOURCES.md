@@ -235,3 +235,7 @@ Existing regional sources [S4](https://www.ncbi.nlm.nih.gov/books/NBK539776/) an
 ### Task 26 - FHL attachment and route
 
 [StatPearls S4](https://www.ncbi.nlm.nih.gov/books/NBK539776/) and [hallux sesamoids](https://pmc.ncbi.nlm.nih.gov/articles/PMC4017307/) describe the FHL route. The existing regional Z-Anatomy packs supply surface samples. The 2 mm vertex neighbourhood and coordinate slices in the regression check are pack-specific filters. Exact attachment boundaries, the membrane origin and clearance between surfaces remain unverified.
+
+### Task 27 - Regional movement definitions
+
+Regional bindings reuse the existing ankle packs and movement citations. Pivots, oblique axes, masks and tissue weights are inherited schematic choices. Agreement with prior frames checks software compatibility only. Individual axes, attachment footprints and clinical ranges remain unverified.

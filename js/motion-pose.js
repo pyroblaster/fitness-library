@@ -2129,6 +2129,7 @@ const motionPose=(()=>{
     ankle:[-.076,.075,-.042],hindfoot:[-.077,.055,-.05],
     mtp:[-.073,.021,.077],ip:[-.079,.016,.110]
   };
+  const calfMuscles=new Set(['gastro','soleus','fhl','ehl','fl','fb','ta','tp']);
   const stationary=new Set(['femur','tibia','fibula']);
   const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
   // The regional packs use +X anatomical left, +Y superior, +Z anterior.
@@ -2204,15 +2205,62 @@ const motionPose=(()=>{
       }
     };
   }
-  function footRig(parts,base,side='right'){
+  // Regional binding contract: unit axis, pack-space anchor, rigid bone
+  // membership and a tissue policy. These are existing teaching poses.
+  const regionalControls={
+    speeds:[.5,1,1.5,2],duration:1800,steps:100,
+    angle:(move,phase)=>move.illustration*phase
+  };
+  function regionDefinition(anchors,controls,bindings){
+    const joints=new Map();
+    for(const binding of bindings){
+      const {joint,axis}=binding,anchor=anchors[joint];
+      if(!anchor||!anchor.every(Number.isFinite)||anchor.length!==3||joints.has(joint)||
+         axis.length!==3||!(Math.abs(hypot(...axis)-1)<1e-8))throw Error('Invalid regional joint: '+joint);
+      joints.set(joint,{...binding,anchor});
+    }
+    return {joints,anchors,controls};
+  }
+  function footDefinition(side){
     const left=side==='left',sign=left?-1:1;
     const pivots=left?leftAnchors:anchors;
-    const oblique=unit([.34,sign*.62,sign*.78]);
+    const hinge=[1,0,0];
+    const hallux=part=>part.id==='ehlT'||part.id==='fhlT'?'glide':'fixed';
+    // The posterior tibiotalar band remains with the talus.
+    const hindfoot=part=>part.id==='atfl'||part.source.startsWith('Posterior tibiotalar')?'fixed':'weighted';
+    const joint=(key,axis,boneMoves,tissue,flexor=false)=>{
+      const id=left?'left-'+key:key;
+      return {joint:id,axis,boneMoves,tissue,flexor};
+    };
+    return regionDefinition(pivots,regionalControls,[
+      joint('ankle',hinge,id=>!stationary.has(id),()=>'weighted'),
+      joint('hindfoot',unit([.34,sign*.62,sign*.78]),id=>!stationary.has(id)&&id!=='talus',hindfoot),
+      joint('mtp',hinge,id=>id==='distal'||id==='proximal',hallux),
+      joint('ip',hinge,id=>id==='distal',hallux,true)
+    ]);
+  }
+  const regionalDefinitions=new Map([['right-ankle',footDefinition('right')],['left-ankle',footDefinition('left')]]);
+  function regionalMovement(db,move){
+    const region=db.regions[move.region],definition=regionalDefinitions.get(move.region);
+    const binding=definition?.joints.get(move.rig);
+    if(region?.motionSupported!==true||!binding||binding.joint!==move.joint||
+       db.structures[move.joint]?.region!==move.region||!Number.isFinite(move.illustration)){
+      return {supported:false};
+    }
+    return {supported:true,binding,controls:definition.controls};
+  }
+  function footRig(parts,base,side='right'){
+    const left=side==='left',sign=left?-1:1;
+    const definition=regionalDefinitions.get(side+'-ankle');
+    const pivots=definition.anchors;
     // Only the binding keys are shared; vertex buffers and selection IDs stay side-specific.
     if(left)parts=parts.map(part=>{
       if(!part.id.startsWith('left-')||!part.source.endsWith('.l'))throw Error('Left ankle binding');
       return {...part,id:part.id.slice(5)};
     });
+    // Packs use stable binding keys. Classify once, never by vertex index.
+    const tissueIds=new Set(['atfl','cfl','deltoid','achilles',...calfMuscles]);
+    parts=parts.map(p=>({...p,bone:!tissueIds.has(p.id)&&!p.id.endsWith('T')}));
     const posed=base.slice(),weights=new Float32Array(base.length/3);
     for(const part of parts){
       const id=part.id;
@@ -2232,32 +2280,28 @@ const motionPose=(()=>{
           else w=smooth((sign*base[j]+.100)/.008);
         }else if(id==='achilles')w=1-smooth((y-.06)/.073);
         else if(/T$/.test(id))w=1-smooth((y-.055)/.033);
-        else if(['gastro','soleus','fhl','ehl','fl','fb','ta','tp'].includes(id))w=0;
+        else if(calfMuscles.has(id))w=0;
         weights[i]=w;
       }
     }
     const flexHallux=bindHalluxFlexor(parts,base,pivots[left?'left-ip':'ip'],sign);
     function deform(joint,degrees){
-      const pivot=pivots[joint];
-      if(!pivot)throw Error('Unknown foot pivot: '+joint);
-      const axis=joint===(left?'left-hindfoot':'hindfoot')?oblique:[1,0,0];
-      if(left)joint=joint.slice(5);
+      const binding=definition.joints.get(joint);
+      if(!binding)throw Error('Unknown foot pivot: '+joint);
+      const {anchor:pivot,axis,boneMoves,tissue}=binding;
       const c=cos(rad(degrees)),s=sin(rad(degrees)),d=1-c,[x,y,z]=axis;
       const r=[c+x*x*d,x*y*d-z*s,x*z*d+y*s,y*x*d+z*s,c+y*y*d,y*z*d-x*s,z*x*d-y*s,z*y*d+x*s,c+z*z*d];
       posed.set(base);
-      const flexing=joint==='ip'&&degrees>0&&flexHallux;
+      const flexing=binding.flexor&&degrees>0&&flexHallux;
       if(flexing)flexHallux(posed,s,c);
       for(const part of parts){
         if(flexing&&part.id==='fhlT')continue;
-        const id=part.id,toe=joint==='mtp'||joint==='ip',longToe=id==='fhlT'||id==='ehlT';
-        if(stationary.has(id)||joint==='hindfoot'&&['talus','atfl'].includes(id))continue;
-        if(toe&&!longToe&&id!=='distal'&&!(joint==='mtp'&&id==='proximal'))continue;
-        // The tibionavicular and tibiocalcaneal bands follow the distal block, the tibiotalar band stays on the talus.
-        if(joint==='hindfoot'&&part.source.startsWith('Posterior tibiotalar'))continue;
+        const policy=part.bone?(boneMoves(part.id)?'rigid':'fixed'):tissue(part);
+        if(policy==='fixed')continue;
         for(let i=part.first;i<part.first+part.size;i++){
           const j=i*3;
-          let w=weights[i];
-          if(toe&&longToe)w=smooth((base[j+2]-pivot[2]+.018)/.021);
+          let w=policy==='rigid'?1:weights[i];
+          if(policy==='glide')w=smooth((base[j+2]-pivot[2]+.018)/.021);
           if(!w)continue;
           const a=base[j]-pivot[0],b=base[j+1]-pivot[1],f=base[j+2]-pivot[2];
           posed[j]+=w*(r[0]*a+r[1]*b+r[2]*f-a);
@@ -2269,6 +2313,7 @@ const motionPose=(()=>{
     }
     return {deform,anchors:pivots};
   }
+  pose.regionalMovement=regionalMovement;
   pose.footRig=footRig;
   return pose;
 })();

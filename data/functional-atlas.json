@@ -3,6 +3,7 @@
   "region": "right-ankle",
   "regions": {
     "right-ankle": {
+      "motionSupported": true,
       "side": "right",
       "manifest": "atlas-ankle",
       "sources": [
@@ -12,6 +13,7 @@
       "landmarkIds": null
     },
     "left-ankle": {
+      "motionSupported": true,
       "side": "left",
       "manifest": "atlas-ankle-left",
       "sources": [
@@ -21,6 +23,7 @@
       "landmarkIds": null
     },
     "right-knee": {
+      "motionSupported": false,
       "side": "right",
       "manifest": null,
       "sources": [
@@ -45,6 +48,7 @@
       }
     },
     "right-hip": {
+      "motionSupported": false,
       "side": "right",
       "manifest": null,
       "sources": [
@@ -62,6 +66,7 @@
       }
     },
     "spine-trunk": {
+      "motionSupported": false,
       "side": "mixed",
       "manifest": null,
       "sources": [
@@ -83,6 +88,7 @@
       ]
     },
     "right-shoulder": {
+      "motionSupported": false,
       "side": "mixed",
       "manifest": null,
       "sources": [
@@ -104,6 +110,7 @@
       ]
     },
     "right-elbow": {
+      "motionSupported": false,
       "side": "right",
       "manifest": null,
       "sources": [
@@ -139,6 +146,7 @@
       }
     },
     "right-hand": {
+      "motionSupported": false,
       "side": "right",
       "manifest": null,
       "sources": [
@@ -153,6 +161,7 @@
       "landmarks": {}
     },
     "head-neck": {
+      "motionSupported": false,
       "side": "mixed",
       "manifest": null,
       "sources": [

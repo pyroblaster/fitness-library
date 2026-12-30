@@ -274,3 +274,7 @@ Only positive IP flexion uses the FHL drawing on each foot. The existing regiona
 ### Task 26 - FHL attachment and route
 
 For FHL IP flexion only, the smallest anterior coordinate of the distal phalanx in the neutral pack sets the end of the bend transition. Beyond that plane the native tendon end rotates rigidly with the phalanx. Preserve the source gap. A replacement pack must pass the bilateral surface checks before reuse.
+
+### Task 27 - Regional movement definitions
+
+Each region declares motionSupported as a boolean. Only right-ankle and left-ankle opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.

@@ -84,6 +84,9 @@ def validate(db, manifests, exercises):
         assert entry['side'] in {'left', 'right', 'midline', 'mixed'}
         assert entry['attachmentScope'] == 'bone-only' and entry['landmarkIds'] is None
         assert identifiers(entry['sources'], sources.keys(), region)
+        assert type(entry['motionSupported']) is bool, region
+        if entry['motionSupported']:
+            assert entry['manifest'] and any(m['region']==region for m in db['movements']), region
         if entry['manifest'] is None:
             continue
         assert re.fullmatch('atlas-[a-z0-9-]+', entry['manifest']), region
@@ -178,6 +181,7 @@ def validate(db, manifests, exercises):
                    'ip-flex':'flexion', 'ip-extend':'extension'}
     for movement in db['movements']:
         key, joint = movement['id'], movement['joint']
+        assert regions[movement['region']]['motionSupported'] is True, key
         assert re.fullmatch('[a-z][a-z0-9-]*', key) and key not in move_ids and key not in graph, key
         move_ids.add(key)
         assert graph[joint]['type'] == 'joint' and graph[joint]['region'] == movement['region'], key
@@ -217,7 +221,7 @@ def validate(db, manifests, exercises):
 def check_fixtures(data, assets, exercises):
     # Synthetic copies exist only in this test. They exercise another region without a mesh.
     example = copy.deepcopy(data)
-    example['regions']['test-region'] = dict(example['regions']['right-ankle'], manifest=None, side='mixed')
+    example['regions']['test-region'] = dict(example['regions']['right-ankle'], manifest=None, side='mixed', motionSupported=False)
     nodes = example['structures']
     for side, other in [('left', 'right'), ('right', 'left')]:
         nodes[side] = dict(nodes['fhl'], id=side, region='test-region', side=side,
@@ -344,6 +348,7 @@ if __name__ == '__main__':
             assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
     assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
 
+    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle'}
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
     assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},

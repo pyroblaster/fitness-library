@@ -166,3 +166,7 @@ Open [FHL](https://pyroblaster.github.io/fitness-library/#groups/functional/fhl)
 ### Task 26 - FHL attachment and route
 
 In the [FHL tendon profile](https://pyroblaster.github.io/fitness-library/#groups/functional/fhlT), compare the neutral and flexed positions with the slider. The plantar tendon end turns with the distal phalanx. The native mesh shows the insertion region only.
+
+### Task 27 - Regional movement definitions
+
+The regional player shares playback controls for [isolated hallux IP flexion](https://pyroblaster.github.io/fitness-library/#groups/functional/fhl) and [hindfoot inversion](https://pyroblaster.github.io/fitness-library/#groups/functional/hindfoot). The remaining regions have reference profiles only.

@@ -153,7 +153,7 @@ const functionalAtlas=(()=>{
         ].join('<br>'));
       }else field('rom','Passive range of motion',unknown);
       field('active','Active range of motion',unknown);
-      if(!moves.length||moves.some(m=>!m.rig))field('illustration','Animation limits',L('No regional animation available.'));
+      if(!moves.length||moves.some(m=>!motionPose.regionalMovement(db,m).supported))field('illustration','Animation limits',L('No regional animation available.'));
       else field('illustration','Animation limits',moves.map(m=>safe(local(m.name))+' · '+
         (Number.isFinite(m.illustration)?Math.abs(m.illustration)+'°':unknown)).join('<br>')+
         '<br>'+L('Illustration only. These angles do not measure joint mobility.'));
@@ -335,7 +335,12 @@ const functionalAtlas=(()=>{
     const region=requested?.region||db.region;
     const side=db.regions[region].side,left=side==='left',sign=left?-1:1;
     const keyOf=id=>left?db.structures[id].derivedFrom:id;
-    const graph=db.structures,moves=db.movements.filter(m=>m.region===region);
+    const graph=db.structures,moves=db.movements.filter(m=>m.region===region&&motionPose.regionalMovement(db,m).supported);
+    if(!moves.length){
+      root.innerHTML='<p role="status">'+L('No regional animation available.')+'</p><a href="#groups/functional">'+L('Foot & ankle')+'</a>';
+      return;
+    }
+    const {controls}=motionPose.regionalMovement(db,moves[0]);
     const items=Object.values(graph).filter(p=>p.region===region);
     const name=id=>safe(local(graph[id].name));
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
@@ -344,7 +349,7 @@ const functionalAtlas=(()=>{
     const refs=keys=>citations(db,keys);
     // Language changes remount the same route. Only carry stable IDs into the new graph.
     const previous=active;
-    const state={route:location.hash,graph,side,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
+    const state={route:location.hash,graph,side,controls,view:{},phase:0,layers:{bone:1,muscle:.55,tendon:1,ligament:1}};
     active=state;
     const layers=Object.keys(state.layers);
     root.innerHTML=`<section class="fa-region">
@@ -367,8 +372,8 @@ const functionalAtlas=(()=>{
       <label><input id="fa-browse" type="checkbox"> ${L('Browse by movement')}</label>
       <select aria-label="${L('Movement')}" id="fa-motion">${moves.map(m=>option(m.id,name(m.joint)+' · '+local(m.name))).join('')}</select>
       <div class="fa-tools"><button id="fa-play">${L('Play')}</button>
-      <select id="fa-speed" aria-label="${L('Speed')}">${[.5,1,1.5,2].map(n=>option(n,n+'×')).join('')}</select>
-      <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="100" value="0"></label></div>
+      <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
+      <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>
       </div></div>
       <div class="fa-tools"><button id="fa-focus">${L('Focus')}</button><button id="fa-sole">${L('Sole')}</button>
       <button id="fa-reset">${L('Reset view')}</button><button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
@@ -407,12 +412,12 @@ const functionalAtlas=(()=>{
     signal.addEventListener('abort',pause);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
     function update(){
-      phase.value=Math.round(state.phase*100);
-      q('#fa-angle').value=Math.round(Math.abs(state.move.illustration)*state.phase)+'°';
+      phase.value=Math.round(state.phase*controls.steps);
+      q('#fa-angle').value=Math.round(Math.abs(controls.angle(state.move,state.phase)))+'°';
       scene?.refresh();
     }
     function tick(now){
-      state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/1800;
+      state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/controls.duration;
       last=now;
       if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
       update();frame=requestAnimationFrame(tick);
@@ -421,7 +426,7 @@ const functionalAtlas=(()=>{
       if(frame)return pause();
       play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
     };
-    phase.oninput=()=>{pause();state.phase=phase.value/100;direction=state.phase===1?-1:1;update();};
+    phase.oninput=()=>{pause();state.phase=phase.value/controls.steps;direction=state.phase===1?-1:1;update();};
     const browse=q('#fa-browse');
     const actionsByStructure=new Map(items.map(p=>[p.id,new Set((p.actions||[]).map(a=>a.movement))]));
     function select(id,requested){

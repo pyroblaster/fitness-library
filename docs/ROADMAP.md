@@ -249,3 +249,7 @@ One FHL flexion illustration uses the existing ankle packs and phase control. An
 ### Task 26 - FHL attachment and route
 
 FHL IP flexion checks cover the fibular shaft, posterior ankle, calcaneal shelf, paired sesamoids and plantar distal base on each side. The next dependency for finer placement is a source-labelled footprint and tendon guide landmarks registered to the regional surfaces.
+
+### Task 27 - Regional movement definitions
+
+Only the bilateral ankle packs support playback. Isolated IP flexion and hindfoot inversion exercise the shared interface. The next region needs a verified parts manifest, joint-specific anchors, axes, bone masks and tissue bindings with neutral and end-frame checks before enabling playback.

@@ -150,6 +150,47 @@ try:
         page.evaluate("""async()=>{
           const mesh=await functionalScene.asset(),rig=motionPose.footRig(mesh.parts,mesh.points.slice());
           const db=await loadJSON('functional-atlas');
+          const ip=db.movements.find(m=>m.id==='ip-flex');
+          for(const bad of [{...ip,rig:'mtp'},{...ip,rig:'left-ip'},{...ip,illustration:null},
+                            {...ip,region:'right-knee',joint:'knee',rig:'knee'}]){
+            if(motionPose.regionalMovement(db,bad).supported)throw Error('Unsupported motion exposed');
+          }
+          const disabled={...db,regions:{...db.regions,[ip.region]:{...db.regions[ip.region],motionSupported:false}}};
+          if(motionPose.regionalMovement(disabled,ip).supported)throw Error('Regional opt-out ignored');
+          for(const m of db.movements){
+            const resolved=motionPose.regionalMovement(db,m);
+            if(!resolved.supported)throw Error('Missing binding '+m.id);
+            const {binding,controls}=resolved;
+            if(controls.angle(m,0)!==0||controls.angle(m,1)!==m.illustration||
+               controls.steps!==Number(document.querySelector('#fa-phase').max)||
+               String(controls.speeds)!==Array.from(document.querySelector('#fa-speed').options,o=>o.value).join())
+              throw Error('Playback contract '+m.id);
+            if(!['ip-flex','invert'].includes(m.derivedFrom||m.id))continue;
+            const prefix=m.region==='left-ankle'?'left-':'';
+            const localMesh=await functionalScene.asset(prefix?'left':'right');
+            const localRig=motionPose.footRig(localMesh.parts,localMesh.points.slice(),prefix?'left':'right');
+            const at=phase=>localRig.deform(binding.joint,controls.angle(m,phase)).slice();
+            const base=at(0),half=at(.5),end=at(1);
+            const toe=(m.derivedFrom||m.id)==='ip-flex';
+            const sign=prefix?-1:1;
+            const axis=toe?[1,0,0]:[.34,sign*.62,sign*.78];
+            const pivot=toe?[-sign*.079,.016,.110]:[-sign*.077,.055,-.05];
+            const len=Math.hypot(...axis);
+            if(axis.some((v,i)=>Math.abs(v/len-binding.axis[i])>1e-8||binding.anchor[i]!==pivot[i]))
+              throw Error('Regional axis or anchor '+m.id);
+            for(const p of localMesh.parts){
+              const key=p.id.slice(prefix.length),isBone=db.structures[p.id].type==='bone';
+              const changed=v=>v.subarray(3*p.first,3*(p.first+p.size)).some((x,i)=>Math.abs(x-base[3*p.first+i])>1e-7);
+              if(isBone){
+                const moving=toe?key==='distal':!['talus','femur','tibia','fibula'].includes(key);
+                if(binding.boneMoves(key)!==moving||changed(half)!==moving||changed(end)!==moving)
+                  throw Error('Regional bone mask '+m.id+' '+key);
+              }else if(!toe&&(key==='atfl'||p.source.startsWith('Posterior tibiotalar'))&&changed(end)){
+                throw Error('Hindfoot restraint moved '+m.id);
+              }
+            }
+            if(!at(0).every((v,i)=>v===base[i]))throw Error('Regional reset '+m.id);
+          }
           const neutral=rig.deform('ankle',0).slice();
           for(const m of db.movements.filter(m=>m.region===db.region)){
             const v=rig.deform(m.rig,m.illustration);
