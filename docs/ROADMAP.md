@@ -252,4 +252,8 @@ FHL IP flexion checks cover the fibular shaft, posterior ankle, calcaneal shelf,
 
 ### Task 27 - Regional movement definitions
 
-Only the bilateral ankle packs support playback. Isolated IP flexion and hindfoot inversion exercise the shared interface. The next region needs a verified parts manifest, joint-specific anchors, axes, bone masks and tissue bindings with neutral and end-frame checks before enabling playback.
+The bilateral ankle packs established shared playback. Isolated IP flexion and hindfoot inversion exercise the shared interface. The next region needs a verified parts manifest, joint-specific anchors, axes, bone masks and tissue bindings with neutral and end-frame checks before enabling playback.
+
+### Right knee - Task 28
+
+Right knee flexion and extension share regional playback and both rendering paths. A verified patellofemoral trajectory and native extensor attachments are prerequisites for patellar tracking. MCL, patellar tendon and quadriceps tendon surfaces remain unmapped.

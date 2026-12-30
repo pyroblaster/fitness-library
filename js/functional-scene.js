@@ -15,8 +15,9 @@ const functionalScene=(()=>{
     return {...manifest,points,faces};
   }
   function asset(side='right'){
-    const key=side==='left'?'atlas-ankle-left':'atlas-ankle';
-    if(!regional.has(key))regional.set(key,load(key,side+'-ankle').catch(error=>{
+    const region=side==='right-knee'?side:side+'-ankle';
+    const key=region==='right-knee'?'atlas-knee':side==='left'?'atlas-ankle-left':'atlas-ankle';
+    if(!regional.has(key))regional.set(key,load(key,region).catch(error=>{
       regional.delete(key);
       throw error;
     }));
@@ -99,7 +100,8 @@ const functionalScene=(()=>{
   }
   const palette={bone:[.90,.84,.72],muscle:[.77,.28,.21],tendon:[1,.79,.43],ligament:[.63,.47,.91],prime:[.69,.99,.17],assist:[.24,.75,1],opposing:[1,.49,.5],passive:[.8,.56,1],support:[.87,.85,.77],transfer:[1,.77,.24]};
   async function mount(host,state,onPick,signal,fallback){
-    const mesh=await asset(state.side);
+    const knee=state.move?.region==='right-knee';
+    const mesh=await asset(knee?'right-knee':state.side);
     if(signal.aborted)return;
     if(state.side==='left'){
       // Bind only the verified per-surface IDs, including grouped calf and ligament parts.
@@ -115,7 +117,7 @@ const functionalScene=(()=>{
       if(expected.size)throw Error('Incomplete left regional mesh');
     }
     const points=mesh.points.slice(),projected=new Float32Array(points.length);
-    const rig=motionPose.footRig(mesh.parts,points,state.side);
+    const rig=knee?motionPose.kneeRig(mesh.parts,points):motionPose.footRig(mesh.parts,points,state.side);
     let canvas,engine,visible=[],drag,frame=0;
     const view=state.view;
     function create(software){
@@ -187,7 +189,8 @@ const functionalScene=(()=>{
       const joint=state.graph[state.selected],marked=joint.type==='joint'?joint.bones:[joint.id];
       for(const part of mesh.parts){
         const type=state.graph[part.id].type,role=state.roles[part.id],highlight=marked.includes(part.id);
-        const opacity=state.layers[type];
+        // Tracking of the patella is outside this single tibiofemoral illustration.
+        const opacity=state.layers[part.id==='patella'?'reference':type];
         if(!opacity||state.solo&&!state.context.has(part.id))continue;
         // A selected structure is shown in a separate depth pass, like the full atlas.
         const priority=highlight?3:state.path.has(part.id)?2:opacity<1?1:0;
@@ -202,7 +205,7 @@ const functionalScene=(()=>{
     }
     function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
     function zoom(factor){view.zoom=Math.max(.35,Math.min(8,view.zoom*factor));refresh();}
-    function reset(){Object.assign(view,{center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24});refresh();}
+    function reset(){Object.assign(view,knee?{center:[-.083,.435,-.032],span:.36,zoom:1,yaw:-1.23,tilt:.11}:{center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24});refresh();}
     function fit(ids){
       const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
       const pose=rig.deform(state.move.rig,state.controls.angle(state.move,state.phase));

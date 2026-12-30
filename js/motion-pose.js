@@ -2239,10 +2239,66 @@ const motionPose=(()=>{
       joint('ip',hinge,id=>id==='distal',hallux,true)
     ]);
   }
+  // S2b/S3b: illustrative open-chain knee. +X is medial, +Z anterior.
+  // Teaching axis near the distal condyles of this pack, not a measured centre.
+  const kneeDefinition=regionDefinition({knee:[-.083,.455,-.032]},{
+    ...regionalControls,
+    angle:(move,phase)=>move.illustration*(move.id==='knee-extend'?1-phase:phase)
+  },[{
+    joint:'knee',axis:[1,0,0],boneMoves:id=>id!=='femur'&&id!=='patella',
+    tissue:part=>({acl:'tibia',pcl:'tibia',lcl:'fibula'})[part.id]
+  }]);
+  function kneeRig(parts,base){
+    const binding=kneeDefinition.joints.get('knee'),lookup=new Map(parts.map(p=>[p.id,p]));
+    const out=base.slice(),weights=new Float32Array(base.length/3);
+    const [,py,pz]=binding.anchor;
+    const [axisX]=binding.axis;
+    function near(i,bone){
+      for(let j=3*bone.first;j<3*(bone.first+bone.size);j+=3){
+        if(Math.abs(base[j+1]-base[i+1])>.003)continue;
+        if((base[j]-base[i])**2+(base[j+1]-base[i+1])**2+(base[j+2]-base[i+2])**2<.003**2)return true;
+      }
+      return false;
+    }
+    for(const part of parts){
+      const target=binding.tissue(part);
+      if(!target){
+        if(binding.boneMoves(part.id))weights.fill(1,part.first,part.first+part.size);
+        continue;
+      }
+      // Pin the original end patches to their named bones. The 3 mm sampling
+      // neighbourhood is a pack filter, not an anatomical attachment boundary.
+      let upper=Infinity,lower=-Infinity;
+      for(let i=part.first;i<part.first+part.size;i++){
+        const j=3*i;
+        if(near(j,lookup.get('femur')))upper=Math.min(upper,base[j+1]);
+        if(near(j,lookup.get(target)))lower=Math.max(lower,base[j+1]);
+      }
+      if(!(Number.isFinite(upper)&&Number.isFinite(lower)&&upper>lower))throw Error('Knee attachment: '+part.id);
+      for(let i=part.first;i<part.first+part.size;i++)weights[i]=smooth((upper-base[3*i+1])/(upper-lower));
+    }
+    function deform(joint,degrees){
+      if(joint!==binding.joint||!Number.isFinite(degrees))throw Error('Invalid knee binding');
+      out.set(base);
+      if(!degrees)return out;
+      const c=cos(rad(degrees)),s=axisX*sin(rad(degrees));
+      for(let i=0;i<weights.length;i++){
+        const w=weights[i];
+        if(!w)continue;
+        const j=3*i,y=base[j+1]-py,z=base[j+2]-pz;
+        out[j+1]+=w*((c-1)*y-s*z);
+        out[j+2]+=w*(s*y+(c-1)*z);
+      }
+      return out;
+    }
+    return {deform,anchors:kneeDefinition.anchors};
+  }
   const regionalDefinitions=new Map([['right-ankle',footDefinition('right')],['left-ankle',footDefinition('left')]]);
+  regionalDefinitions.set('right-knee',kneeDefinition);
   function regionalMovement(db,move){
     const region=db.regions[move.region],definition=regionalDefinitions.get(move.region);
     const binding=definition?.joints.get(move.rig);
+    if(move.region==='right-knee'&&!['knee-flex','knee-extend'].includes(move.id))return {supported:false};
     if(region?.motionSupported!==true||!binding||binding.joint!==move.joint||
        db.structures[move.joint]?.region!==move.region||!Number.isFinite(move.illustration)){
       return {supported:false};
@@ -2314,6 +2370,7 @@ const motionPose=(()=>{
     return {deform,anchors:pivots};
   }
   pose.regionalMovement=regionalMovement;
+  pose.kneeRig=kneeRig;
   pose.footRig=footRig;
   return pose;
 })();

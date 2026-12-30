@@ -152,7 +152,7 @@ try:
           const db=await loadJSON('functional-atlas');
           const ip=db.movements.find(m=>m.id==='ip-flex');
           for(const bad of [{...ip,rig:'mtp'},{...ip,rig:'left-ip'},{...ip,illustration:null},
-                            {...ip,region:'right-knee',joint:'knee',rig:'knee'}]){
+                            {...ip,region:'right-knee',joint:'knee',rig:'knee'},{...ip,region:'right-hip',joint:'hip',rig:'hip'}]){
             if(motionPose.regionalMovement(db,bad).supported)throw Error('Unsupported motion exposed');
           }
           const disabled={...db,regions:{...db.regions,[ip.region]:{...db.regions[ip.region],motionSupported:false}}};
@@ -161,7 +161,8 @@ try:
             const resolved=motionPose.regionalMovement(db,m);
             if(!resolved.supported)throw Error('Missing binding '+m.id);
             const {binding,controls}=resolved;
-            if(controls.angle(m,0)!==0||controls.angle(m,1)!==m.illustration||
+            const reverse=m.id==='knee-extend';
+            if(controls.angle(m,reverse?1:0)!==0||controls.angle(m,reverse?0:1)!==m.illustration||
                controls.steps!==Number(document.querySelector('#fa-phase').max)||
                String(controls.speeds)!==Array.from(document.querySelector('#fa-speed').options,o=>o.value).join())
               throw Error('Playback contract '+m.id);
@@ -824,7 +825,72 @@ try:
         page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['knee']['name']['en'])
         page.wait_for_selector('#fa-profile [data-field=passive]')
         assert page.locator('#fa-list option').count()==9
-        assert not page.locator('#fa-play,#fa-host canvas').count()
+        def check_knee(lang):
+            page.wait_for_selector('#fa-knee canvas')
+            assert page.locator('#fa-motion option').count()==2
+            assert page.inner_text('#fa-knee-action')==next(m['description'][lang] for m in catalogue['movements'] if m['id']=='knee-flex')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.select_option('#fa-speed','1.5')
+            page.click('#fa-play')
+            page.wait_for_function("()=>Number(document.querySelector('#fa-phase').value)>0")
+            page.click('#fa-play')
+            page.locator('#fa-phase').press('End')
+            assert page.inner_text('#fa-angle')=='32°'
+            page.select_option('#fa-motion','knee-extend')
+            assert page.inner_text('#fa-angle')=='32°'
+            page.locator('#fa-phase').press('End')
+            assert page.inner_text('#fa-angle')=='0°'
+            page.locator('#fa-host canvas').press('ArrowRight')
+            for layer in ['ligament','bone','reference']:
+                page.locator('[data-layer="'+layer+'"]').press('Space')
+                page.locator('[data-layer="'+layer+'"]').press('Space')
+            page.locator('[data-alpha="bone"]').press('Home')
+            assert not page.locator('[data-layer="bone"]').is_checked()
+            page.locator('[data-alpha="bone"]').press('End')
+            assert page.locator('[data-layer="bone"]').is_checked()
+            page.click('#fa-focus')
+            page.click('#fa-reset')
+            assert page.input_value('#fa-phase')=='0'
+            page.select_option('#fa-motion','knee-flex')
+        check_knee('en')
+        page.evaluate('''async()=>{
+          const mesh=await functionalScene.asset('right-knee');
+          const rig=motionPose.kneeRig(mesh.parts,mesh.points.slice());
+          const db=await loadJSON('functional-atlas');
+          const moves=db.movements.filter(m=>m.region==='right-knee');
+          const at=(m,x)=>rig.deform(m.rig,motionPose.regionalMovement(db,m).controls.angle(m,x)).slice();
+          const [flex,extend]=['knee-flex','knee-extend'].map(id=>moves.find(m=>m.id===id));
+          const base=mesh.points,parts=Object.fromEntries(mesh.parts.map(p=>[p.id,p]));
+          const vertices=id=>Array.from({length:parts[id].size},(_,i)=>3*(parts[id].first+i));
+          const [x,y,z]=rig.anchors.knee;
+          if(x!==-.083||y!==.455||z!==-.032)throw Error('Knee hinge drift');
+          const distance=(i,j)=>Math.hypot(base[i]-base[j],base[i+1]-base[j+1],base[i+2]-base[j+2]);
+          const held=[];
+          for(const key of ['acl','pcl','lcl']){
+            for(const bone of db.structures[key].attachmentBones){
+              const points=vertices(bone);
+              const contacts=vertices(key).filter(i=>points.some(j=>distance(i,j)<.003));
+              if(!contacts.length)throw Error('No native end '+key+bone);
+              for(const i of contacts)held.push([i,bone==='femur']);
+            }
+          }
+          for(const phase of [0,.25,.5,.75,1]){
+            const a=at(flex,phase),b=at(extend,1-phase);
+            if(!a.every((v,i)=>Number.isFinite(v)&&v===b[i]&&(phase||v===base[i])))throw Error('Knee reverse');
+            const t=phase*32*Math.PI/180;
+            function verify(i,fixed){
+              const h=base[i+1]-y,d=base[i+2]-z;
+              const Y=fixed?base[i+1]:y+Math.cos(t)*h-Math.sin(t)*d;
+              const Z=fixed?base[i+2]:z+Math.sin(t)*h+Math.cos(t)*d;
+              if(a[i]!==base[i]||Math.hypot(a[i+1]-Y,a[i+2]-Z)>1e-7)throw Error('Knee block drift '+i);
+            }
+            for(const part of mesh.parts)if(db.structures[part.id].type==='bone'){
+              for(const i of vertices(part.id))verify(i,['femur','patella'].includes(part.id));
+            }
+            for(const [i,fixed] of held)verify(i,fixed);
+          }
+          if(!at(flex,0).every((v,i)=>v===base[i]))throw Error('Knee reset');
+        }''')
         assert 'hamstring' in page.inner_text('[data-field=flexion]+dd').lower()
         assert 'quadriceps' in page.inner_text('[data-field=extension]+dd').lower()
         assert 'cruciate' in page.inner_text('[data-field=passive]+dd').lower()
@@ -835,7 +901,10 @@ try:
             page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=p['name']['en'])
             assert p['name']['latin'] in page.inner_text('#fa-profile')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            assert not page.locator('#fa-host canvas').count()
+            if key=='knee':
+                page.wait_for_selector('#fa-knee canvas')
+            else:
+                assert not page.locator('#fa-host canvas').count()
             assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][src][1]+'"]').count() for src in p['sources'])
         page.select_option('#fa-list','acl')
         page.wait_for_selector('#fa-profile [data-field=restraint]')
@@ -846,6 +915,7 @@ try:
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['knee']['name']['hr'])
+        check_knee('hr')
         assert graph['knee']['flexion']['hr'] in page.inner_text('[data-field=flexion]+dd')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert page.inner_text('#fa-profile h2')==graph['knee']['name']['hr']

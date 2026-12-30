@@ -23,9 +23,9 @@
       "landmarkIds": null
     },
     "right-knee": {
-      "motionSupported": false,
+      "motionSupported": true,
       "side": "right",
-      "manifest": null,
+      "manifest": "atlas-knee",
       "sources": [
         "S2b",
         "S3b"
@@ -12927,6 +12927,72 @@
         "toe"
       ],
       "region": "right-ankle",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "knee-flex",
+      "name": {
+        "en": "Knee flexion",
+        "hr": "Fleksija koljena"
+      },
+      "joint": "knee",
+      "term": "flexion",
+      "animation": "right.knee-flex",
+      "rig": "knee",
+      "illustration": 32,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The femur stays fixed. The tibia, fibula and foot rotate together backward.",
+        "hr": "Bedrena kost miruje. Goljenična kost, lisna kost i stopalo zajedno se okreću unatrag."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "S2b",
+        "S3b"
+      ],
+      "region": "right-knee",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "knee-extend",
+      "name": {
+        "en": "Knee extension",
+        "hr": "Ekstenzija koljena"
+      },
+      "joint": "knee",
+      "term": "extension",
+      "animation": "right.knee-extend",
+      "rig": "knee",
+      "illustration": 32,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The femur stays fixed. The tibia, fibula and foot rotate together back to the starting position.",
+        "hr": "Bedrena kost miruje. Goljenična kost, lisna kost i stopalo zajedno se okreću natrag u početni položaj."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "S2b",
+        "S3b"
+      ],
+      "region": "right-knee",
       "review": "pending-independent-review",
       "reviewed": null
     },

@@ -65,3 +65,9 @@
 .fa-rom :is(th,td) {padding:.35rem .15rem;border-bottom:1px solid var(--line);text-align:end}
 .fa-rom tr>:first-child {text-align:start}
 .fa-record details:has(.fa-rom) summary {cursor:pointer;padding-block:.65rem;color:var(--accent)}
+
+#fa-knee {margin-block:1rem}
+#fa-knee fieldset {grid-template-columns:1fr}
+#fa-knee fieldset>div {display:grid;grid-template-columns:1fr minmax(65px,40%);gap:.45rem;align-items:center}
+#fa-knee fieldset label {display:flex;align-items:center;gap:.45rem}
+#fa-knee .fa-tools button {min-width:42px}

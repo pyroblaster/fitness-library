@@ -284,7 +284,7 @@ const functionalAtlas=(()=>{
       directoryProfile(host,db,selectedProfile);
     }
   }
-  // Source-only regions share a reader without starting a movement scene.
+  // Keep the profile directory and mount a regional stage only for an available joint.
   const readers={
     'right-knee':{heading:'Right knee',list:'Knee profiles',home:'knee'},
     'right-hip':{heading:'Right hip and pelvis',list:'Hip profiles',home:'hip'},
@@ -294,6 +294,116 @@ const functionalAtlas=(()=>{
     'right-elbow':{heading:'Right elbow and forearm',list:'Elbow and forearm profiles',home:'elbow'},
     'right-shoulder':{heading:'Right shoulder and girdle',list:'Shoulder profiles',home:'glenohumeral'}
   };
+  function playTools(controls,L,option){
+    return `<div class="fa-tools"><button id="fa-play">${L('Play')}</button>
+      <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
+      <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
+  }
+  function playback(q,state,signal,refresh){
+    const {controls}=state;
+    const phase=q('#fa-phase'),play=q('#fa-play'),L=label;
+    let frame,last,direction=1;
+    function pause(){
+      cancelAnimationFrame(frame);frame=0;play.textContent=L('Play');
+    }
+    signal.addEventListener('abort',pause);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
+    function update(){
+      phase.value=Math.round(state.phase*controls.steps);
+      const angle=Math.round(Math.abs(controls.angle(state.move,state.phase)))+'°';
+      q('#fa-angle').value=angle;
+      phase.setAttribute('aria-valuetext',phase.value+'% · '+angle);
+      refresh();
+    }
+    function tick(now){
+      state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/controls.duration;
+      last=now;
+      if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
+      update();frame=requestAnimationFrame(tick);
+    }
+    play.onclick=()=>{
+      if(frame)return pause();
+      play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
+    };
+    phase.oninput=()=>{pause();state.phase=phase.value/controls.steps;direction=state.phase===1?-1:1;update();};
+    function restart(){pause();state.phase=0;direction=1;}
+    return {pause,update,restart};
+  }
+
+  async function kneePlayer(root,db,signal){
+    const L=label,q=sel=>root.querySelector(sel);
+    const moves=db.movements.filter(m=>m.region==='right-knee'&&motionPose.regionalMovement(db,m).supported);
+    if(!moves.length){root.textContent=L('No regional animation available.');return;}
+    const {controls}=motionPose.regionalMovement(db,moves[0]);
+    const state={side:db.regions[moves[0].region].side,graph:db.structures,controls,move:moves[0],phase:0,view:{},
+      selected:'femur',roles:{},path:new Set(),layers:{bone:1,ligament:1,reference:0}};
+    const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
+    root.innerHTML=`<div class="fa-stage">
+      <div id="fa-host" data-label="${L('Rotate with arrows or drag')}"><small></small></div>
+      <div class="fa-controls">
+        <select id="fa-motion" aria-label="${L('Movement')}">${moves.map(m=>option(m.id,safe(m.name[language]))).join('')}</select>
+        ${playTools(controls,L,option)}
+      </div></div>
+      <div>
+        <strong>${L('Illustrative hinge · right knee')}</strong>
+        <p id="fa-knee-action"></p>
+        <p>${L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
+        <p>${L('Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.')}</p>
+        <div class="fa-tools"><button id="fa-reset">${L('Reset view')}</button>
+          <button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
+          <button id="fa-focus">${L('Whole leg')}</button></div>
+        <fieldset><legend>${L('Layers')} · ${L('Opacity')}</legend>
+          ${Object.entries(state.layers).map(([key,v])=>{
+            const title=key==='reference'?L('Patella at neutral'):L(key);
+            return `<div><label><input type="checkbox" ${v?'checked':''} data-layer="${key}">${title}</label>
+              <input type="range" min="0" max="100" value="${v*100}" data-alpha="${key}" aria-label="${title} · ${L('Opacity')}"></div>`;
+          }).join('')}
+        </fieldset>
+        <p>${L('ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.')}</p>
+        <output id="fa-knee-picked"></output>
+        <p>${citations(db,moves[0].sources)}</p>
+        <p><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a></p>
+      </div>`;
+    let scene;
+    const {restart,update}=playback(q,state,signal,()=>scene?.refresh());
+    const pick=id=>{
+      state.selected=id;
+      q('#fa-knee-picked').textContent=L('Selected')+' · '+db.structures[id].name[language];
+      scene?.refresh();
+    };
+    function changeKneeMove(id){
+      restart();
+      state.move=moves.find(m=>m.id===id);
+      q('#fa-knee-action').textContent=state.move.description[language];
+      update();
+    };
+    q('#fa-motion').onchange=e=>changeKneeMove(e.target.value);
+    changeKneeMove(state.move.id);
+    pick('femur');
+    const host=q('#fa-host');
+    try{
+      scene=await functionalScene.mount(host,state,pick,signal,()=>host.querySelector('small').textContent=L('2D projection'));
+      if(signal.aborted)return;
+      setupAnatomyViewport(q('.fa-stage'),scene.zoom);
+      q('#fa-reset').onclick=()=>{restart();scene.reset();update();};
+      q('#fa-in').onclick=()=>scene.zoom(1.2);
+      q('#fa-out').onclick=()=>scene.zoom(1/1.2);
+      q('#fa-focus').onclick=()=>scene.fit(['femur','tibia','fibula','heel','distal']);
+      for(const key of Object.keys(state.layers)){
+        const box=q('[data-layer="'+key+'"]'),slider=q('[data-alpha="'+key+'"]');
+        box.onchange=()=>{
+          if(box.checked&&!Number(slider.value))slider.value=100;
+          state.layers[key]=box.checked?slider.value/100:0;scene.refresh();
+        };
+        slider.oninput=()=>{box.checked=slider.value>0;box.onchange();};
+      }
+    }catch(error){
+      if(signal.aborted)return;
+      restart();q('.fa-stage').textContent=L('Model unavailable');
+      root.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);
+      console.error(error);
+    }
+  }
   function regionalProfile(root,db,p){
     const L=label,local=v=>safe(v[language]);
     const reader=readers[p.region],joint=db.structures[reader.home];
@@ -305,12 +415,15 @@ const functionalAtlas=(()=>{
       <a href="#groups/functional">${L('Foot & ankle')}</a></div>
       <h1>${L(reader.heading)}</h1>
       <label>${L(reader.list)}<select id="fa-list">${options}</select></label>
+      ${p.id==='knee'&&db.regions[p.region].motionSupported?'<div class="fa-grid" id="fa-knee"></div>':''}
       <article id="fa-profile"><small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
         <h2 tabindex="-1">${local(p.name)}</h2>
         ${!joint||p===joint?'':profileLink(joint)}
         ${profileFields(db,p,id=>profileLink(db.structures[id]))}
         ${profileSources(db,p)}
       </article></section>`;
+    const player=root.querySelector('#fa-knee');
+    if(player)kneePlayer(player,db,controller.signal);
     root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
     root.querySelector('#fa-back').onclick=()=>{explore.detailed=true;};
   }
@@ -371,9 +484,7 @@ const functionalAtlas=(()=>{
       <div class="fa-controls">
       <label><input id="fa-browse" type="checkbox"> ${L('Browse by movement')}</label>
       <select aria-label="${L('Movement')}" id="fa-motion">${moves.map(m=>option(m.id,name(m.joint)+' · '+local(m.name))).join('')}</select>
-      <div class="fa-tools"><button id="fa-play">${L('Play')}</button>
-      <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
-      <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>
+${playTools(controls,L,option)}
       </div></div>
       <div class="fa-tools"><button id="fa-focus">${L('Focus')}</button><button id="fa-sole">${L('Sole')}</button>
       <button id="fa-reset">${L('Reset view')}</button><button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
@@ -384,7 +495,7 @@ const functionalAtlas=(()=>{
       </div><article id="fa-profile"></article></div>
       <hr><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
       </section>`;
-    const q=s=>root.querySelector(s),list=q('#fa-list'),phase=q('#fa-phase'),play=q('#fa-play'),motion=q('#fa-motion');
+    const q=s=>root.querySelector(s),list=q('#fa-list'),motion=q('#fa-motion');
     q('#fa-back').onclick=()=>{explore.detailed=true;};
     root.querySelector('.fa-tools a').onclick=()=>{explore.detailed=false;};
     function filter(){
@@ -405,28 +516,8 @@ const functionalAtlas=(()=>{
       if(first){select(first.id);if(scene)camera();}
     };
     list.onchange=()=>{select(list.value);if(scene)camera();};
-    let scene,frame,last,direction=1;
-    function pause(){
-      cancelAnimationFrame(frame);frame=0;play.textContent=L('Play');
-    }
-    signal.addEventListener('abort',pause);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
-    function update(){
-      phase.value=Math.round(state.phase*controls.steps);
-      q('#fa-angle').value=Math.round(Math.abs(controls.angle(state.move,state.phase)))+'°';
-      scene?.refresh();
-    }
-    function tick(now){
-      state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/controls.duration;
-      last=now;
-      if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
-      update();frame=requestAnimationFrame(tick);
-    }
-    play.onclick=()=>{
-      if(frame)return pause();
-      play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
-    };
-    phase.oninput=()=>{pause();state.phase=phase.value/controls.steps;direction=state.phase===1?-1:1;update();};
+    let scene;
+    const {pause,update,restart}=playback(q,state,signal,()=>scene?.refresh());
     const browse=q('#fa-browse');
     const actionsByStructure=new Map(items.map(p=>[p.id,new Set((p.actions||[]).map(a=>a.movement))]));
     function select(id,requested){
@@ -438,7 +529,7 @@ const functionalAtlas=(()=>{
       const supported=m=>m.joint===id||actionsByStructure.get(id).has(m.id);
       const preferred={fhl:'ip-flex',fhlT:'ip-flex',ehl:'ip-extend',ehlT:'ip-extend',cfl:'dorsi',deltoid:'evert',tp:'invert',tpT:'invert'};
       const move=requested||(browse.checked&&moves.find(supported))||moves.find(m=>(m.derivedFrom||m.id)===preferred[keyOf(id)])||moves.find(m=>m.roles.prime.includes(id))||moves.find(supported)||moves[0];
-      if(state.move!==move){state.phase=0;direction=1;}
+      if(state.move!==move)restart();
       state.move=move;motion.value=move.id;
       state.roles=Object.fromEntries(Object.entries(move.roles).flatMap(([role,ids])=>ids.map(k=>[k,role])));
       state.path=new Set([id,...p.tendons||[],...p.muscles||[]]);

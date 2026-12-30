@@ -95,7 +95,10 @@ def validate(db, manifests, exercises):
         parts = set()
         for part in manifest['parts']:
             key = part['id']
-            assert graph[key]['region'] == region and graph[key]['type'] != 'joint', key
+            # The knee reuses the original right leg and foot IDs without moving their profiles.
+            owner=graph[key]['region']
+            shared=region=='right-knee' and owner=='right-ankle' and graph[key]['type']=='bone'
+            assert (owner==region or shared) and graph[key]['type']!='joint', key
             assert part['source'] and (part['source'], part['atlasId']) not in parts, key
             if region == db['region']:
                 assert part['source'].endswith('.r'), key
@@ -276,7 +279,11 @@ if __name__ == '__main__':
     assert len(expected_parts)==len(left_mesh['parts'])==54
     assert {(p['id'],p['pairId'],p['source']) for p in left_mesh['parts']}==expected_parts
     knee = data['regions']['right-knee']
-    assert knee['manifest'] is None and knee['side']=='right'
+    assert knee['manifest']=='atlas-knee' and knee['side']=='right'
+    from build_knee import extract
+    expected,raw_knee=extract()
+    assert assets['atlas-knee']==expected
+    assert gzip.decompress((ROOT/'assets/atlas-knee.bin.gz').read_bytes())==raw_knee
     graph = data['structures']
     profiles = {k:p for k,p in graph.items() if p['region']=='right-knee'}
     assert len(profiles)==9 and set(knee['landmarks'])=={'femur','tibia','fibula'}
@@ -285,7 +292,12 @@ if __name__ == '__main__':
         localized(detail, LANGUAGES, bone)
         assert graph[bone]['type']=='bone' and graph[bone]['side']=='right'
     assert set(graph['knee']['bones'])=={'femur','tibia','patella'}
-    assert not any(m['joint']=='knee' for m in data['movements'])
+    actions={m['id']:m for m in data['movements'] if m['region']=='right-knee'}
+    assert set(actions)=={'knee-flex','knee-extend'}
+    for key,m in actions.items():
+        assert m['joint']==m['rig']=='knee' and m['animation']=='right.'+key
+        assert m['term']==('flexion' if key=='knee-flex' else 'extension')
+        assert m['illustration']==32 and set(m['sources'])=={'S1','S2b','S3b'}
     assert set(graph['lcl']['attachmentBones'])=={'fibula','femur'}
     assert set(graph['knee']['sources'])=={'S2b','S3b'}
     for key,p in profiles.items():
@@ -348,7 +360,7 @@ if __name__ == '__main__':
             assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
     assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
 
-    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle'}
+    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee'}
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
     assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},

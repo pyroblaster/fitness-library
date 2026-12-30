@@ -1,4 +1,10 @@
 const functionalLabels={
+ 'The 32° stop is a drawing choice, not measured range of motion.':'Prikaz završava na 32° radi ilustracije. To nije izmjereni opseg pokreta.',
+ 'Illustrative hinge · right knee':'Shematski pregib · desno koljeno',
+ 'Whole leg':'Cijela noga',
+ 'Patella at neutral':'Iver u početnom položaju',
+ 'Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.':'Bedrena kost miruje. Goljenična kost, lisna kost i stopalo pomiču se zajedno bez rotacije u gležnju. Os i kutovi su shematski. Kotrljanje, klizanje i putanja ivera nisu prikazani.',
+ 'ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.':'Krajevi sveza ACL, PCL i LCL prate kosti. Srednji dio je interpoliran. Napetost i istezanje ne procjenjuju se. Iver se po želji prikazuje samo u početnom položaju.',
  'FHL schematic':'Shematski prikaz dugog pregibača palca',
  'Move the slider from neutral to flexion to see the muscle belly shorten and the tendon glide. Return to lengthen the belly. This illustration does not estimate force, strain or activation.':'Pomaknite klizač iz neutralnog položaja u fleksiju kako biste vidjeli skraćivanje trbuha mišića i klizanje tetive. Povratkom se trbuh mišića produljuje. Prikaz ne procjenjuje silu, deformaciju tetive ni aktivaciju.',
  'Head and neck':'Glava i vrat',

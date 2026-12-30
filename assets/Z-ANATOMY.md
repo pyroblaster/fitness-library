@@ -35,3 +35,7 @@ The [surface inventory](../data/atlas-tissue-inventory.json) adapts object names
 ## Left foot and ankle
 
 The [left regional pack](atlas-ankle-left.bin.gz) and [manifest](../data/atlas-ankle-left.json) share the right regional asset's archived source, credits and CC BY-SA 4.0 terms above. The [packing script](../scripts/build_left_ankle_mesh.py) selects 54 left parts from the existing bone, ligament and muscle/tendon layers, reindexes their triangles and compresses the result. No reflected right surfaces are exported. The viewer registers the short EHL surface for illustration on both sides.
+
+### Right knee - Task 28
+
+The [knee pack](atlas-knee.bin.gz) reuses the credited right regional bone vertices, right patella and three right ligament surfaces under the same CC BY-SA 4.0 terms. [Repacking](../scripts/build_knee.py) selects parts and rebases triangle indices. [Native identifiers](../data/atlas-knee.json) and the original source hash are retained. The demonstration uses a simplified pose and interpolated ligament surfaces.

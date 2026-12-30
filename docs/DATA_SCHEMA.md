@@ -237,7 +237,7 @@ The [shared rig](../js/motion-pose.js) uses +X anatomical left, +Y superior and 
 
 The [catalogue](../data/functional-atlas.json) shares the existing right femur, tibia and fibula with the ankle. Region landmarks add localized knee details and sources to those three records. Only the original regional relations are eligible for copying into the left ankle. The fibular head anchors the LCL outside the joint surfaces. The optional tendon originBones field connects the patellar tendon to the patella.
 
-The nine right-knee IDs use the existing functional profile route. There is no regional mesh or action rig. geometry.parts stores exact typed IDs in the [pair index](../data/atlas-pairs.json) where verified. The joint uses separate flexion, extension and passive summaries. Exercises, strain values and joint ROM are unassigned.
+The nine right-knee IDs use the existing functional profile route. The joint has a regional teaching rig. geometry.parts stores exact typed IDs in the [pair index](../data/atlas-pairs.json) where verified. The joint uses separate flexion, extension and passive summaries. Exercises, strain values and joint ROM are unassigned.
 
 ### Task 19 - Hip and pelvis
 
@@ -277,4 +277,8 @@ For FHL IP flexion only, the smallest anterior coordinate of the distal phalanx 
 
 ### Task 27 - Regional movement definitions
 
-Each region declares motionSupported as a boolean. Only right-ankle and left-ankle opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.
+Each region declares motionSupported as a boolean. The two ankle regions and right-knee opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.
+
+### Right knee - Task 28
+
+The right-knee manifest reuses right-ankle bone IDs and existing patella, ACL, PCL and LCL IDs. Their profile ownership and pair IDs stay intact. The knee-flex and knee-extend records share the knee binding. Phase maps to 0–32° and back along the identical path. The endpoint is a drawing parameter. Clinical ROM stays unset.

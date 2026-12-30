@@ -239,3 +239,7 @@ Existing regional sources [S4](https://www.ncbi.nlm.nih.gov/books/NBK539776/) an
 ### Task 27 - Regional movement definitions
 
 Regional bindings reuse the existing ankle packs and movement citations. Pivots, oblique axes, masks and tissue weights are inherited schematic choices. Agreement with prior frames checks software compatibility only. Individual axes, attachment footprints and clinical ranges remain unverified.
+
+### Right knee - Task 28
+
+[OpenStax 9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) (S2b) supports flexion, extension and the attachment bones. S3b supports the existing muscle descriptions. The [regional manifest](../data/atlas-knee.json) records the source parts. The schematic +X hinge at (−83, 455, −32) mm approximates the distal femoral condyles. It omits rolling and sliding. End patches use vertices within 3 mm of their named bone samples. This threshold, interpolation and 32° stop are display choices. Exact footprints, clinical angles and tissue loads are unverified.

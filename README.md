@@ -169,4 +169,8 @@ In the [FHL tendon profile](https://pyroblaster.github.io/fitness-library/#group
 
 ### Task 27 - Regional movement definitions
 
-The regional player shares playback controls for [isolated hallux IP flexion](https://pyroblaster.github.io/fitness-library/#groups/functional/fhl) and [hindfoot inversion](https://pyroblaster.github.io/fitness-library/#groups/functional/hindfoot). The remaining regions have reference profiles only.
+The regional player shares playback controls for [isolated hallux IP flexion](https://pyroblaster.github.io/fitness-library/#groups/functional/fhl) and [hindfoot inversion](https://pyroblaster.github.io/fitness-library/#groups/functional/hindfoot). The right knee also uses this player.
+
+### Right knee - Task 28
+
+Open the [right knee](https://pyroblaster.github.io/fitness-library/#groups/functional/knee). Choose flexion or extension, then play or scrub. The femur stays fixed. The leg below the knee and the foot turn together. Use the bone opacity slider to see ACL, PCL and LCL. The optional patella stays at its neutral position.
