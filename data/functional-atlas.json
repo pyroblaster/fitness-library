@@ -388,6 +388,14 @@
     "forearmAxis": [
       "Forearm rotation axis · PMID 20696507",
       "https://pubmed.ncbi.nlm.nih.gov/20696507/"
+    ],
+    "walkEvents": [
+      "Walking cycle · stance and swing",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8595292/"
+    ],
+    "walkArms": [
+      "Collins et al. · Dynamic arm swinging in human walking",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299/"
     ]
   },
   "romStudies": {
@@ -13892,5 +13900,101 @@
       "reviewed": null,
       "derivedFrom": "ip-extend"
     }
-  ]
+  ],
+  "walking": {
+    "name": {
+      "en": "Walking",
+      "hr": "Hodanje"
+    },
+    "duration": 1800,
+    "sources": [
+      "walkEvents",
+      "walkArms",
+      "S1"
+    ],
+    "links": [
+      "hip",
+      "knee",
+      "ankle",
+      "left-ankle"
+    ],
+    "layers": [
+      {
+        "en": "Surface",
+        "hr": "Površina"
+      },
+      {
+        "en": "Bones",
+        "hr": "Kosti"
+      }
+    ],
+    "note": {
+      "en": "The camera travels with the body. Arms swing opposite the legs. Event spacing and foot roll are illustrative. No individual timing, forces or muscle activity were measured.",
+      "hr": "Kamera prati tijelo. Ruke se njišu suprotno nogama. Razmaci događaja i prijelaz s pete na prste služe za prikaz. Vrijeme koraka, sile i mišićna aktivnost nisu izmjereni."
+    },
+    "support": {
+      "both": {
+        "en": "Double support · Both feet are in stance.",
+        "hr": "Dvostruki oslonac · Oba su stopala na podlozi."
+      },
+      "right": {
+        "en": "Right stance · Left swing",
+        "hr": "Desna noga u osloncu · Lijeva u zamahu"
+      },
+      "left": {
+        "en": "Left stance · Right swing",
+        "hr": "Lijeva noga u osloncu · Desna u zamahu"
+      }
+    },
+    "stages": [
+      {
+        "at": 0,
+        "label": {
+          "en": "Right heel contact",
+          "hr": "Dodir desne pete"
+        },
+        "note": {
+          "en": "Left heel raised.",
+          "hr": "Lijeva je peta podignuta."
+        },
+        "support": "both"
+      },
+      {
+        "at": 0.1,
+        "label": {
+          "en": "Left toe-off",
+          "hr": "Odraz lijevog stopala"
+        },
+        "note": {
+          "en": "The left leg swings ahead.",
+          "hr": "Lijeva noga zamahuje naprijed."
+        },
+        "support": "right"
+      },
+      {
+        "at": 0.5,
+        "label": {
+          "en": "Left heel contact",
+          "hr": "Dodir lijeve pete"
+        },
+        "note": {
+          "en": "Right heel raised.",
+          "hr": "Desna je peta podignuta."
+        },
+        "support": "both"
+      },
+      {
+        "at": 0.6,
+        "label": {
+          "en": "Right toe-off",
+          "hr": "Odraz desnog stopala"
+        },
+        "note": {
+          "en": "The right leg swings ahead.",
+          "hr": "Desna noga zamahuje naprijed."
+        },
+        "support": "left"
+      }
+    ]
+  }
 }

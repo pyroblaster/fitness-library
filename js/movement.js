@@ -414,9 +414,15 @@ const movement = (()=>{
       return true;
     }catch(error){
       console.warn('Breathing posture:',error);
-      if(p===current)previewFallback(p);
+      if(p===current){if(p.id==='explorer-walk')stop();else previewFallback(p);}
       return false;
     }
+  }
+  function walkFrame(host,phase,angle,layer){
+    if(current?.id!=='explorer-walk'||current.host!==host||!current.loaded)return;
+    if(current.angle!==angle)current.camera=null;
+    Object.assign(current,{phase,angle,layer});
+    draw(current);
   }
   function previewFrame(volume, amount){
     if(!current?.preview)return;
@@ -446,5 +452,5 @@ const movement = (()=>{
     if(current?.preview) previewFallback(current);
     else if(current) fallback(current);
   };
-  return {meshBytes,html,mount,stop,stopDialog,mountPreview,previewFrame,stopPreview,mountExercisePreview,stopPlanner};
+  return {meshBytes,html,mount,stop,stopDialog,mountPreview,walkFrame,previewFrame,stopPreview,mountExercisePreview,stopPlanner};
 })();

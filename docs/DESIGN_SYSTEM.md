@@ -120,3 +120,5 @@ The regional atlas shows a checkmark in the structure selector and on every pres
 Left, Right and Both sides apply to the selected structure. A checkmark and pressed state identify the current choice and selected rows. Both keeps both exact rows visible when one matches. Directory filters retain the model selection and report when it falls outside the results. Full body exits isolation. Midline and unverified items show a single-selection message instead of a side switch.
 
 Movement Explorer uses the regional figure and layered controls. With reduced motion the keyboard slider and teaching stops replace timed playback. Without a model the written roles and manual stages remain available.
+
+Walking reuses the Explorer scrubber and speed settings with four event buttons, a support caption and manual stops in reduced motion. The event guide remains available without WebGL.

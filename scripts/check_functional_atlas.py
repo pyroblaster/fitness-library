@@ -734,7 +734,7 @@ try:
             page.set_viewport_size(dict(width=width,height=870))
             page.goto(base+'#groups/explorer')
             page.wait_for_selector('#fa-explorer canvas')
-            assert page.locator('#fa-motion option').count()==1
+            assert page.locator('#fa-motion option').count()==2
             assert page.input_value('#fa-motion')=='elbow-flex'
             assert page.locator('#fa-explorer h2').inner_text()==('Structures and roles' if lang=='en' else 'Strukture i uloge')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -900,6 +900,80 @@ try:
             if(!rig.deform(move.rig,0).every((v,i)=>v===base[i]))throw Error('Shoulder reset');
           }
         }''')
+        page.evaluate("""async()=>{
+          const db=await loadJSON('functional-atlas');
+          const pose=t=>motionPose('explorer-walk',t).bones;
+          const point=(b,i,x,y,z)=>[0,1,2].map(k=>{
+            const j=i*16+k;
+            return b[j]*x+b[j+4]*y+b[j+8]*z+b[j+12];
+          });
+          const dist=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k]));
+          const start=pose(0),last=pose(1);
+          for(const t of [.00001,.99999]){
+            if(!pose(t).every((x,i)=>Math.abs(x-start[i])<.001))throw Error('Whole-body seam');
+          }
+          for(const t of [0,.125,.25,.5,.75]){
+            const marks=motionPose('explorer-walk',t).props.slice(1);
+            if(!marks.some(([xyz])=>Math.abs(xyz[2]+.72*t-.18)<1e-6))throw Error('Ground reference');
+          }
+          if(!start.every((v,i)=>Math.abs(v-last[i])<1e-8))throw Error('Loop mismatch');
+          for(const s of [-1,1]){
+            const leg=s===1?6:12;
+            const foot=(b,z)=>point(b,leg+2,s*.074,.001,z-.038);
+            const H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+            let prev=pose(s===1?.5:0);
+            for(let i=0;i<=1000;i++){
+              const u=i/1000,t=(u+(s===1?.5:0))%1,b=pose(t);
+              if(!b.every(Number.isFinite))throw Error('Invalid pose');
+              const h=point(b,1,...H),k=point(b,leg,...K),a=point(b,leg+2,...A);
+              if(dist(h,point(b,leg,...H))>1e-6||dist(k,point(b,leg+1,...K))>1e-6||
+                 dist(a,point(b,leg+1,...A))>.0005)throw Error('Leg continuity '+i);
+              const heel=foot(b,-.052),toe=foot(b,.16);
+              const low=Math.min(heel[1],toe[1]);
+              if(i<=600){
+                if(Math.abs(low)>1e-6)throw Error('Stance height '+i);
+                const pivot=i<440?heel:toe;
+                if(Math.abs(pivot[2]+.72*u-.18-(i<440?-.052:.16))>1e-6)throw Error('Sliding '+i);
+              }else if(i<1000&&low<=0)throw Error('Swing clearance '+i);
+              if(dist(foot(prev,.16),toe)>.004)throw Error('Toe jump '+i);
+              if(!i){
+                const wrist=point(b,leg-1,s*.26,.858,.014);
+                if(wrist[2]>=0||a[2]<=0)throw Error('Arm opposition');
+              }
+              const stage=db.walking.stages.findLast(x=>x.at<=t);
+              const support=t<.1||t>=.5&&t<.6?'both':t<.5?'right':'left';
+              if(stage.support!==support)throw Error('Support mismatch');
+              prev=b;
+            }
+          }
+        }""")
+        def check_walking(lang,width):
+            page.set_viewport_size(dict(width=width,height=860))
+            page.goto(base+'#groups/explorer')
+            page.wait_for_selector('#fa-explorer canvas')
+            page.select_option('#fa-motion','explorer-walk')
+            page.wait_for_selector('#fa-explorer [data-event="0"]')
+            page.wait_for_selector('#fa-explorer canvas')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert not page.locator('#fa-play').is_visible()
+            for i,t in enumerate([0,10,50,60]):
+                page.locator('[data-event="'+str(i)+'"]').press('Enter')
+                assert page.input_value('#fa-phase')==str(t)
+                assert page.locator('#walk-support').inner_text()==catalogue['walking']['support'][catalogue['walking']['stages'][i]['support']][lang]
+            page.locator('#fa-phase').press('End')
+            assert page.locator('[data-event="0"]').get_attribute('aria-pressed')=='true'
+            page.click('[data-angle="0"]')
+            page.select_option('#walk-layer',index=1)
+            page.emulate_media(reduced_motion='no-preference')
+            page.wait_for_selector('#fa-play:enabled')
+            page.select_option('#fa-speed','1.5')
+            page.click('#fa-play')
+            page.wait_for_function('0<Number(document.querySelector("#fa-phase").value)&&Number(document.querySelector("#fa-phase").value)<80')
+            page.click('#fa-play')
+            page.emulate_media(reduced_motion='reduce')
+            page.select_option('#fa-motion','elbow-flex')
+            page.wait_for_selector('#fa-explorer [data-stop="0"]')
+        check_walking('en',1440)
         check_explorer('en',1440)
         check_arm('en')
         page.evaluate("""async()=>{
@@ -939,6 +1013,7 @@ try:
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
+        check_walking('hr',390)
         check_explorer('hr',390)
         check_arm('hr')
         check_hand('hr')

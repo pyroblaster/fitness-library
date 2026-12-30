@@ -273,9 +273,32 @@ const motionPose=(()=>{
     bones[15]=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
     return {bones:bones.flat(),props};
   }
+  // Tracking-camera coordinates. Each half cycle advances the ground one step.
+  function walkingFoot(side,phase){
+    const t=(phase+(side===1?.5:0))%1;
+    const travel=.72,front=.18,off=.60;
+    const heel=-.052,toe=.16,sole=.077;
+    const smooth=x=>x*x*(3-2*x);
+    let pitch=0,lift=0,advance=0;
+    if(t<.09)pitch=-12*(1-smooth(t/.09));
+    else if(t<=off)pitch=28*smooth(Math.max(0,(t-.44)/.16));
+    else {
+      const u=(t-off)/(1-off);
+      advance=travel*smooth(u);
+      lift=.074*sin(PI*u)**2;
+      pitch=28-40*smooth(u);
+    }
+    const rotation=xRot(pitch);
+    // Roll about the supporting end of the sole, then clear both in swing.
+    const tip=pitch<0?heel:toe;
+    const pivot=[0,-sole,tip];
+    const anchor=[side*.078,lift,front-travel*t+advance+tip];
+    return {ankle:sub(anchor,apply(rotation,pivot)),rotation};
+  }
   function pose(id,phase,variant){
     if(variant?.pattern==='pole')return polePose(variant,phase);
     if(variant) return variantPose(variant,phase);
+    const gait=id==='explorer-walk',cycle=2*PI*(phase%1);
     const t=ease(phase),h=hold(phase),alt=phase<.5?1:-1,w=ease(2*phase);
     let hip=[0,.85,0],lean=0,roll=0,pelvis=0,head,feet=.105;
     const bones=[],props=[];
@@ -339,7 +362,12 @@ const motionPose=(()=>{
         roll=54+18*h;hip=[.115,.134+.191*h,0];break;
       case 'wrist-flexion':hip=[0,.486,0];box([0,.204,-.025],[.46,.408,.38]);break;
     }
-    const trunk=product(zRot(roll),xRot(lean)),hips=product(zRot(roll),xRot(pelvis));
+    if(gait){
+      hip=[-.031*sin(cycle),.806-.012*cos(2*cycle),-.016];
+      lean=4;roll=1.5*sin(cycle);
+    }
+    const trunk=product(yRot(gait?-5*cos(cycle):0),product(zRot(roll),xRot(lean)));
+    const hips=product(yRot(gait?5*cos(cycle):0),product(zRot(roll),xRot(pelvis)));
     const local=(p,rot=trunk)=>add(hip,apply(rot,sub(p,origin)));
     set(0,trunk,origin,hip);set(1,hips,origin,hip);
     set(2,head||trunk,[0,1.488,0],local([0,1.488,0]));
@@ -362,6 +390,16 @@ const motionPose=(()=>{
         for(const d of [-1,1]) stick(at(d*.071),at(d*.112),.054);
       };
       switch(id){
+        case 'explorer-walk':{
+          const swing=s*17*cos(cycle-.15);
+          const target=walkingFoot(s,phase);
+          ankle=target.ankle;foot=target.rotation;
+          knee=joint(root,ankle,length(sub(H,K)),length(sub(K,A)),pole);
+          elbow=add(link(shoulder,swing,.275),[s*.052,0,0]);
+          wrist=add(link(elbow,swing+15,.245),[s*.035,0,0]);
+          hand=xRot(-swing-15);
+          break;
+        }
         case 'hammer-curl':
           armsForward(4,9+122*t);
           elbow[0]=wrist[0]=s*.245;
@@ -576,6 +614,16 @@ const motionPose=(()=>{
       segment(leg,H,K,root,knee,lateral);
       segment(leg+1,K,A,knee,ankle,lateral);
       set(leg+2,foot,A,ankle);
+    }
+    if(gait){
+      // A tracking view needs a ground reference. Fade the tick lengths to
+      // zero at the belt edges so wrapping never pops a visible marker.
+      props.push([[0,-.013,0],[.34,.016,1.08],0,4]);
+      for(let i=0;i<6;i++){
+        const z=1.08*((i/6+1-phase*2/3)%1)-.54;
+        const width=.32*Math.min(1,(.54-Math.abs(z))/.08);
+        if(width>0)props.push([[0,-.004,z],[width,.003,.009],0,5]);
+      }
     }
     set(15,I,[0,0,0],[0,0,0]);
     return {bones:bones.flat(),props};

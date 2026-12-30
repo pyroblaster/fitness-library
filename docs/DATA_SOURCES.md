@@ -266,3 +266,5 @@ Posterior chain. Wilke et al. [PMID 26281953](https://pubmed.ncbi.nlm.nih.gov/26
 Anterior chain uses the existing OpenStax 11.4 and 11.6 sources and right functional profiles. [Kinoshita et al.](https://pubmed.ncbi.nlm.nih.gov/41630124/) concerns knee extension versus leg press muscle growth only. Exercise group tags do not establish isolation, force transmission or fascial causation.
 
 Explorer reuses elbow-flex citations and right elbow flexion roles (OpenStax 11.5). The midpoint divides slider travel for teaching. Timing, muscle activation and force are undocumented.
+
+Walking uses [gait cycle terminology](https://pmc.ncbi.nlm.nih.gov/articles/PMC8595292/) and [reciprocal arm swing](https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299/). Existing whole-body rig credits apply. The model uses schematic heel and forefoot points, a moving ground reference and chosen angles. No measured contact surface, physiological timing, force or tissue activity.

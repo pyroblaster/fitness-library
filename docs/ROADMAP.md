@@ -279,3 +279,5 @@ Posterior chain guide published in Knowledge Center. A separate verified plantar
 Anterior chain guide added. Individual muscle recruitment claims would require exercise-specific evidence beyond catalogue group tags.
 
 Movement Explorer now exposes right elbow flexion. Adding another movement requires validated regional bindings and a reviewed role map and cue set.
+
+Walking loop added to Movement Explorer. A quantitative contact comparison requires a synchronized reference recording and verified heel and forefoot landmarks.

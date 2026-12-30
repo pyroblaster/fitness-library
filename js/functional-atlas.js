@@ -300,7 +300,7 @@ const functionalAtlas=(()=>{
   function playTools(controls,L,option){
     return `<div class="fa-tools"><button id="fa-play">${L('Play')}</button>
       <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
-      <label>${L('Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
+      <label>${L(controls.cycle?'Walking cycle':'Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
   }
   function playback(q,state,signal,refresh,once=false){
     const {controls}=state;
@@ -313,15 +313,16 @@ const functionalAtlas=(()=>{
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},{signal});
     function update(){
       phase.value=Math.round(state.phase*controls.steps);
-      const angle=Math.round(Math.abs(controls.angle(state.move,state.phase)))+'°';
+      const angle=state.walk?phase.value+'%':Math.round(Math.abs(controls.angle(state.move,state.phase)))+'°';
       q('#fa-angle').value=angle;
-      phase.setAttribute('aria-valuetext',phase.value+'% · '+angle);
+      phase.setAttribute('aria-valuetext',state.walk?angle:phase.value+'% · '+angle);
       refresh();
     }
     function tick(now){
       state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/controls.duration;
       last=now;
-      if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
+      if(state.walk)state.phase%=1;
+      else if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
       update();
       if(once&&state.phase===1)return pause();
       frame=requestAnimationFrame(tick);
@@ -331,11 +332,81 @@ const functionalAtlas=(()=>{
       if(once&&state.phase===1){restart();update();}
       play.textContent=L('Pause');last=performance.now();frame=requestAnimationFrame(tick);
     };
-    phase.oninput=()=>{pause();state.phase=phase.value/controls.steps;direction=state.phase===1?-1:1;update();};
+    phase.oninput=()=>{pause();state.phase=phase.value/controls.steps;direction=!state.walk&&state.phase===1?-1:1;update();};
     function restart(){pause();state.phase=0;direction=1;}
     return {pause,update,restart};
   }
 
+  async function walkPlayer(root,db,signal){
+    const L=label,q=s=>root.querySelector(s),walk=db.walking;
+    const controls={cycle:true,steps:100,duration:walk.duration,speeds:[.5,1,1.5]};
+    const state={controls,phase:0,walk:true};
+    const option=(id,title)=>`<option value="${id}">${safe(title)}</option>`;
+    root.innerHTML=`<div class="fa-stage">
+      <div id="fa-host"></div>
+      <div class="fa-controls">
+        <select id="fa-motion" aria-label="${L('Movement')}"></select>
+        ${playTools(controls,L,option)}
+        <div class="fa-tools me-stages walk-events">${walk.stages.map((s,i)=>`<button data-event="${i}">${safe(s.label[language])}</button>`).join('')}</div>
+        <strong id="me-stage"></strong>
+        <p id="me-note" hidden>${L('Reduced motion · use the slider or stage buttons.')}</p>
+      </div></div>
+      <div>
+        <h2>${L('Foot contact')}</h2>
+        <div class="fa-tools"><button data-angle="90">${L('Side view')}</button>
+        <button data-angle="0">${L('Front view')}</button>
+        <button data-angle="55">${L('Oblique view')}</button></div>
+        <label>${L('Layers')}<select id="walk-layer">${walk.layers.map((x,i)=>option(i,x[language])).join('')}</select></label>
+        <p id="walk-support"></p>
+        <p>${safe(walk.note[language])}</p>
+        <p>${walk.links.map(k=>profileLink(db.structures[k])).join(' · ')}</p>
+        <p>${citations(db,walk.sources)}</p>
+        <a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
+      </div>`;
+    const host=q('#fa-host');
+    let angle=90,ready=false;
+    const show=()=>{
+      const at=state.phase===1?0:state.phase;
+      const stage=walk.stages.findLast(s=>s.at<=at);
+      q('#me-stage').textContent=stage.label[language]+' · '+stage.note[language];
+      q('#walk-support').textContent=walk.support[stage.support][language];
+      for(const b of root.querySelectorAll('[data-event]'))
+        b.setAttribute('aria-pressed',String(walk.stages[b.dataset.event]===stage));
+      if(ready)movement.walkFrame(host,at,angle,Number(q('#walk-layer').value)*2);
+    };
+    const {update,pause}=playback(q,state,signal,show);
+    q('#fa-speed').value='1';
+    q('#fa-play').disabled=true;
+    q('#fa-phase').setAttribute('aria-describedby','me-stage walk-support');
+    for(const b of root.querySelectorAll('[data-event]')){
+      b.onclick=()=>{
+        q('#fa-phase').value=walk.stages[b.dataset.event].at*controls.steps;
+        q('#fa-phase').dispatchEvent(new Event('input'));
+      };
+    }
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    function preference(){
+      if(reduced.matches)pause();
+      q('#fa-play').hidden=q('#fa-speed').hidden=reduced.matches;
+      q('#me-note').hidden=!reduced.matches;
+    }
+    reduced.addEventListener('change',preference,{signal});
+    preference();update();
+    signal.addEventListener('abort',()=>movement.stopPreview(),{once:true});
+    ready=await movement.mountPreview(host,{id:'explorer-walk',angle,tilt:3},walk.name[language]);
+    if(signal.aborted)return;
+    if(!ready){
+      host.textContent=L('Model unavailable');
+      root.querySelectorAll('[data-angle],#walk-layer,#fa-speed').forEach(el=>el.disabled=true);
+      return;
+    }
+    for(const b of root.querySelectorAll('[data-angle]')){
+      b.onclick=()=>{angle=Number(b.dataset.angle);show();};
+    }
+    q('#walk-layer').onchange=show;
+    q('#fa-play').disabled=false;
+    update();
+  }
   function explorerPanel(root,db,state,signal){
     const L=label,q=s=>root.querySelector(s),spec=state.move.explorer;
     const steps=spec.stages;
@@ -516,7 +587,15 @@ const functionalAtlas=(()=>{
         <a href="#groups/functional/${move.joint}">${safe(db.structures[move.joint].name[language])} ↗</a>
         <h1>${L('Movement Explorer')}</h1>
         <div class="fa-grid fa-limb" id="fa-explorer"></div></section>`;
-      return limbPlayer(root.querySelector('#fa-explorer'),db,signal,move.region,move.joint,true);
+      const player=root.querySelector('#fa-explorer');
+      const walking=location.hash==='#groups/explorer/walk';
+      if(walking)root.querySelector('a').remove();
+      const mounted=walking?walkPlayer(player,db,signal):limbPlayer(player,db,signal,move.region,move.joint,true);
+      const selector=player.querySelector('#fa-motion');
+      selector.innerHTML=[move,db.walking].map((item,i)=>`<option value="${i?'explorer-walk':item.id}">${safe(item.name[language])}</option>`).join('');
+      selector.value=walking?'explorer-walk':move.id;
+      selector.onchange=()=>{location.hash=selector.value==='explorer-walk'?'#groups/explorer/walk':'#groups/explorer';};
+      return mounted;
     }
     const requested=db.structures[location.hash.split('/')[2]];
     if(requested&&Object.hasOwn(readers,requested.region)){

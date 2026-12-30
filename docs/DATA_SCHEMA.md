@@ -304,3 +304,5 @@ The posterior-chain knowledge article orders regions geographically. links refer
 Anterior regions reuse the knowledge disclosures and functional profile IDs. Each exercise ID must include the stated group in primary muscles and anatomy. Source keys resolve to matching atlas citations. Ordered links within a region follow existing reciprocal structure links.
 
 Movement Explorer uses optional explorer metadata on elbow-flex only. fixed and moving contain existing bone IDs. stages contains ordered normalized at positions 0, 0.5 and 1 with bilingual label and note. Each cue applies until the next stop. The existing regional controller owns the illustrative angle and duration. Flexor names resolve through regional roles.
+
+functional-atlas.walking is an Explorer-only cycle, separate from joint movements and exercise IDs. stages.at is normalized display progress. support resolves to both, right or left. At the final frame the initial contact repeats. The 1800 ms cycle and offsets are illustration settings.
