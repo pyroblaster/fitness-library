@@ -67,8 +67,13 @@ const science=(()=>{
     const regions=k.regions.map((region,i)=>{
       const links=region.links.map(key=>
         `<a href="#groups/functional/${safe(key)}">${local(k.labels[key])} ↗</a>`);
+      let example='';
+      if(region.exercise){
+        const [title,url]=k.sources[region.source];
+        example=`<p>${exerciseButton(region.exercise)} · <a href="${safe(url)}" target="_blank" rel="noopener">${safe(title)} ↗</a></p>`;
+      }
       return `<details ${i===0?'open':''}><summary>${local(region.title)}</summary>
-        <p>${local(region.text)}</p><p>${links.join(' · ')}</p></details>`;
+        <p>${local(region.text)}</p><p>${links.join(' · ')}</p>${example}</details>`;
     });
     const studies=k.refs.map((id,i)=>{
       const paper=papers.find(p=>p.id===id);
@@ -82,7 +87,7 @@ const science=(()=>{
       <p class="science-key-finding">${local(k.detail)}</p></article>`;
   }
   function knowledge(root,id){
-    root.innerHTML=content.knowledge.map(k=>k.id==='posterior-chain'?chainArticle(k):'<article class="science-paper" id="knowledge-'+k.id+'"><h2>'+local(k.title)+'</h2><p>'+local(k.intro)+'</p><details><summary>'+l("Scientific detail")+'</summary><p>'+local(k.detail)+'</p></details>'+refs(k.refs.map(id=>({p:papers.find(p=>p.id===id),scope:'general'})).filter(x=>x.p))+'<small>'+l("Educational summary · reviewed")+' 2026-12-23</small></article>').join('');
+    root.innerHTML=content.knowledge.map(k=>k.regions?chainArticle(k):'<article class="science-paper" id="knowledge-'+k.id+'"><h2>'+local(k.title)+'</h2><p>'+local(k.intro)+'</p><details><summary>'+l("Scientific detail")+'</summary><p>'+local(k.detail)+'</p></details>'+refs(k.refs.map(id=>({p:papers.find(p=>p.id===id),scope:'general'})).filter(x=>x.p))+'<small>'+l("Educational summary · reviewed")+' 2026-12-23</small></article>').join('');
     if(id)requestAnimationFrame(()=>document.getElementById('knowledge-'+id)?.scrollIntoView());
   }
   function compare(root){

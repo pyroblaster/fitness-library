@@ -275,3 +275,5 @@ Right elbow and forearm playback added. Moving joint axes and soft tissue paths 
 Right index PIP flexion and return extension use the shared player. Tip motion requires a separately verified DIP profile and pivot.
 
 Posterior chain guide published in Knowledge Center. A separate verified plantar fascia profile is needed for direct selection of that tissue.
+
+Anterior chain guide added. Individual muscle recruitment claims would require exercise-specific evidence beyond catalogue group tags.

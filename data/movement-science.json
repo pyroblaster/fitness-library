@@ -941,6 +941,133 @@
       }
     },
     {
+      "id": "anterior-chain",
+      "title": {
+        "en": "Anterior kinetic chain",
+        "hr": "Prednji kinetički lanac"
+      },
+      "intro": {
+        "en": "Try lifting one thigh while seated, then straighten the knee. Hip flexion and knee extension can combine while the trunk stays still. Which action would bending the trunk add?",
+        "hr": "U sjedećem položaju podignite jednu natkoljenicu pa opružite koljeno. Pregib kuka i opružanje koljena mogu se povezati dok trup miruje. Koji biste pokret dodali pretklonom?"
+      },
+      "guide": {
+        "en": "Explore each role in the atlas. Exercises illustrate a primary muscle group in the catalogue. They do not isolate the named muscle.",
+        "hr": "Istražite svaku ulogu u atlasu. Vježbe prikazuju primarnu mišićnu skupinu iz kataloga. Ne izoliraju pojedini navedeni mišić."
+      },
+      "regions": [
+        {
+          "title": {
+            "en": "Trunk flexion",
+            "hr": "Pregib trupa"
+          },
+          "links": [
+            "rectusAbdominis"
+          ],
+          "text": {
+            "en": "Rectus abdominis bends the trunk forward.",
+            "hr": "Ravni trbušni mišić pregiba trup prema naprijed."
+          },
+          "exercise": "crunch-supine-n-b",
+          "group": "core",
+          "source": "OS114"
+        },
+        {
+          "title": {
+            "en": "Hip flexion",
+            "hr": "Pregib kuka"
+          },
+          "links": [
+            "iliopsoas",
+            "hip"
+          ],
+          "text": {
+            "en": "Iliopsoas lifts the thigh towards the trunk when the pelvis stays still.",
+            "hr": "Kad zdjelica miruje, slabinsko-crijevni mišić podiže natkoljenicu prema trupu."
+          },
+          "exercise": "standing-march",
+          "group": "hipFlexors",
+          "source": "S3b"
+        },
+        {
+          "title": {
+            "en": "Knee extension",
+            "hr": "Opružanje koljena"
+          },
+          "links": [
+            "rectusFemoris",
+            "quadT",
+            "patella",
+            "patellarT",
+            "tibia"
+          ],
+          "text": {
+            "en": "Rectus femoris helps straighten the knee. Its pull reaches the kneecap through the quadriceps tendon. The patellar ligament connects the kneecap to the tibia.",
+            "hr": "Ravni bedreni mišić pomaže opružiti koljeno. Preko tetive kvadricepsa povlači iver. Patelarna sveza povezuje iver s goljeničnom kosti."
+          },
+          "exercise": "machine-leg-extension-m-s",
+          "group": "quadriceps",
+          "source": "S3b"
+        }
+      ],
+      "labels": {
+        "rectusAbdominis": {
+          "en": "Rectus abdominis",
+          "hr": "Ravni trbušni mišić"
+        },
+        "iliopsoas": {
+          "en": "Iliopsoas (iliacus and psoas major)",
+          "hr": "Slabinsko-crijevni mišić"
+        },
+        "hip": {
+          "en": "Hip joint",
+          "hr": "Zglob kuka"
+        },
+        "rectusFemoris": {
+          "en": "Rectus femoris",
+          "hr": "Ravni bedreni mišić"
+        },
+        "quadT": {
+          "en": "Quadriceps tendon",
+          "hr": "Tetiva kvadricepsa"
+        },
+        "patella": {
+          "en": "Patella",
+          "hr": "Iver"
+        },
+        "patellarT": {
+          "en": "Patellar tendon (patellar ligament)",
+          "hr": "Tetiva ivera (patelarna sveza)"
+        },
+        "tibia": {
+          "en": "Tibia",
+          "hr": "Goljenična kost"
+        }
+      },
+      "sources": {
+        "OS114": [
+          "OpenStax · 11.4",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+        ],
+        "S3b": [
+          "OpenStax · 11.6",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        ]
+      },
+      "refs": [
+        "41630124"
+      ],
+      "captions": [
+        {
+          "en": "Knee exercise comparison",
+          "hr": "Usporedba vježbi za koljeno"
+        }
+      ],
+      "detail": {
+        "en": "The chain describes coordination across tasks. The study measured muscle growth. Neither coordinated actions nor fascial connections establish a causal pathway from trunk to knee.",
+        "hr": "Lanac opisuje koordinaciju pokreta u različitim zadacima. Istraživanje je mjerilo rast mišića. Ni usklađeni pokreti ni fascijalne veze ne dokazuju uzročnu vezu između trupa i koljena."
+      }
+    },
+    {
       "id": "strength",
       "title": {
         "en": "Strength and hypertrophy",

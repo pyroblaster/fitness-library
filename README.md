@@ -188,3 +188,5 @@ The right [elbow](index.html#groups/functional/elbow) shows flexion and extensio
 Select [right index PIP](index.html#groups/functional/indexPIP) to bend and straighten the middle phalanx. Use the movement menu and the angle slider.
 
 [Posterior kinetic chain](index.html#knowledge/posterior-chain) links regional anatomy to the two reviews in the Evidence Library.
+
+[Anterior kinetic chain](index.html#knowledge/anterior-chain) pairs trunk, hip and knee roles with atlas links and three exercise examples.

@@ -20,6 +20,19 @@ assert len(research) == 36
 chain=next(a for a in science['knowledge'] if a['id']=='posterior-chain')
 assert chain['refs']==['26281953','27001027']
 graph=json.loads((ROOT/'data/functional-atlas.json').read_bytes())['structures']
+anterior=next(a for a in science['knowledge'] if a['id']=='anterior-chain')
+atlas=json.loads((ROOT/'data/functional-atlas.json').read_bytes())
+for r in anterior['regions']:
+    item=next(e for e in catalogue if e['id']==r['exercise'])
+    assert r['group'] in item['muscles']['primary'] and r['group'] in item['anatomy']['muscleIds']
+    assert anterior['sources'][r['source']]==atlas['sources'][r['source']]
+    assert r['source'] in graph[r['links'][0]]['sources']
+    for a,b in zip(r['links'],r['links'][1:]):
+        assert b in graph[a]['links'] and a in graph[b]['links']
+    for key in r['links']:
+        for lang in ('hr','en'):
+            assert anterior['labels'][key][lang]==graph[key]['name'][lang]
+assert anterior['regions'][-1]['exercise'] in next(p for p in research if p['id']=='41630124')['direct']
 for r in chain['regions']:
     for key in r['links']:
         assert graph[key]['side']=='right'
@@ -82,6 +95,30 @@ try:
                 page.wait_for_selector('#research-'+ref)
                 page.select_option('#evidenceTopic','posterior-chain')
                 assert page.locator('#evidenceResults article').count()==2
+            page.goto(base+'#knowledge/anterior-chain')
+            guide=page.locator('#knowledge-anterior-chain')
+            page.wait_for_selector('#knowledge-anterior-chain')
+            assert guide.locator('h2').inner_text()==anterior['title'][lang]
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            for region in anterior['regions']:
+                box=guide.locator('details').filter(has_text=region['title'][lang])
+                if not box.evaluate('e=>e.open'):
+                    box.locator('summary').press('Enter')
+                button=box.locator('[data-science-exercise="'+region['exercise']+'"]')
+                button.click()
+                page.wait_for_selector('#exerciseDialog[open]')
+                page.keyboard.press('Escape')
+                for key in region['links']:
+                    page.goto(base+'#knowledge/anterior-chain')
+                    if not box.evaluate('e=>e.open'):
+                        box.locator('summary').press('Enter')
+                    box.locator('a[href$="/'+key+'"]').click()
+                    page.wait_for_function('k=>document.querySelector("#fa-list")?.value===k',arg=key)
+                page.goto(base+'#knowledge/anterior-chain')
+            guide.locator('a[href="#evidence/41630124"]').click()
+            page.wait_for_selector('#research-41630124')
+            page.select_option('#evidenceTopic','anterior-chain')
+            assert page.locator('#evidenceResults article').count()==1
             page.click('#themeToggle')
         page.goto(base + "#evidence")
         page.wait_for_selector("#research-37414459")

@@ -300,3 +300,5 @@ For right-elbow, partnerJoint makes the same two forearm clips accessible at the
 Only indexPIP enables right-hand playback. Run `python -B scripts/build_pip.py` after bone extraction. atlas-pip contains two original surfaces. axisMM stores two points on a schematic axis through the mean of two circular fits to the proximal head, oriented across the digit using the adjacent proximal phalanx. The adjacent digit is only a direction reference. The 35? display stop leaves ROM unknown.
 
 The posterior-chain knowledge article orders regions geographically. links reference functional atlas IDs, labels mirror profile names, and captions pair with refs in order. The links do not encode tissue adjacency.
+
+Anterior regions reuse the knowledge disclosures and functional profile IDs. Each exercise ID must include the stated group in primary muscles and anatomy. Source keys resolve to matching atlas citations. Ordered links within a region follow existing reciprocal structure links.
