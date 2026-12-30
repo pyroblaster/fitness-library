@@ -396,6 +396,14 @@
     "walkArms": [
       "Collins et al. · Dynamic arm swinging in human walking",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299/"
+    ],
+    "liuWalk2008": [
+      "Liu et al. (2008) · PMID 18822415",
+      "https://pubmed.ncbi.nlm.nih.gov/18822415/"
+    ],
+    "walkHip": [
+      "StatPearls · Gluteus medius",
+      "https://www.ncbi.nlm.nih.gov/books/NBK557509/"
     ]
   },
   "romStudies": {
@@ -13957,7 +13965,11 @@
           "en": "Left heel raised.",
           "hr": "Lijeva je peta podignuta."
         },
-        "support": "both"
+        "support": "both",
+        "legs": {
+          "leading": "right",
+          "trailing": "left"
+        }
       },
       {
         "at": 0.1,
@@ -13969,7 +13981,11 @@
           "en": "The left leg swings ahead.",
           "hr": "Lijeva noga zamahuje naprijed."
         },
-        "support": "right"
+        "support": "right",
+        "legs": {
+          "stance": "right",
+          "swing": "left"
+        }
       },
       {
         "at": 0.5,
@@ -13981,7 +13997,11 @@
           "en": "Right heel raised.",
           "hr": "Desna je peta podignuta."
         },
-        "support": "both"
+        "support": "both",
+        "legs": {
+          "leading": "left",
+          "trailing": "right"
+        }
       },
       {
         "at": 0.6,
@@ -13993,8 +14013,145 @@
           "en": "The right leg swings ahead.",
           "hr": "Desna noga zamahuje naprijed."
         },
-        "support": "left"
+        "support": "left",
+        "legs": {
+          "stance": "left",
+          "swing": "right"
+        }
       }
-    ]
+    ],
+    "roles": {
+      "title": {
+        "en": "Roles during this interval",
+        "hr": "Uloge u ovom dijelu ciklusa"
+      },
+      "scope": {
+        "en": "Liu et al. simulated eight people at four walking speeds. Contributions varied with speed. These are model results, not measured activation.",
+        "hr": "Liu i sur. simulirali su hod osam osoba pri četiri brzine. Doprinosi su ovisili o brzini. To su rezultati modela, a ne mjerenja mišićne aktivnosti."
+      },
+      "both": [
+        {
+          "title": {
+            "en": "Support and braking",
+            "hr": "Oslonac i usporavanje"
+          },
+          "body": {
+            "en": "At preferred and fast speeds, the leading leg’s vasti helped support the body and slow forward movement. A separate vasti profile is pending.",
+            "hr": "Pri uobičajenoj brzini i brzom hodu široki mišići kvadricepsa vodeće noge podupirali su tijelo i usporavali napredovanje. Zaseban profil tih mišića još nije dostupan."
+          },
+          "leg": "leading",
+          "profiles": [
+            "heel"
+          ],
+          "source": "liuWalk2008",
+          "rightOnly": [
+            "knee"
+          ]
+        },
+        {
+          "title": {
+            "en": "Propulsion",
+            "hr": "Potisak"
+          },
+          "body": {
+            "en": "The trailing soleus helped move the body forward as the other leg accepted weight. The contribution of the big toe joint remains unverified.",
+            "hr": "Listoliki mišić stražnje noge pomagao je pomaknuti tijelo naprijed dok je druga noga preuzimala težinu. Doprinos zgloba palca još nije potvrđen."
+          },
+          "leg": "trailing",
+          "profiles": [
+            "soleus",
+            "ankle",
+            "mtp"
+          ],
+          "source": "liuWalk2008"
+        }
+      ],
+      "single": [
+        {
+          "title": {
+            "en": "Hip control",
+            "hr": "Kontrola kuka"
+          },
+          "body": {
+            "en": "The gluteus medius on the supporting side helps steady the pelvis as the opposite leg swings.",
+            "hr": "Srednji stražnjični mišić na strani oslonca pomaže održati zdjelicu stabilnom dok druga noga zamahuje."
+          },
+          "leg": "stance",
+          "profiles": [],
+          "rightOnly": [
+            "hip",
+            "gluteMed"
+          ],
+          "source": "walkHip"
+        },
+        {
+          "title": {
+            "en": "Single support",
+            "hr": "Jednostruki oslonac"
+          },
+          "body": {
+            "en": "The stance foot remains on the ground while the opposite foot advances. The model shows heel rise before the next contact. Exact muscle contributions within this interval are pending.",
+            "hr": "Stopalo u osloncu ostaje na podlozi dok drugo napreduje. Model prikazuje podizanje pete prije sljedećeg dodira. Točni doprinosi mišića u ovom dijelu još nisu potvrđeni."
+          },
+          "leg": "stance",
+          "profiles": [
+            "ankle",
+            "heel",
+            "mtp"
+          ],
+          "source": "walkEvents"
+        },
+        {
+          "title": {
+            "en": "Swing",
+            "hr": "Zamah"
+          },
+          "body": {
+            "en": "The foot clears the ground and moves towards heel contact. Which muscles control clearance in this example remains unverified.",
+            "hr": "Stopalo se odvaja od podloge i kreće prema dodiru pete. Uloge pojedinih mišića u održavanju razmaka od podloge još nisu potvrđene."
+          },
+          "leg": "swing",
+          "profiles": [
+            "ankle",
+            "heel"
+          ],
+          "source": "walkEvents"
+        }
+      ],
+      "overview": {
+        "en": "Across the cycle",
+        "hr": "Tijekom ciklusa"
+      },
+      "context": {
+        "en": "The simulations also identified gluteus maximus and medius, hamstrings and gastrocnemius as contributors to support or progression. The links show examples, not activation at this instant.",
+        "hr": "Simulacije su povezale i veliki i srednji stražnjični mišić, stražnju skupinu natkoljenice i dvoglavi mišić lista s osloncem ili napredovanjem. Poveznice prikazuju primjere, a ne aktivaciju u ovom trenutku."
+      },
+      "pending": {
+        "en": "Hip and knee profiles cover the right side only. Timing for individual muscles, tendon loads and ligament contributions remains pending.",
+        "hr": "Profili kuka i koljena dostupni su samo za desnu stranu. Vrijeme djelovanja pojedinih mišića, opterećenje tetiva i doprinos ligamenata još nisu potvrđeni."
+      },
+      "examples": [
+        "hip",
+        "gluteMax",
+        "gluteMed",
+        "knee",
+        "semitendinosus",
+        "gastro"
+      ],
+      "side": {
+        "right": {
+          "en": "Right",
+          "hr": "Desno"
+        },
+        "left": {
+          "en": "Left",
+          "hr": "Lijevo"
+        }
+      },
+      "missing": {
+        "en": "Left profile pending.",
+        "hr": "Profil lijeve strane čeka provjeru."
+      }
+    }
   }
 }

@@ -194,3 +194,5 @@ Select [right index PIP](index.html#groups/functional/indexPIP) to bend and stra
 [Movement Explorer](index.html#groups/explorer) opens one right elbow flexion example under Anatomy. Choose a stop, scrub the angle, or play once. With reduced motion use manual controls.
 
 [Walking](index.html#groups/explorer/walk) in Movement Explorer uses a body-following camera. Select a contact or toe-off to inspect support and swing. Ground marks travel past the model.
+
+In [Walking](index.html#groups/explorer/walk), choose a contact or toe-off to see support, control, propulsion and swing. Expand the cycle overview for muscle groups without event-specific timing.

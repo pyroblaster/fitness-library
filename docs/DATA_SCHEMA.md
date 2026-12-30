@@ -306,3 +306,5 @@ Anterior regions reuse the knowledge disclosures and functional profile IDs. Eac
 Movement Explorer uses optional explorer metadata on elbow-flex only. fixed and moving contain existing bone IDs. stages contains ordered normalized at positions 0, 0.5 and 1 with bilingual label and note. Each cue applies until the next stop. The existing regional controller owns the illustrative angle and duration. Flexor names resolve through regional roles.
 
 functional-atlas.walking is an Explorer-only cycle, separate from joint movements and exercise IDs. stages.at is normalized display progress. support resolves to both, right or left. At the final frame the initial contact repeats. The 1800 ms cycle and offsets are illustration settings.
+
+Walking stages map functional leg labels to a side. Double support uses leading/trailing and single support uses stance/swing. Role profiles reference right atlas IDs with reciprocal left counterparts. rightOnly links stay off the left side. Missing coverage remains pending.

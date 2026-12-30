@@ -947,6 +947,16 @@ try:
             }
           }
         }""")
+        roles=catalogue['walking']['roles']
+        for row in roles['both']+roles['single']:
+            assert row['source'] in catalogue['sources']
+            for key in row['profiles']:
+                peer=graph[key]['counterpart']['id']
+                assert graph[key]['side']=='right' and graph[peer]['side']=='left'
+                assert graph[peer]['counterpart']['id']==key
+            for key in row.get('rightOnly',[]):
+                assert graph[key]['side']=='right' and not graph[key]['counterpart']['id']
+        assert all(k in graph for k in roles['examples'])
         def check_walking(lang,width):
             page.set_viewport_size(dict(width=width,height=860))
             page.goto(base+'#groups/explorer')
@@ -960,7 +970,24 @@ try:
                 page.locator('[data-event="'+str(i)+'"]').press('Enter')
                 assert page.input_value('#fa-phase')==str(t)
                 assert page.locator('#walk-support').inner_text()==catalogue['walking']['support'][catalogue['walking']['stages'][i]['support']][lang]
+                panel=page.locator('.walk-roles dl:visible')
+                assert panel.count()==1 and int(panel.get_attribute('data-interval'))==i
+                assert page.locator('.walk-roles h3').inner_text()==roles['title'][lang]
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                for side in ['right','left']:
+                    row=panel.locator('[data-leg="'+side+'"]')
+                    assert row.count()>=1
+                    for href in row.locator('a[href^="#groups/functional/"]').evaluate_all('xs=>xs.map(a=>a.hash)'):
+                        assert graph[href.split('/')[-1]]['side']==side
+                if i in (0,2):
+                    target='left-soleus' if i==0 else 'soleus'
+                    assert panel.locator('a[href$="/'+target+'"]').count()==1
+                else:
+                    assert roles['single'][-1]['body'][lang] in panel.inner_text()
+            page.locator('.walk-roles summary').press('Enter')
+            assert page.locator('.walk-roles details a[href$="/semitendinosus"]').is_visible()
             page.locator('#fa-phase').press('End')
+            assert page.locator('[data-interval="0"]').is_visible()
             assert page.locator('[data-event="0"]').get_attribute('aria-pressed')=='true'
             page.click('[data-angle="0"]')
             page.select_option('#walk-layer',index=1)

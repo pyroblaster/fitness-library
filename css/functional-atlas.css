@@ -83,3 +83,9 @@
 #fa-explorer .walk-events {grid-template-columns:repeat(2,minmax(0,1fr))}
 #fa-explorer #fa-host canvas[role=img] {cursor:default;touch-action:pan-y}
 #fa-explorer .walk-events [aria-pressed=true] {border-bottom:3px solid var(--accent)}
+
+.walk-roles {border-top:1px solid var(--line);margin-block:1rem}
+.walk-roles dt {color:var(--accent);font-weight:700}
+.walk-roles dd {margin:.3rem 0 1rem;overflow-wrap:anywhere}
+.walk-roles a {display:inline-block;padding-block:.35rem;max-width:100%}
+.walk-roles summary {cursor:pointer;padding-block:.7rem;border-top:1px solid var(--line)}

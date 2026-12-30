@@ -268,3 +268,5 @@ Anterior chain uses the existing OpenStax 11.4 and 11.6 sources and right functi
 Explorer reuses elbow-flex citations and right elbow flexion roles (OpenStax 11.5). The midpoint divides slider travel for teaching. Timing, muscle activation and force are undocumented.
 
 Walking uses [gait cycle terminology](https://pmc.ncbi.nlm.nih.gov/articles/PMC8595292/) and [reciprocal arm swing](https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299/). Existing whole-body rig credits apply. The model uses schematic heel and forefoot points, a moving ground reference and chosen angles. No measured contact surface, physiological timing, force or tissue activity.
+
+[Liu et al. 2008, PMID 18822415](https://pubmed.ncbi.nlm.nih.gov/18822415/) simulated eight participants at four speeds. The vasti and contralateral soleus example illustrates concurrent loading and push-off. General contributors are not timed activation estimates. [Gluteus medius](https://www.ncbi.nlm.nih.gov/books/NBK557509/) supports the pelvic stability explanation. Foot contact and swing follow the existing walking guide. No forces are inferred from the rig.

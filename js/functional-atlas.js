@@ -337,6 +337,34 @@ const functionalAtlas=(()=>{
     return {pause,update,restart};
   }
 
+  function walkingRoles(db){
+    const {roles,stages}=db.walking;
+    const local=value=>safe(value[language]);
+    const links=ids=>ids.map(id=>profileLink(db.structures[id])).join(' · ');
+    const panels=stages.map((stage,index)=>{
+      const rows=stage.support==='both'?roles.both:roles.single;
+      const lines=rows.map(row=>{
+        const side=stage.legs[row.leg];
+        const ids=row.profiles.map(id=>side==='right'?id:db.structures[id].counterpart.id);
+        const extra=row.rightOnly||[];
+        if(side==='right')ids.push(...extra);
+        const gap=side==='left'&&extra.length?local(roles.missing):'';
+        return `<div data-leg="${side}"><dt>${local(roles.side[side])} · ${local(row.title)}</dt>
+          <dd>${local(row.body)} ${gap}
+          ${row.source==='liuWalk2008'?'':citations(db,[row.source])}
+          <br>${links(ids)}</dd></div>`;
+      });
+      return `<dl data-interval="${index}" hidden>${lines.join('')}</dl>`;
+    });
+    return `<section class="walk-roles">
+      <h3>${local(roles.title)}</h3>
+      <p>${local(roles.scope)} ${citations(db,['liuWalk2008'])}</p>
+      ${panels.join('')}
+      <details><summary>${local(roles.overview)}</summary>
+        <p>${local(roles.context)}</p><p>${links(roles.examples)}</p>
+        <p>${local(roles.pending)}</p></details>
+    </section>`;
+  }
   async function walkPlayer(root,db,signal){
     const L=label,q=s=>root.querySelector(s),walk=db.walking;
     const controls={cycle:true,steps:100,duration:walk.duration,speeds:[.5,1,1.5]};
@@ -359,15 +387,21 @@ const functionalAtlas=(()=>{
         <label>${L('Layers')}<select id="walk-layer">${walk.layers.map((x,i)=>option(i,x[language])).join('')}</select></label>
         <p id="walk-support"></p>
         <p>${safe(walk.note[language])}</p>
-        <p>${walk.links.map(k=>profileLink(db.structures[k])).join(' · ')}</p>
+        ${walkingRoles(db)}
         <p>${citations(db,walk.sources)}</p>
         <a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
       </div>`;
     const host=q('#fa-host');
     let angle=90,ready=false;
+    const panels=root.querySelectorAll('[data-interval]');
+    let previous;
     const show=()=>{
       const at=state.phase===1?0:state.phase;
       const stage=walk.stages.findLast(s=>s.at<=at);
+      if(stage!==previous){
+        previous=stage;
+        for(const panel of panels)panel.hidden=walk.stages[panel.dataset.interval]!==stage;
+      }
       q('#me-stage').textContent=stage.label[language]+' · '+stage.note[language];
       q('#walk-support').textContent=walk.support[stage.support][language];
       for(const b of root.querySelectorAll('[data-event]'))

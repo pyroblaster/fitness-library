@@ -281,3 +281,5 @@ Anterior chain guide added. Individual muscle recruitment claims would require e
 Movement Explorer now exposes right elbow flexion. Adding another movement requires validated regional bindings and a reviewed role map and cue set.
 
 Walking loop added to Movement Explorer. A quantitative contact comparison requires a synchronized reference recording and verified heel and forefoot landmarks.
+
+Walking roles added. Exact vasti profiles and left hip and knee bindings remain pending. More detailed swing roles need phase-specific evidence.
