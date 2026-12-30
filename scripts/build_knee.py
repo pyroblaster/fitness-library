@@ -1,4 +1,4 @@
-'''Repack native right leg surfaces for the knee and hip viewers. Run after the ankle, bone and ligament builders.'''
+'''Repack native right limb surfaces for the knee and hip viewers. Run after the ankle, bone and ligament builders.'''
 from pathlib import Path
 import gzip
 import hashlib
@@ -13,15 +13,21 @@ def read(key):
 
 
 def extract(region='right-knee'):
-    if region not in ('right-knee','right-hip'):
+    if region=='right-shoulder':
+        required={'manubrium','scapula','clavicle','humerus','ulna','radius'}
+        sources=[('atlas-bones',sorted(required))]
+    elif region in ('right-knee','right-hip'):
+        hip = region=='right-hip'
+        bones = ['patella','hipBone'] if hip else ['patella']
+        bands = ['pubofemoral','ischiofemoral'] if hip else ['acl','pcl','lcl']
+        required=set(bones+bands+['femur','tibia','fibula','talus','distal'])
+        sources=[('atlas-ankle', None), ('atlas-bones', bones), ('atlas-ligaments', bands)]
+    else:
         raise ValueError(region)
-    hip = region=='right-hip'
-    bones = ['patella','hipBone'] if hip else ['patella']
-    bands = ['pubofemoral','ischiofemoral'] if hip else ['acl','pcl','lcl']
     graph = read('functional-atlas')['structures']
     xyz, faces, parts = bytearray(), [], []
-    source_hash = read('atlas-ankle')['blendSha256']
-    for key, ids in [('atlas-ankle', None), ('atlas-bones', bones), ('atlas-ligaments', bands)]:
+    source_hash = read(sources[0][0])['blendSha256']
+    for key, ids in sources:
         manifest = read(key)
         assert manifest['blendSha256'] == source_hash
         raw = gzip.decompress((ROOT/'assets'/(key+'.bin.gz')).read_bytes())
@@ -36,7 +42,7 @@ def extract(region='right-knee'):
                 alias = name
             elif name in lookup:
                 alias = lookup[name]
-                assert part['side']=='right'
+                assert part['side']==graph[alias]['side']
             else:
                 continue
             first, size = part['first'], part['size']
@@ -48,7 +54,7 @@ def extract(region='right-knee'):
                               first=start,size=size,start=len(faces),count=len(part_faces)))
             xyz.extend(raw[4+6*first:4+6*(first+size)])
             faces.extend(start+i-first for i in part_faces)
-    assert {p['id'] for p in parts} >= set(bones+bands+['femur','tibia','fibula','talus','distal'])
+    assert {p['id'] for p in parts} >= required
     buffer = struct.pack('<I',len(xyz)//6)+xyz+struct.pack('<%dI'%len(faces),*faces)
     return dict(region=region,blendSha256=source_hash,sha256=hashlib.sha256(buffer).hexdigest(),
                 bytes=len(buffer),parts=parts),buffer

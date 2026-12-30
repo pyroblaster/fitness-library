@@ -251,3 +251,7 @@ OS83 identifies the acetabulum. [OpenStax 9.6](https://openstax.org/books/anatom
 ### Right hip abduction and adduction - Task 30
 
 [OpenStax 9.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements) (S2a) defines movement away from and toward the midline in the coronal plane. OS83 and S2b identify the articulating bones. S3b supports the hip actions. The [existing fit](../data/atlas-hip.json) supplies the common pivot. The front-to-back axis through that point is an idealized teaching axis. The stops are drawing choices. No subject-specific axis or clinical mobility is established.
+
+### Right shoulder - Task 31
+
+[OpenStax 8.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle), 8.2, 9.5, [9.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints) and 11.5 support the head, glenoid, shoulder girdle and movement descriptions. The [builder](../scripts/build_shoulder.py) fits a sphere to 142 native humeral cap samples (0.54 mm radial RMS residual) and checks the facing scapular surface. The fixed lateral axis and drawing stops of 24° forward and 10° backward are model choices. The socket sample check measures visual continuity only. Sliding, muscle and tendon motion, independent review and coordinated scapular movement remain outside this illustration.

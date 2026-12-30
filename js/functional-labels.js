@@ -1,4 +1,14 @@
 const functionalLabels={
+ 'Right shoulder · fixed scapula':'Desno rame · lopatica miruje',
+ 'Isolated glenohumeral motion':'Izolirani pokret ramenog zgloba',
+ 'The scapula, clavicle and upper sternum stay still. The forearm follows the upper arm with the elbow angle fixed.':'Lopatica, ključna kost i držak prsne kosti miruju. Podlaktica prati nadlakticu uz nepromijenjen kut lakta.',
+ 'In full arm elevation the shoulder blade also moves. This example omits that coordination, sliding of the head and muscle and tendon motion.':'Pri podizanju cijele ruke pomiče se i lopatica. Ovdje nisu prikazani ta koordinacija, klizanje glave nadlaktične kosti ni gibanje mišića i tetiva.',
+ 'The axis passes through the fitted humeral head centre. The 24° forward and 10° backward stops illustrate direction only. They are not measured limits.':'Os prolazi kroz središte glave nadlaktične kosti procijenjeno iz modela. Kutovi od 24° naprijed i 10° unatrag prikazuju samo smjer i nisu izmjerene granice pokretljivosti.',
+ 'Show forearm':'Prikaži podlakticu',
+ 'Stationary girdle':'Nepomični obruč',
+ 'Upper arm and forearm':'Nadlaktica i podlaktica',
+ 'Joint shown with the existing bone surfaces.':'Zglob je prikazan postojećim površinama kostiju.',
+
  'Front view · The thigh moves sideways around a front-to-back axis through the fitted head. Flexion and axial rotation stay fixed. The 18° and 5° stops are illustrative, not measured mobility.':'Pogled sprijeda · Natkoljenica se pomiče u stranu oko osi koja prolazi kroz središte glave bedrene kosti sprijeda prema natrag. Fleksija i rotacija oko uzdužne osi ostaju nepromijenjene. Kutovi od 18° i 5° služe prikazu i nisu mjera pokretljivosti.',
  'Right hip · pelvis fixed':'Desni kuk · zdjelica miruje',
  'Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.':'Zdjelicu predstavlja samo desna zdjelična kost. Koljeno, gležanj i stopalo zadržavaju početne kutove. Kralježnica nije prikazana.',

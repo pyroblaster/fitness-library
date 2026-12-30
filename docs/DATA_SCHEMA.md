@@ -251,7 +251,7 @@ Localized segment, regional, whole and stability fields separate adjacent-level 
 
 ### Task 21 - Right shoulder girdle
 
-The [catalogue](../data/functional-atlas.json) uses right-shoulder with a shared midline manubrium and a null regional manifest. Scapula, clavicle and humerus connect through typed reciprocal links. Each joint has articularMotion and coordination. The scapula also has coordination text. The scapulothoracic interface has no joint ID. There is no motion or individual ROM assignment.
+The [catalogue](../data/functional-atlas.json) uses right-shoulder with a shared midline manubrium and a regional manifest for the GH joint. Scapula, clavicle and humerus connect through typed reciprocal links. Each joint has articularMotion and coordination. The scapula also has coordination text. The scapulothoracic interface has no joint ID. Only the glenohumeral joint has playback here. Individual ROM remains unset.
 
 Eleven typed [existing surfaces](../data/atlas-pairs.json) serve nine records. The three deltoid parts share deltoidMuscle and retain the anatomy.json key shoulders. The ankle ligament ID deltoid remains distinct. The cuff array is a reading group with four HR/EN search aliases. It carries no recruitment, loading or exercise ranking.
 
@@ -277,7 +277,7 @@ For FHL IP flexion only, the smallest anterior coordinate of the distal phalanx 
 
 ### Task 27 - Regional movement definitions
 
-Each region declares motionSupported as a boolean. The ankle regions, right-knee and right-hip opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.
+Each region declares motionSupported as a boolean. The ankle regions, right-knee, right-hip and right-shoulder opt in. In js/motion-pose.js, regionalMovement(db, move) returns supported false for disabled regions, missing or mismatched bindings and invalid illustration angles. A supported binding supplies a stable joint ID, anchor in pack metres, unit axis, bone membership and tissue policy. Catalogue angles stay signed. Controls provide phase steps, speeds, duration in ms and angle conversion for the slider, WebGL and software projection.
 
 ### Right knee - Task 28
 
@@ -290,3 +290,7 @@ right-hip reuses the established right leg bone IDs and adds the existing hipBon
 ### Task 30 - Right hip frontal plane
 
 The joint ID stays `hip`. The two independent catalogue entries `hip-abduct` and `hip-adduct` choose `hip-frontal` with the same pivot as `hip`. Regional bindings use the rig key for lookup and the joint ID for ownership. In the native frame +X points to anatomical left, +Y superior and +Z anterior. The negative Z axis swings the right thigh laterally for a positive angle. Both poses read from neutral. No other axis is applied. Signed drawing stops are +18° and −5°. The viewer shows the magnitude alongside the selected direction. Measured ROM remains unset.
+
+### Right shoulder - Task 31
+
+right-shoulder loads [atlas-shoulder](../data/atlas-shoulder.json) only on the glenohumeral profile. gh-flex and gh-extend use the existing glenohumeral ID and one fixed axis. The native radius and ulna retain their elbow IDs and share the humerus transform. Clinical ROM, exercise links and muscle roles are unset. Build with `python -B scripts/build_shoulder.py` from the existing bone pack.

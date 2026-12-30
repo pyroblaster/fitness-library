@@ -43,3 +43,7 @@ The [knee pack](atlas-knee.bin.gz) reuses the credited right regional bone verti
 ### Right hip - Task 29
 
 The [hip pack](atlas-hip.bin.gz) and [manifest](../data/atlas-hip.json) inherit the same archived source, credits and CC BY-SA 4.0 terms. [Repacking](../scripts/build_hip.py) reuses the native right hip bone, pubofemoral and ischiofemoral ligaments, and existing right leg bones. Original coordinates and faces are retained with rebased indices. The fit, bindings and illustrative poses are project adaptations.
+
+### Right shoulder - Task 31
+
+The [shoulder pack](atlas-shoulder.bin.gz) and [manifest](../data/atlas-shoulder.json) reuse the credited bone atlas under the same CC BY-SA 4.0 terms. [Repacking](../scripts/build_shoulder.py) selects the right scapula, clavicle, humerus, radius, ulna and shared manubrium. It preserves the vertices and faces with rebased indices. The head fit and illustrative poses are project adaptations.

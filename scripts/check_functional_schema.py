@@ -99,6 +99,8 @@ def validate(db, manifests, exercises):
             owner=graph[key]['region']
             shared=(region in ('right-knee','right-hip') and graph[key]['type']=='bone' and
                     (owner=='right-ankle' or (region=='right-hip' and key=='patella')))
+            # The right forearm follows the humerus without duplicating profiles.
+            shared |= region=='right-shoulder' and owner=='right-elbow' and key in ('radius','ulna')
             assert (owner==region or shared) and graph[key]['type']!='joint', key
             assert part['source'] and (part['source'], part['atlasId']) not in parts, key
             if region == db['region']:
@@ -380,7 +382,7 @@ if __name__ == '__main__':
             assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
     assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
 
-    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip'}
+    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip','right-shoulder'}
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
     assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},
@@ -424,12 +426,29 @@ if __name__ == '__main__':
 
     shoulder = {k:p for k,p in graph.items() if p['region']=='right-shoulder'}
     region = data['regions']['right-shoulder']
-    assert region['manifest'] is None and len(shoulder)==12
+    assert region['manifest']=='atlas-shoulder' and len(shoulder)==12
+    from build_shoulder import build as shoulder_build
+    pack,raw_gh=shoulder_build()
+    assert assets['atlas-shoulder']==pack
+    assert gzip.decompress((ROOT/'assets/atlas-shoulder.bin.gz').read_bytes())==raw_gh
+    assert {p['id'] for p in pack['parts']}=={'manubrium','clavicle','scapula','humerus','radius','ulna'}
+    for part in pack['parts']:
+        assert part['nativeId']==graph[part['id']]['geometry']['parts'][0]['id']
+        assert part['source']==graph[part['id']]['geometry']['parts'][0]['source']
+    assert pack['fit']['unit']=='mm' and 0<pack['fit']['rms']<1
     assert set(region['sources'])<=set(data['sources'])
     joints = {'glenohumeral':{'scapula','humerus'}, 'acromioclavicular':{'clavicle','scapula'},
               'sternoclavicular':{'clavicle','manubrium'}}
     assert {k for k,p in shoulder.items() if p['type']=='joint'}==joints.keys()
-    assert not any(m['joint'] in shoulder for m in data['movements'])
+    gh={m['id']:m for m in data['movements'] if m['joint'] in shoulder or m['region']=='right-shoulder'}
+    assert set(gh)=={'gh-flex','gh-extend'}
+    for key,m in gh.items():
+        assert m['region']=='right-shoulder' and m['animation']=='right.'+key
+        assert m['joint']==m['rig']=='glenohumeral'
+        assert (m['term'],m['illustration'])==(('flexion',24) if key=='gh-flex' else ('extension',-10))
+        assert not m['exercises'] and not any(m['roles'].values())
+        assert m['review']=='pending-independent-review' and m['reviewed'] is None
+        assert set(m['sources'])=={'S1','OS81','OS82','S2a','S2b','OS115'}
     cuff = {'supraspinatus','infraspinatus','teresMinor','subscapularis'}
     assert identifiers(region['cuff'],shoulder.keys(),'cuff')==cuff
     assert set(shoulder['glenohumeral']['associated'])==cuff|{'deltoidMuscle'}

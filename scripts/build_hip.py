@@ -9,7 +9,7 @@ from build_knee import ROOT, extract
 def sphere(points):
     '''Least squares sphere centre from centred coordinates in millimetres.'''
     if len(points)<40:
-        raise ValueError('Insufficient hip surface samples')
+        raise ValueError('Insufficient articular surface samples')
     mean = [sum(col)/len(points) for col in zip(*points)]
     rows = [[x-m for x,m in zip(p,mean)] for p in points]
     system = [[sum(p[i]*p[j] for p in rows) for j in range(3)] +
@@ -17,7 +17,7 @@ def sphere(points):
     for i in range(3):
         div = system[i][i]
         if abs(div)<1e-8:
-            raise ValueError('Singular hip sample')
+            raise ValueError('Singular articular sample')
         system[i] = [x/div for x in system[i]]
         for j in range(3):
             if j!=i:

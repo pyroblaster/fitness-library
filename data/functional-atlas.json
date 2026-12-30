@@ -89,9 +89,9 @@
       ]
     },
     "right-shoulder": {
-      "motionSupported": false,
+      "motionSupported": true,
       "side": "mixed",
-      "manifest": null,
+      "manifest": "atlas-shoulder",
       "sources": [
         "S2b",
         "OS115",
@@ -13132,6 +13132,78 @@
         "S3b"
       ],
       "region": "right-hip",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "gh-flex",
+      "name": {
+        "hr": "Fleksija ramena",
+        "en": "Shoulder flexion"
+      },
+      "joint": "glenohumeral",
+      "term": "flexion",
+      "animation": "right.gh-flex",
+      "rig": "glenohumeral",
+      "illustration": 24,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "hr": "Desna nadlaktična kost pomiče se naprijed u odnosu na nepomičnu lopaticu.",
+        "en": "The right humerus swings forward relative to the stationary scapula."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS81",
+        "OS82",
+        "S2a",
+        "S2b",
+        "OS115"
+      ],
+      "region": "right-shoulder",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "gh-extend",
+      "name": {
+        "hr": "Ekstenzija ramena",
+        "en": "Shoulder extension"
+      },
+      "joint": "glenohumeral",
+      "term": "extension",
+      "animation": "right.gh-extend",
+      "rig": "glenohumeral",
+      "illustration": -10,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "hr": "Desna nadlaktična kost pomiče se iz početnog položaja unatrag u odnosu na nepomičnu lopaticu.",
+        "en": "The right humerus swings backward from the starting pose relative to the stationary scapula."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS81",
+        "OS82",
+        "S2a",
+        "S2b",
+        "OS115"
+      ],
+      "region": "right-shoulder",
       "review": "pending-independent-review",
       "reviewed": null
     },

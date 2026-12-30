@@ -265,3 +265,7 @@ Right hip flexion and extension use the shared leg controls. Pelvis, knee and an
 ### Right hip abduction and adduction - Task 30
 
 Right hip abduction and adduction now play separately with a fixed pelvic reference. Exact capsular footprints and a separate verified iliofemoral surface remain missing. Axial rotation remains a separate review milestone.
+
+### Right shoulder - Task 31
+
+Right glenohumeral flexion and extension use the shared regional player. The scapula, clavicle and manubrium remain fixed. The next pair requires independent content and geometry checks for its own axis and scapular assumptions.

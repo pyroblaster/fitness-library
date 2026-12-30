@@ -178,3 +178,7 @@ Open the [right knee](https://pyroblaster.github.io/fitness-library/#groups/func
 ### Right hip - Task 29
 
 In the [right hip viewer](https://pyroblaster.github.io/fitness-library/#groups/functional/hip), select **Hip abduction** to move the thigh away from the midline or **Hip adduction** to move it toward the midline. Both start at the original pose with the right hip bone fixed. The camera faces the model when you switch to this plane. The existing flexion and extension examples use the side view. Changing direction resets the phase.
+
+### Right shoulder - Task 31
+
+In the [right shoulder viewer](https://pyroblaster.github.io/fitness-library/#groups/functional/glenohumeral), choose flexion to swing the upper arm forward or extension to move it back. Scrub from the same starting pose and toggle the girdle layer to see the fixed reference. Full arm elevation also involves shoulder blade motion, which this example omits.

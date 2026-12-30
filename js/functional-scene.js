@@ -16,7 +16,7 @@ const functionalScene=(()=>{
   }
   function asset(side='right'){
     const region=side.startsWith('right-')?side:side+'-ankle';
-    const key=region==='right-hip'?'atlas-hip':region==='right-knee'?'atlas-knee':side==='left'?'atlas-ankle-left':'atlas-ankle';
+    const key=region==='right-shoulder'?'atlas-shoulder':region==='right-hip'?'atlas-hip':region==='right-knee'?'atlas-knee':side==='left'?'atlas-ankle-left':'atlas-ankle';
     if(!regional.has(key))regional.set(key,load(key,region).catch(error=>{
       regional.delete(key);
       throw error;
@@ -102,7 +102,8 @@ const functionalScene=(()=>{
   async function mount(host,state,onPick,signal,fallback){
     const knee=state.move?.region==='right-knee';
     const hip=state.move?.region==='right-hip';
-    const mesh=await asset(knee||hip?state.move.region:state.side);
+    const shoulder=state.move?.region==='right-shoulder';
+    const mesh=await asset(knee||hip||shoulder?state.move.region:state.side);
     if(signal.aborted)return;
     if(state.side==='left'){
       // Bind only the verified per-surface IDs, including grouped calf and ligament parts.
@@ -118,8 +119,13 @@ const functionalScene=(()=>{
       if(expected.size)throw Error('Incomplete left regional mesh');
     }
     const points=mesh.points.slice(),projected=new Float32Array(points.length);
-    const rig=hip?motionPose.hipRig(mesh.parts,points):knee?motionPose.kneeRig(mesh.parts,points):motionPose.footRig(mesh.parts,points,state.side);
-    if(hip&&rig.anchors.hip.some((x,i)=>Math.abs(x*1000-mesh.fit.head[i])>.001))throw Error('Hip pivot mismatch');
+    const rig=shoulder?motionPose.shoulderRig(mesh.parts,points):
+      hip?motionPose.hipRig(mesh.parts,points):
+      knee?motionPose.kneeRig(mesh.parts,points):motionPose.footRig(mesh.parts,points,state.side);
+    if(hip||shoulder){
+      const pivot=rig.anchors[state.move.joint];
+      if(mesh.fit.unit!=='mm'||pivot.some((x,i)=>Math.abs(x*1000-mesh.fit.head[i])>.001))throw Error('Regional pivot mismatch');
+    }
     let canvas,engine,visible=[],drag,frame=0;
     const view=state.view;
     function create(software){
@@ -192,7 +198,8 @@ const functionalScene=(()=>{
       for(const part of mesh.parts){
         const type=state.graph[part.id].type,role=state.roles[part.id],highlight=marked.includes(part.id);
         // Tracking of the patella is outside this single tibiofemoral illustration.
-        const opacity=state.layers[knee&&part.id==='patella'?'reference':type];
+        const layer=shoulder?rig.layer(part.id):knee&&part.id==='patella'?'reference':type;
+        const opacity=state.layers[layer];
         if(!opacity||state.solo&&!state.context.has(part.id))continue;
         // A selected structure is shown in a separate depth pass, like the full atlas.
         const priority=highlight?3:state.path.has(part.id)?2:opacity<1?1:0;
@@ -208,7 +215,8 @@ const functionalScene=(()=>{
     function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
     function zoom(factor){view.zoom=Math.max(.35,Math.min(8,view.zoom*factor));refresh();}
     function reset(){
-      const initial=hip?{center:[-.084,.705,-.005],span:.70,zoom:1,yaw:state.move.rig==='hip-frontal'?0:-1.26,tilt:state.move.rig==='hip-frontal'?0:.05}:
+      const initial=shoulder?{center:[-.163,1.257,-.03],span:.45,zoom:1,yaw:-1.18,tilt:.06}:
+        hip?{center:[-.084,.705,-.005],span:.70,zoom:1,yaw:state.move.rig==='hip-frontal'?0:-1.26,tilt:state.move.rig==='hip-frontal'?0:.05}:
         knee?{center:[-.083,.435,-.032],span:.36,zoom:1,yaw:-1.23,tilt:.11}:
           {center:[state.side==='left' ? .082 : -.082,.197,0],span:.51,zoom:1,yaw:state.side==='left'?-1.19:1.19,tilt:.24};
       Object.assign(view,initial);

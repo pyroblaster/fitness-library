@@ -1,0 +1,86 @@
+{
+  "region": "right-shoulder",
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "sha256": "91dd4e6977aac5d19fbfd06990e7ad6b17cabb5bc6b8862753532f0af9e67b98",
+  "bytes": 532276,
+  "parts": [
+    {
+      "id": "clavicle",
+      "source": "Clavicle.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.clavicle.r",
+      "atlasId": null,
+      "first": 0,
+      "size": 789,
+      "start": 0,
+      "count": 4650
+    },
+    {
+      "id": "humerus",
+      "source": "Humerus.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.humerus.r",
+      "atlasId": null,
+      "first": 789,
+      "size": 2143,
+      "start": 4650,
+      "count": 12828
+    },
+    {
+      "id": "manubrium",
+      "source": "Manubrium of sternum",
+      "pack": "atlas-bones",
+      "nativeId": "bone.manubrium-of-sternum",
+      "atlasId": null,
+      "first": 2932,
+      "size": 1336,
+      "start": 17478,
+      "count": 7986
+    },
+    {
+      "id": "radius",
+      "source": "Radius.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.radius.r",
+      "atlasId": null,
+      "first": 4268,
+      "size": 394,
+      "start": 25464,
+      "count": 2352
+    },
+    {
+      "id": "scapula",
+      "source": "Scapula.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.scapula.r",
+      "atlasId": null,
+      "first": 4662,
+      "size": 12690,
+      "start": 27816,
+      "count": 75831
+    },
+    {
+      "id": "ulna",
+      "source": "Ulna.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.ulna.r",
+      "atlasId": null,
+      "first": 17352,
+      "size": 454,
+      "start": 103647,
+      "count": 2712
+    }
+  ],
+  "fit": {
+    "unit": "mm",
+    "head": [
+      -165.897,
+      1382.891,
+      -27.367
+    ],
+    "headSamples": 142,
+    "radius": 21.271,
+    "rms": 0.541,
+    "nearestSocket": 22.535
+  }
+}

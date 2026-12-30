@@ -635,11 +635,38 @@ try:
         def check_shoulder(lang):
             page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=graph['glenohumeral']['name'][lang])
             assert page.locator('#fa-list option').count()==12
+            page.wait_for_selector('#fa-glenohumeral canvas')
+            assert page.locator('#fa-motion option').evaluate_all('(xs)=>xs.map(o=>o.value)')==['gh-flex','gh-extend']
+            assert ('fixed scapula' if lang=='en' else 'lopatica miruje') in page.inner_text('#fa-glenohumeral').lower()
+            assert '24°' in page.inner_text('#fa-plane') and '10°' in page.inner_text('#fa-plane')
+            page.select_option('#fa-speed','1.5')
+            page.click('#fa-play')
+            page.wait_for_function("()=>Number(document.querySelector('#fa-phase').value)>0")
+            page.click('#fa-play')
+            for m in [m for m in catalogue['movements'] if m['region']=='right-shoulder']:
+                page.select_option('#fa-motion',m['id'])
+                assert page.inner_text('#fa-glenohumeral-action')==m['description'][lang]
+                page.locator('#fa-phase').press('Home')
+                assert page.inner_text('#fa-angle')=='0°'
+                page.locator('#fa-phase').press('End')
+                assert page.inner_text('#fa-angle')==str(abs(m['illustration']))+'°'
+                page.locator('#fa-host canvas').press('ArrowRight')
+                for group in ['arm','girdle']:
+                    page.locator('[data-layer="'+group+'"]').press('Space')
+                    page.locator('[data-layer="'+group+'"]').press('Space')
+                    page.locator('[data-alpha="'+group+'"]').press('ArrowLeft')
+                page.click('#fa-focus')
+                page.click('#fa-reset')
+                assert page.input_value('#fa-phase')=='0'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             for key,record in shoulder.items():
                 page.select_option('#fa-list',key)
                 page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=record['name'][lang])
                 assert record['name']['latin'] in page.inner_text('#fa-profile')
-                assert not page.locator('#fa-host canvas,#fa-play,#fa-motion').count()
+                if key=='glenohumeral':
+                    page.wait_for_selector('#fa-glenohumeral canvas')
+                else:
+                    assert not page.locator('#fa-host canvas,#fa-play,#fa-motion').count()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert all(page.locator('#fa-profile a[href="'+catalogue['sources'][src][1]+'"]').count() for src in record['sources'])
                 for field in ('coordination','articularMotion','stability','primary','insertion'):
@@ -708,6 +735,68 @@ try:
             page.wait_for_selector('[data-field=secondary]')
             page.goto(base+'#groups/functional/glenohumeral')
         check_shoulder('en')
+        page.evaluate('''async()=>{
+          const db=await loadJSON('functional-atlas'),mesh=await functionalScene.asset('right-shoulder');
+          const rig=motionPose.shoulderRig(mesh.parts,mesh.points.slice()),base=mesh.points;
+          const [px,py,pz]=rig.anchors.glenohumeral,fit=mesh.fit;
+          const byId=Object.fromEntries(mesh.parts.map(p=>[p.id,p]));
+          const vertices=id=>Array.from({length:byId[id].size},(_,i)=>3*(byId[id].first+i));
+          const moving=['humerus','ulna','radius'],fixed=['scapula','clavicle','manubrium'];
+          if(mesh.parts.length!==6||!moving.concat(fixed).every(k=>byId[k]))throw Error('Shoulder ownership');
+          const radius=i=>Math.hypot(base[i]-px,base[i+1]-py,base[i+2]-pz);
+          const head=vertices('humerus').filter(i=>base[i]>-.169&&base[i+1]>1.370&&base[i+2]<-.018);
+          const rim=vertices('scapula').filter(i=>radius(i)<.0255);
+          const rms=Math.sqrt(head.reduce((s,i)=>s+(radius(i)*1000-fit.radius)**2,0)/head.length);
+          if(fit.unit!=='mm'||head.length!==fit.headSamples||rms>1||rim.length<60||
+             Math.hypot(...fit.head.map((v,k)=>v-1000*rig.anchors.glenohumeral[k]))>.001)
+            throw Error('Shoulder pivot mismatch');
+          const upper=vertices('humerus').filter(i=>radius(i)<.033);
+          const elbow=vertices('humerus').reduce((i,j)=>base[i+1]<base[j+1]?i:j);
+          const actions=db.movements.filter(m=>m.region==='right-shoulder');
+          if(actions.length!==2)throw Error('Unexpected shoulder action');
+          const first=actions[0];
+          for(const bad of [{...first,id:'gh-abduct'},{...first,id:'gh-rotate'},{...first,rig:'hip'},
+                            {...first,joint:'acromioclavicular'}]){
+            if(motionPose.regionalMovement(db,bad).supported)throw Error('Unexpected shoulder binding');
+          }
+          for(const move of actions){
+            const {binding,controls}=motionPose.regionalMovement(db,move);
+            if(binding.joint!=='glenohumeral'||String(binding.axis)!=='-1,0,0')throw Error('Shoulder axis');
+            const old=base.slice();
+            for(let step=0;step<=controls.steps;step++){
+              const angle=controls.angle(move,step/controls.steps);
+              const frame=rig.deform(move.rig,angle),a=-angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+              if(!step&&!frame.every((v,i)=>base[i]===v))throw Error('Shoulder neutral');
+              if(step&&(frame[elbow+2]-old[elbow+2])*angle<=0)throw Error('Wrong arm direction');
+              if(frame.some((x,i)=>!Number.isFinite(x)||Math.abs(x-old[i])>.003))throw Error('Frame jump');
+              for(const k of fixed.concat(moving)){
+                const part=byId[k],mobile=moving.includes(k);
+                if(binding.boneMoves(k)!==mobile)throw Error('Arm mask '+k);
+                for(let i=3*part.first;i<3*(part.first+part.size);i+=3){
+                  if(frame[i]!==base[i])throw Error('Out of plane '+k);
+                  if(!mobile){
+                    if(frame[i+1]!==base[i+1]||frame[i+2]!==base[i+2])throw Error('Shoulder girdle drift');
+                    continue;
+                  }
+                  const y=base[i+1]-py,z=base[i+2]-pz;
+                  if(Math.hypot(frame[i+1]-py-c*y+s*z,frame[i+2]-pz-s*y-c*z)>2e-7)
+                    throw Error('Rigid arm or pivot drift '+k);
+                }
+              }
+              if(step%25===0){
+                // Surface sampling QA only. No cartilage or joint-space measurement.
+                let best=Infinity;
+                for(const i of rim)for(const j of upper){
+                  const dx=frame[i]-frame[j],dy=frame[i+1]-frame[j+1],dz=frame[i+2]-frame[j+2];
+                  best=Math.min(best,dx*dx+dy*dy+dz*dz);
+                }
+                if(!(best>0&&best<.004**2))throw Error('Socket separation '+step);
+              }
+              old.set(frame);
+            }
+            if(!rig.deform(move.rig,0).every((v,i)=>v===base[i]))throw Error('Shoulder reset');
+          }
+        }''')
         check_arm('en')
         check_hand('en')
         check_head('en')
