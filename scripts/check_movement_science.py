@@ -16,7 +16,16 @@ for lang in ("hr", "en"):
     assert len({e["name"][lang].casefold() for e in catalogue}) == len(catalogue)
 assert next(e for e in catalogue if e["id"] == "split-squat")["name"]["en"] == "Split squat"
 assert all("na povišenju na povišenju" not in e["name"]["hr"] for e in catalogue)
-assert len(research) == 34
+assert len(research) == 36
+chain=next(a for a in science['knowledge'] if a['id']=='posterior-chain')
+assert chain['refs']==['26281953','27001027']
+graph=json.loads((ROOT/'data/functional-atlas.json').read_bytes())['structures']
+for r in chain['regions']:
+    for key in r['links']:
+        assert graph[key]['side']=='right'
+        for lang in ('hr','en'):
+            assert chain['labels'][key][lang]==graph[key]['name'][lang]
+            assert r['title'][lang] and r['text'][lang]
 assert len({r["doi"].casefold() for r in research}) == len(research)
 assert len({r["id"] for r in research}) == len(research)
 for record in research:
@@ -52,6 +61,28 @@ try:
         page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        for lang,width in [('hr',390),('en',1440)]:
+            page.set_viewport_size(dict(width=width,height=890))
+            page.goto(base+'#knowledge/posterior-chain')
+            page.locator('button[lang="'+lang+'"]').click()
+            article=page.locator('#knowledge-posterior-chain')
+            assert article.locator('h2').inner_text()==chain['title'][lang]
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            for region in chain['regions']:
+                for key in region['links']:
+                    page.goto(base+'#knowledge/posterior-chain')
+                    section=article.locator('details').filter(has_text=region['title'][lang])
+                    if not section.evaluate('s=>s.open'):
+                        section.locator('summary').press('Enter')
+                    section.locator('a[href$="/'+key+'"]').click()
+                    page.wait_for_function('k=>document.querySelector("#fa-list")?.value===k',arg=key)
+            for ref in chain['refs']:
+                page.goto(base+'#knowledge/posterior-chain')
+                article.locator('a[href="#evidence/'+ref+'"]').click()
+                page.wait_for_selector('#research-'+ref)
+                page.select_option('#evidenceTopic','posterior-chain')
+                assert page.locator('#evidenceResults article').count()==2
+            page.click('#themeToggle')
         page.goto(base + "#evidence")
         page.wait_for_selector("#research-37414459")
         page.locator('button[lang="en"]').click()

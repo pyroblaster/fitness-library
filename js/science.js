@@ -53,7 +53,7 @@ const science=(()=>{
     return records.length?'<details><summary>'+l("Evidence details")+' · '+records.length+' ('+direct+' '+scopeLabel('direct')+')</summary>'+records.filter(x=>x.scope!=='general').map(({p,scope})=>'<p><strong>'+scopeLabel(scope)+'</strong> · '+local(p.findings)+' <a href="#evidence/'+safe(p.id)+'">PMID '+safe(p.pmid)+'</a></p><p>'+local(p.limitations)+'</p>').join('')+(records.some(x=>x.scope==='general')?refs(records.filter(x=>x.scope==='general')):'')+'</details>':pending();
   }
   function card(p){
-    return '<article class="science-paper" id="research-'+p.id+'"><div class="science-kicker">'+safe(p.journal)+' · '+p.year+' · '+local(p.design)+'</div><h2>'+safe(p.title)+'</h2><p class="science-key-finding">'+local(p.findings)+'</p><p class="science-kicker">'+(p.direct.length?scopeLabel('direct'):p.indirect.length?scopeLabel('indirect'):scopeLabel('general'))+'</p><details class="science-study-detail"><summary>'+l("Scientific detail")+'</summary><p>'+safe(p.authors)+'</p><p><a href="'+p.url+'" target="_blank" rel="noopener">PMID '+p.pmid+' ↗</a> · <a href="https://doi.org/'+p.doi+'" target="_blank" rel="noopener">DOI '+p.doi+' ↗</a></p>'+fields(p,{population:l("Population"),sample:l("Sample"),findings:l("Main findings"),implications:l("Practical implications"),limitations:l("Limitations")})+'</details>'+
+    return '<article class="science-paper" id="research-'+p.id+'"><div class="science-kicker">'+safe(p.journal)+' · '+p.year+' · '+local(p.design)+'</div><h2>'+safe(p.title)+'</h2><p class="science-key-finding">'+local(p.findings)+'</p><p class="science-kicker">'+(p.topics.includes('posterior-chain')?local(content.knowledge.find(k=>k.id==='posterior-chain').title):p.direct.length?scopeLabel('direct'):p.indirect.length?scopeLabel('indirect'):scopeLabel('general'))+'</p><details class="science-study-detail"><summary>'+l("Scientific detail")+'</summary><p>'+safe(p.authors)+'</p><p><a href="'+p.url+'" target="_blank" rel="noopener">PMID '+p.pmid+' ↗</a> · <a href="https://doi.org/'+p.doi+'" target="_blank" rel="noopener">DOI '+p.doi+' ↗</a></p>'+fields(p,{population:l("Population"),sample:l("Sample"),findings:l("Main findings"),implications:l("Practical implications"),limitations:l("Limitations")})+'</details>'+
     '<p class="science-kicker">'+l("Bibliography and abstract checked")+' · '+p.reviewed+' · '+l("Independent editorial review pending")+'</p>'+
     '<p>'+(p.comparison?'<strong>'+l(p.id==='29541130'?"Direct comparison of adjusted low-load variants":p.comparisonScope==='indirect'?"Indirect evidence":"Direct exercise comparison")+'</strong><br>':'')+p.direct.map(id=>scopeLabel('direct')+' · '+exerciseButton(id)).concat(p.indirect.map(id=>scopeLabel('indirect')+' · '+exerciseButton(id))).join('<br>')+'</p><p>'+(p.categories.length?scopeLabel('general')+' · ':'')+p.categories.map(c=>'<a href="'+categoryHash(c)+'">'+safe(t('categoriesMap')[c])+'</a>').join(' · ')+'</p><p>'+p.muscles.map(id=>'<a href="#groups/muscles/'+id+'">'+safe(t('muscles')[id])+'</a>').join(' · ')+'</p><p>'+content.knowledge.filter(k=>k.refs.includes(p.id)).map(k=>'<a href="#knowledge/'+k.id+'">'+local(k.title)+'</a>').concat((p.guides||[]).map(g=>'<a href="#'+g+'">'+guideLinks()[g]+'</a>')).join(' · ')+'</p></article>';
   }
@@ -63,8 +63,26 @@ const science=(()=>{
     $('#evidenceQuery').oninput=filter;$('#evidenceTopic').onchange=filter;filter();
     if(id)requestAnimationFrame(()=>document.getElementById('research-'+id)?.scrollIntoView({block:'start'}));
   }
+  function chainArticle(k){
+    const regions=k.regions.map((region,i)=>{
+      const links=region.links.map(key=>
+        `<a href="#groups/functional/${safe(key)}">${local(k.labels[key])} ↗</a>`);
+      return `<details ${i===0?'open':''}><summary>${local(region.title)}</summary>
+        <p>${local(region.text)}</p><p>${links.join(' · ')}</p></details>`;
+    });
+    const studies=k.refs.map((id,i)=>{
+      const paper=papers.find(p=>p.id===id);
+      return `<dt>${local(k.captions[i])}</dt><dd>${local(paper.findings)} ${local(paper.limitations)}
+        <a href="#evidence/${id}">${safe(paper.authors.split(',')[0])} · ${paper.year} ↗</a></dd>`;
+    });
+    return `<article class="science-paper" id="knowledge-${k.id}">
+      <h2>${local(k.title)}</h2><p>${local(k.intro)}</p>
+      <p class="science-kicker">${local(k.guide)}</p>${regions.join('')}
+      <dl class="science-fields">${studies.join('')}</dl>
+      <p class="science-key-finding">${local(k.detail)}</p></article>`;
+  }
   function knowledge(root,id){
-    root.innerHTML=content.knowledge.map(k=>'<article class="science-paper" id="knowledge-'+k.id+'"><h2>'+local(k.title)+'</h2><p>'+local(k.intro)+'</p><details><summary>'+l("Scientific detail")+'</summary><p>'+local(k.detail)+'</p></details>'+refs(k.refs.map(id=>({p:papers.find(p=>p.id===id),scope:'general'})).filter(x=>x.p))+'<small>'+l("Educational summary · reviewed")+' 2026-12-23</small></article>').join('');
+    root.innerHTML=content.knowledge.map(k=>k.id==='posterior-chain'?chainArticle(k):'<article class="science-paper" id="knowledge-'+k.id+'"><h2>'+local(k.title)+'</h2><p>'+local(k.intro)+'</p><details><summary>'+l("Scientific detail")+'</summary><p>'+local(k.detail)+'</p></details>'+refs(k.refs.map(id=>({p:papers.find(p=>p.id===id),scope:'general'})).filter(x=>x.p))+'<small>'+l("Educational summary · reviewed")+' 2026-12-23</small></article>').join('');
     if(id)requestAnimationFrame(()=>document.getElementById('knowledge-'+id)?.scrollIntoView());
   }
   function compare(root){

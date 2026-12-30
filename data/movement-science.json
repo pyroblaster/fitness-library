@@ -843,6 +843,104 @@
   },
   "knowledge": [
     {
+      "id": "posterior-chain",
+      "title": {
+        "en": "Posterior kinetic chain",
+        "hr": "Stražnji kinetički lanac"
+      },
+      "intro": {
+        "en": "When you rise from a forward bend, hip extension and trunk control can work together. Explore the roles of individual structures from foot to trunk.",
+        "hr": "Pri uspravljanju iz pretklona ekstenzija kuka i kontrola trupa mogu se odvijati zajedno. Istražite uloge pojedinih struktura od stopala do trupa."
+      },
+      "detail": {
+        "en": "Coordinated movement alone cannot tell us how much tension passes between tissues. A foot problem does not necessarily cause back pain.",
+        "hr": "Samo usklađeno kretanje ne otkriva kolika se napetost prenosi među tkivima. Tegobe stopala ne uzrokuju nužno bol u leđima."
+      },
+      "regions": [
+        {
+          "title": {
+            "en": "Heel and calf",
+            "hr": "Peta i list"
+          },
+          "links": [
+            "heel",
+            "achilles",
+            "gastro"
+          ],
+          "text": {
+            "en": "The gastrocnemius pulls on the heel through the Achilles tendon during plantarflexion.",
+            "hr": "Pri plantarnoj fleksiji dvoglavi mišić lista preko Ahilove tetive povlači petnu kost."
+          }
+        },
+        {
+          "title": {
+            "en": "Back of the thigh",
+            "hr": "Stražnja strana natkoljenice"
+          },
+          "links": [
+            "semitendinosus"
+          ],
+          "text": {
+            "en": "Semitendinosus can extend the hip and bend the knee.",
+            "hr": "Polutetivni mišić može opružiti kuk i saviti koljeno."
+          }
+        },
+        {
+          "title": {
+            "en": "Trunk",
+            "hr": "Trup"
+          },
+          "links": [
+            "erectorSpinae"
+          ],
+          "text": {
+            "en": "The erector spinae help control forward bending and straighten the spine.",
+            "hr": "Mišići uspravljači kralježnice pomažu kontrolirati pretklon i ispraviti kralježnicu."
+          }
+        }
+      ],
+      "guide": {
+        "en": "Select a region to explore. Atlas links show individual structures. The plantar fascia has no separate functional profile here.",
+        "hr": "Odaberite područje za istraživanje. Poveznice otvaraju pojedine strukture u atlasu. Plantarna fascija ovdje nema zaseban funkcionalni profil."
+      },
+      "refs": [
+        "26281953",
+        "27001027"
+      ],
+      "captions": [
+        {
+          "en": "Anatomical continuity",
+          "hr": "Anatomski kontinuitet"
+        },
+        {
+          "en": "Measured tension transfer",
+          "hr": "Izmjereni prijenos napetosti"
+        }
+      ],
+      "labels": {
+        "heel": {
+          "en": "Calcaneus",
+          "hr": "Petna kost"
+        },
+        "achilles": {
+          "en": "Achilles tendon",
+          "hr": "Ahilova tetiva"
+        },
+        "gastro": {
+          "en": "Gastrocnemius",
+          "hr": "Dvoglavi mišić lista"
+        },
+        "semitendinosus": {
+          "en": "Semitendinosus",
+          "hr": "Polutetivni mišić"
+        },
+        "erectorSpinae": {
+          "en": "Erector spinae group",
+          "hr": "Mišići uspravljači kralježnice"
+        }
+      }
+    },
+    {
       "id": "strength",
       "title": {
         "en": "Strength and hypertrophy",

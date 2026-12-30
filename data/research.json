@@ -1693,5 +1693,91 @@
     ],
     "reviewed": "2026-12-23",
     "status": "verified-abstract"
+  },
+  {
+    "id": "26281953",
+    "pmid": "26281953",
+    "doi": "10.1016/j.apmr.2015.07.023",
+    "title": "What Is Evidence-Based About Myofascial Chains: A Systematic Review",
+    "authors": "Wilke J, Krause F, Vogt L, Banzer W",
+    "year": 2016,
+    "journal": "Archives of Physical Medicine and Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26281953/",
+    "design": {
+      "en": "Systematic review",
+      "hr": "Sustavni pregled"
+    },
+    "population": {
+      "en": "Human anatomical dissections.",
+      "hr": "Disekcije ljudskog tijela."
+    },
+    "sample": {
+      "en": "62 studies across the proposed chains.",
+      "hr": "62 istraživanja različitih predloženih lanaca."
+    },
+    "findings": {
+      "en": "Dissections supported connective tissue continuity at several transitions, including those of the superficial back line.",
+      "hr": "Disekcije su potvrdile kontinuitet vezivnog tkiva na nekoliko prijelaza, uključujući prijelaze površinske stražnje linije."
+    },
+    "implications": {
+      "en": "Distinguish a visible tissue connection from its role during movement.",
+      "hr": "Razlikujte vidljivu vezu tkiva od njezine uloge pri kretanju."
+    },
+    "limitations": {
+      "en": "Functional relevance remains unresolved.",
+      "hr": "Funkcionalna važnost ostaje nerazjašnjena."
+    },
+    "topics": [
+      "posterior-chain"
+    ],
+    "categories": [],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-30",
+    "status": "verified-abstract"
+  },
+  {
+    "id": "27001027",
+    "pmid": "27001027",
+    "doi": "10.1111/joa.12464",
+    "title": "Intermuscular force transmission along myofascial chains: a systematic review",
+    "authors": "Krause F, Wilke J, Vogt L, Banzer W",
+    "year": 2016,
+    "journal": "Journal of Anatomy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27001027/",
+    "design": {
+      "en": "Systematic review",
+      "hr": "Sustavni pregled"
+    },
+    "population": {
+      "en": "Human dissection studies and experiments in living participants.",
+      "hr": "Disekcije i pokusi na živim ispitanicima."
+    },
+    "sample": {
+      "en": "Nine studies.",
+      "hr": "Devet istraživanja."
+    },
+    "findings": {
+      "en": "Some adjacent tissues transferred tension. In specimen tests, loading the Achilles tendon changed plantar fascia tension.",
+      "hr": "Neka susjedna tkiva prenosila su napetost. Na anatomskim preparatima opterećenje Ahilove tetive mijenjalo je napetost plantarne fascije."
+    },
+    "implications": {
+      "en": "Interpret each result within the tested tissue pair and position.",
+      "hr": "Rezultat tumačite u okviru ispitanog para tkiva i položaja."
+    },
+    "limitations": {
+      "en": "Methods varied. These tests do not establish how much force travels from foot to trunk.",
+      "hr": "Metode su se razlikovale. Pokusi ne pokazuju kolika se sila prenosi od stopala do trupa."
+    },
+    "topics": [
+      "posterior-chain"
+    ],
+    "categories": [],
+    "muscles": [],
+    "direct": [],
+    "indirect": [],
+    "reviewed": "2026-12-30",
+    "status": "verified-abstract"
   }
 ]

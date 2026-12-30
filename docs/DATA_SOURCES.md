@@ -260,3 +260,5 @@ Right elbow illustration uses S1, S2a/b, OS115 and existing attachment profiles.
 
 Right index PIP uses existing OS82, OS94 and S2a references for phalanges, hinge classification and motion direction. S1 provides the mesh. The contact sample cutoff (2.2 mm), fixed pivot and stops are modelling decisions. Independent review is pending.
 Native right flexor digitorum superficialis (244) and extensor digitorum (142) tendon samples on opposite sides of the PIP served as a direction check only.
+
+Posterior chain. Wilke et al. [PMID 26281953](https://pubmed.ncbi.nlm.nih.gov/26281953/) covers dissection continuity. Krause et al. [PMID 27001027](https://pubmed.ncbi.nlm.nih.gov/27001027/) covers local tension experiments. The anatomical examples use heel, achilles, gastro, semitendinosus and erectorSpinae profile sources. No continuous force pathway or symptom prediction is inferred.

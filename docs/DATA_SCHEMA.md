@@ -298,3 +298,5 @@ right-shoulder loads [atlas-shoulder](../data/atlas-shoulder.json) only on the g
 For right-elbow, partnerJoint makes the same two forearm clips accessible at the distal joint. The proximal joint owns the rig. The 60° hinge and 90° rotation reverse from their respective stops. Run python -B scripts/build_elbow.py to refit native sections and repack the three bones. probes are near-surface vertex checks against five insertion records, not measured footprints.
 
 Only indexPIP enables right-hand playback. Run `python -B scripts/build_pip.py` after bone extraction. atlas-pip contains two original surfaces. axisMM stores two points on a schematic axis through the mean of two circular fits to the proximal head, oriented across the digit using the adjacent proximal phalanx. The adjacent digit is only a direction reference. The 35? display stop leaves ROM unknown.
+
+The posterior-chain knowledge article orders regions geographically. links reference functional atlas IDs, labels mirror profile names, and captions pair with refs in order. The links do not encode tissue adjacency.

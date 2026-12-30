@@ -273,3 +273,5 @@ Right glenohumeral flexion and extension use the shared regional player. The sca
 Right elbow and forearm playback added. Moving joint axes and soft tissue paths still need independently verified landmarks and tracking.
 
 Right index PIP flexion and return extension use the shared player. Tip motion requires a separately verified DIP profile and pivot.
+
+Posterior chain guide published in Knowledge Center. A separate verified plantar fascia profile is needed for direct selection of that tissue.
