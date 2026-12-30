@@ -334,7 +334,7 @@ const functionalAtlas=(()=>{
   }
 
   async function limbPlayer(root,db,signal,region,profile){
-    const elbow=region==='right-elbow',hinge=profile==='elbow';
+    const pip=profile==='indexPIP',elbow=region==='right-elbow',hinge=profile==='elbow';
     const hip=region==='right-hip',shoulder=region==='right-shoulder';
     const L=label,q=sel=>root.querySelector(sel);
     const moves=db.movements.filter(m=>m.region===region&&(m.joint===profile||m.partnerJoint===profile)&&motionPose.regionalMovement(db,m).supported);
@@ -342,8 +342,8 @@ const functionalAtlas=(()=>{
     const {controls}=motionPose.regionalMovement(db,moves[0]);
     const key=profile;
     const state={side:db.regions[moves[0].region].side,graph:db.structures,controls,move:moves[0],phase:0,view:{},
-      selected:elbow?'radius':shoulder?'humerus':hip?'hipBone':'femur',roles:{},path:new Set(),
-      layers:elbow?{humerus:1,radius:1,ulna:1}:shoulder?{girdle:1,arm:1}:hip?{bone:1,ligament:1}:{bone:1,ligament:1,reference:0}};
+      selected:pip?'indexMiddle':elbow?'radius':shoulder?'humerus':hip?'hipBone':'femur',roles:{},path:new Set(),
+      layers:pip?{indexProximal:1,indexMiddle:1}:elbow?{humerus:1,radius:1,ulna:1}:shoulder?{girdle:1,arm:1}:hip?{bone:1,ligament:1}:{bone:1,ligament:1,reference:0}};
     const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
     root.innerHTML=`<div class="fa-stage">
       <div id="fa-host" data-label="${L('Rotate with arrows or drag')}"><small></small></div>
@@ -352,21 +352,21 @@ const functionalAtlas=(()=>{
         ${playTools(controls,L,option)}
       </div></div>
       <div>
-        <strong>${elbow?L(hinge?'Right elbow · fixed humerus':'Right forearm · fixed ulna'):shoulder?L('Right shoulder · fixed scapula'):hip?L('Right hip · pelvis fixed'):L('Illustrative hinge · right knee')}</strong>
+        <strong>${pip?L('Right index finger · PIP'):elbow?L(hinge?'Right elbow · fixed humerus':'Right forearm · fixed ulna'):shoulder?L('Right shoulder · fixed scapula'):hip?L('Right hip · pelvis fixed'):L('Illustrative hinge · right knee')}</strong>
         <p id="fa-${key}-action"></p>
-        <p id="fa-plane">${elbow?L('Fixed model axes and playback angles are illustrative, not measured mobility.'):shoulder?L('The axis passes through the fitted humeral head centre. The 24° forward and 10° backward stops illustrate direction only. They are not measured limits.'):hip?'':L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
-        <p>${elbow?L(hinge?'Both forearm bones share one hinge. Forearm rotation stays fixed.':'The radius turns about a line between the radial and ulnar heads. The humerus and ulna stay still.'):shoulder?L('The scapula, clavicle and upper sternum stay still. The forearm follows the upper arm with the elbow angle fixed.'):hip?L('Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.'):L('Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.')}</p>
+        <p id="fa-plane">${pip?L('The hinge is fitted to the proximal phalanx head. The 35° stop illustrates direction only.'):elbow?L('Fixed model axes and playback angles are illustrative, not measured mobility.'):shoulder?L('The axis passes through the fitted humeral head centre. The 24° forward and 10° backward stops illustrate direction only. They are not measured limits.'):hip?'':L('The 32° stop is a drawing choice, not measured range of motion.')}</p>
+        <p>${pip?L('Two-bone schematic. The fingertip, tendons and joint sliding are omitted.'):elbow?L(hinge?'Both forearm bones share one hinge. Forearm rotation stays fixed.':'The radius turns about a line between the radial and ulnar heads. The humerus and ulna stay still.'):shoulder?L('The scapula, clavicle and upper sternum stay still. The forearm follows the upper arm with the elbow angle fixed.'):hip?L('Only the right hip bone represents the pelvis. The knee, ankle and foot keep their starting angles. The spine is omitted.'):L('Fixed femur. The tibia, fibula and foot move together without ankle rotation. The axis and angles are schematic. Rolling, sliding and patellar tracking are omitted.')}</p>
         <div class="fa-tools"><button id="fa-reset">${L('Reset view')}</button>
           <button id="fa-out" aria-label="−">−</button><button id="fa-in" aria-label="+">+</button>
-          <button id="fa-focus">${elbow?L('Whole arm'):shoulder?L('Show forearm'):L('Whole leg')}</button></div>
+          <button id="fa-focus">${pip?L('Both phalanges'):elbow?L('Whole arm'):shoulder?L('Show forearm'):L('Whole leg')}</button></div>
         <fieldset><legend>${L('Layers')} · ${L('Opacity')}</legend>
           ${Object.entries(state.layers).map(([key,v])=>{
-            const title=elbow?safe(db.structures[key].name[language]):L(({reference:'Patella at neutral',girdle:'Stationary girdle',arm:'Upper arm and forearm'})[key]||key);
+            const title=pip||elbow?safe(db.structures[key].name[language]):L(({reference:'Patella at neutral',girdle:'Stationary girdle',arm:'Upper arm and forearm'})[key]||key);
             return `<div><label><input type="checkbox" ${v?'checked':''} data-layer="${key}">${title}</label>
               <input type="range" min="0" max="100" value="${v*100}" data-alpha="${key}" aria-label="${title} · ${L('Opacity')}"></div>`;
           }).join('')}
         </fieldset>
-        <p>${elbow?L('See the linked profiles for attachments. Soft tissues, joint translation, wrist and fingers are omitted. No tendon tension is estimated.'):shoulder?L('In full arm elevation the shoulder blade also moves. This example omits that coordination, sliding of the head and muscle and tendon motion.'):hip?L('Pubofemoral and ischiofemoral surfaces follow the two bones at their ends. The middle is interpolated. Exact footprints are unverified. No separate iliofemoral surface or muscle tracking is available.'):L('ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.')}</p>
+        <p>${pip?L('The angle is illustrative and does not indicate individual mobility.'):elbow?L('See the linked profiles for attachments. Soft tissues, joint translation, wrist and fingers are omitted. No tendon tension is estimated.'):shoulder?L('In full arm elevation the shoulder blade also moves. This example omits that coordination, sliding of the head and muscle and tendon motion.'):hip?L('Pubofemoral and ischiofemoral surfaces follow the two bones at their ends. The middle is interpolated. Exact footprints are unverified. No separate iliofemoral surface or muscle tracking is available.'):L('ACL, PCL and LCL ends follow their bones. The middle is interpolated. No tension or strain is estimated. The patella is an optional neutral reference only.')}</p>
         <output id="fa-${key}-picked"></output>
         <p>${citations(db,[...new Set(moves.flatMap(m=>m.sources))])}</p>
         <p><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a></p>
@@ -402,7 +402,7 @@ const functionalAtlas=(()=>{
       q('#fa-reset').onclick=()=>{restart();scene.reset();update();};
       q('#fa-in').onclick=()=>scene.zoom(1.2);
       q('#fa-out').onclick=()=>scene.zoom(1/1.2);
-      q('#fa-focus').onclick=()=>scene.fit(elbow?['humerus','radius','ulna']:shoulder?['scapula','humerus','ulna','radius']:hip?['hipBone','femur','tibia','fibula','heel','distal']:['femur','tibia','fibula','heel','distal']);
+      q('#fa-focus').onclick=()=>scene.fit(pip?['indexProximal','indexMiddle']:elbow?['humerus','radius','ulna']:shoulder?['scapula','humerus','ulna','radius']:hip?['hipBone','femur','tibia','fibula','heel','distal']:['femur','tibia','fibula','heel','distal']);
       for(const key of Object.keys(state.layers)){
         const box=q('[data-layer="'+key+'"]'),slider=q('[data-alpha="'+key+'"]');
         box.onchange=()=>{
@@ -429,7 +429,7 @@ const functionalAtlas=(()=>{
       <a href="#groups/functional">${L('Foot & ankle')}</a></div>
       <h1>${L(reader.heading)}</h1>
       <label>${L(reader.list)}<select id="fa-list">${options}</select></label>
-      ${(p===joint||db.movements.some(m=>m.partnerJoint===p.id||m.joint===p.id))&&db.regions[p.region].motionSupported?`<div class="fa-grid fa-limb" id="fa-${p.id}"></div>`:''}
+      ${((p===joint&&p.region!=='right-hand')||db.movements.some(m=>m.partnerJoint===p.id||m.joint===p.id))&&db.regions[p.region].motionSupported?`<div class="fa-grid fa-limb" id="fa-${p.id}"></div>`:''}
       <article id="fa-profile"><small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
         <h2 tabindex="-1">${local(p.name)}</h2>
         ${!joint||p===joint?'':profileLink(joint)}

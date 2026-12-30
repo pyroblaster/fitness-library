@@ -49,3 +49,5 @@ The [hip pack](atlas-hip.bin.gz) and [manifest](../data/atlas-hip.json) inherit 
 The [shoulder pack](atlas-shoulder.bin.gz) and [manifest](../data/atlas-shoulder.json) reuse the credited bone atlas under the same CC BY-SA 4.0 terms. [Repacking](../scripts/build_shoulder.py) selects the right scapula, clavicle, humerus, radius, ulna and shared manubrium. It preserves the vertices and faces with rebased indices. The head fit and illustrative poses are project adaptations.
 
 atlas-elbow.bin.gz reindexes the native right humerus, radius and ulna from atlas-bones without changing coordinates. Same Z-Anatomy / BodyParts3D credits and CC BY-SA 4.0 terms as above.
+
+atlas-pip.bin.gz reindexes the native right index proximal and middle phalanges from atlas-bones, with coordinates preserved under the same Z-Anatomy / BodyParts3D credits and CC BY-SA 4.0 terms above.

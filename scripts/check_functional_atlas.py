@@ -161,7 +161,7 @@ try:
             const resolved=motionPose.regionalMovement(db,m);
             if(!resolved.supported)throw Error('Missing binding '+m.id);
             const {binding,controls}=resolved;
-            const reverse=['knee-extend','elbow-extend','forearm-supinate'].includes(m.id);
+            const reverse=['knee-extend','elbow-extend','forearm-supinate','pip-extend'].includes(m.id);
             if(controls.angle(m,reverse?1:0)!==0||controls.angle(m,reverse?0:1)!==m.illustration||
                controls.steps!==Number(document.querySelector('#fa-phase').max)||
                String(controls.speeds)!==Array.from(document.querySelector('#fa-speed').options,o=>o.value).join())
@@ -713,7 +713,19 @@ try:
                 if entry['type']=='joint':
                     assert entry['articularMotion'][lang] in page.inner_text('[data-field=articularMotion]+dd')
                     assert page.locator('[data-field=compare]+dd a').count()==3
-                    assert not page.locator('#fa-play,#fa-motion').count()
+                    if key=='indexPIP':
+                        page.wait_for_selector('#fa-indexPIP canvas')
+                        for action,angles in [('pip-flex',['0\u00b0','35\u00b0']),('pip-extend',['35\u00b0','0\u00b0'])]:
+                            page.select_option('#fa-motion',action)
+                            for button,angle in zip(['Home','End'],angles):
+                                page.locator('#fa-phase').press(button)
+                                assert page.inner_text('#fa-angle')==angle
+                        layer=page.locator('[data-layer="indexMiddle"]')
+                        for expected in [False,True]:
+                            layer.locator('..').click()
+                            assert layer.is_checked()==expected
+                    else:
+                        assert not page.locator('#fa-play,#fa-motion').count()
             page.select_option('#fa-list','indexPIP')
             page.locator('[data-field=compare]+dd a[href$="/thumbCMC"]').press('Enter')
             page.wait_for_function("()=>document.querySelector('#fa-list').value==='thumbCMC'")
@@ -850,6 +862,37 @@ try:
           }
         }''')
         check_arm('en')
+        page.evaluate("""async()=>{
+          const mesh=await functionalScene.asset('right-hand'),rest=mesh.points;
+          const rig=motionPose.pipRig(mesh.parts,rest.slice());
+          const db=await loadJSON('functional-atlas');
+          const [flex,extend]=db.movements.filter(m=>m.joint==='indexPIP');
+          const {controls,binding}=motionPose.regionalMovement(db,flex);
+          const [b,a]=mesh.axisMM.map(p=>p.map(x=>x/1000));
+          const dist=(x,y)=>Math.hypot(...x.map((v,i)=>v-y[i]));
+          const axis=b.map((v,k)=>(v-a[k])/dist(a,b));
+          if(dist(binding.anchor,a)>1e-7||dist(binding.axis,axis)>1e-6)throw Error('PIP axis');
+          const point=(v,i)=>Array.from(v.subarray(i,i+3));
+          const middle=mesh.parts.find(p=>p.id==='indexMiddle');
+          let tip=3*middle.first;
+          for(let j=tip;j<3*(middle.first+middle.size);j+=3)
+            if(dist(point(rest,j),a)>dist(point(rest,tip),a))tip=j;
+          let last=point(rest,tip);
+          for(let step=0;step<=100;step++){
+            const frame=rig.deform(flex.rig,controls.angle(flex,step/100)).slice();
+            const back=rig.deform(extend.rig,controls.angle(extend,1-step/100));
+            for(const p of mesh.parts)for(let i=3*p.first;i<3*(p.first+p.size);i+=3){
+              const v=point(frame,i),q=point(rest,i);
+              if(!v.every(Number.isFinite)||dist(v,point(back,i))>1e-7||
+                 ((!step||p.id==='indexProximal')&&dist(q,v)>0))throw Error('PIP relative motion');
+              for(const x of [a,b])if(Math.abs(dist(v,x)-dist(q,x))>2e-7)throw Error('PIP drift');
+            }
+            const now=point(frame,tip);
+            if(step&&(now[2]<=last[2]||dist(last,now)>.00025))throw Error('PIP direction');
+            last=now;
+          }
+          if(dist(last,point(rest,tip))<.009)throw Error('Stationary middle phalanx');
+        }""")
         check_hand('en')
         check_head('en')
         page.set_viewport_size(dict(width=1440,height=900))

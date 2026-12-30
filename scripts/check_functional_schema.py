@@ -383,9 +383,15 @@ if __name__ == '__main__':
             assert target['side']==p['side'] and target['source']==part['source'] and target['type']==p['type']
     assert graph['cervical']['geometry']['parts'][:2]==[head[k]['geometry']['parts'][0] for k in ('atlasC1','axisC2')]
 
-    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip','right-shoulder','right-elbow'}
+    assert {k for k,r in data['regions'].items() if r['motionSupported']}=={'left-ankle','right-ankle','right-knee','right-hip','right-shoulder','right-elbow','right-hand'}
     hand = {k:p for k,p in graph.items() if p['region']=='right-hand'}
-    assert len(hand)==12 and not any(m['joint'] in hand for m in data['movements'])
+    from build_pip import build as build_pip
+    pack,raw=build_pip()
+    assert assets['atlas-pip']==pack and gzip.decompress((ROOT/'assets/atlas-pip.bin.gz').read_bytes())==raw
+    assert {p['id'] for p in pack['parts']}=={'indexProximal','indexMiddle'}
+    assert len(hand)==12
+    assert [(m['joint'],m['id'],m['illustration']) for m in data['movements'] if m['region']=='right-hand']==[
+        ('indexPIP','pip-flex',35),('indexPIP','pip-extend',35)]
     expected_hand={'radiocarpal':{'radius','scaphoid'},'thumbCMC':{'trapezium','firstMetacarpal'},
                    'indexMCP':{'secondMetacarpal','indexProximal'},'indexPIP':{'indexProximal','indexMiddle'}}
     assert {k:set(p['bones']) for k,p in hand.items() if p['type']=='joint'}==expected_hand

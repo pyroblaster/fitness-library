@@ -16,7 +16,7 @@ const functionalScene=(()=>{
   }
   function asset(side='right'){
     const region=side.startsWith('right-')?side:side+'-ankle';
-    const key=region==='right-elbow'?'atlas-elbow':region==='right-shoulder'?'atlas-shoulder':region==='right-hip'?'atlas-hip':region==='right-knee'?'atlas-knee':side==='left'?'atlas-ankle-left':'atlas-ankle';
+    const key=region==='right-hand'?'atlas-pip':region==='right-elbow'?'atlas-elbow':region==='right-shoulder'?'atlas-shoulder':region==='right-hip'?'atlas-hip':region==='right-knee'?'atlas-knee':side==='left'?'atlas-ankle-left':'atlas-ankle';
     if(!regional.has(key))regional.set(key,load(key,region).catch(error=>{
       regional.delete(key);
       throw error;
@@ -102,9 +102,10 @@ const functionalScene=(()=>{
   async function mount(host,state,onPick,signal,fallback){
     const knee=state.move?.region==='right-knee';
     const hip=state.move?.region==='right-hip';
+    const pip=state.move?.region==='right-hand';
     const elbow=state.move?.region==='right-elbow';
     const shoulder=state.move?.region==='right-shoulder';
-    const mesh=await asset(elbow||knee||hip||shoulder?state.move.region:state.side);
+    const mesh=await asset(pip||elbow||knee||hip||shoulder?state.move.region:state.side);
     if(signal.aborted)return;
     if(state.side==='left'){
       // Bind only the verified per-surface IDs, including grouped calf and ligament parts.
@@ -120,7 +121,7 @@ const functionalScene=(()=>{
       if(expected.size)throw Error('Incomplete left regional mesh');
     }
     const points=mesh.points.slice(),projected=new Float32Array(points.length);
-    const rig=elbow?motionPose.elbowRig(mesh.parts,points):shoulder?motionPose.shoulderRig(mesh.parts,points):
+    const rig=pip?motionPose.pipRig(mesh.parts,points):elbow?motionPose.elbowRig(mesh.parts,points):shoulder?motionPose.shoulderRig(mesh.parts,points):
       hip?motionPose.hipRig(mesh.parts,points):
       knee?motionPose.kneeRig(mesh.parts,points):motionPose.footRig(mesh.parts,points,state.side);
     if(hip||shoulder){
@@ -199,7 +200,7 @@ const functionalScene=(()=>{
       for(const part of mesh.parts){
         const type=state.graph[part.id].type,role=state.roles[part.id],highlight=marked.includes(part.id);
         // Tracking of the patella is outside this single tibiofemoral illustration.
-        const layer=elbow?part.id:shoulder?rig.layer(part.id):knee&&part.id==='patella'?'reference':type;
+        const layer=pip||elbow?part.id:shoulder?rig.layer(part.id):knee&&part.id==='patella'?'reference':type;
         const opacity=state.layers[layer];
         if(!opacity||state.solo&&!state.context.has(part.id))continue;
         // A selected structure is shown in a separate depth pass, like the full atlas.
@@ -216,7 +217,7 @@ const functionalScene=(()=>{
     function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
     function zoom(factor){view.zoom=Math.max(.35,Math.min(8,view.zoom*factor));refresh();}
     function reset(){
-      const initial=elbow?
+      const initial=pip?{center:[-.305,.744,.052],span:.081,zoom:1,yaw:1.27,tilt:-.18}:elbow?
         {center:[-.24,1.004,.012],span:.385,zoom:1,yaw:state.move.rig==='elbow'?-1.24:0,tilt:.04}:
         shoulder?{center:[-.163,1.257,-.03],span:.45,zoom:1,yaw:-1.18,tilt:.06}:
         hip?{center:[-.084,.705,-.005],span:.70,zoom:1,yaw:state.move.rig==='hip-frontal'?0:-1.26,tilt:state.move.rig==='hip-frontal'?0:.05}:

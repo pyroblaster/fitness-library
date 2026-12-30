@@ -150,9 +150,9 @@
       }
     },
     "right-hand": {
-      "motionSupported": false,
+      "motionSupported": true,
       "side": "right",
-      "manifest": null,
+      "manifest": "atlas-pip",
       "sources": [
         "S2a",
         "OS115",
@@ -13359,6 +13359,74 @@
       "review": "pending-independent-review",
       "reviewed": null,
       "partnerJoint": "distalRadioulnar"
+    },
+    {
+      "id": "pip-flex",
+      "name": {
+        "en": "Index PIP flexion",
+        "hr": "Fleksija PIP zgloba kažiprsta"
+      },
+      "joint": "indexPIP",
+      "term": "flexion",
+      "animation": "right.pip-flex",
+      "rig": "indexPIP",
+      "illustration": 35,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The middle phalanx bends towards the palm. The proximal phalanx stays still.",
+        "hr": "Srednji članak savija se prema dlanu. Proksimalni članak miruje."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS82",
+        "OS94",
+        "S2a"
+      ],
+      "region": "right-hand",
+      "review": "pending-independent-review",
+      "reviewed": null
+    },
+    {
+      "id": "pip-extend",
+      "name": {
+        "en": "Index PIP extension",
+        "hr": "Ekstenzija PIP zgloba kažiprsta"
+      },
+      "joint": "indexPIP",
+      "term": "extension",
+      "animation": "right.pip-extend",
+      "rig": "indexPIP",
+      "illustration": 35,
+      "roles": {
+        "prime": [],
+        "assist": [],
+        "opposing": [],
+        "passive": [],
+        "support": [],
+        "transfer": []
+      },
+      "description": {
+        "en": "The middle phalanx straightens back to the starting pose without moving the proximal phalanx.",
+        "hr": "Srednji članak opruža se do početnog položaja dok proksimalni članak miruje."
+      },
+      "exercises": [],
+      "sources": [
+        "S1",
+        "OS82",
+        "OS94",
+        "S2a"
+      ],
+      "region": "right-hand",
+      "review": "pending-independent-review",
+      "reviewed": null
     },
     {
       "id": "left-plantar",

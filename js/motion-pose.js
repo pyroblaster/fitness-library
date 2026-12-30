@@ -2372,10 +2372,17 @@ const motionPose=(()=>{
       {joint:'proximalRadioulnar',axis:unit(sub(radialHead,ulnarHead)),moves:['forearm-pronate','forearm-supinate'],
         boneMoves:id=>id==='radius'}
     ]);
-  function elbowRig(parts,base){
+  // Local transverse fit across the proximal phalangeal head (build_pip.py).
+  const radialPIP=[-.3098971,.7373431,.0524857],ulnarPIP=[-.3061414,.7366132,.0536527];
+  const pipDefinition=regionDefinition({indexPIP:ulnarPIP},
+    {...regionalControls,angle:(m,t)=>m.illustration*(m.id==='pip-extend'?1-t:t)},[
+      {joint:'indexPIP',axis:unit(sub(radialPIP,ulnarPIP)),moves:['pip-flex','pip-extend'],
+        boneMoves:id=>id==='indexMiddle'}
+    ]);
+  function rigidJointRig(parts,base,definition){
     const posed=base.slice();
     function deform(key,degrees){
-      const {axis,anchor,boneMoves}=elbowDefinition.joints.get(key);
+      const {axis,anchor,boneMoves}=definition.joints.get(key);
       const r=axisMatrix(axis,degrees);
       posed.set(base);
       for(const part of parts){
@@ -2387,11 +2394,12 @@ const motionPose=(()=>{
       }
       return posed;
     }
-    return {deform,anchors:elbowDefinition.anchors};
+    return {deform,anchors:definition.anchors};
   }
   const regionalDefinitions=new Map([['right-ankle',footDefinition('right')],['left-ankle',footDefinition('left')]]);
   regionalDefinitions.set('right-knee',kneeDefinition);
   regionalDefinitions.set('right-hip',hipDefinition);
+  regionalDefinitions.set('right-hand',pipDefinition);
   regionalDefinitions.set('right-elbow',elbowDefinition);
   regionalDefinitions.set('right-shoulder',shoulderDefinition);
   function regionalMovement(db,move){
@@ -2470,7 +2478,8 @@ const motionPose=(()=>{
     return {deform,anchors:pivots};
   }
   pose.regionalMovement=regionalMovement;
-  pose.elbowRig=elbowRig;
+  pose.elbowRig=(parts,base)=>rigidJointRig(parts,base,elbowDefinition);
+  pose.pipRig=(parts,base)=>rigidJointRig(parts,base,pipDefinition);
   pose.shoulderRig=shoulderRig;
   pose.hipRig=hipRig;
   pose.kneeRig=kneeRig;

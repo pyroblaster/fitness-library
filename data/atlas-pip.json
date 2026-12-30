@@ -1,0 +1,42 @@
+{
+  "region": "right-hand",
+  "blendSha256": "9f08a17ea0115fed80b2a73ecdf0a1bc2ab2f6956f37c593ce23d513ea35afcd",
+  "sha256": "76c03dc9907210c7087986de7aef899bb9bd7383115b14cc9f6a7a665312bd88",
+  "bytes": 10948,
+  "parts": [
+    {
+      "id": "indexMiddle",
+      "source": "Middle phalanx of second finger of hand.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.middle-phalanx-of-second-finger-of-hand.r",
+      "atlasId": null,
+      "first": 0,
+      "size": 159,
+      "start": 0,
+      "count": 942
+    },
+    {
+      "id": "indexProximal",
+      "source": "Proximal phalanx of second finger of hand.r",
+      "pack": "atlas-bones",
+      "nativeId": "bone.proximal-phalanx-of-second-finger-of-hand.r",
+      "atlasId": null,
+      "first": 159,
+      "size": 209,
+      "start": 942,
+      "count": 1242
+    }
+  ],
+  "axisMM": [
+    [
+      -309.8971,
+      737.3431,
+      52.4857
+    ],
+    [
+      -306.1414,
+      736.6132,
+      53.6527
+    ]
+  ]
+}

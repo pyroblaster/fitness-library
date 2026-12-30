@@ -184,3 +184,5 @@ In the [right hip viewer](https://pyroblaster.github.io/fitness-library/#groups/
 In the [right shoulder viewer](https://pyroblaster.github.io/fitness-library/#groups/functional/glenohumeral), choose flexion to swing the upper arm forward or extension to move it back. Scrub from the same starting pose and toggle the girdle layer to see the fixed reference. Full arm elevation also involves shoulder blade motion, which this example omits.
 
 The right [elbow](index.html#groups/functional/elbow) shows flexion and extension. Both [radioulnar profiles](index.html#groups/functional/proximalRadioulnar) offer separate radius rotation with a stationary ulna.
+
+Select [right index PIP](index.html#groups/functional/indexPIP) to bend and straighten the middle phalanx. Use the movement menu and the angle slider.
