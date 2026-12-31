@@ -114,3 +114,5 @@ The latest usability refinement adds a compact weekly calendar, day agenda, role
 ## Regional anatomy rendering
 
 Load the requested side’s regional mesh on demand and share the existing foot rig. Use native counterpart parts and explicit per-side pivots and axes. Share mesh decompression, motion math and fullscreen behavior with existing viewers. Use a single pose for rendering, hit testing and projected fallback. Preserve exercise poses, routes and storage.
+
+Catalogue startup: keep the full exercise records out of home and atlas-only startup. Share one in-flight request across catalogue consumers. Resolve actual linked exercises on demand, and ignore stale navigation after changing routes. The initial journal category and menu IDs must match the loaded catalogue. Recheck cold links when changing exercise coverage. No asset fidelity, saved format or source changes.

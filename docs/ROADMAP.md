@@ -295,3 +295,5 @@ Pain atlas schema covers four educational relationships across three ankle and A
 Updated four existing Croatian and English knee topics. The iliotibial band stays under the movement category because there is no separate fascia kind. A verified structure-specific record is required before linking knee topics to the injury panel.
 
 Atlas and Explorer audit at 390 and 1440 px covered focus, selection, layer controls and scrubbing. Separate follow-up candidates are the 32 px timeline target and the distance between the mobile directory and profile.
+
+Cold local Edge over static HTTP (fresh browser context per URL, requests / transfer bytes): home 52 / 6,613,086 to 51 / 2,477,742. #groups/atlas 58 / 27,357,584 to 57 / 23,222,240. #groups/functional/knee 54 / 7,161,088 to 53 / 3,025,744. These Resource Timing totals include the document. Local JSON was uncompressed. Pages compression and caches can differ. The detailed renderer retains its hidden scene for return visits. Regional abort stops frames, disconnects observation and releases rendering buffers. In-flight downloads and shared asset caches may survive a route change.

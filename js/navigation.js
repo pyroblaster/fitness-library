@@ -12,14 +12,14 @@ const navigation=(()=>{
         column(ui('related'),[link('#breathing',t('respirationTitle')),link('#pain',t('pain'))])
       ],
       exercises:[
-        column(t('browseExercises'),Object.keys(exerciseSections).filter(id=>menuCounts.sections[id]).map(id=>
+        column(t('browseExercises'),Object.keys(exerciseSections).filter(id=>data.length?menuCounts.sections[id]:id!=='other').map(id=>
           link(browseHash(id),t('exerciseSections')[id],'data-browse'))),
-        column(ui('trainingCategories'),Object.keys(t('categoriesMap')).filter(id=>data.some(e=>e.categories.includes(id))).map(id=>
+        column(ui('trainingCategories'),categoryMenuIds().map(id=>
           link(categoryHash(id),t('categoriesMap')[id]))),
         `<div class="mega-library-all">${link('#library',t('allExercises'),'data-browse')+link('#compare',science.title('compare'))}</div>`
       ],
       sports:[column(ui('sports'),[
-        ...Object.keys(sportSections).filter(id=>sportsCounts.sections[id]).map(id=>link(sportHash(id),t('sportNames')[id])),
+        ...Object.keys(sportSections).filter(id=>!data.length||sportsCounts.sections[id]).map(id=>link(sportHash(id),t('sportNames')[id])),
         link(sportHash(),t('allSports'))
       ])],
       guides:[column(ui('guides'),[link('#evidence',science.title('evidence')),link('#knowledge',science.title('knowledge')),link('#breathing',t('respirationTitle')),link('#pain',t('pain')),link('#about',t('about'))])],

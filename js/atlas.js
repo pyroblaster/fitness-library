@@ -15,6 +15,10 @@ function atlasTabs() {
 }
 function switchAtlas(detailed){
   explore.detailed=detailed;
+  // The tabs switch in place, without a hash change. Only the summary needs related exercises.
+  if(!detailed&&!data.length)catalogueReady().then(ready=>{
+    if(ready&&page==='groups'&&$('#groups #profile'))renderMuscle();
+  });
   if(detailed && atlas.lastGroup!==explore.muscle) {
     atlas.lastGroup=explore.muscle;
     atlas.tissue=explore.tendons?'tendon':'muscle';

@@ -17,7 +17,7 @@ try:
         browser = pw.chromium.launch(channel="msedge", headless=True)
         page = browser.new_page(viewport={"width": 1200, "height": 900}, reduced_motion="reduce")
         page.route("https://**", lambda route: route.abort())
-        page.goto(f"http://127.0.0.1:{server.server_port}/")
+        page.goto(f"http://127.0.0.1:{server.server_port}/#library")
         page.wait_for_function("()=>data.length>0")
         page.evaluate("""async()=>{
           const host=document.createElement('div');

@@ -4,6 +4,7 @@ Development only. Requires Playwright and Edge. Pass --screenshots to save
 homepage images in both themes.
 """
 import argparse
+import json
 import functools
 import http.server
 import threading
@@ -62,7 +63,6 @@ try:
         page.on("pageerror",lambda error:errors.append(str(error)))
         page.on("request",lambda request:requests.append(request.url))
         page.goto(base)
-        page.wait_for_function("data.length>0")
         page.wait_for_selector("#categories a")
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.querySelector('h1').innerText")=="Ljudsko tijelo.\nRazumjeti pokret."
@@ -71,7 +71,10 @@ try:
         assert page.evaluate("""[...document.querySelectorAll('.journal-plate img')].every(i=>i.complete&&i.naturalWidth&&i.alt)""")
         assert all(any(name in url for url in requests) for name in ("Inter.ttf","PlayfairDisplay.ttf","DMMono-Regular.ttf"))
         assert not any(name in url for url in requests for name in ("assets/overview.png","assets/modules.png","ecorche.glb","atlas.bin.gz"))
-        assert page.evaluate("document.querySelectorAll('#categories a').length==new Set(data.flatMap(e=>e.categories)).size")
+        assert not any('exercises.json' in url for url in requests)
+        expected={key for item in json.loads((ROOT/'data/exercises.json').read_bytes())['exercises'] for key in item['categories']}
+        links=page.evaluate("()=>Array.from(document.querySelectorAll('#categories a'),a=>a.hash)")
+        assert set(links)==set(page.evaluate('ids=>ids.map(categoryHash)',sorted(expected)))
         assert page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily.includes('Journal Playfair')")
         for width in (1440,1024,768,390,320):
             page.set_viewport_size({"width":width,"height":1080 if width>1000 else 850})

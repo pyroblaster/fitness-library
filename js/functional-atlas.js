@@ -242,6 +242,9 @@ const functionalAtlas=(()=>{
       const verified=db.movements.filter(m=>m.joint===p.id&&m.review==='independently-reviewed'&&
         m.reviewed&&m.sources.length&&m.exercises.length);
       const keys=new Set(verified.flatMap(m=>m.exercises));
+      if(keys.size&&!data.length)catalogueReady().then(ready=>{
+        if(ready&&host.isConnected&&host.dataset.profileId===p.id)show(p);
+      });
       const exercises=keys.size?data.filter(e=>keys.has(e.id)).map(e=>
         '<button type="button" data-profile-exercise="'+e.id+'">'+safe(e.name[language])+'</button>'):[];
       host.dataset.profileId=p.id;
@@ -853,6 +856,11 @@ ${playTools(controls,L,option)}
           ${L('Other actions have no regional profiles.')} ${L('Example roles vary by task. Independent review pending.')}`);
       }
       q('#fa-roles').innerHTML='<b data-role="selected">'+L('Selected')+' · '+name(id)+'</b>'+Object.entries(move.roles).filter(([,ids])=>ids.length).map(([role,ids])=>'<div><b data-role="'+role+'">'+L(role)+'</b> '+ids.map(link).join('')+'</div>').join('');
+      if(move.exercises.length&&!data.length){
+        catalogueReady().then(ready=>{
+          if(ready&&!signal.aborted&&state.move===move&&state.selected===id)select(id,move);
+        });
+      }
       for(const key of move.exercises){
         const e=data.find(x=>x.id===key);
         if(e)q('#fa-roles').insertAdjacentHTML('beforeend',button('exercise',key,L('Exercises')+' · '+safe(e.name[language])));

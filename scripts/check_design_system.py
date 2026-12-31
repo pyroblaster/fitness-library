@@ -116,7 +116,7 @@ try:
         errors=[]
         page.on("pageerror",lambda error:errors.append(str(error)))
         page.goto(base+"#home")
-        page.wait_for_function("data.length>0")
+        page.wait_for_selector("#categories a")
         # For each route test actual theme switching and localization at desktop,
         # tablet and phone sizes. The header's visual design must always match home.
         for width in (1440,768,390):

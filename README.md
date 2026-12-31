@@ -204,3 +204,5 @@ In [Running](index.html#groups/explorer/run), land or select midstance to compar
 [Sit-to-stand](index.html#groups/explorer/rise) plays one chair rise and stops upright. Choose forward lean, seat-off, extension or stabilization to open related atlas profiles.
 
 The [pain-to-atlas crosswalk](data/pain-atlas.json) supplies Related injuries in matching anatomical profiles. Open [Achilles](index.html#groups/functional/achilles) or the [anterior talofibular ligament](index.html#groups/functional/atfl), then select a topic. The Pain Map header links back to the selected side. Validate with `python -B scripts/check_pain_atlas.py`.
+
+Performance check: run `python -B scripts/check_functional_atlas.py` with the existing HTTP browser test setup. It reports fresh-context request counts and transfer bytes for home, Detailed Atlas and the knee viewer. Exercise records are deferred until needed. With WebGL off, the atlas offers searchable text and the regional model uses Canvas 2D.

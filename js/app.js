@@ -113,6 +113,12 @@ function renderBrowse(){
   movementSelect.value=browseFamily;
 }
 
+// The header and journal need only navigation IDs before the first browse.
+const journalOrder=['strength','hypertrophy','mobility','stability','endurance','flexibility','stretching','isometric'];
+function categoryMenuIds(){
+  return Object.keys(t('categoriesMap')).filter(id=>data.length?
+    data.some(e=>e.categories.includes(id)):journalOrder.includes(id));
+}
 function translate() {
   document.documentElement.lang = language;
   all('[data-science-text]').forEach(el=>el.textContent=science.l(el.dataset.scienceText));
@@ -121,9 +127,13 @@ function translate() {
   all('button[lang]').forEach(el => el.setAttribute('aria-pressed',el.lang === language));
   query.placeholder = t('search');
   all('[data-alt]').forEach(el => el.alt = t(el.dataset.alt));
+  catalogueLabels();
+  render();
+}
+
+function catalogueLabels(){
   renderNavigation();
-  const categories = Object.keys(t('categoriesMap')).filter(id => data.some(e => e.categories.includes(id)));
-  const journalOrder=['strength','hypertrophy','mobility','stability','endurance','flexibility','stretching','isometric'];
+  const categories=categoryMenuIds();
   const shortcuts=[...journalOrder.filter(id=>categories.includes(id)),...categories.filter(id=>!journalOrder.includes(id))];
   $('#categories').innerHTML = shortcuts.map(id =>
     `<a href="${categoryHash(id)}" title="${safe(t('categoryDescriptions')[id])}">${t('categoriesMap')[id]}</a>`).join('');
@@ -134,7 +144,6 @@ function translate() {
   const equipment=Object.fromEntries(data.flatMap(e=>equipmentFilterEntries(e,language)));
   options('equipment','allEquipment',equipment);
   options('level','allLevels',Object.fromEntries(data.map(e => [e.difficulty,t('levels')[e.difficulty]])));
-  render();
 }
 
 function options(id, label, entries) {
@@ -313,6 +322,14 @@ function navigate(hash, preserveFilters=false) {
   const [path,value,family] = hash.slice(1).split('/');
   const route = legacyCode?'planner':path === 'anatomy' ? 'groups' : path;
   if (route === 'about' || route === 'banner') return;
+  // Only an actual catalogue consumer should block on the exercise records.
+  const independent=!route||route==='home'||(route==='groups'&&['atlas','explorer','functional'].includes(value));
+  if(!independent&&!data.length){
+    catalogueReady().then(ready=>{
+      if(ready&&location.hash===hash)navigate(hash,preserveFilters);
+    });
+    return;
+  }
   active = navModules.includes(route) ? route : ['category','muscle'].includes(route) ? 'library' : 'home';
   page = ['groups','home','breathing','pain','planner',...science.routes].includes(active) ? active : 'library';
   if(route==='groups'&&['muscles','atlas','tendons'].includes(value)){
@@ -358,16 +375,17 @@ function search() {
   }
   if (page !== 'library') {
     history.pushState(null,'','#library');
-    active = page = 'library';
-    browseSection = browseFamily = '';
-    clearFilters();
-    render();
+    navigate('#library',true);
   } else results();
 }
 
-function globalSearch(value) {
+async function globalSearch(value) {
   if(dialog.open)dialog.close();
   if(location.hash!=='#library')history.pushState(null,'','#library');
+  if(!data.length){
+    const ready=await catalogueReady();
+    if(!ready||location.hash!=='#library')return;
+  }
   navigate('#library');
   query.value=value;
   results();
@@ -474,19 +492,24 @@ loadJSON('anatomy').then(payload => {
   console.error(error);
   $('#groups').textContent = t('error');
 });
-loadJSON('exercises').then(payload => {
-  data = payload.exercises;
-  menuCounts = exerciseMenuCounts(data);
-  sportsCounts = sportMenuCounts(data);
-  planner.setCatalogue(data);
-  training.load();
-  translate();
-  // The global form can submit before the exercise catalogue finishes loading.
-  navigate(location.hash,page==='library'&&location.hash==='#library'&&!!query.value);
-}).catch(error => {
-  console.error(error);
-  $('#error').hidden = false;
-});
+let catalogueRequest;
+function catalogueReady(){
+  return catalogueRequest??=loadJSON('exercises').then(payload=>{
+    data=payload.exercises;
+    menuCounts=exerciseMenuCounts(data);
+    sportsCounts=sportMenuCounts(data);
+    planner.setCatalogue(data);
+    training.load();
+    catalogueLabels();
+    return true;
+  }).catch(error=>{
+    catalogueRequest=null;
+    console.error(error);
+    $('#error').hidden=false;
+    return false;
+  });
+}
+navigate(location.hash);
 // Lightweight breathing text is searchable globally; 3D assets load on entry.
 breathing.load().then(()=>{
   if(page==='library'&&query.value)results();

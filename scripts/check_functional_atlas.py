@@ -65,6 +65,49 @@ try:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda m: errors.append(m.text) if m.type=="error" and "404" not in m.text else None)
         page.set_default_timeout(10000)
+        # Fresh contexts per route: no shared browser cache or installed worker.
+        for path,marker,mesh in [('', '#categories a',None),('#groups/atlas','#atlasList button','atlas.bin.gz'),
+                                 ('#groups/functional/knee','#fa-host canvas','atlas-knee.bin.gz')]:
+            cold=browser.new_page(reduced_motion='reduce')
+            paths=[]
+            cold.on('request',lambda r:paths.append(r.url.split('?')[0].split('/')[-1]))
+            cold.goto(base+path)
+            cold.wait_for_selector(marker)
+            cold.wait_for_load_state('networkidle')
+            entries=cold.evaluate('''()=>[...performance.getEntriesByType("navigation"),...performance.getEntriesByType("resource")]
+              .filter(e=>e.name.startsWith(location.origin)).map(e=>[e.name.split('/').pop(),e.transferSize])''')
+            print(path or 'home',len(entries),'requests',sum(size for _,size in entries),'transfer bytes',flush=True)
+            assert 'exercises.json' not in paths,path
+            meshes=[x for x in paths if x.endswith(('.bin.gz','.glb'))]
+            assert meshes==([mesh] if mesh else []),(path,meshes)
+            if not path:
+                before=cold.evaluate('()=>Array.from(document.querySelectorAll("#primaryNav a,#categories a"),a=>a.hash)')
+                cold.goto(base+'#library')
+                cold.wait_for_function('data.length>0')
+                assert paths.count('exercises.json')==1
+                assert before==cold.evaluate('()=>Array.from(document.querySelectorAll("#primaryNav a,#categories a"),a=>a.hash)')
+            else:
+                cold.goto(base+'#home')
+                cold.wait_for_selector('#categories a')
+                cold.wait_for_selector('#groups',state='hidden')
+                # The detailed scene retains its mesh but stops drawing while hidden.
+                assert not cold.locator('#fa-host canvas,#atlasStage canvas:visible').count()
+                assert 'exercises.json' not in paths
+            cold.close()
+        no_gl=browser.new_page(reduced_motion='reduce')
+        no_gl.add_init_script('''const get=HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext=function(type,...args){
+            return type.includes('webgl')?null:get.call(this,type,...args);
+          }''')
+        no_gl.goto(base+'#groups/atlas')
+        no_gl.wait_for_selector('#atlasList button')
+        no_gl.wait_for_function('document.querySelector("#atlasStage [role=status]")?.innerText.includes("WebGL")')
+        no_gl.fill('#atlasQuery','talofibular')
+        no_gl.locator('#atlasList button').first.click()
+        no_gl.wait_for_selector('#atlasSelection h2')
+        assert 'talofibular' in no_gl.inner_text('#atlasSelection h2').lower()
+        assert not no_gl.evaluate('performance.getEntriesByType("resource").some(r=>r.name.endsWith(".bin.gz"))')
+        no_gl.close()
         # The profile catalogue must also resolve through global search on a cold home page.
         page.goto(base)
         page.keyboard.press('Control+k')
