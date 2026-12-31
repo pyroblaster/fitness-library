@@ -124,3 +124,5 @@ Movement Explorer uses the regional figure and layered controls. With reduced mo
 Walking reuses the Explorer scrubber and speed settings with four event buttons, a support caption and manual stops in reduced motion. The event guide remains available without WebGL.
 
 The running view shares the Explorer controls. Six bilingual event stops remain available during reduced motion. The displayed speed refers to the moving belt in the selected playback setting.
+
+Related injuries uses the existing profile dividers, bilingual topic titles and underlined publication links. The Pain Map return link sits inline in the existing region caption and preserves the selected side.

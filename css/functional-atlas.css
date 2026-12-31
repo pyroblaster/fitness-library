@@ -84,6 +84,14 @@
 #fa-explorer #fa-host canvas[role=img] {cursor:default;touch-action:pan-y}
 #fa-explorer .walk-events [aria-pressed=true] {border-bottom:3px solid var(--accent)}
 
+.fa-injuries {border-block:1px solid var(--line);margin-block:1rem;padding-block:.65rem;overflow-wrap:anywhere}
+.fa-injuries h3,.fa-injuries p {margin:.3rem 0}
+.fa-injuries ul {list-style:none;padding:0;margin:0}
+.fa-injuries li {padding-block:.55rem}
+.fa-injuries li+li {border-top:1px solid var(--line)}
+.fa-injuries a {display:inline-block;color:var(--accent);text-decoration:underline;padding-block:.3rem}
+.fa-injuries a:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.fa-injuries [data-injury-topic] {font-weight:650}
 .walk-roles {border-top:1px solid var(--line);margin-block:1rem}
 .walk-roles dt {color:var(--accent);font-weight:700}
 .walk-roles dd {margin:.3rem 0 1rem;overflow-wrap:anywhere}

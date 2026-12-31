@@ -290,4 +290,4 @@ Running phase guide added. Further detail requires verified left knee and quadri
 
 Sit-to-stand added using existing seated support geometry. Left hip and knee profiles await verified bindings.
 
-Pain atlas schema covers four educational relationships across three ankle and Achilles topics. A dedicated plantar fascia profile and a structure-specific forefoot record are pending. Viewer integration is separate.
+Pain atlas schema covers four educational relationships across three ankle and Achilles topics. A dedicated plantar fascia profile and a structure-specific forefoot record are pending. Detailed and functional profiles now show cited relationships. A verified muscle association is still needed before showing the panel on a muscle.

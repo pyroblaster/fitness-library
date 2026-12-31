@@ -203,4 +203,4 @@ In [Running](index.html#groups/explorer/run), land or select midstance to compar
 
 [Sit-to-stand](index.html#groups/explorer/rise) plays one chair rise and stops upright. Choose forward lean, seat-off, extension or stabilization to open related atlas profiles.
 
-The [pain-to-atlas crosswalk](data/pain-atlas.json) is a data-only resource. Run `python -B scripts/check_pain_atlas.py` to validate it. Pain Map and Functional Atlas retain their existing routes.
+The [pain-to-atlas crosswalk](data/pain-atlas.json) supplies Related injuries in matching anatomical profiles. Open [Achilles](index.html#groups/functional/achilles) or the [anterior talofibular ligament](index.html#groups/functional/atfl), then select a topic. The Pain Map header links back to the selected side. Validate with `python -B scripts/check_pain_atlas.py`.

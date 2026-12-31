@@ -104,11 +104,18 @@ const painMap = (() => {
     return `<article class="pain-written"><h4>${local(example.name)}</h4><p>${local(example.how)}</p>
       <p class="pain-why">${local(example.why)}</p>${sourceLinks([example.source])}</article>`;
   }
+  let atlasOrigin;
+  function rememberProfile(topicId,profile){
+    atlasOrigin={topicId,profile};
+  }
   function paintDetail(){
+    const back=atlasOrigin?.topicId===chosen.id?atlasOrigin.profile:null;
+    const side=back&&functionalAtlas.label(back.side==='left'?'Left side':'Right side');
+    if(!back)atlasOrigin=null;
     const region=regionFor(chosen);
     const topics=topicsFor(region);
     $('#painDetail').innerHTML=`
-      <div class="pain-detail-header"><small>${local(region.name)}</small>
+      <div class="pain-detail-header"><small>${local(region.name)}${back?` · <a href="#groups/functional/${back.id}">${local(back.name)} (${side}) ↩</a>`:''}</small>
         <h2 id="painTitle" tabindex="-1">${local(chosen.name)}</h2>
         <span class="pain-kind">${ui(chosen.kind)}</span></div>
       ${topics.length>1?`<div class="pain-topic-list" role="group" aria-label="${ui('presentations')}">
@@ -205,5 +212,5 @@ const painMap = (() => {
       }
     };
   }
-  return {load,render,filter,searchLinks};
+  return {load,render,filter,searchLinks,rememberProfile};
 })();

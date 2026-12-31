@@ -182,6 +182,51 @@ const functionalAtlas=(()=>{
     if(p.note)prose('note');
     return '<dl class="fa-record">'+rows.join('')+'</dl>';
   }
+  let crosswalk;
+  function relatedInjuries(profile){
+    if(!['tendon','ligament'].includes(profile.type))return '';
+    return '<aside class="fa-injuries" data-injuries="'+safe(profile.id)+'" hidden></aside>';
+  }
+  async function fillInjuries(host,profile){
+    const panel=host.querySelector('[data-injuries]');
+    if(!panel)return;
+    try{
+      crosswalk??=loadJSON('pain-atlas').catch(error=>{crosswalk=null;throw error;});
+      const index=await crosswalk;
+      if(index.schemaVersion!=='1.0'||!panel.isConnected)return;
+      const rows=index.relationships.filter(row=>!row.pending&&(!row.status||row.status==='verified')&&row.structureIds.includes(profile.id));
+      if(!rows.length)return;
+      const pain=await painMap.load();
+      if(!panel.isConnected)return;
+      const body=rows.map(row=>{
+        const topic=pain.topics.find(item=>item.id===row.topicId);
+        if(!topic?.sources.includes(row.conditionSource))return '';
+        const source=pain.sources[row.conditionSource];
+        const extra=row.associationSource!==row.conditionSource?index.sources[row.associationSource]:null;
+        if(!source||(!extra&&row.associationSource!==row.conditionSource))return '';
+        const site={'midportion':'Middle of the tendon','calcaneal-insertion':'Attachment to the heel bone',
+          'possible-involvement':'Possible ligament involvement'}[row.scope];
+        if(!site||!row.functionMayChange?.[language]||!topic.name[language])return '';
+        if(!source.url?.startsWith('https://')||(extra&&!extra[1]?.startsWith('https://')))return '';
+        const cite=(url,title)=>`<a href="${safe(url)}" target="_blank" rel="noopener">${safe(title)} ↗</a>`;
+        return `<li><a href="#pain/${safe(topic.id)}" data-injury-topic="${safe(topic.id)}">${safe(topic.name[language])}</a>
+          <p><strong>${label(site)}</strong> · ${safe(row.functionMayChange[language])}</p>
+          <small>${cite(source.url,source.title)}${extra?' · '+cite(extra[1],extra[0]):''}</small></li>`;
+      }).join('');
+      if(!body)return;
+      panel.innerHTML=`<h3>${label('Related injuries')}</h3>
+        <small>${safe(profile.name[language])} · ${label('An association does not identify an injury.')}</small>
+        <ul>${body}</ul>`;
+      panel.onclick=event=>{
+        const link=event.target.closest('[data-injury-topic]');
+        if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)
+          painMap.rememberProfile(link.dataset.injuryTopic,profile);
+      };
+      panel.hidden=false;
+    }catch{
+      // The optional crosswalk must not interrupt atlas navigation.
+    }
+  }
   function profileSources(db,p){
     const status=p.review==='independently-reviewed'?'Independent review complete':'Source summary · independent review pending';
     return '<h3>'+label('Sources')+'</h3><small>'+label(status)+
@@ -208,7 +253,9 @@ const functionalAtlas=(()=>{
         ${profileFields(db,p,link)}
         <h3>${L('Exercises')}</h3>
         ${exercises.length?exercises.join(' ')+' '+citations(db,verified.flatMap(m=>m.sources)):'<em>'+L('Exercise links pending verification')+'</em>'}
+        ${relatedInjuries(p)}
         ${profileSources(db,p)}`;
+      fillInjuries(host,p);
     }
     host.onclick=e=>{
       const control=e.target.closest('button');
@@ -640,8 +687,10 @@ const functionalAtlas=(()=>{
         <h2 tabindex="-1">${local(p.name)}</h2>
         ${!joint||p===joint?'':profileLink(joint)}
         ${profileFields(db,p,id=>profileLink(db.structures[id]))}
+        ${relatedInjuries(p)}
         ${profileSources(db,p)}
       </article></section>`;
+    fillInjuries(root,p);
     const player=root.querySelector('.fa-limb');
     if(player)limbPlayer(player,db,controller.signal,p.region,p.id);
     root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
@@ -790,7 +839,9 @@ ${playTools(controls,L,option)}
         ${parts.map((part,i)=>`<button data-geometry="${i}">${L('Detailed atlas')} · ${safe(part.source)} · ${safe(String(part.id))}</button>`).join(' ')}
         ${profileFields(db,p,link)}
         ${keyOf(id)==='ehlT'||keyOf(id)==='ehl'?'<p>'+L('The distal EHL surface is repositioned for illustration. Native insertion unavailable.')+'</p>':''}
+        ${relatedInjuries(p)}
         ${profileSources(db,p)}`;
+      fillInjuries(profile,p);
       q('#fa-caption').innerHTML=link(move.joint)+' '+safe(local(move.description))+' '+refs(move.sources);
       if((move.derivedFrom||move.id)==='ip-flex'){
         q('#fa-caption').insertAdjacentHTML('beforeend',`<br><strong id="fa-fhl">${L('FHL schematic')}</strong> ${L('Move the slider from neutral to flexion to see the muscle belly shorten and the tendon glide. Return to lengthen the belly. This illustration does not estimate force, strain or activation.')}`);

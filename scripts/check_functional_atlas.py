@@ -562,6 +562,7 @@ try:
         tibia.locator('[data-related-profile="ankle"]').click()
         ankle.locator('[data-related-profile="atfl"]').click()
         check_record('atfl','en',['attachments','restraint','stabilizes','position'])
+        page.wait_for_selector('#atlasSelection [data-injuries="atfl"] a[href="#pain/ankle-sprain"]')
         select_entry('bone','bone.talus.r')
         profile('talus').click()
         page.wait_for_selector('#fa-host canvas')
@@ -571,6 +572,7 @@ try:
         select_entry('ligament','ligament.anterior-talofibular-ligament.r')
         assert profile('ankle').count()==1
         check_record('atfl','en',['attachments','restraint','stabilizes','position'])
+        page.wait_for_selector('#atlasSelection [data-injuries="atfl"] a[href="#pain/ankle-sprain"]')
         profile('atfl').click()
         page.wait_for_selector('#fa-host canvas')
         selected('atfl','en')
@@ -1057,6 +1059,41 @@ try:
           }
           if(peak!==86||high<.49)throw Error('Dorsiflexion stop');
         }""")
+        def check_injuries(lang):
+            index=read('pain-atlas')
+            pain=read('pain')
+            topics={t['id']:t for t in pain['topics']}
+            for key in ['gastro','achilles','left-achilles','atfl','left-atfl','cfl','left-cfl']:
+                page.goto(base+'#groups/functional/'+key)
+                page.wait_for_function('k=>document.querySelector("#fa-list")?.value===k',arg=key)
+                page.wait_for_selector('#fa-host canvas')
+                if key=='gastro':
+                    assert page.locator('[data-injuries]').count()==0
+                    continue
+                panel=page.locator('[data-injuries="'+key+'"]')
+                panel.wait_for(state='visible')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                rows=[r for r in index['relationships'] if key in r['structureIds']]
+                assert panel.locator('li').count()==len(rows)
+                assert panel.locator('h3').inner_text()==('Related injuries' if lang=='en' else 'Povezane ozljede')
+                for i,row in enumerate(rows):
+                    line=panel.locator('li').nth(i)
+                    tid=row['topicId']
+                    assert line.locator('[data-injury-topic]').inner_text()==topics[tid]['name'][lang]
+                    assert row['functionMayChange'][lang] in line.inner_text()
+                    urls=[pain['sources'][row['conditionSource']]['url']]
+                    if row['associationSource']!=row['conditionSource']:
+                        urls.append(index['sources'][row['associationSource']][1])
+                    assert line.locator('a[target="_blank"]').evaluate_all('xs=>xs.map(a=>a.href)')==urls
+                panel.locator('[data-injury-topic]').last.press('Enter')
+                page.wait_for_selector('#painTitle')
+                assert page.inner_text('#painTitle')==topics[rows[-1]['topicId']]['name'][lang]
+                page.locator('#painDetail small a[href="#groups/functional/'+key+'"]').press('Enter')
+                page.wait_for_function('k=>document.querySelector("#fa-list")?.value===k',arg=key)
+                panel.wait_for(state='visible')
+            page.goto(base+'#pain/plantar-heel')
+            page.wait_for_selector('#painTitle')
+            assert page.locator('#painDetail a[href^="#groups/functional/"]').count()==0
         def check_rise(lang,width):
             page.set_viewport_size(dict(width=width,height=870))
             page.goto(base+'#groups/explorer/rise')
@@ -1191,6 +1228,7 @@ try:
             page.emulate_media(reduced_motion='reduce')
             page.select_option('#fa-motion','elbow-flex')
             page.wait_for_selector('#fa-explorer [data-stop="0"]')
+        check_injuries('en')
         check_rise('en',1440)
         check_run('en',1440)
         check_walking('en',1440)
@@ -1233,6 +1271,8 @@ try:
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
+        page.set_viewport_size(dict(width=390,height=844))
+        check_injuries('hr')
         check_rise('hr',390)
         check_run('hr',390)
         check_walking('hr',390)
