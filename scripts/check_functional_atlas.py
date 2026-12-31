@@ -834,14 +834,22 @@ try:
             assert page.locator('#fa-motion option').count()==2
         def check_arm(lang):
             page.goto(base+'#groups/functional/elbow')
+            def pending():
+                return page.evaluate('functionalAtlas.label("Source summary · independent review pending")')
             page.wait_for_selector('#fa-profile [data-field=flexion]')
             for key,entry in arm.items():
                 page.select_option('#fa-list',key)
                 page.wait_for_function('t=>document.querySelector("#fa-profile h2")?.textContent===t',arg=entry['name'][lang])
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert pending() in page.inner_text('#fa-profile')
+                for source in entry['sources']:
+                    url=catalogue['sources'][source][1]
+                    assert page.locator('#fa-profile a[href="'+url+'"]').count(),(key,source)
                 if entry['type']=='joint':
                     assert entry['articularMotion'][lang] in page.inner_text('[data-field=articularMotion]+dd')
                     page.wait_for_selector('#fa-'+key+' canvas')
+                    assert page.inner_text('#fa-plane')==page.evaluate(
+                        'functionalAtlas.label("Fixed model axes and playback angles are illustrative, not measured mobility.")')
                     actions=['elbow-flex','elbow-extend'] if key=='elbow' else ['forearm-pronate','forearm-supinate']
                     for action in actions:
                         page.select_option('#fa-motion',action)

@@ -280,3 +280,16 @@ Walking uses [gait cycle terminology](https://pmc.ncbi.nlm.nih.gov/articles/PMC8
 Pain crosswalk: [midportion guideline](https://pubmed.ncbi.nlm.nih.gov/39611662/) names pain, stiffness and muscle power deficits. The [insertional trial](https://pubmed.ncbi.nlm.nih.gov/40011018/) evaluated pain and function under differing compression conditions. Compression is a study variable. [Lateral sprain guideline](https://doi.org/10.2519/jospt.2021.0302) uses pain key ankle. [Assessment of the Injured Ankle in the Athlete](https://pmc.ncbi.nlm.nih.gov/articles/PMC164372/) supports ATFL and CFL as possible inversion sprain structures. Residual instability alone cannot identify a ligament. Condition sources and atlas citations have separate namespaces.
 
 Knee Pain Map update: knee (Cochrane), patella (Neal), patellar (Breda) and itbReview cover the existing four topics. urgentKnee supplies urgent and persistent symptom assessment guidance, including lateral knee pain. The atlas knee, patella and patellarT records plus [OpenStax 11.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs) provide anatomy context. Group outcomes cannot diagnose a reader or verify an individual library exercise.
+
+### Task 47: Right elbow and forearm evidence audit
+
+| Register keys | Evidence and permitted use |
+| --- | --- |
+| S1 | Source geometry, side and original part names only. A surface does not verify its function. |
+| OS82, S2a, S2b | OpenStax 8.2, 9.5 and 9.6: forearm landmarks, free-hand rotation and joint relationships. Individual ligament descriptions remain pending specialist review. |
+| OS115 | OpenStax 11.5: muscle attachments at bone level, elbow flexion and extension, pronation and supination. The lists are partial and do not rank recruitment. |
+| distalBiceps, distalTriceps | AAOS patient guidance cited for distal attachment context only. Detailed footprints and unsourced clinical inferences remain unverified. |
+| [elbowAxis](https://pubmed.ncbi.nlm.nih.gov/12793560/), [forearmAxis](https://pubmed.ncbi.nlm.nih.gov/20696507/) | In vivo motion measurements: flexion axis variation and forearm rotation. The fitted fixed model axes simplify the observed movement. |
+| Local illustration | The 60-degree and 90-degree playback stops and Explorer teaching intervals are drawing choices. No participant-level angles, universal motion limits or muscle activity are assigned. |
+
+No cadaveric, EMG or physiological simulation evidence is assigned to these regional action links. No direct EMG, tendon force, injury diagnosis or treatment inference is supported here. The check is offline. It cannot certify translation accuracy, source availability or clinical validity.

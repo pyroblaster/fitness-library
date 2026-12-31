@@ -556,6 +556,8 @@ if __name__ == '__main__':
             assert move['term']==by_id[move['derivedFrom']]['term']
     assert generate(copy.deepcopy(data))==data, 'Stale ankle counterpart or animation binding'
     attachments, roles = validate(data, assets, exercise_ids)
+    from check_elbow_integrity import check as check_elbow
+    check_elbow(data, pairs, assets['atlas-elbow'])
     check_fixtures(data, assets, exercise_ids)
     print(f"v2: {len(data['structures'])} structures, {attachments} checked bone attachments, "
           f"{roles} reciprocal roles, multiple regions and malformed input checks passed.")
