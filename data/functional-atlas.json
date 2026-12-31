@@ -404,6 +404,10 @@
     "walkHip": [
       "StatPearls · Gluteus medius",
       "https://www.ncbi.nlm.nih.gov/books/NBK557509/"
+    ],
+    "runCycle": [
+      "Novacheck (1998) · The biomechanics of running",
+      "https://pubmed.ncbi.nlm.nih.gov/10200378/"
     ]
   },
   "romStudies": {
@@ -14153,5 +14157,108 @@
         "hr": "Profil lijeve strane čeka provjeru."
       }
     }
+  },
+  "running": {
+    "name": {
+      "en": "Running",
+      "hr": "Trčanje"
+    },
+    "duration": 800,
+    "sources": [
+      "runCycle",
+      "S1"
+    ],
+    "note": {
+      "en": "The camera follows the runner. Compare the opposite arm and leg at each landing. Timing and heel contact are choices for this example, not target values.",
+      "hr": "Kamera prati trkača. Pri svakom doskoku usporedite suprotnu ruku i nogu. Vrijeme i dodir pete odabrani su za ovaj primjer i nisu ciljne vrijednosti."
+    },
+    "support": {
+      "right": {
+        "en": "Right stance · Left swing",
+        "hr": "Desna noga u osloncu · Lijeva u zamahu"
+      },
+      "left": {
+        "en": "Left stance · Right swing",
+        "hr": "Lijeva noga u osloncu · Desna u zamahu"
+      },
+      "flight": {
+        "en": "Flight · Both feet off the ground",
+        "hr": "Let · Oba su stopala u zraku"
+      }
+    },
+    "stages": [
+      {
+        "at": 0,
+        "label": {
+          "en": "Right landing",
+          "hr": "Desni doskok"
+        },
+        "note": {
+          "en": "The right knee bends as the left heel lifts behind.",
+          "hr": "Desno koljeno se savija dok se lijeva peta podiže iza tijela."
+        },
+        "support": "right"
+      },
+      {
+        "at": 0.16,
+        "label": {
+          "en": "Right midstance",
+          "hr": "Sredina desnog oslonca"
+        },
+        "note": {
+          "en": "The trunk passes over the right foot.",
+          "hr": "Trup prelazi iznad desnog stopala."
+        },
+        "support": "right"
+      },
+      {
+        "at": 0.32,
+        "label": {
+          "en": "Right toe-off",
+          "hr": "Odvajanje desnih prstiju"
+        },
+        "note": {
+          "en": "Both feet clear the ground before the left landing.",
+          "hr": "Oba su stopala u zraku do lijevog doskoka."
+        },
+        "support": "flight"
+      },
+      {
+        "at": 0.5,
+        "label": {
+          "en": "Left landing",
+          "hr": "Lijevi doskok"
+        },
+        "note": {
+          "en": "The left knee bends as the right heel lifts behind.",
+          "hr": "Lijevo koljeno se savija dok se desna peta podiže iza tijela."
+        },
+        "support": "left"
+      },
+      {
+        "at": 0.66,
+        "label": {
+          "en": "Left midstance",
+          "hr": "Sredina lijevog oslonca"
+        },
+        "note": {
+          "en": "The trunk passes over the left foot.",
+          "hr": "Trup prelazi iznad lijevog stopala."
+        },
+        "support": "left"
+      },
+      {
+        "at": 0.82,
+        "label": {
+          "en": "Left toe-off",
+          "hr": "Odvajanje lijevih prstiju"
+        },
+        "note": {
+          "en": "Both feet clear the ground before the right landing.",
+          "hr": "Oba su stopala u zraku do desnog doskoka."
+        },
+        "support": "flight"
+      }
+    ]
   }
 }

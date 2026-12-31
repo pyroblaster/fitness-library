@@ -196,3 +196,5 @@ Select [right index PIP](index.html#groups/functional/indexPIP) to bend and stra
 [Walking](index.html#groups/explorer/walk) in Movement Explorer uses a body-following camera. Select a contact or toe-off to inspect support and swing. Ground marks travel past the model.
 
 In [Walking](index.html#groups/explorer/walk), choose a contact or toe-off to see support, control, propulsion and swing. Expand the cycle overview for muscle groups without event-specific timing.
+
+[Running](index.html#groups/explorer/run) shows one repeating stride with two flight intervals. Choose either landing, midstance or toe-off. At 1x the example travels 1.8 m in 0.8 s (2.25 m/s). Speed options rescale the same poses.

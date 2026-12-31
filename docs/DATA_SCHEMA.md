@@ -308,3 +308,5 @@ Movement Explorer uses optional explorer metadata on elbow-flex only. fixed and 
 functional-atlas.walking is an Explorer-only cycle, separate from joint movements and exercise IDs. stages.at is normalized display progress. support resolves to both, right or left. At the final frame the initial contact repeats. The 1800 ms cycle and offsets are illustration settings.
 
 Walking stages map functional leg labels to a side. Double support uses leading/trailing and single support uses stance/swing. Role profiles reference right atlas IDs with reciprocal left counterparts. rightOnly links stay off the left side. Missing coverage remains pending.
+
+functional-atlas.running has separate bilingual stages, support keys, sources and playback duration. explorer-run is a viewer preset only. The right reference leg starts in contact. Stops at 0, 16, 32, 50, 66 and 82 are drawing ticks out of 100. The end wraps to right contact. The pose and speed readout share runningStride in metres.

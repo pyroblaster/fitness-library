@@ -283,3 +283,5 @@ Movement Explorer now exposes right elbow flexion. Adding another movement requi
 Walking loop added to Movement Explorer. A quantitative contact comparison requires a synchronized reference recording and verified heel and forefoot landmarks.
 
 Walking roles added. Exact vasti profiles and left hip and knee bindings remain pending. More detailed swing roles need phase-specific evidence.
+
+One illustrative aerial running stride is available. Comparing the rig against recorded motion would require a synchronized stride and verified shoe or foot landmarks.

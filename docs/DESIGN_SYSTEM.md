@@ -122,3 +122,5 @@ Left, Right and Both sides apply to the selected structure. A checkmark and pres
 Movement Explorer uses the regional figure and layered controls. With reduced motion the keyboard slider and teaching stops replace timed playback. Without a model the written roles and manual stages remain available.
 
 Walking reuses the Explorer scrubber and speed settings with four event buttons, a support caption and manual stops in reduced motion. The event guide remains available without WebGL.
+
+The running view shares the Explorer controls. Six bilingual event stops remain available during reduced motion. The displayed speed refers to the moving belt in the selected playback setting.

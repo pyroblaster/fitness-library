@@ -414,12 +414,12 @@ const movement = (()=>{
       return true;
     }catch(error){
       console.warn('Breathing posture:',error);
-      if(p===current){if(p.id==='explorer-walk')stop();else previewFallback(p);}
+      if(p===current){if(p.id==='explorer-walk'||p.id==='explorer-run')stop();else previewFallback(p);}
       return false;
     }
   }
   function walkFrame(host,phase,angle,layer){
-    if(current?.id!=='explorer-walk'||current.host!==host||!current.loaded)return;
+    if(!['explorer-walk','explorer-run'].includes(current?.id)||current.host!==host||!current.loaded)return;
     if(current.angle!==angle)current.camera=null;
     Object.assign(current,{phase,angle,layer});
     draw(current);
