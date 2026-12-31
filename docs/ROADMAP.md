@@ -299,3 +299,18 @@ Atlas and Explorer audit at 390 and 1440 px covered focus, selection, layer cont
 Cold local Edge over static HTTP (fresh browser context per URL, requests / transfer bytes): home 52 / 6,613,086 to 51 / 2,477,742. #groups/atlas 58 / 27,357,584 to 57 / 23,222,240. #groups/functional/knee 54 / 7,161,088 to 53 / 3,025,744. These Resource Timing totals include the document. Local JSON was uncompressed. Pages compression and caches can differ. The detailed renderer retains its hidden scene for return visits. Regional abort stops frames, disconnects observation and releases rendering buffers. In-flight downloads and shared asset caches may survive a route change.
 
 Right elbow integrity inventory: 11 bilingual profiles (six muscles, two regional bones and three text-only joints), 12 native surface parts across eight records and four bone-only clips. There are no independent approvals among these 15 records, no joint ROM tables, no separate linked tendon profiles or muscle innervation summaries and no catalogued left profile peers. Independent review of the source-to-claim and HR/EN mappings is pending.
+
+### Task 48 - Release acceptance
+
+Passed at c022108. Run [upgrade regression](../scripts/check_release_upgrade.py) with Python, Playwright, Edge and Git history including c2181a1. It serves the older HTML, JS and catalogue with current static assets on loopback. A disposable context retained the saved workout, eight actual logs, shared definition and sequence instance across reload into current code. All 1,104 historical exercise IDs were unique and retained. Separate planner, analysis, sequences and movement science checks covered FL1/2/3 imports, invalid codes, scheduled execution, backup and history.
+
+Homepage and design checks covered HR/EN, both themes, 390/768/1440 CSS pixels and 18 design routes. Atlas checks covered selected and paired structures, isolation, hallux IP pivot, source links and missing WebGL. Walking and running passed timeline and loop checks. Motion clearance sampled 118 animations at 1,743 phases. The bone UI suite passed in isolation after one connection refusal in a concurrent run. Physical devices and every possible saved payload remain untested.
+
+Counts from data/functional-atlas.json (structures / movement records, grouped by owning region and action joint):
+
+- Right and left ankle: 52 / 8 each. Lesser-toe context bones lack full profiles. EHL and deltoid ligament geometry remain incomplete.
+- Right knee 9 / 2, right hip 11 / 4. Hip axial rotation is absent.
+- Right shoulder 12 / 2, right elbow 11 / 4, right hand 12 / 2. Shoulder rotation and abduction are absent. Hand playback covers a single finger PIP joint.
+- Spine/trunk 12 / 0 and head/neck 12 / 0 have profiles only. Left regional equivalents beyond the ankle are missing.
+
+All 183 records await independent review. Schema and playback acceptance do not establish clinical validity. Next dependency: independent review of the [right elbow source audit](DATA_SOURCES.md) before promoting its editorial status.
