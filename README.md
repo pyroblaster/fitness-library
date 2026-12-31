@@ -202,3 +202,5 @@ In [Walking](index.html#groups/explorer/walk), choose a contact or toe-off to se
 In [Running](index.html#groups/explorer/run), land or select midstance to compare braking and propulsion with the opposite leg in swing. Expand the late stance anatomy note for the Achilles tendon and heel. During flight both feet are in swing.
 
 [Sit-to-stand](index.html#groups/explorer/rise) plays one chair rise and stops upright. Choose forward lean, seat-off, extension or stabilization to open related atlas profiles.
+
+The [pain-to-atlas crosswalk](data/pain-atlas.json) is a data-only resource. Run `python -B scripts/check_pain_atlas.py` to validate it. Pain Map and Functional Atlas retain their existing routes.

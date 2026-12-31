@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "sources": {
+    "inversionReview": [
+      "Assessment of the Injured Ankle in the Athlete",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC164372/"
+    ]
+  },
+  "relationships": [
+    {
+      "topicId": "achilles-midportion",
+      "conditionSource": "achilles",
+      "structureIds": [
+        "achilles",
+        "left-achilles"
+      ],
+      "scope": "midportion",
+      "associationSource": "achilles",
+      "mechanism": null,
+      "functionMayChange": {
+        "en": "Pain and stiffness may limit tasks that use calf muscle power.",
+        "hr": "Bol i ukočenost mogu ograničiti zadatke koji zahtijevaju snagu mišića lista."
+      }
+    },
+    {
+      "topicId": "insertional-achilles",
+      "conditionSource": "insertionTrial",
+      "structureIds": [
+        "achilles",
+        "left-achilles"
+      ],
+      "scope": "calcaneal-insertion",
+      "associationSource": "insertionTrial",
+      "mechanism": {
+        "en": "The trial examined compression at the insertion during loading. It did not establish the cause of the condition.",
+        "hr": "Istraživanje je razmatralo kompresiju na hvatištu pri opterećenju. Nije utvrdilo uzrok tegoba."
+      },
+      "functionMayChange": {
+        "en": "Pain may limit activities that load the tendon at the heel.",
+        "hr": "Bol može ograničiti aktivnosti koje opterećuju tetivu na hvatištu za petnu kost."
+      }
+    },
+    {
+      "topicId": "ankle-sprain",
+      "conditionSource": "ankle",
+      "structureIds": [
+        "atfl",
+        "left-atfl"
+      ],
+      "scope": "possible-involvement",
+      "associationSource": "inversionReview",
+      "mechanism": {
+        "en": "The foot turns inward relative to the lower leg (inversion).",
+        "hr": "Stopalo se okreće prema unutra u odnosu na potkoljenicu (inverzija)."
+      },
+      "functionMayChange": {
+        "en": "The ankle may feel unstable on uneven ground. This describes the sprain topic as a whole.",
+        "hr": "Na neravnoj podlozi gležanj može djelovati nestabilno. To se odnosi na uganuće u cjelini."
+      }
+    },
+    {
+      "topicId": "ankle-sprain",
+      "conditionSource": "ankle",
+      "structureIds": [
+        "cfl",
+        "left-cfl"
+      ],
+      "scope": "possible-involvement",
+      "associationSource": "inversionReview",
+      "mechanism": {
+        "en": "The foot turns inward relative to the lower leg (inversion).",
+        "hr": "Stopalo se okreće prema unutra u odnosu na potkoljenicu (inverzija)."
+      },
+      "functionMayChange": {
+        "en": "The ankle may feel unstable on uneven ground. This describes the sprain topic as a whole.",
+        "hr": "Na neravnoj podlozi gležanj može djelovati nestabilno. To se odnosi na uganuće u cjelini."
+      }
+    }
+  ],
+  "pending": [
+    {
+      "topicId": "plantar-heel",
+      "reason": {
+        "en": "No separate plantar fascia profile.",
+        "hr": "Nedostaje zaseban profil plantarne fascije."
+      }
+    },
+    {
+      "topicId": "forefoot-pain",
+      "reason": {
+        "en": "The regional symptom does not identify a single structure.",
+        "hr": "Simptom u prednjem dijelu stopala ne određuje pojedinu strukturu."
+      }
+    }
+  ]
+}

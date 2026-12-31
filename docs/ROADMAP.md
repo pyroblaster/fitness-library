@@ -289,3 +289,5 @@ One illustrative aerial running stride is available. Comparing the rig against r
 Running phase guide added. Further detail requires verified left knee and quadriceps profiles, individual vasti profiles and running-specific evidence for swing muscle roles.
 
 Sit-to-stand added using existing seated support geometry. Left hip and knee profiles await verified bindings.
+
+Pain atlas schema covers four educational relationships across three ankle and Achilles topics. A dedicated plantar fascia profile and a structure-specific forefoot record are pending. Viewer integration is separate.
