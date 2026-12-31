@@ -382,6 +382,22 @@ const motionPose=(()=>{
         roll=54+18*h;hip=[.115,.134+.191*h,0];break;
       case 'wrist-flexion':hip=[0,.486,0];box([0,.204,-.025],[.46,.408,.38]);break;
     }
+    const rising=id==='explorer-rise';
+    let bend,shin,thigh,swingArm;
+    if(rising){
+      const ramp=(a,b)=>{
+        const u=Math.max(0,Math.min(1,(phase-a)/(b-a)));
+        return u*u*(3-2*u);
+      };
+      // The seat stays still. Rise only after the forward lean.
+      box([0,.202,-.10],[.46,.404,.37]);
+      bend=ramp(0,.35);
+      shin=4+12*ramp(.26,.43)-16*ramp(.43,.88);
+      thigh=83*(1-ramp(.26,.88));
+      swingArm=14+38*bend-52*ramp(.35,.95);
+      lean=34*bend-34*ramp(.35,.88);
+      head=xRot(lean*.45);
+    }
     if(running){
       hip=[-.018*sin(cycle+.55),.767-.042*cos(2*cycle-1.88),-.016];
       lean=11;roll=2*sin(cycle+.55);pelvis=6;
@@ -392,6 +408,12 @@ const motionPose=(()=>{
     }
     const trunk=product(yRot(running?-9*cos(cycle+.65):gait?-5*cos(cycle):0),product(zRot(roll),xRot(lean)));
     const hips=product(yRot(running?7*cos(cycle+.65):gait?5*cos(cycle):0),product(zRot(roll),xRot(pelvis)));
+    // For the symmetric chair rise solve upward from both fixed feet.
+    let riseKnee;
+    if(rising){
+      riseKnee=add([0,.078,.40],apply(xRot(shin),[0,Math.hypot(.007,.356,.006),0]));
+      hip=add(riseKnee,apply(xRot(-thigh),[0,Math.hypot(.007,.416,.016),0]));
+    }
     const local=(p,rot=trunk)=>add(hip,apply(rot,sub(p,origin)));
     set(0,trunk,origin,hip);set(1,hips,origin,hip);
     set(2,head||trunk,[0,1.488,0],local([0,1.488,0]));
@@ -414,6 +436,13 @@ const motionPose=(()=>{
         for(const d of [-1,1]) stick(at(d*.071),at(d*.112),.054);
       };
       switch(id){
+        case 'explorer-rise':
+          ankle=[s*.087,.078,.40];
+          knee=add(riseKnee,[s*.087,0,0]);
+          elbow=add(link(shoulder,swingArm,.275),[s*.052,0,0]);
+          wrist=add(link(elbow,swingArm+15,.245),[s*.035,0,0]);
+          hand=xRot(-swingArm-15);
+          break;
         case 'explorer-run':
         case 'explorer-walk':{
           const swing=running?s*31*cos(cycle+.65)-29:s*17*cos(cycle-.15);

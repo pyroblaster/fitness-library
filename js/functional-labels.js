@@ -11,6 +11,8 @@ const functionalLabels={
  'Two-bone schematic. The fingertip, tendons and joint sliding are omitted.':'Shema dviju kostiju. Izostavljeni su vršak prsta, tetive i klizanje zglobnih ploha.',
  'Both phalanges':'Oba članka',
  'The angle is illustrative and does not indicate individual mobility.':'Kut je ilustrativan i ne označava individualnu pokretljivost.',
+ 'Rise progress':'Tijek ustajanja',
+ 'Support points':'Točke oslonca',
  'Running cycle':'Ciklus trčanja',
  'Illustrative speed':'Ilustrativna brzina',
  'Walking cycle':'Ciklus hodanja',

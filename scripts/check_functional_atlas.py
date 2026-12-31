@@ -734,7 +734,7 @@ try:
             page.set_viewport_size(dict(width=width,height=870))
             page.goto(base+'#groups/explorer')
             page.wait_for_selector('#fa-explorer canvas')
-            assert page.locator('#fa-motion option').count()==3
+            assert page.locator('#fa-motion option').count()==4
             assert page.input_value('#fa-motion')=='elbow-flex'
             assert page.locator('#fa-explorer h2').inner_text()==('Structures and roles' if lang=='en' else 'Strukture i uloge')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -1019,6 +1019,78 @@ try:
                 assert graph[key]['side']=='right' and graph[key]['counterpart']['id'] is None
             for field in ('title','body'):
                 assert all(row[field][lang] for lang in ('hr','en'))
+        rise=catalogue['sitToStand']
+        assert rise['sources'][0]=='chairRise' and catalogue['sources']['chairRise'][1].endswith('/2217543/')
+        for stop in rise['stages']:
+            for key in stop['profiles']:
+                assert key in graph and graph[key]['sources']
+                assert all(graph[key]['name'][lang] for lang in ('hr','en'))
+            assert all(stop[k][lang] for k in ('label','note') for lang in ('hr','en'))
+        page.evaluate("""()=>{
+          const pose=t=>motionPose('explorer-rise',t);
+          const point=(b,i,x,y,z)=>[0,1,2].map(k=>{
+            const j=i*16+k;
+            return b[j]*x+b[j+4]*y+b[j+8]*z+b[j+12];
+          });
+          const dist=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k]));
+          const first=pose(0),seat=JSON.stringify(first.props);
+          let high=0,peak=0,prev;
+          for(let i=0;i<=200;i++){
+            const p=pose(i/200),b=p.bones;
+            if(!b.every(Number.isFinite)||JSON.stringify(p.props)!==seat||p.props.length!==1)throw Error('Seat moved');
+            if(prev&&b.some((v,j)=>Math.abs(v-prev[j])>.05))throw Error('Rise jump');
+            prev=b;
+            for(const s of [-1,1]){
+              const j=s===1?6:12,H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+              const hip=point(b,1,...H),knee=point(b,j,...K);
+              if(dist(hip,point(b,j,...H))>1e-6||dist(knee,point(b,j+1,...K))>1e-6||
+                 dist(point(b,j+1,...A),point(b,j+2,...A))>.0001)throw Error('Disconnected leg '+i);
+              if(dist(point(b,j+2,...A),[s*.087,.078,.40])>1e-6)throw Error('Foot drift');
+              if(knee[2]>high){high=knee[2];peak=i;}
+              const shoulder=point(b,0,s*.173,1.38,-.029);
+              if(i<=52&&Math.abs(hip[2])>.03)throw Error('Seat position');
+              if(i===52&&shoulder[2]-hip[2]<.2)throw Error('Forward lean');
+              if(i<=52&&Math.abs(hip[1]-.484)>.003)throw Error('Seated height');
+              if(i>52&&hip[1]<=.483)throw Error('Seat clearance');
+              if(i>=176&&(hip[1]<.848||Math.abs(hip[2]-.4)>.001))throw Error('Upright');
+            }
+          }
+          if(peak!==86||high<.49)throw Error('Dorsiflexion stop');
+        }""")
+        def check_rise(lang,width):
+            page.set_viewport_size(dict(width=width,height=870))
+            page.goto(base+'#groups/explorer/rise')
+            page.wait_for_selector('#fa-explorer canvas')
+            assert page.input_value('#fa-motion')=='explorer-rise'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert not page.locator('#fa-play').is_visible()
+            for i,event in enumerate(rise['stages']):
+                page.locator('[data-event="'+str(i)+'"]').press('Enter')
+                assert page.input_value('#fa-phase')==str(round(event['at']*100))
+                assert event['label'][lang] in page.inner_text('#me-stage')
+                panel=page.locator('.rise-roles [data-interval]:visible')
+                assert panel.count()==1
+                assert [v.split('/')[-1] for v in panel.locator('a').evaluate_all('xs=>xs.map(a=>a.hash)')]==event['profiles']
+                assert page.inner_text('#walk-support')==rise['support'][event['support']][lang]
+            page.emulate_media(reduced_motion='no-preference')
+            page.wait_for_selector('#fa-play:enabled')
+            page.select_option('#fa-speed','1.5')
+            page.locator('#fa-phase').press('Home')
+            page.click('#fa-play')
+            page.wait_for_function('document.querySelector("#fa-phase").value==="100"')
+            page.wait_for_timeout(140)
+            assert page.input_value('#fa-phase')=='100'
+            assert rise['stages'][-1]['label'][lang] in page.inner_text('#me-stage')
+            page.click('#fa-play')
+            page.wait_for_function('Number(document.querySelector("#fa-phase").value)<25')
+            page.emulate_media(reduced_motion='reduce')
+            page.select_option('#fa-motion','explorer-walk')
+            page.wait_for_selector('.walk-roles')
+            page.select_option('#fa-motion','explorer-rise')
+            page.wait_for_selector('.rise-roles')
+            page.click('[data-event="2"]')
+            page.click('.rise-roles a[href$="/gluteMax"]')
+            page.wait_for_function('document.querySelector("#fa-list")?.value==="gluteMax"')
         def check_run(lang,width):
             page.set_viewport_size(dict(width=width,height=870))
             page.goto(base+'#groups/explorer/run')
@@ -1119,6 +1191,7 @@ try:
             page.emulate_media(reduced_motion='reduce')
             page.select_option('#fa-motion','elbow-flex')
             page.wait_for_selector('#fa-explorer [data-stop="0"]')
+        check_rise('en',1440)
         check_run('en',1440)
         check_walking('en',1440)
         check_explorer('en',1440)
@@ -1160,6 +1233,7 @@ try:
         page.click('button[lang="hr"]')
         page.click('#themeToggle')
         check_shoulder('hr')
+        check_rise('hr',390)
         check_run('hr',390)
         check_walking('hr',390)
         check_explorer('hr',390)

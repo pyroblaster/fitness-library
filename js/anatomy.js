@@ -234,7 +234,7 @@ function setupAnatomyViewport(stage,zoom){
 
 function renderAnatomy() {
   const root = $('#groups');
-  if(['#groups/explorer','#groups/explorer/walk','#groups/explorer/run'].includes(location.hash))return functionalAtlas.mount(root,true);
+  if(['#groups/explorer','#groups/explorer/walk','#groups/explorer/run','#groups/explorer/rise'].includes(location.hash))return functionalAtlas.mount(root,true);
   if(location.hash.split('/')[1]==='functional'&&location.hash.startsWith('#groups/'))return functionalAtlas.mount(root);
   if(explore.detailed) return renderAtlas(root);
   root.innerHTML = `<div class="atlas">

@@ -412,6 +412,10 @@
     "hamnerRun2010": [
       "Hamner et al. (2010) · PMID 20691972",
       "https://pubmed.ncbi.nlm.nih.gov/20691972/"
+    ],
+    "chairRise": [
+      "Schenkman et al. (1990) · PMID 2217543",
+      "https://pubmed.ncbi.nlm.nih.gov/2217543/"
     ]
   },
   "romStudies": {
@@ -14357,6 +14361,104 @@
         "en": "Both legs are in swing. The trailing foot has just left the ground and the other is approaching landing. No stance role applies.",
         "hr": "Obje su noge u zamahu. Stražnje stopalo upravo se odvojilo od podloge, a drugo se približava doskoku. Nema oslonca."
       }
+    }
+  },
+  "sitToStand": {
+    "name": {
+      "en": "Sit-to-stand",
+      "hr": "Ustajanje sa stolca"
+    },
+    "duration": 3200,
+    "sources": [
+      "chairRise",
+      "S3b",
+      "S1"
+    ],
+    "note": {
+      "en": "Schenkman et al. described four phases in nine people. The stops here are illustrative. Stability and muscle activity were not measured in this model.",
+      "hr": "Schenkman i sur. opisali su četiri faze kod devet osoba. Oznake su ilustrativne. U modelu nisu izmjerene stabilnost ni mišićna aktivnost."
+    },
+    "support": {
+      "seat": {
+        "en": "Seat and both feet",
+        "hr": "Sjedalo i oba stopala"
+      },
+      "feet": {
+        "en": "Both feet · Seat clear",
+        "hr": "Oba stopala · Bez dodira sa sjedalom"
+      }
+    },
+    "stages": [
+      {
+        "at": 0,
+        "label": {
+          "en": "Forward lean",
+          "hr": "Pretklon"
+        },
+        "note": {
+          "en": "The trunk bends forward at the hips before the seat is cleared.",
+          "hr": "Trup se naginje naprijed u kukovima prije odvajanja od sjedala."
+        },
+        "support": "seat",
+        "profiles": [
+          "hip"
+        ]
+      },
+      {
+        "at": 0.26,
+        "label": {
+          "en": "Seat-off",
+          "hr": "Odvajanje od sjedala"
+        },
+        "note": {
+          "en": "Momentum transfer begins. The shins tilt forward over the feet until the ankles reach their greatest dorsiflexion in this example.",
+          "hr": "Počinje prijenos količine gibanja. Potkoljenice se naginju naprijed do najveće dorzalne fleksije gležnjeva u ovom prikazu."
+        },
+        "support": "feet",
+        "profiles": [
+          "ankle",
+          "left-ankle"
+        ]
+      },
+      {
+        "at": 0.43,
+        "label": {
+          "en": "Extension",
+          "hr": "Opružanje"
+        },
+        "note": {
+          "en": "The hips and knees straighten. Gluteus maximus extends the thigh. Rectus femoris is one of the knee extensors.",
+          "hr": "Kukovi i koljena se opružaju. Veliki stražnjični mišić opruža natkoljenicu. Ravni bedreni mišić jedan je od opružača koljena."
+        },
+        "support": "feet",
+        "profiles": [
+          "hip",
+          "gluteMax",
+          "knee",
+          "rectusFemoris"
+        ]
+      },
+      {
+        "at": 0.88,
+        "label": {
+          "en": "Stabilization",
+          "hr": "Stabilizacija"
+        },
+        "note": {
+          "en": "The body settles upright over the feet. Balance control is not modelled.",
+          "hr": "Tijelo se smiruje u uspravnom položaju iznad stopala. Kontrola ravnoteže nije modelirana."
+        },
+        "support": "feet",
+        "profiles": [
+          "hip",
+          "knee",
+          "ankle"
+        ]
+      }
+    ],
+    "gap": {
+      "en": "Atlas examples show available profiles. Left hip and knee profiles are pending.",
+      "hr": "Atlas prikazuje dostupne profile. Profili lijevog kuka i koljena još nisu dostupni."
     }
   }
 }

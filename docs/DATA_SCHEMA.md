@@ -312,3 +312,5 @@ Walking stages map functional leg labels to a side. Double support uses leading/
 functional-atlas.running has separate bilingual stages, support keys, sources and playback duration. explorer-run is a viewer preset only. The right reference leg starts in contact. Stops at 0, 16, 32, 50, 66 and 82 are drawing ticks out of 100. The end wraps to right contact. The pose and speed readout share runningStride in metres.
 
 running.stages[].role selects early, late or flight independently of support. The stance row uses the support side and the swing row uses the opposite side. profiles and related resolve the left side through reciprocal structure IDs. rightOnly entries show a gap on the left. Simulation roles and qualitative anatomy have separate source keys.
+
+sitToStand reuses the event list with localized labels, notes, support keys and profile IDs. Playback of explorer-rise clamps at the last pose. The 3.2 s duration and timeline stops are illustrative.

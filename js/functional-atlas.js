@@ -300,7 +300,7 @@ const functionalAtlas=(()=>{
   function playTools(controls,L,option){
     return `<div class="fa-tools"><button id="fa-play">${L('Play')}</button>
       <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
-      <label>${L(controls.running?'Running cycle':controls.cycle?'Walking cycle':'Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
+      <label>${L(controls.rise?'Rise progress':controls.running?'Running cycle':controls.cycle?'Walking cycle':'Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
   }
   function playback(q,state,signal,refresh,once=false){
     const {controls}=state;
@@ -321,7 +321,7 @@ const functionalAtlas=(()=>{
     function tick(now){
       state.phase+=direction*Math.min(100,now-last)*Number(q('#fa-speed').value)/controls.duration;
       last=now;
-      if(state.walk)state.phase%=1;
+      if(state.walk&&!once)state.phase%=1;
       else if(state.phase>=1||state.phase<=0){state.phase=Math.max(0,Math.min(1,state.phase));direction=state.phase===1?-1:1;}
       update();
       if(once&&state.phase===1)return pause();
@@ -392,10 +392,20 @@ const functionalAtlas=(()=>{
     return `<section class="walk-roles run-roles"><h3>${local(roles.title)}</h3>
       <p>${local(roles.scope)}</p>${panels.join('')}<small>${local(roles.timing)}</small></section>`;
   }
+  function riseRoles(db){
+    const clip=db.sitToStand;
+    return `<section class="walk-roles rise-roles">
+      ${clip.stages.map((stage,index)=>`<div data-interval="${index}" hidden>
+        <h3>${safe(stage.label[language])}</h3>
+        ${stage.profiles.map(id=>profileLink(db.structures[id])).join(' · ')}
+      </div>`).join('')}
+      <p>${safe(clip.gap[language])}</p>
+    </section>`;
+  }
   async function gaitPlayer(root,db,signal,chosen){
     const L=label,q=s=>root.querySelector(s),clip=chosen.motion;
-    const running=chosen.id==='explorer-run';
-    const controls={cycle:true,running,steps:100,duration:clip.duration,speeds:[.5,1,1.5]};
+    const running=chosen.id==='explorer-run',rise=chosen.id==='explorer-rise';
+    const controls={cycle:true,running,rise,steps:100,duration:clip.duration,speeds:[.5,1,1.5]};
     const state={controls,phase:0,walk:true};
     const option=(id,title)=>`<option value="${id}">${safe(title)}</option>`;
     root.innerHTML=`<div class="fa-stage">
@@ -408,14 +418,14 @@ const functionalAtlas=(()=>{
         <p id="me-note" hidden>${L('Reduced motion · use the slider or stage buttons.')}</p>
       </div></div>
       <div>
-        <h2>${L('Foot contact')}</h2>
+        <h2>${L(rise?'Support points':'Foot contact')}</h2>
         <div class="fa-tools"><button data-angle="90">${L('Side view')}</button>
         <button data-angle="0">${L('Front view')}</button>
         <button data-angle="55">${L('Oblique view')}</button></div>
         <label>${L('Layers')}<select id="walk-layer">${db.walking.layers.map((x,i)=>option(i,x[language])).join('')}</select></label>
         <p id="walk-support"></p>
         <p>${safe(clip.note[language])}</p>
-        ${running?`<p id="run-speed"></p>${runningRoles(db)}`:walkingRoles(db)}
+        ${rise?riseRoles(db):running?`<p id="run-speed"></p>${runningRoles(db)}`:walkingRoles(db)}
         <p>${citations(db,clip.sources)}</p>
         <a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
       </div>`;
@@ -424,7 +434,7 @@ const functionalAtlas=(()=>{
     const panels=root.querySelectorAll('[data-interval]');
     let previous;
     const show=()=>{
-      const at=state.phase===1?0:state.phase;
+      const at=!rise&&state.phase===1?0:state.phase;
       if(running){
         const speed=(motionPose.runningStride*1000/controls.duration*Number(q('#fa-speed').value)).toFixed(2);
         q('#run-speed').textContent=L('Illustrative speed')+' · '+(language==='hr'?speed.replace('.',','):speed)+' m/s';
@@ -440,9 +450,9 @@ const functionalAtlas=(()=>{
         b.setAttribute('aria-pressed',String(clip.stages[b.dataset.event]===stage));
       if(ready)movement.walkFrame(host,at,angle,Number(q('#walk-layer').value)*2);
     };
-    const {update,pause}=playback(q,state,signal,show);
+    const {update,pause}=playback(q,state,signal,show,rise);
     // Keep a focused citation or profile visible while the user reads it.
-    if(running)q('.run-roles').addEventListener('focusin',pause,{signal});
+    if(running||rise)q('.walk-roles').addEventListener('focusin',pause,{signal});
     q('#fa-speed').value='1';
     q('#fa-speed').onchange=show;
     q('#fa-play').disabled=true;
@@ -660,7 +670,8 @@ const functionalAtlas=(()=>{
       const options=[
         {motion:move,id:move.id,path:'#groups/explorer'},
         {motion:db.walking,id:'explorer-walk',path:'#groups/explorer/walk'},
-        {motion:db.running,id:'explorer-run',path:'#groups/explorer/run'}
+        {motion:db.running,id:'explorer-run',path:'#groups/explorer/run'},
+        {motion:db.sitToStand,id:'explorer-rise',path:'#groups/explorer/rise'}
       ];
       const chosen=options.find(item=>item.path===location.hash)||options[0];
       if(chosen.motion!==move)root.querySelector('a').remove();
