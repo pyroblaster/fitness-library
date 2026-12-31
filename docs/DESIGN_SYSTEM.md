@@ -126,3 +126,5 @@ Walking reuses the Explorer scrubber and speed settings with four event buttons,
 The running view shares the Explorer controls. Six bilingual event stops remain available during reduced motion. The displayed speed refers to the moving belt in the selected playback setting.
 
 Related injuries uses the existing profile dividers, bilingual topic titles and underlined publication links. The Pain Map return link sits inline in the existing region caption and preserves the selected side.
+
+Detailed atlas: Enter or Space keeps the selected directory row in view. Pointer selection on small screens still brings the model into view. The active tissue filter shares the side and structure checkmark. The timeline label names the slider independently of the changing output.

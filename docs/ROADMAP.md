@@ -293,3 +293,5 @@ Sit-to-stand added using existing seated support geometry. Left hip and knee pro
 Pain atlas schema covers four educational relationships across three ankle and Achilles topics. A dedicated plantar fascia profile and a structure-specific forefoot record are pending. Detailed and functional profiles now show cited relationships. A verified muscle association is still needed before showing the panel on a muscle.
 
 Updated four existing Croatian and English knee topics. The iliotibial band stays under the movement category because there is no separate fascia kind. A verified structure-specific record is required before linking knee topics to the injury panel.
+
+Atlas and Explorer audit at 390 and 1440 px covered focus, selection, layer controls and scrubbing. Separate follow-up candidates are the 32 px timeline target and the distance between the mobile directory and profile.

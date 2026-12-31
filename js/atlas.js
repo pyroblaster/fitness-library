@@ -319,7 +319,8 @@ async function renderAtlas(root){
       if(!btn) return;
       atlas.both=false;
       atlasSelect(atlas.items[+btn.dataset.index-1],true);
-      if(innerWidth<=980) $('#atlasStage').scrollIntoView({block:'center'});
+      // A keyboard or assistive click keeps the focused directory row in view.
+      if(e.detail>0&&innerWidth<=980) $('#atlasStage').scrollIntoView({block:'center'});
     };
     $('#full').onclick=()=>{atlas.isolate=false;$('#isolate').setAttribute('aria-pressed',false);atlasScene.full();};
     $('#focus').onclick=()=>atlasScene.select(atlas.chosen,true);

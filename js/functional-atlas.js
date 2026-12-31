@@ -347,7 +347,7 @@ const functionalAtlas=(()=>{
   function playTools(controls,L,option){
     return `<div class="fa-tools"><button id="fa-play">${L('Play')}</button>
       <select id="fa-speed" aria-label="${L('Speed')}">${controls.speeds.map(n=>option(n,n+'×')).join('')}</select>
-      <label>${L(controls.rise?'Rise progress':controls.running?'Running cycle':controls.cycle?'Walking cycle':'Illustrative angle')} <output id="fa-angle"></output><input id="fa-phase" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
+      <label for="fa-phase"><span id="fa-phase-label">${L(controls.rise?'Rise progress':controls.running?'Running cycle':controls.cycle?'Walking cycle':'Illustrative angle')} </span><output id="fa-angle" for="fa-phase"></output><input id="fa-phase" aria-labelledby="fa-phase-label" type="range" min="0" max="${controls.steps}" value="0"></label></div>`;
   }
   function playback(q,state,signal,refresh,once=false){
     const {controls}=state;

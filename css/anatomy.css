@@ -61,6 +61,7 @@ figcaption,.credit {font-family:var(--journal-mono)}
 .atlas-pair {flex-wrap:wrap;gap:var(--space-sm)}
 .atlas-pair button {flex:1 1 auto;min-height:44px}
 .atlas-pair button[aria-pressed=true] {font-weight:700}
+.directory [data-tissue][aria-pressed=true]::before,
 .atlas-pair button[aria-pressed=true]::before,
 #atlasList [aria-pressed=true] span::before {content:'✓';margin-inline-end:.4em}
 .atlas-layer,.atlas-layer label {display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap}

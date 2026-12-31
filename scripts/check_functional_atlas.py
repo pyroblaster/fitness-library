@@ -569,6 +569,19 @@ try:
         selected('talus','en')
         page.click('#fa-back')
         restored('bone.talus.r')
+        page.set_viewport_size(dict(width=390,height=844))
+        tissue=page.locator('[data-tissue="ligament"]')
+        tissue.press('Enter')
+        assert tissue.get_attribute('aria-pressed')=='true'
+        assert tissue.evaluate("b=>getComputedStyle(b,'::before').content.includes(String.fromCharCode(10003))")
+        row=page.locator('#atlasList [data-source-id="ligament.anterior-talofibular-ligament.r"]')
+        for action in ['Enter','Space']:
+            row.evaluate('b=>b.scrollIntoView({block:"center"})')
+            row.press(action)
+            page.wait_for_timeout(350)
+            assert row.evaluate('b=>b===document.activeElement && b.matches(":focus-visible") && b.getBoundingClientRect().top>=0 && b.getBoundingClientRect().bottom<=innerHeight')
+            assert row.get_attribute('aria-pressed')=='true'
+        page.set_viewport_size(dict(width=1440,height=900))
         select_entry('ligament','ligament.anterior-talofibular-ligament.r')
         assert profile('ankle').count()==1
         check_record('atfl','en',['attachments','restraint','stabilizes','position'])
@@ -737,6 +750,11 @@ try:
             page.goto(base+'#groups/explorer')
             page.wait_for_selector('#fa-explorer canvas')
             assert page.locator('#fa-motion option').count()==4
+            timeline=page.get_by_role('slider',name='Illustrative angle' if lang=='en' else 'Ilustrativni kut',exact=True)
+            assert timeline.get_attribute('id')=='fa-phase'
+            timeline.press('ArrowRight')
+            assert timeline.input_value()=='1' and timeline.evaluate('e=>e.matches(":focus-visible")')
+            timeline.press('Home')
             assert page.input_value('#fa-motion')=='elbow-flex'
             assert page.locator('#fa-explorer h2').inner_text()==('Structures and roles' if lang=='en' else 'Strukture i uloge')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -1358,6 +1376,11 @@ try:
             assert page.locator('#fa-list option').count()==11
             page.wait_for_selector('#fa-hip canvas')
             assert page.locator('#fa-motion option').count()==4
+            timeline=page.get_by_role('slider',name='Illustrative angle' if lang=='en' else 'Ilustrativni kut',exact=True)
+            assert timeline.get_attribute('id')=='fa-phase'
+            timeline.press('ArrowRight')
+            assert timeline.input_value()=='1' and timeline.evaluate('e=>e.matches(":focus-visible")')
+            timeline.press('Home')
             assert '30°' in page.inner_text('#fa-hip') and '8°' in page.inner_text('#fa-hip')
             assert not page.locator('#fa-hip [data-layer=reference]').count()
             page.select_option('#fa-speed','1.5')
