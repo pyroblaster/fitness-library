@@ -285,3 +285,5 @@ Walking loop added to Movement Explorer. A quantitative contact comparison requi
 Walking roles added. Exact vasti profiles and left hip and knee bindings remain pending. More detailed swing roles need phase-specific evidence.
 
 One illustrative aerial running stride is available. Comparing the rig against recorded motion would require a synchronized stride and verified shoe or foot landmarks.
+
+Running phase guide added. Further detail requires verified left knee and quadriceps profiles, individual vasti profiles and running-specific evidence for swing muscle roles.

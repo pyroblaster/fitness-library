@@ -198,3 +198,5 @@ Select [right index PIP](index.html#groups/functional/indexPIP) to bend and stra
 In [Walking](index.html#groups/explorer/walk), choose a contact or toe-off to see support, control, propulsion and swing. Expand the cycle overview for muscle groups without event-specific timing.
 
 [Running](index.html#groups/explorer/run) shows one repeating stride with two flight intervals. Choose either landing, midstance or toe-off. At 1x the example travels 1.8 m in 0.8 s (2.25 m/s). Speed options rescale the same poses.
+
+In [Running](index.html#groups/explorer/run), land or select midstance to compare braking and propulsion with the opposite leg in swing. Expand the late stance anatomy note for the Achilles tendon and heel. During flight both feet are in swing.

@@ -408,6 +408,10 @@
     "runCycle": [
       "Novacheck (1998) · The biomechanics of running",
       "https://pubmed.ncbi.nlm.nih.gov/10200378/"
+    ],
+    "hamnerRun2010": [
+      "Hamner et al. (2010) · PMID 20691972",
+      "https://pubmed.ncbi.nlm.nih.gov/20691972/"
     ]
   },
   "romStudies": {
@@ -14197,7 +14201,8 @@
           "en": "The right knee bends as the left heel lifts behind.",
           "hr": "Desno koljeno se savija dok se lijeva peta podiže iza tijela."
         },
-        "support": "right"
+        "support": "right",
+        "role": "early"
       },
       {
         "at": 0.16,
@@ -14209,7 +14214,8 @@
           "en": "The trunk passes over the right foot.",
           "hr": "Trup prelazi iznad desnog stopala."
         },
-        "support": "right"
+        "support": "right",
+        "role": "late"
       },
       {
         "at": 0.32,
@@ -14221,7 +14227,8 @@
           "en": "Both feet clear the ground before the left landing.",
           "hr": "Oba su stopala u zraku do lijevog doskoka."
         },
-        "support": "flight"
+        "support": "flight",
+        "role": "flight"
       },
       {
         "at": 0.5,
@@ -14233,7 +14240,8 @@
           "en": "The left knee bends as the right heel lifts behind.",
           "hr": "Lijevo koljeno se savija dok se desna peta podiže iza tijela."
         },
-        "support": "left"
+        "support": "left",
+        "role": "early"
       },
       {
         "at": 0.66,
@@ -14245,7 +14253,8 @@
           "en": "The trunk passes over the left foot.",
           "hr": "Trup prelazi iznad lijevog stopala."
         },
-        "support": "left"
+        "support": "left",
+        "role": "late"
       },
       {
         "at": 0.82,
@@ -14257,8 +14266,97 @@
           "en": "Both feet clear the ground before the right landing.",
           "hr": "Oba su stopala u zraku do desnog doskoka."
         },
-        "support": "flight"
+        "support": "flight",
+        "role": "flight"
       }
-    ]
+    ],
+    "roles": {
+      "title": {
+        "en": "Running roles",
+        "hr": "Uloge pri trčanju"
+      },
+      "scope": {
+        "en": "Hamner et al. used a muscle-driven simulation. These estimates describe body motion, not measured muscle activation. Results may differ with speed and running style.",
+        "hr": "Hamner i sur. koristili su simulaciju koju pokreću mišići. Procjene opisuju gibanje tijela, a ne izmjerenu aktivaciju mišića. Rezultati se mogu razlikovati ovisno o brzini i stilu trčanja."
+      },
+      "timing": {
+        "en": "The event buttons illustrate timing. They do not mark measured changes in muscle contribution.",
+        "hr": "Gumbi označuju okvirni slijed događaja. Ne prikazuju izmjerene promjene doprinosa mišića."
+      },
+      "missing": {
+        "en": "Left knee and quadriceps profiles pending.",
+        "hr": "Profili lijevog koljena i kvadricepsa još nisu dostupni."
+      },
+      "side": {
+        "right": {
+          "en": "Right",
+          "hr": "Desno"
+        },
+        "left": {
+          "en": "Left",
+          "hr": "Lijevo"
+        }
+      },
+      "early": {
+        "title": {
+          "en": "Early stance · Braking and support",
+          "hr": "Početak oslonca · Kočenje i potpora"
+        },
+        "body": {
+          "en": "In the simulation, the quadriceps contributed most to slowing forward motion and supporting the body. Rectus femoris is one member of the group. The vasti lack separate profiles.",
+          "hr": "U simulaciji je kvadriceps najviše pridonosio usporavanju tijela i održavanju oslonca. Ravni bedreni mišić dio je te skupine. Široki mišići kvadricepsa nemaju zasebne profile."
+        },
+        "profiles": [],
+        "rightOnly": [
+          "knee",
+          "rectusFemoris"
+        ],
+        "source": "hamnerRun2010"
+      },
+      "late": {
+        "title": {
+          "en": "Late stance · Propulsion and support",
+          "hr": "Kraj oslonca · Potisak i potpora"
+        },
+        "body": {
+          "en": "In the second half of stance, soleus and gastrocnemius contributed most to forward propulsion and upward support in the simulation.",
+          "hr": "U drugoj polovici oslonca listoliki mišić i dvoglavi mišić lista u simulaciji su najviše pridonosili potisku prema naprijed i potpori tijela prema gore."
+        },
+        "profiles": [
+          "soleus",
+          "gastro",
+          "ankle"
+        ],
+        "source": "hamnerRun2010",
+        "anatomy": {
+          "en": "The Achilles tendon connects these calf muscles to the heel bone. Tendon loading is unknown here.",
+          "hr": "Ahilova tetiva povezuje te mišiće lista s petnom kosti. Opterećenje tetive ovdje nije poznato."
+        },
+        "related": [
+          "achilles",
+          "heel"
+        ],
+        "reference": "S3b"
+      },
+      "swing": {
+        "title": {
+          "en": "Swing · Foot clearance",
+          "hr": "Zamah · Odizanje stopala"
+        },
+        "body": {
+          "en": "In this illustration the knee bends to clear the foot, then straightens as the leg reaches forward. Individual muscle contributions during swing remain unverified.",
+          "hr": "U prikazu se koljeno savija kako bi se stopalo odiglo od podloge, a zatim se opruža dok noga ide naprijed. Doprinosi pojedinih mišića u zamahu još nisu potvrđeni."
+        },
+        "profiles": [
+          "ankle",
+          "heel"
+        ],
+        "source": "runCycle"
+      },
+      "flight": {
+        "en": "Both legs are in swing. The trailing foot has just left the ground and the other is approaching landing. No stance role applies.",
+        "hr": "Obje su noge u zamahu. Stražnje stopalo upravo se odvojilo od podloge, a drugo se približava doskoku. Nema oslonca."
+      }
+    }
   }
 }

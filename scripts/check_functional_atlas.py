@@ -1004,12 +1004,27 @@ try:
             }
           }
         }""")
+        run=catalogue['running']
+        roles_run=run['roles']
+        assert [x['role'] for x in run['stages']]==['early','late','flight']*2
+        assert catalogue['sources']['hamnerRun2010'][1]=='https://pubmed.ncbi.nlm.nih.gov/20691972/'
+        for kind in ('early','late','swing'):
+            row=roles_run[kind]
+            assert row['source'] in catalogue['sources']
+            for key in row['profiles']+row.get('related',[]):
+                peer=graph[key]['counterpart']['id']
+                assert graph[key]['side']=='right' and graph[peer]['side']=='left'
+                assert graph[peer]['counterpart']['id']==key
+            for key in row.get('rightOnly',[]):
+                assert graph[key]['side']=='right' and graph[key]['counterpart']['id'] is None
+            for field in ('title','body'):
+                assert all(row[field][lang] for lang in ('hr','en'))
         def check_run(lang,width):
             page.set_viewport_size(dict(width=width,height=870))
             page.goto(base+'#groups/explorer/run')
             page.wait_for_selector('#fa-explorer canvas')
             assert page.input_value('#fa-motion')=='explorer-run'
-            assert page.locator('.walk-roles').count()==0
+            assert page.locator('.run-roles').count()==1
             assert not page.locator('#fa-play').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             for i,t in enumerate([0,16,32,50,66,82]):
@@ -1018,7 +1033,31 @@ try:
                 event=catalogue['running']['stages'][i]
                 assert event['label'][lang] in page.inner_text('#me-stage')
                 assert page.inner_text('#walk-support')==catalogue['running']['support'][event['support']][lang]
+                panel=page.locator('.run-roles dl:visible')
+                assert panel.count()==1 and int(panel.get_attribute('data-interval'))==i
+                assert page.locator('.run-roles h3').inner_text()==roles_run['title'][lang]
+                assert roles_run['scope'][lang] in page.inner_text('.run-roles')
+                if event['support']=='flight':
+                    assert roles_run['flight'][lang] in panel.inner_text()
+                    assert not panel.locator('[data-leg]').count()
+                else:
+                    side=event['support']
+                    other='left' if side=='right' else 'right'
+                    row=panel.locator('[data-leg="'+side+'"]')
+                    assert roles_run[event['role']]['body'][lang] in row.inner_text()
+                    assert roles_run['swing']['body'][lang] in panel.locator('[data-leg="'+other+'"]').inner_text()
+                    assert row.locator('a[href$="/20691972/"]').count()==1
+                    if event['role']=='late':
+                        row.locator('summary').press('Enter')
+                        assert roles_run['late']['anatomy'][lang] in row.inner_text()
+                    elif side=='left':
+                        assert roles_run['missing'][lang] in row.inner_text()
+                    for link in panel.locator('a[href^="#groups/functional/"]').all():
+                        key=link.get_attribute('href').split('/')[-1]
+                        assert graph[key]['side']==link.locator('xpath=ancestor::div[@data-leg]').get_attribute('data-leg')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             page.locator('#fa-phase').press('End')
+            assert page.locator('.run-roles [data-interval="0"]').is_visible()
             assert page.locator('[data-event="0"]').get_attribute('aria-pressed')=='true'
             page.emulate_media(reduced_motion='no-preference')
             page.wait_for_selector('#fa-play:enabled')

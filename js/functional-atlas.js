@@ -365,6 +365,33 @@ const functionalAtlas=(()=>{
         <p>${local(roles.pending)}</p></details>
     </section>`;
   }
+  function runningRoles(db){
+    const {roles,stages}=db.running;
+    const local=pair=>safe(pair[language]);
+    function row(role,side){
+      const resolve=id=>db.structures[side==='right'?id:db.structures[id].counterpart.id];
+      const ids=role.profiles.map(id=>resolve(id).id);
+      if(side==='right')ids.push(...(role.rightOnly||[]));
+      const gap=side==='left'&&role.rightOnly?local(roles.missing):'';
+      const links=ids.map(id=>profileLink(db.structures[id])).join(' · ');
+      const anatomy=role.anatomy?`<details><summary>${role.related.map(id=>local(resolve(id).name)).join(' · ')}</summary>
+        ${local(role.anatomy)} ${citations(db,[role.reference])}
+        <p>${role.related.map(id=>profileLink(resolve(id))).join(' · ')}</p>
+        </details>`:'';
+      return `<div data-leg="${side}"><dt>${local(roles.side[side])} · ${local(role.title)}</dt>
+        <dd>${local(role.body)} ${gap} ${citations(db,[role.source])}
+        ${links?`<br>${links}`:''}${anatomy}</dd></div>`;
+    }
+    const panels=stages.map((stage,index)=>{
+      const side=stage.support;
+      const lines=side==='flight'?
+        `<dt>${local(roles.swing.title)}</dt><dd>${local(roles.flight)} ${citations(db,['runCycle'])}</dd>`:
+        row(roles[stage.role],side)+row(roles.swing,side==='right'?'left':'right');
+      return `<dl hidden data-interval="${index}">${lines}</dl>`;
+    });
+    return `<section class="walk-roles run-roles"><h3>${local(roles.title)}</h3>
+      <p>${local(roles.scope)}</p>${panels.join('')}<small>${local(roles.timing)}</small></section>`;
+  }
   async function gaitPlayer(root,db,signal,chosen){
     const L=label,q=s=>root.querySelector(s),clip=chosen.motion;
     const running=chosen.id==='explorer-run';
@@ -388,7 +415,7 @@ const functionalAtlas=(()=>{
         <label>${L('Layers')}<select id="walk-layer">${db.walking.layers.map((x,i)=>option(i,x[language])).join('')}</select></label>
         <p id="walk-support"></p>
         <p>${safe(clip.note[language])}</p>
-        ${running?`<p id="run-speed"></p>`:walkingRoles(db)}
+        ${running?`<p id="run-speed"></p>${runningRoles(db)}`:walkingRoles(db)}
         <p>${citations(db,clip.sources)}</p>
         <a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
       </div>`;
@@ -414,6 +441,8 @@ const functionalAtlas=(()=>{
       if(ready)movement.walkFrame(host,at,angle,Number(q('#walk-layer').value)*2);
     };
     const {update,pause}=playback(q,state,signal,show);
+    // Keep a focused citation or profile visible while the user reads it.
+    if(running)q('.run-roles').addEventListener('focusin',pause,{signal});
     q('#fa-speed').value='1';
     q('#fa-speed').onchange=show;
     q('#fa-play').disabled=true;

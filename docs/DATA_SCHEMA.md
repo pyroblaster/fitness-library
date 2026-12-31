@@ -310,3 +310,5 @@ functional-atlas.walking is an Explorer-only cycle, separate from joint movement
 Walking stages map functional leg labels to a side. Double support uses leading/trailing and single support uses stance/swing. Role profiles reference right atlas IDs with reciprocal left counterparts. rightOnly links stay off the left side. Missing coverage remains pending.
 
 functional-atlas.running has separate bilingual stages, support keys, sources and playback duration. explorer-run is a viewer preset only. The right reference leg starts in contact. Stops at 0, 16, 32, 50, 66 and 82 are drawing ticks out of 100. The end wraps to right contact. The pose and speed readout share runningStride in metres.
+
+running.stages[].role selects early, late or flight independently of support. The stance row uses the support side and the swing row uses the opposite side. profiles and related resolve the left side through reciprocal structure IDs. rightOnly entries show a gap on the left. Simulation roles and qualitative anatomy have separate source keys.
