@@ -1085,28 +1085,28 @@
       },
       "kind": "joint",
       "pattern": {
-        "en": "Joint aching, stiffness and reduced movement, often noticed with stairs, walking or after rest.",
-        "hr": "Bol u zglobu, ukočenost i smanjen pokret, često pri stepenicama, hodu ili nakon odmora."
+        "en": "Aching or stiffness after rest can make the first few steps difficult. These symptoms alone do not confirm knee osteoarthritis.",
+        "hr": "Bol ili ukočenost nakon mirovanja mogu otežati prve korake. Sami ti simptomi ne potvrđuju osteoartritis koljena."
       },
       "impact": {
-        "en": "Knee joint structures and thigh-muscle capacity affect standing, walking and balance.",
-        "hr": "Strukture koljena i sposobnost mišića natkoljenice utječu na stajanje, hod i ravnotežu."
+        "en": "Osteoarthritis affects the knee joint. Bending the knee under body weight, for example when rising from a chair or climbing stairs, can become harder.",
+        "hr": "Osteoartritis zahvaća zglob koljena. Savijanje koljena pod težinom tijela, primjerice pri ustajanju sa stolca ili penjanju stubama, može biti otežano."
       },
       "approach": {
-        "en": "Tailored strength and aerobic exercises increase the capacity for daily weight-bearing activities.",
-        "hr": "Prilagođene vježbe snage i aerobne aktivnosti povećavaju sposobnost za svakodnevne aktivnosti s osloncem."
+        "en": "The review compared exercise programmes with approaches such as usual care. It assessed what people could do in daily life as well as how much pain they reported.",
+        "hr": "Pregled je usporedio programe vježbanja s pristupima kao što je uobičajena skrb. Uz jačinu boli procijenjena je i sposobnost obavljanja svakodnevnih aktivnosti."
       },
       "evidence": {
-        "en": "The 2024 Cochrane review supports exercise for improvements in pain and function, with uncertainty about clinically important average benefits.",
-        "hr": "Cochraneov pregled iz 2024. podupire vježbanje radi poboljšanja boli i funkcije, uz nesigurnost o klinički važnom prosječnom učinku."
+        "en": "The 2024 Cochrane review found that exercise may reduce pain and improve physical function in people with knee osteoarthritis. Whether the average improvement was noticeable to individuals remained uncertain.",
+        "hr": "Prema Cochraneovu pregledu iz 2024. vježbanje može smanjiti bol i poboljšati tjelesnu funkciju osoba s osteoartritisom koljena. Nije jasno je li prosječna promjena bila primjetna pojedinoj osobi."
       },
       "limits": {
-        "en": "Benefits depend on the comparison group and programme; exercise does not reverse joint degeneration.",
-        "hr": "Koristi ovise o usporednoj skupini i programu; vježbanje ne poništava degeneraciju zgloba."
+        "en": "These studies assessed symptoms and function. They cannot establish the cause of an individual’s knee pain.",
+        "hr": "Istraživanja su procjenjivala simptome i funkciju. Ne mogu utvrditi uzrok boli u koljenu pojedine osobe."
       },
       "alert": {
-        "en": "A hot swollen knee with fever, acute inability to bear weight or deformity needs urgent care.",
-        "hr": "Vruće otečeno koljeno uz vrućicu, nagla nemogućnost oslonca ili deformacija zahtijevaju hitan pregled."
+        "en": "Seek urgent assessment if you cannot move the knee or put weight on it, if it locks or gives way, or if it is badly swollen or misshapen. A hot, red knee with fever also needs urgent assessment. If pain persists for several weeks, arrange a medical review.",
+        "hr": "Hitno potražite liječničku procjenu ako ne možete pomaknuti koljeno ili se osloniti na nogu, ako koljeno zapinje ili popušta te ako je jako otečeno ili promijenjenog oblika. Hitna procjena potrebna je i ako je koljeno vruće i crveno uz vrućicu. Ako bol traje nekoliko tjedana, dogovorite liječnički pregled."
       },
       "sources": [
         "knee",
@@ -1146,28 +1146,28 @@
       },
       "kind": "joint",
       "pattern": {
-        "en": "Diffuse pain around or behind the kneecap, commonly during stairs, squats, running or prolonged sitting.",
-        "hr": "Raspršena bol oko ili iza patele, često pri stepenicama, čučnju, trčanju ili duljem sjedenju."
+        "en": "Pain around or behind the kneecap may appear on stairs, during a squat or after sitting with bent knees. Location alone cannot establish the diagnosis.",
+        "hr": "Bol oko ili iza ivera može se javiti na stubama, u čučnju ili nakon sjedenja sa savijenim koljenima. Samo mjesto boli nije dovoljno za dijagnozu."
       },
       "impact": {
-        "en": "Patellofemoral joint and the muscles of the hip and knee contribute to tolerance of bent-knee loading.",
-        "hr": "Patelofemoralni zglob i mišići kuka i koljena sudjeluju u toleranciji opterećenja savijenog koljena."
+        "en": "The kneecap meets the thigh bone at the patellofemoral joint. Pain can limit how far the knee bends under load, for example when stepping down.",
+        "hr": "Iver i bedrena kost tvore patelofemoralni zglob. Bol može ograničiti koliko se koljeno savija pod opterećenjem, primjerice pri silasku sa stube."
       },
       "approach": {
-        "en": "Tailored knee-focused and, when indicated, hip-focused exercises support gradual return to loaded movement.",
-        "hr": "Prilagođene vježbe za koljeno i, kada je indicirano, kuk podupiru postupni povratak opterećenim pokretima."
+        "en": "The guide describes how clinicians assess which tasks provoke pain and what the person wants to return to before choosing an approach.",
+        "hr": "Vodič opisuje kako stručnjaci prije odabira pristupa procjenjuju koji pokreti izazivaju bol i kojim se aktivnostima osoba želi vratiti."
       },
       "evidence": {
         "en": "The 2024 best-practice guide recommends education and knee-targeted exercise, with hip-targeted exercise according to presentation.",
         "hr": "Smjernice najbolje prakse iz 2024. preporučuju edukaciju i vježbe usmjerene na koljeno te prema kliničkoj slici vježbe za kuk."
       },
       "limits": {
-        "en": "Hip strengthening is not evidence that a kneecap was misaligned or that realignment caused improvement.",
-        "hr": "Jačanje kuka nije dokaz da je patela bila neporavnata ili da je poravnanje uzrokovalo poboljšanje."
+        "en": "Pain around the kneecap does not establish that the kneecap is misaligned or identify a specific tissue injury.",
+        "hr": "Bol oko ivera ne dokazuje nepravilan položaj ivera niti otkriva ozljedu određenog tkiva."
       },
       "alert": {
-        "en": "Sudden knee swelling, locking after an injury or repeated giving way requires assessment.",
-        "hr": "Nagla oteklina koljena, blokada nakon ozljede ili ponavljano propadanje koljena zahtijevaju pregled."
+        "en": "Seek urgent assessment if the knee locks, gives way, becomes badly swollen or cannot bear weight. If pain around the kneecap persists for several weeks, arrange a medical review.",
+        "hr": "Hitno potražite liječničku procjenu ako se koljeno blokira, popušta, jako otekne ili se ne možete osloniti na nogu. Ako bol oko ivera traje nekoliko tjedana, dogovorite pregled."
       },
       "sources": [
         "patella",
@@ -1199,28 +1199,28 @@
       },
       "kind": "tendon",
       "pattern": {
-        "en": "Localised pain just below the kneecap linked to jumping, landing or forceful knee extension.",
-        "hr": "Lokalizirana bol neposredno ispod patele povezana sa skokovima, doskocima ili snažnim opružanjem koljena."
+        "en": "Pain near the lower tip of the kneecap can occur during jumping or landing. This pattern can overlap with other causes of pain at the front of the knee.",
+        "hr": "Bol uz donji vrh ivera može se javiti pri skoku ili doskoku. Slične simptome mogu izazvati i drugi uzroci boli na prednjoj strani koljena."
       },
       "impact": {
-        "en": "The patellar tendon transfers quadriceps force to the tibia and supports jumping and deceleration.",
-        "hr": "Patelarna tetiva prenosi silu kvadricepsa na tibiju i podupire skakanje i usporavanje."
+        "en": "The patellar tendon links the kneecap to the shin bone. It transmits the pull of the quadriceps as the knee straightens. Pain may limit take-off and landing.",
+        "hr": "Patelarna tetiva povezuje iver s goljeničnom kosti. Pri opružanju koljena prenosi silu kvadricepsa. Bol može otežati odraz i doskok."
       },
       "approach": {
-        "en": "Staged tendon loading can develop knee-extensor capacity, progressing from controlled loading toward sport demands.",
-        "hr": "Postupno opterećenje tetive može razviti sposobnost opružača koljena, od kontroliranog opterećenja prema sportskim zahtjevima."
+        "en": "Breda and colleagues compared two loading programmes in people with confirmed patellar tendinopathy. The trial did not test individual library exercises in isolation.",
+        "hr": "Breda i suradnici usporedili su dva programa opterećenja u osoba s potvrđenom patelarnom tendinopatijom. Pojedine vježbe iz biblioteke nisu ispitane zasebno."
       },
       "evidence": {
-        "en": "A 2021 randomized trial found greater improvement on the VISA-P pain/function scale at 24 weeks with progressive loading than with eccentric-only training.",
-        "hr": "Randomizirano ispitivanje iz 2021. utvrdilo je bolje rezultate na VISA-P ljestvici boli/funkcije nakon 24 tjedna uz postupno opterećenje nego uz samo ekscentrični trening."
+        "en": "In a randomized trial of 76 participants, the progressive loading group improved more on the VISA-P questionnaire after 24 weeks than the eccentric exercise group. The questionnaire covers pain, function and sports participation.",
+        "hr": "U randomiziranom istraživanju sa 76 sudionika skupina s postupnim opterećenjem nakon 24 tjedna više je napredovala prema upitniku VISA-P od skupine s ekscentričnim vježbama. Upitnik obuhvaća bol, funkciju i sudjelovanje u sportu."
       },
       "limits": {
-        "en": "The study involved diagnosed tendinopathy and a staged programme; static holds do not guarantee immediate pain relief.",
-        "hr": "Ispitivanje se odnosilo na dijagnosticiranu tendinopatiju i fazni program; statička zadržavanja ne jamče trenutačno ublažavanje boli."
+        "en": "The trial involved a clinical assessment and ultrasound confirmation. Pain below the kneecap alone does not establish tendinopathy.",
+        "hr": "Sudionici su prošli kliničku procjenu i ultrazvučnu potvrdu dijagnoze. Sama bol ispod ivera ne potvrđuje tendinopatiju."
       },
       "alert": {
-        "en": "A sudden pop or inability to actively straighten the knee needs urgent assessment.",
-        "hr": "Nagli pucanj ili nemogućnost aktivnog opružanja koljena zahtijeva hitan pregled."
+        "en": "A sudden pop followed by difficulty straightening the knee needs urgent assessment. Seek urgent help for a locked knee, marked swelling or inability to bear weight. Arrange a review if pain persists for several weeks.",
+        "hr": "Nakon naglog pucketanja uz otežano opružanje koljena hitno potražite liječničku procjenu. Hitnu pomoć potražite i ako se koljeno zakoči, jako otekne ili se ne možete osloniti na nogu. Ako bol traje nekoliko tjedana, dogovorite pregled."
       },
       "sources": [
         "patellar",
@@ -1806,31 +1806,32 @@
       },
       "kind": "movement",
       "pattern": {
-        "en": "Activity-related lateral knee pain, often in runners during repeated bending.",
-        "hr": "Bol vanjske strane koljena pri aktivnosti, često kod trkača tijekom ponavljanog pregibanja."
+        "en": "Pain on the outside of the knee may recur during running. This location alone cannot identify the iliotibial band as the source.",
+        "hr": "Bol s vanjske strane koljena može se ponavljati pri trčanju. Samo mjesto boli ne pokazuje da ona potječe od iliotibijalne trake."
       },
       "impact": {
-        "en": "Symptoms near the lateral knee can interfere with running and descending stairs.",
-        "hr": "Tegobe uz vanjsku stranu koljena mogu otežati trčanje i silazak stepenicama."
+        "en": "The iliotibial band is a band of connective tissue along the outer thigh. Pain near its lower end can limit running distance or interrupt a run.",
+        "hr": "Iliotibijalna traka pojas je vezivnog tkiva s vanjske strane natkoljenice. Bol blizu njezina donjeg kraja može skratiti udaljenost trčanja ili prekinuti trčanje."
       },
       "approach": {
-        "en": "Adjust running load and work on hip strength and gradual return to activity.",
-        "hr": "Prilagodi opterećenje trčanja, jačaj kuk i postupno se vraćaj aktivnosti."
+        "en": "The review examined pain and function in runners with iliotibial band syndrome. An assessment can help distinguish other causes of outer knee pain.",
+        "hr": "Pregled je obuhvatio bol i funkciju trkača sa sindromom iliotibijalne trake. Stručna procjena može pomoći razlikovati druge uzroke boli s vanjske strane koljena."
       },
       "evidence": {
         "en": "A 2024 systematic review of conservative treatment in runners identified hip abductor strengthening as a common beneficial component.",
         "hr": "Sustavni pregled iz 2024. konzervativnog liječenja trkača navodi jačanje odmicača kuka kao čestu korisnu komponentu."
       },
       "limits": {
-        "en": "The studies were heterogeneous and did not establish one best programme.",
-        "hr": "Istraživanja su bila različita i nisu utvrdila jedan najbolji program."
+        "en": "The studies differed too much for a pooled estimate. They do not establish that hip weakness caused the pain.",
+        "hr": "Istraživanja su se previše razlikovala za objedinjenu procjenu. Ne dokazuju da je slabost mišića kuka uzrokovala bol."
       },
       "alert": {
-        "en": "Persistent lateral knee pain, swelling, locking or trauma warrants assessment.",
-        "hr": "Trajna bol vanjske strane koljena, oteklina, blokada ili ozljeda zahtijevaju pregled."
+        "en": "Arrange a medical review if outer knee pain persists for several weeks. Seek urgent assessment if the knee locks, gives way, swells markedly or cannot bear weight.",
+        "hr": "Ako bol s vanjske strane koljena traje nekoliko tjedana, dogovorite liječnički pregled. Hitno potražite procjenu ako se koljeno zakoči, popušta, jako otekne ili se ne možete osloniti na nogu."
       },
       "sources": [
-        "itbReview"
+        "itbReview",
+        "urgentKnee"
       ],
       "exercises": [
         {
