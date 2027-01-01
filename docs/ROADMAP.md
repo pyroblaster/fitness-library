@@ -320,3 +320,7 @@ All 183 records await independent review. Schema and playback acceptance do not 
 Use `#groups/functional/regions` for the [Anatomy directory](DESIGN_SYSTEM.md#task-59---anatomy-navigation). The original `#groups/functional` still opens the ankle pilot. Nine regional entries share eight groups, with both ankle sides together. Coverage describes the region. An individual profile may lack playback even when another joint in the same region has it. Spine/trunk and head/neck have profiles only. Illustrations and pending review status retain their existing scope.
 
 Targeted local HTTP checks passed in Edge at 390 and 1440 CSS pixels in HR/EN and light/dark. Checked the menu, three current states, keyboard focus and Enter, pointer and emulated touch, equal sizing and overflow. Followed all nine links, FHL and knee bookmarks, ankle side switch, Explorer round trip and Detailed atlas return with both FHL sides selected. The directory fetched no mesh or exercise catalogue. Cold knee deferred exercises, summary loaded them. With WebGL disabled the detailed status and knee 2D fallback remained accessible. Physical devices, clinical review and full release regression were outside this check.
+
+### Task 50 - Walking only
+
+[Walking comparison and controls](walking/README.md) records the bilateral reach solve, phase-aligned angles and matched Explorer frames. The original loop failed the added knee phase check. The revised walk passed the 2,002-sample walking block and matched Task 49's named baseline. Review remains pending.

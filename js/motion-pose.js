@@ -301,12 +301,14 @@ const motionPose=(()=>{
     const smooth=x=>x*x*(3-2*x);
     let pitch=0,lift=0,advance=0;
     if(t<.09)pitch=-12*(1-smooth(t/.09));
-    else if(t<=off)pitch=28*smooth(Math.max(0,(t-.44)/.16));
+    else if(t<=off)pitch=18*smooth(Math.max(0,(t-.44)/.16));
     else {
       const u=(t-off)/(1-off);
       advance=travel*smooth(u);
-      lift=.074*sin(PI*u)**2;
-      pitch=28-40*smooth(u);
+      // Clear earlier in swing and settle before the next heel strike.
+      const arc=sin(PI*u)**2*(1+.75*cos(PI*u));
+      lift=.075*arc;
+      pitch=18-30*smooth(u)+9*arc;
     }
     const rotation=xRot(pitch);
     // Roll about the supporting end of the sole, then clear both in swing.
@@ -403,11 +405,30 @@ const motionPose=(()=>{
       lean=11;roll=2*sin(cycle+.55);pelvis=6;
       head=xRot(3);
     }else if(gait){
-      hip=[-.031*sin(cycle),.806-.012*cos(2*cycle),-.016];
+      hip=[-.031*sin(cycle),0,-.016];
       lean=4;roll=1.5*sin(cycle);
     }
     const trunk=product(yRot(running?-9*cos(cycle+.65):gait?-5*cos(cycle):0),product(zRot(roll),xRot(lean)));
     const hips=product(yRot(running?7*cos(cycle+.65):gait?5*cos(cycle):0),product(zRot(roll),xRot(pelvis)));
+    // Walking only: solve one pelvis under both foot reach ceilings before
+    // building any segment. Targets keep their tracking-frame contact path.
+    let walkTargets;
+    if(id==='explorer-walk'){
+      walkTargets=[walkingFoot(1,phase),walkingFoot(-1,phase)];
+      const reach=Math.hypot(.007,.416,.016)+Math.hypot(.006,.356,.006);
+      const limits=walkTargets.map(({ankle},i)=>{
+        const offset=apply(hips,[i?-.087:.087,0,0]);
+        const [dx,,dz]=sub(ankle,add(hip,offset));
+        return ankle[1]-offset[1]+Math.sqrt(reach*reach-dx*dx-dz*dz);
+      });
+      // Blend the supporting-leg change without exceeding either bound.
+      const [a,b]=limits;
+      const ceiling=(a+b-hypot(a-b,.004))/2;
+      const step=phase%.5;
+      const loading=step<.13?step/.13:Math.max(0,(.38-step)/.25);
+      // Illustrated loading compliance in metres; leave the IK away from lock.
+      hip[1]=ceiling-.0006-.007*sin(PI*loading/2)**2;
+    }
     // For the symmetric chair rise solve upward from both fixed feet.
     let riseKnee;
     if(rising){
@@ -446,7 +467,7 @@ const motionPose=(()=>{
         case 'explorer-run':
         case 'explorer-walk':{
           const swing=running?s*31*cos(cycle+.65)-29:s*17*cos(cycle-.15);
-          const target=running?runningFoot(s,phase):walkingFoot(s,phase);
+          const target=running?runningFoot(s,phase):walkTargets[s===1?0:1];
           ankle=target.ankle;foot=target.rotation;
           knee=joint(root,ankle,length(sub(H,K)),length(sub(K,A)),pole);
           elbow=add(link(shoulder,swing,.275),[s*.052,0,0]);

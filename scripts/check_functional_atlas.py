@@ -992,6 +992,12 @@ try:
             const leg=s===1?6:12;
             const foot=(b,z)=>point(b,leg+2,s*.074,.001,z-.038);
             const H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+            // Sagittal projection: +Z forward, flexion positive. Each leg starts
+            // its own clock at heel contact. Bounds below are rig regressions.
+            const tilt=(a,b)=>Math.atan2(b[2]-a[2],a[1]-b[1])*180/Math.PI;
+            const flex=[];
+            let midReach;
+            const reach=dist(H,K)+dist(K,A);
             let prev=pose(s===1?.5:0);
             for(let i=0;i<=1000;i++){
               const u=i/1000,t=(u+(s===1?.5:0))%1,b=pose(t);
@@ -999,6 +1005,12 @@ try:
               const h=point(b,1,...H),k=point(b,leg,...K),a=point(b,leg+2,...A);
               if(dist(h,point(b,leg,...H))>1e-6||dist(k,point(b,leg+1,...K))>1e-6||
                  dist(a,point(b,leg+1,...A))>.0005)throw Error('Leg continuity '+i);
+              flex.push(tilt(h,k)-tilt(k,a));
+              if(Math.abs(dist(h,k)-dist(H,K))>1e-6||Math.abs(dist(k,a)-dist(K,A))>1e-6||
+                 dist(h,a)>=reach-.0001)throw Error('Walking reach '+i);
+              if(i===250)midReach=dist(h,a);
+              if(dist(h,point(prev,1,...H))>.004||dist(k,point(prev,leg,...K))>.004||
+                 dist(a,point(prev,leg+2,...A))>.004)throw Error('Walking joint jump '+i);
               const heel=foot(b,-.052),toe=foot(b,.16);
               const low=Math.min(heel[1],toe[1]);
               if(i<=600){
@@ -1016,6 +1028,14 @@ try:
               if(stage.support!==support)throw Error('Support mismatch');
               prev=b;
             }
+            // Loading, extension, then renewed flexion into swing (Fukuchi Fig 3G).
+            if(!(flex[100]>flex[0]+3 && flex[100]>flex[250]+1 &&
+                 flex[250]>flex[400]+1 && flex[500]>flex[400]+5 &&
+                 flex[600]>flex[500]+5 && flex[700]>flex[600]+5 &&
+                 flex[950]<flex[700]))throw Error('Walking phase order '+s);
+            // Recover at least half the old midstance deficit in both measures.
+            if(midReach<(reach+.73998)/2)throw Error('Midstance reach regression');
+            if(flex[250]>33.47/2)throw Error('Retained crouch '+s);
           }
         }""")
         roles=catalogue['walking']['roles']
