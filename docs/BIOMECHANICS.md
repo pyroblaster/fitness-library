@@ -6,7 +6,7 @@ From the repository root, reuse this command for Tasks 50-53 with Python 3.10+, 
 python -B scripts/check_biomechanics.py
 ```
 
-The command writes JSON to stdout. Exit zero means the fixtures behaved as expected and the measured peaks match the [six named errors](../scripts/biomechanics_baseline.json). It does not certify geometric correctness. New hard failures, changed or resolved baseline peaks and failed controls require review. The script never updates the baseline. Compare peaks within 1e-8 m for numerical repeatability only. Each entry reports the worst sample over both sides per invariant, with one representative normalized phase. A peak can hide smaller changes elsewhere.
+The command writes JSON to stdout. Exit zero means the fixtures behaved as expected and the measured peaks match the [current named errors](../scripts/biomechanics_baseline.json). It does not certify geometric correctness. New hard failures, changed or resolved baseline peaks and failed controls require review. The script never updates the baseline. Compare peaks within 1e-8 m for numerical repeatability only. Each entry reports the worst sample over both sides per invariant, with one representative normalized phase. A peak can hide smaller changes elsewhere.
 
 ## Scope and evidence
 
@@ -21,4 +21,8 @@ The command writes JSON to stdout. Exit zero means the fixtures behaved as expec
 
 The three cases yielded 309 frames. The identity control passed. Displaced elbow, reflected rotation, displaced shaft, whole-rig support slide, pre-wrap jump and nonfinite entry were rejected. The default clearance CLI reported 118 animations and 1,743 samples before and after the helper extraction.
 
-Both lifts have elbow and knee gaps of about 0.475 and 0.366 mm. Walking has elbow and wrist gaps of about 0.399 and 7.769 mm. The target link lengths in variantPose and the walking arm offsets differ from rest-pivot distances. For example, the walking forearm target spans about 247.49 mm versus 255.26 mm between its rig landmarks. Review those offsets before changing the baseline. Geometry and animation remain unchanged.
+At Task 49 both lifts had elbow and knee gaps of about 0.475 and 0.366 mm. Walking has elbow and wrist gaps of about 0.399 and 7.769 mm. The target link lengths in variantPose and the walking arm offsets differ from rest-pivot distances. For example, the walking forearm target spans about 247.49 mm versus 255.26 mm between its rig landmarks. Review those offsets before changing the baseline. Geometry and animation remain unchanged.
+
+### Task 51 - Reviewed baseline change
+
+The [standing barbell RDL check](rdl/README.md) found the nominal link lengths left small knee and elbow gaps. After deriving these lengths from the rest pivots, the validator reported the two old peaks as resolved. Removed only those two expected errors from the JSON. Both control cases and all thresholds are unchanged. The four squat and walking issues remain open.

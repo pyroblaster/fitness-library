@@ -16,6 +16,7 @@ const movement = (()=>{
     layout(location=5) in float region;
     uniform mat4 bones[16];
     uniform bool grip;
+    uniform float shaftGrip;
     uniform float breathAmount;
     uniform mat3 rotation;
     uniform vec4 view;
@@ -33,7 +34,16 @@ const movement = (()=>{
       rest.x*=1.+.035*breathAmount*torso;
       rest.z+=.015*breathAmount*torso*smoothstep(-.05,.08,point.z);
       // Bend the fingers around the light handles, leaving the wrist free.
-      if(grip && (pair.y==5. || pair.y==11.) && point.y<.786){
+      // The standing barbell RDL uses the rig's grip landmark, not the
+      // light handle's smaller, offset curl. Blend back into the wrist.
+      if(shaftGrip>0. && (pair.y==5. || pair.y==11.) && point.y<.838){
+        float arc=clamp((.790-point.y)*45.,0.,4.);
+        // Leave room for chords between adjacent curled vertices.
+        float radius=shaftGrip+.00225+.45*abs(.044-point.z);
+        rest.y=max(point.y,.790)-radius*sin(arc);
+        rest.z=mix(.044-radius*cos(arc),point.z,smoothstep(.790,.838,point.y));
+        restNormal.yz=mat2(cos(arc),-sin(arc),sin(arc),cos(arc))*norm.yz;
+      }else if(grip && (pair.y==5. || pair.y==11.) && point.y<.786){
         float arc=min(3.55,(.786-point.y)*42.);
         float radius=.024-(point.z-.026);
         rest.y=.786-radius*sin(arc);
@@ -232,6 +242,7 @@ const movement = (()=>{
     gl.viewport(0,0,w,h);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const pose=motionPose(p.id,p.phase,p.variant);
+    gl.uniform1f(uniform('shaftGrip'),pose.shaftGrip||0);
     gl.uniformMatrix4fv(uniform('bones[0]'),false,pose.bones);
     gl.uniform1f(uniform('breathAmount'),p.preview?p.breathAmount:0);
     gl.uniformMatrix3fv(uniform('rotation'),false,p.camera.rotation);

@@ -319,7 +319,7 @@ const motionPose=(()=>{
   }
   function pose(id,phase,variant){
     if(variant?.pattern==='pole')return polePose(variant,phase);
-    if(variant) return variantPose(variant,phase);
+    if(variant) return variantPose(variant,phase,id);
     const running=id==='explorer-run',gait=running||id==='explorer-walk',cycle=2*PI*(phase%1);
     const t=ease(phase),h=hold(phase),alt=phase<.5?1:-1,w=ease(2*phase);
     let hip=[0,.85,0],lean=0,roll=0,pelvis=0,head,feet=.105;
@@ -708,7 +708,7 @@ const motionPose=(()=>{
   }
   // Parametric movements for the expanded catalogue. The catalogue explicitly
   // selects supported combinations of posture, movement, resistance and side.
-  function variantPose(config,phase){
+  function variantPose(config,phase,id){
     const {pattern,position,style,load,mode}=config;
     const cycle=mode==='a'?phase*2:phase;
     const t=(config.timing==='hold'?hold(cycle):ease(cycle))*(config.range??1);
@@ -747,6 +747,49 @@ const motionPose=(()=>{
         for(const d of [-1,1]) stick(at(d*.071),at(d*.112),.054);
       }
     };
+    // Explicit catalogue opt-in: other hinges retain their existing solutions.
+    if(id==='romanian-deadlift-stand-b-b' && pattern==='hinge' && style==='rdl' &&
+       position==='stand' && load==='B' && mode==='b'){
+      // Build up from the planted ankles. A small change in shin inclination
+      // lets the pelvis travel back as one rigid trunk pivots over the hips.
+      const lean=87*t,shin=7-14*t,thigh=7+25*t;
+      const trunk=xRot(lean),hips=xRot(lean*.95);
+      const shank=Math.hypot(.006,.356,.006),femur=Math.hypot(.007,.416,.016);
+      const kneeY=.077+shank*cos(rad(shin)),kneeZ=shank*sin(rad(shin));
+      const hip=[0,kneeY+femur*cos(rad(thigh)),kneeZ-femur*sin(rad(thigh))];
+      const local=p=>add(hip,apply(trunk,sub(p,origin)));
+      set(0,trunk,origin,hip);set(1,hips,origin,hip);
+      set(2,trunk,[0,1.488,0],local([0,1.488,0]));
+
+      // One moving shaft. Its height follows the common extended-arm reach
+      // after reserving the lateral and fore-aft components of each grip.
+      const width=.225;
+      // Taper towards the shins as the thighs recede; avoid chasing shoulder Z.
+      const shoulder=local([0,1.38,-.029]),barZ=.046+.045*(1-t)**2;
+      const upper=Math.hypot(.043,.276,.009),lower=Math.hypot(.044,.246,.052);
+      const reach=Math.sqrt((upper+lower)**2-(width-.173)**2)+.068;
+      const dz=barZ-shoulder[2],drop=Math.sqrt(reach**2+.030**2-dz*dz);
+      const pitch=Math.atan2(-dz,drop)-Math.atan2(.030,reach);
+      const hand=product(xRot(pitch*180/PI),yRot(180)),offset=apply(hand,[0,-.068,.030]);
+      const center=[0,shoulder[1]-drop,barZ];
+      for(const s of [-1,1]){
+        const arm=s===1?3:9,leg=arm+3;
+        const H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+        const S=[s*.173,1.38,-.029],E=[s*.216,1.104,-.038],W=[s*.26,.858,.014];
+        const root=add(hip,[s*.087,0,0]),knee=[s*.087,kneeY,kneeZ],ankle=[s*.087,.077,0];
+        segment(leg,H,K,root,knee);
+        segment(leg+1,K,A,knee,ankle);
+        set(leg+2,I,A,ankle);
+        const start=local(S),wrist=sub(add(center,[s*width,0,0]),offset);
+        const elbow=add(start,mul(sub(wrist,start),upper/(upper+lower)));
+        segment(arm,S,E,start,elbow);
+        segment(arm+1,E,W,elbow,wrist);
+        set(arm+2,hand,W,wrist);
+      }
+      weight(center,[1,0,0],load);
+      set(15,I,[0,0,0],[0,0,0]);
+      return {bones:bones.flat(),props,shaftGrip:props[0][2]};
+    }
     let hip=[0,.85,0],lean=0,pelvis=0,roll=0,yaw=0,feet=.105,head,pelvisRoll=0;
     const legLoad=['legcurl','legextension','hip','legraise','bird'].includes(pattern);
     const lower=['squat','lunge','hinge','stepup','calf','bridge'].includes(pattern);
