@@ -22,28 +22,7 @@
         "position": "stand",
         "style": "standard"
       },
-      "issues": [
-        {
-          "expected_issue": "squat.elbow.pivot-gap",
-          "invariant": "elbow",
-          "observed": 0.0004745069,
-          "phase": 0.0,
-          "rationale": "shared rest pivot per adjacent frame, two vertex bins",
-          "severity": "error",
-          "threshold": 0.00034641016151377546,
-          "units": "m"
-        },
-        {
-          "expected_issue": "squat.knee.pivot-gap",
-          "invariant": "knee",
-          "observed": 0.0003664252,
-          "phase": 0.0,
-          "rationale": "shared rest pivot per adjacent frame, two vertex bins",
-          "severity": "error",
-          "threshold": 0.00034641016151377546,
-          "units": "m"
-        }
-      ]
+      "issues": []
     },
     {
       "id": "explorer-walk",

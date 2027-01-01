@@ -25,4 +25,8 @@ At Task 49 both lifts had elbow and knee gaps of about 0.475 and 0.366 mm. Walki
 
 ### Task 51 - Reviewed baseline change
 
-The [standing barbell RDL check](rdl/README.md) found the nominal link lengths left small knee and elbow gaps. After deriving these lengths from the rest pivots, the validator reported the two old peaks as resolved. Removed only those two expected errors from the JSON. Both control cases and all thresholds are unchanged. The four squat and walking issues remain open.
+The [standing barbell RDL check](rdl/README.md) found the nominal link lengths left small knee and elbow gaps. After deriving these lengths from the rest pivots, the validator reported the two old peaks as resolved. Removed only those two expected errors from the JSON. Both control cases and all thresholds are unchanged. At that checkpoint four squat and walking issues remained open.
+
+### Task 53 - Standing barbell squat
+
+The [standing squat comparison](squat/README.md) records the viewer and stance regression. Solving with rest-pivot lengths resolved only the standing squat elbow and knee errors. The pilot rejected those two stale expectations before their removal. The walking entries and tolerances are unchanged.

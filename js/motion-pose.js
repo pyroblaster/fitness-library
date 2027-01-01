@@ -796,6 +796,52 @@ const motionPose=(()=>{
       set(15,I,[0,0,0],[0,0,0]);
       return {bones:bones.flat(),props,shaftGrip:props[0][2]};
     }
+    if(id==='squat-stand-b-b' && pattern==='squat' && style==='standard' &&
+       position==='stand' && load==='B' && mode==='b'){
+      // One illustrative stance: 300 mm ankle spacing, 12 degrees out.
+      // Build both knee paths in the fixed feet's forward planes.
+      const toeOut=12,stance=.15,shin=6+25*t,thigh=3+79*t;
+      const shank=Math.hypot(.006,.356,.006),femur=Math.hypot(.007,.416,.016);
+      const forward=shank*sin(rad(shin));
+      const kneeX=stance+forward*sin(rad(toeOut)),kneeZ=forward*cos(rad(toeOut));
+      // Fixed pitch/height from the rest mesh heel and forefoot support plane.
+      const ankleY=.06755,sole=xRot(-1.919);
+      const kneeY=ankleY+shank*cos(rad(shin));
+      const projected=Math.sqrt(femur**2-(kneeX-.087)**2);
+      const hip=[0,kneeY+projected*cos(rad(thigh)),kneeZ-projected*sin(rad(thigh))];
+
+      // A fixed upper-back landmark on the bundled skin. Use its horizontal
+      // projection inside the stance to solve trunk pitch, never slide the bar.
+      const rack=[0,1.402,-.12515],delta=sub(rack,origin);
+      const lean=Math.atan2(-delta[2],delta[1])+
+        Math.asin((.020-hip[2])/Math.hypot(delta[1],delta[2]));
+      const torso=xRot(lean*180/PI),hips=xRot(lean*180/PI*.86);
+      const local=p=>add(hip,apply(torso,sub(p,origin)));
+      set(0,torso,origin,hip);set(1,hips,origin,hip);
+      set(2,torso,[0,1.488,0],local([0,1.488,0]));
+
+      const center=local(rack),hand=product(torso,zRot(180));
+      const offset=apply(hand,[0,-.068,.030]);
+      for(const s of [-1,1]){
+        const arm=s===1?3:9,leg=arm+3;
+        const H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+        const S=[s*.173,1.38,-.029],E=[s*.216,1.104,-.038],W=[s*.26,.858,.014];
+        const root=add(hip,[s*.087,0,0]),knee=[s*kneeX,kneeY,kneeZ],ankle=[s*stance,ankleY,0];
+        segment(leg,H,K,root,knee);
+        segment(leg+1,K,A,knee,ankle);
+        set(leg+2,product(yRot(s*toeOut),sole),A,ankle);
+        const start=local(S),wrist=sub(add(center,[s*.335,0,0]),offset);
+        const pole=apply(torso,[s*.75,-1,-.7]);
+        const elbow=joint(start,wrist,length(sub(E,S)),length(sub(W,E)),pole);
+        const [upper,lower]=elbowFrames(S,E,W,start,elbow,wrist,pole);
+        set(arm,upper,S,start);
+        set(arm+1,lower,E,elbow);
+        set(arm+2,hand,W,wrist);
+      }
+      weight(center,[1,0,0],load);
+      set(15,I,[0,0,0],[0,0,0]);
+      return {bones:bones.flat(),props,shaftGrip:props[0][2]};
+    }
     let hip=[0,.85,0],lean=0,pelvis=0,roll=0,yaw=0,feet=.105,head,pelvisRoll=0;
     const legLoad=['legcurl','legextension','hip','legraise','bird'].includes(pattern);
     const lower=['squat','lunge','hinge','stepup','calf','bridge'].includes(pattern);

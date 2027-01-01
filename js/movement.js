@@ -34,7 +34,7 @@ const movement = (()=>{
       rest.x*=1.+.035*breathAmount*torso;
       rest.z+=.015*breathAmount*torso*smoothstep(-.05,.08,point.z);
       // Bend the fingers around the light handles, leaving the wrist free.
-      // The standing barbell RDL uses the rig's grip landmark, not the
+      // The standing barbell RDL and back squat use the rig's grip landmark, not the
       // light handle's smaller, offset curl. Blend back into the wrist.
       if(shaftGrip>0. && (pair.y==5. || pair.y==11.) && point.y<.838){
         float arc=clamp((.790-point.y)*45.,0.,4.);
