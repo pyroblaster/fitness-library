@@ -314,3 +314,9 @@ Counts from data/functional-atlas.json (structures / movement records, grouped b
 - Spine/trunk 12 / 0 and head/neck 12 / 0 have profiles only. Left regional equivalents beyond the ankle are missing.
 
 All 183 records await independent review. Schema and playback acceptance do not establish clinical validity. Next dependency: independent review of the [right elbow source audit](DATA_SOURCES.md) before promoting its editorial status.
+
+### Task 59 - Anatomy navigation
+
+Use `#groups/functional/regions` for the [Anatomy directory](DESIGN_SYSTEM.md#task-59---anatomy-navigation). The original `#groups/functional` still opens the ankle pilot. Nine regional entries share eight groups, with both ankle sides together. Coverage describes the region. An individual profile may lack playback even when another joint in the same region has it. Spine/trunk and head/neck have profiles only. Illustrations and pending review status retain their existing scope.
+
+Targeted local HTTP checks passed in Edge at 390 and 1440 CSS pixels in HR/EN and light/dark. Checked the menu, three current states, keyboard focus and Enter, pointer and emulated touch, equal sizing and overflow. Followed all nine links, FHL and knee bookmarks, ankle side switch, Explorer round trip and Detailed atlas return with both FHL sides selected. The directory fetched no mesh or exercise catalogue. Cold knee deferred exercises, summary loaded them. With WebGL disabled the detailed status and knee 2D fallback remained accessible. Physical devices, clinical review and full release regression were outside this check.

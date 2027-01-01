@@ -128,3 +128,7 @@ The running view shares the Explorer controls. Six bilingual event stops remain 
 Related injuries uses the existing profile dividers, bilingual topic titles and underlined publication links. The Pain Map return link sits inline in the existing region caption and preserves the selected side.
 
 Detailed atlas: Enter or Space keeps the selected directory row in view. Pointer selection on small screens still brings the model into view. The active tissue filter shares the side and structure checkmark. The timeline label names the slider independently of the changing output.
+
+### Task 59 - Anatomy navigation
+
+The three Anatomy views use a single labelled navigation row of equal-width links. The current page uses aria-current, an accent border and a bottom rule. Mobile labels wrap within the same row. Regional profiles link back to the directory and across to Movement Explorer, which has its own motion selector. See [desktop light](screenshots/task-59/1440-en-light.png), [desktop dark](screenshots/task-59/1440-en-dark.png), [mobile light](screenshots/task-59/390-hr-light.png) and [mobile dark](screenshots/task-59/390-hr-dark.png).

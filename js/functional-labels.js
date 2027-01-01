@@ -1,4 +1,9 @@
 const functionalLabels={
+ 'Anatomical regions':'Anatomska područja',
+ 'Muscle group overview':'Pregled skupina','Functional atlas':'Funkcionalni atlas',
+ 'Profiles only - no animation':'Samo profili - bez animacije',
+ 'Profiles and selected animations':'Profili i odabrane animacije',
+ 'Return to regions':'Povratak na područja',
  'Right shoulder · fixed scapula':'Desno rame · lopatica miruje',
  'Isolated glenohumeral motion':'Izolirani pokret ramenog zgloba',
  'The scapula, clavicle and upper sternum stay still. The forearm follows the upper arm with the elbow angle fixed.':'Lopatica, ključna kost i držak prsne kosti miruju. Podlaktica prati nadlakticu uz nepromijenjen kut lakta.',

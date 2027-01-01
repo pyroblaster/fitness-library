@@ -6,16 +6,19 @@ const atlasLayers={
   ligament:{key:'ligament',label:'Ligament',code:4,visible:false,opacity:90}
 };
 const at = key => t('atlas')[key];
-function atlasTabs() {
-  return `<div class="atlas-tabs tools">
-    <button data-summary aria-pressed="${!explore.detailed}">${at('overview')}</button>
-    <button data-atlas="all" aria-pressed="${!!explore.detailed}">${at('detailed')}</button>
-    <a class="regional-tab" href="#groups/functional">${functionalAtlas.label("Foot & ankle")}</a>
-  </div>`;
+function atlasTabs(view = explore.detailed ? 'atlas' : 'muscles') {
+  const tabs = [
+    ['muscles', functionalAtlas.label('Muscle group overview'), 'data-summary'],
+    ['atlas', functionalAtlas.label('Detailed atlas'), view === 'functional' ? 'id="fa-back"' : 'data-atlas="all"'],
+    ['functional', functionalAtlas.label('Functional atlas'), '']
+  ];
+  return `<nav class="atlas-tabs" aria-label="${t('navigationUi').anatomy}">${tabs.map(([key,title,attr]) =>
+    `<a href="#groups/${key === 'functional' ? 'functional/regions' : key}" ${attr}
+      ${view === key ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav>`;
 }
 function switchAtlas(detailed){
   explore.detailed=detailed;
-  // The tabs switch in place, without a hash change. Only the summary needs related exercises.
+  // In-place switches from structure actions can also open the exercise summary.
   if(!detailed&&!data.length)catalogueReady().then(ready=>{
     if(ready&&page==='groups'&&$('#groups #profile'))renderMuscle();
   });
@@ -239,8 +242,7 @@ function atlasLayerVisible(layer,enabled){
 
 async function renderAtlas(root){
   root.onclick=functionalAtlas.rememberDirectory;
-  root.innerHTML=`<div class="atlas detailed">
-    ${atlasTabs()}
+  root.innerHTML=`${atlasTabs()}<div class="atlas detailed">
     <div class="tools atlas-actions">
       <button id="full">${at('full')}</button>
       <button id="focus">${at('focus')}</button>
@@ -270,7 +272,7 @@ async function renderAtlas(root){
       <small id="atlasCount" role="status"></small><div id="atlasList"></div>
       <small>${at('note')} ${t('educational')}</small>
     </section>`;
-  $('[data-summary]').onclick=()=>switchAtlas(false);
+
   const stage=$('#atlasStage');
   setupAnatomyViewport(stage,atlasScene.zoom);
   try{

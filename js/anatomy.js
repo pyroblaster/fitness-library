@@ -235,10 +235,13 @@ function setupAnatomyViewport(stage,zoom){
 function renderAnatomy() {
   const root = $('#groups');
   if(['#groups/explorer','#groups/explorer/walk','#groups/explorer/run','#groups/explorer/rise'].includes(location.hash))return functionalAtlas.mount(root,true);
-  if(location.hash.split('/')[1]==='functional'&&location.hash.startsWith('#groups/'))return functionalAtlas.mount(root);
+  if(location.hash.startsWith('#groups/functional')){
+    root.onclick=null;
+    root.innerHTML=atlasTabs('functional')+'<div class="fa-content"></div>';
+    return functionalAtlas.mount(root.querySelector('.fa-content'));
+  }
   if(explore.detailed) return renderAtlas(root);
-  root.innerHTML = `<div class="atlas">
-    ${atlasTabs()}
+  root.innerHTML = `${atlasTabs()}<div class="atlas">
     <div class="tools modes" role="group" aria-label="${t('layer')}">
       <button data-layer="muscle" aria-pressed="${!explore.tendons}">${t('layerMuscles')}</button>
       <button data-layer="tendon" aria-pressed="${explore.tendons}">${t('layerTendons')}</button>

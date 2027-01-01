@@ -283,14 +283,11 @@ const functionalAtlas=(()=>{
     if(!panel.isConnected||atlas.chosen!==item||panel.querySelector('.atlas-functional'))return;
     const nav=$('#atlasJoints');
     if(db&&nav&&!nav.childElementCount){
-      const joints=Object.values(db.structures).filter(p=>p.type==='joint'&&p.region===db.region);
-      nav.innerHTML='<small>'+label('Joint regions')+' · '+label('Foot & ankle')+' · '+
-        label('Right side')+'</small>'+joints.map(profileLink).join(' ')+
-        '<br><small>'+label('Left side')+'</small>'+joints.map(j=>profileLink(db.structures[j.counterpart.id])).join(' ');
-      for(const joint of Object.values(db.structures).filter(x=>x.type==='joint'&&!x.counterpart.id)){
-        nav.insertAdjacentHTML('beforeend','<br><small>'+sideTitle(joint)+'</small>'+profileLink(joint));
-      }
-
+      nav.innerHTML='<small>'+label('Joint regions')+'</small>'+
+        Object.keys(db.regions).map(key=>{
+          const joints=Object.values(db.structures).filter(p=>p.type==='joint'&&p.region===key);
+          return joints.length ? `<div><small>${regionTitle(key)}</small>${joints.map(profileLink).join(' ')}</div>` : '';
+        }).join('');
     }
     const unavailable=label('Functional detail unavailable for this structure.');
     let content=unavailable,selectedProfile;
@@ -674,6 +671,39 @@ const functionalAtlas=(()=>{
       console.error(error);
     }
   }
+  const regionsPath='#groups/functional/regions';
+  function regionTitle(key){
+    const reader=readers[key];
+    return reader ? label(reader.heading) : label('Foot & ankle')+' \u00b7 '+label(key.startsWith('left-')?'Left side':'Right side');
+  }
+  function regionLinks(){
+    return `<div class="fa-tools fa-links">
+      <a href="${regionsPath}">&larr; ${label('Return to regions')}</a>
+      <a href="#groups/explorer">${label('Movement Explorer')} &nearr;</a>
+    </div>`;
+  }
+  function regionDirectory(root,db){
+    const groups=new Map();
+    for(const [key,region] of Object.entries(db.regions)){
+      const area=key.replace(/^(left|right)-/,'');
+      const records=Object.values(db.structures).filter(p=>p.region===key);
+      const home=readers[key]?.home || records.find(p=>p.type==='joint')?.id;
+      if(!home||!records.some(p=>p.id===home))continue;
+      const animated=region.motionSupported && db.movements.some(m=>
+        m.region===key && motionPose.regionalMovement(db,m).supported);
+      if(!groups.has(area))groups.set(area,[]);
+      groups.get(area).push(`<a href="#groups/functional/${home}">
+        <strong>${regionTitle(key)}</strong>
+        <span>${label(animated?'Profiles and selected animations':'Profiles only - no animation')}</span>
+      </a>`);
+    }
+    root.innerHTML=`<section class="fa-region">
+      <div class="fa-directory-heading"><h1>${label('Anatomical regions')}</h1>
+        <a href="#groups/explorer">${label('Movement Explorer')} &nearr;</a></div>
+      <nav class="fa-directory" aria-label="${label('Anatomical regions')}">
+        ${Array.from(groups.values(),links=>`<div>${links.join('')}</div>`).join('')}
+      </nav></section>`;
+  }
   function regionalProfile(root,db,p){
     const L=label,local=v=>safe(v[language]);
     const reader=readers[p.region],joint=db.structures[reader.home];
@@ -681,8 +711,7 @@ const functionalAtlas=(()=>{
     if(joint)records.sort((a,b)=>Number(b===joint)-Number(a===joint));
     const options=records.map(x=>`<option value="${x.id}" ${x===p?'selected':''}>${local(x.name)}</option>`).join('');
     root.innerHTML=`<section class="fa-region">
-      <div class="fa-tools"><a href="#groups/atlas" id="fa-back">${L('Detailed atlas')}</a>
-      <a href="#groups/functional">${L('Foot & ankle')}</a></div>
+      ${regionLinks()}
       <h1>${L(reader.heading)}</h1>
       <label>${L(reader.list)}<select id="fa-list">${options}</select></label>
       ${((p===joint&&p.region!=='right-hand')||db.movements.some(m=>m.partnerJoint===p.id||m.joint===p.id))&&db.regions[p.region].motionSupported?`<div class="fa-grid fa-limb" id="fa-${p.id}"></div>`:''}
@@ -697,7 +726,7 @@ const functionalAtlas=(()=>{
     const player=root.querySelector('.fa-limb');
     if(player)limbPlayer(player,db,controller.signal,p.region,p.id);
     root.querySelector('#fa-list').onchange=e=>{location.hash='#groups/functional/'+e.target.value;};
-    root.querySelector('#fa-back').onclick=()=>{explore.detailed=true;};
+
   }
   async function mount(root,explorer=false){
     suspend();
@@ -709,13 +738,16 @@ const functionalAtlas=(()=>{
     if(signal.aborted)return;
     if(!db){
       root.innerHTML='<p role="status">'+L('Functional directory unavailable.')+'</p>'+
-        '<a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
+        (explorer ? '<a href="#groups/atlas">'+L('Detailed atlas')+'</a>' : '');
       return;
     }
     if(explorer){
       const move=db.movements.find(m=>m.explorer);
       root.innerHTML=`<section class="fa-region">
-        <a href="#groups/functional/${move.joint}">${safe(db.structures[move.joint].name[language])} ↗</a>
+        <div class="fa-tools fa-links">
+          <a href="${regionsPath}">${L('Functional atlas')} &nearr;</a>
+          <a id="fa-example" href="#groups/functional/${move.joint}">${safe(db.structures[move.joint].name[language])} ↗</a>
+        </div>
         <h1>${L('Movement Explorer')}</h1>
         <div class="fa-grid fa-limb" id="fa-explorer"></div></section>`;
       const player=root.querySelector('#fa-explorer');
@@ -726,7 +758,7 @@ const functionalAtlas=(()=>{
         {motion:db.sitToStand,id:'explorer-rise',path:'#groups/explorer/rise'}
       ];
       const chosen=options.find(item=>item.path===location.hash)||options[0];
-      if(chosen.motion!==move)root.querySelector('a').remove();
+      if(chosen.motion!==move)root.querySelector('#fa-example').remove();
       const mounted=chosen.motion===move?limbPlayer(player,db,signal,move.region,move.joint,true):
         gaitPlayer(player,db,signal,chosen);
       const selector=player.querySelector('#fa-motion');
@@ -735,6 +767,7 @@ const functionalAtlas=(()=>{
       selector.onchange=()=>{location.hash=options.find(item=>item.id===selector.value).path;};
       return mounted;
     }
+    if(location.hash===regionsPath)return regionDirectory(root,db);
     const requested=db.structures[location.hash.split('/')[2]];
     if(requested&&Object.hasOwn(readers,requested.region)){
       regionalProfile(root,db,requested);
@@ -745,7 +778,7 @@ const functionalAtlas=(()=>{
     const keyOf=id=>left?db.structures[id].derivedFrom:id;
     const graph=db.structures,moves=db.movements.filter(m=>m.region===region&&motionPose.regionalMovement(db,m).supported);
     if(!moves.length){
-      root.innerHTML='<p role="status">'+L('No regional animation available.')+'</p><a href="#groups/functional">'+L('Foot & ankle')+'</a>';
+      root.innerHTML='<p role="status">'+L('No regional animation available.')+'</p>'+regionLinks();
       return;
     }
     const {controls}=motionPose.regionalMovement(db,moves[0]);
@@ -761,19 +794,12 @@ const functionalAtlas=(()=>{
     active=state;
     const layers=Object.keys(state.layers);
     root.innerHTML=`<section class="fa-region">
-      <div class="fa-tools"><a href="#groups">← ${at('overview')}</a><a href="#groups/atlas" id="fa-back">${L(directoryOrigin!==undefined?'Return to selection':'Detailed atlas')}</a></div>
+      ${regionLinks()}
       <h1>${L('Foot & ankle')} · ${L(left?'Left side':'Right side')}</h1>
       <a id="fa-peer">${L(left?'Right side':'Left side')}</a>
       <div class="fa-grid"><div>
       <label>${L('Search structures or joints')}<input type="search" id="fa-search"></label>
       <label>${L('Structure')}<select id="fa-list"></select></label>
-      <a href="#groups/functional/interbody">${L('Spine and trunk')}</a>
-      <a href="#groups/functional/atlantoAxial">${L('Head and neck')}</a>
-      <a href="#groups/functional/radiocarpal">${L("Right wrist and hand")}</a>
-      <a href="#groups/functional/elbow">${L("Right elbow and forearm")}</a>
-      <a href="#groups/functional/glenohumeral">${L('Right shoulder and girdle')}</a>
-      <a href="#groups/functional/hip">${L('Right hip and pelvis')}</a>
-      <a href="#groups/functional/knee">${L('Right knee')}</a>
       <div id="fa-joints">${items.filter(x=>x.type==='joint').map(x=>link(x.id)).join('')}</div>
       <div class="fa-stage"><div id="fa-host" data-label="${L('Rotate with arrows or drag')}"><small></small></div>
       <div class="fa-controls">
@@ -791,8 +817,7 @@ ${playTools(controls,L,option)}
       <hr><a href="assets/Z-ANATOMY.md">${L('Model credits')} · Z-Anatomy · CC BY-SA 4.0 ↗</a>
       </section>`;
     const q=s=>root.querySelector(s),list=q('#fa-list'),motion=q('#fa-motion');
-    q('#fa-back').onclick=()=>{explore.detailed=true;};
-    root.querySelector('.fa-tools a').onclick=()=>{explore.detailed=false;};
+
     function filter(){
       const term=normalizeSearch(q('#fa-search').value);
       const matches=items.filter(x=>normalizeSearch([x.id,L(x.type),...Object.values(x.name)].join(' ')).includes(term));
@@ -910,7 +935,7 @@ ${playTools(controls,L,option)}
     const previousMove=moves.find(m=>m.id===previous?.move?.id);
     if(id&&!Object.hasOwn(graph,id)){
       root.innerHTML='<p role="status">'+L('Profile unavailable for this link.')+'</p>'+
-        '<a href="#groups/functional">'+L('Foot & ankle')+'</a> · <a href="#groups/atlas">'+L('Detailed atlas')+'</a>';
+        regionLinks();
       return;
     }
     select(id||(left?'left-fhl':'fhl'),previousMove);
