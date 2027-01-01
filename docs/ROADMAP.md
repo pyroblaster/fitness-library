@@ -324,3 +324,7 @@ Targeted local HTTP checks passed in Edge at 390 and 1440 CSS pixels in HR/EN an
 ### Task 50 - Walking only
 
 [Walking comparison and controls](walking/README.md) records the bilateral reach solve, phase-aligned angles and matched Explorer frames. The original loop failed the added knee phase check. The revised walk passed the 2,002-sample walking block and matched Task 49's named baseline. Review remains pending.
+
+### Task 52 - Running recovery
+
+[Side views and phase comparison](running/README.md) document the running-only pelvis and foot correction. The 2,002-position running block passed with the added recovery regression. Existing support times and role mapping remain intact. Rig offsets and independent review remain open.

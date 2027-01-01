@@ -1069,6 +1069,10 @@ try:
             const leg=s===1?6:12;
             const foot=(b,z)=>point(b,leg+2,s*.074,.001,z-.038);
             const H=[s*.087,.85,-.016],K=[s*.08,.434,-.032],A=[s*.074,.078,-.038];
+            // Flexion proxies in the YZ plane, aligned to this leg's contact.
+            // Ratios distinguish loading from heel recovery on this rig only.
+            const tilt=v=>Math.atan2(v[2],-v[1])*180/Math.PI;
+            const knee=[],ankle=[],hip=[];
             let prev=pose(s===1?.5:0);
             for(let i=0;i<=1000;i++){
               const u=i/1000,t=(u+(s===1?.5:0))%1,b=pose(t);
@@ -1076,6 +1080,13 @@ try:
               const h=point(b,1,...H),k=point(b,leg,...K),a=point(b,leg+2,...A);
               if(dist(h,point(b,leg,...H))>1e-6||dist(k,point(b,leg+1,...K))>1e-6||
                  dist(a,point(b,leg+1,...A))>.0005)throw Error('Leg continuity '+s+' '+i+' '+dist(a,point(b,leg+1,...A)));
+              const thigh=tilt(k.map((v,j)=>v-h[j])),shin=tilt(a.map((v,j)=>v-k[j]));
+              const sole=(leg+2)*16;
+              knee.push(thigh-shin);
+              hip.push(thigh);
+              ankle.push(Math.atan2(b[sole+9],b[sole+10])*180/Math.PI-shin);
+              if(Math.abs(dist(h,k)-dist(H,K))>1e-6||Math.abs(dist(k,a)-dist(K,A))>1e-6||
+                 dist(h,a)>=dist(H,K)+dist(K,A)-.0001)throw Error('Run reach '+s+' '+i);
               const heel=foot(b,-.052),toe=foot(b,.16);
               const low=Math.min(heel[1],toe[1]);
               if(i<=320){
@@ -1093,6 +1104,14 @@ try:
               if(stage.support!==support)throw Error('Support mismatch');
               prev=b;
             }
+            const peak=Math.max(...knee),when=knee.indexOf(peak);
+            if(!(knee[0]<knee[160] && knee[160]>knee[320] &&
+                 peak>knee[160] && when>500 && when<820 && knee[900]<peak &&
+                 hip[0]>hip[320] && hip[750]>hip[320]))throw Error('Running recovery order '+s);
+            if(!(ankle[160]>ankle[0] && ankle[410]<0 && ankle[700]>ankle[410]))
+              throw Error('Run ankle reversal '+s);
+            // Reject the old deep crouch and early overfold without prescribing ROM.
+            if(knee[160]>=66 || peak>=120)throw Error('Running crouch regression '+s);
           }
         }""")
         run=catalogue['running']

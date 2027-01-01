@@ -279,15 +279,21 @@ const motionPose=(()=>{
   function runningFoot(side,phase){
     const t=(phase+(side===1?.5:0))%1;
     const smooth=x=>x*x*(3-2*x);
+    const rollover=26;
     let pitch=0,height=0,advance=0;
     if(t<.07)pitch=-9*(1-smooth(t/.07));
-    else if(t<=.32)pitch=34*smooth(Math.max(0,(t-.15)/.17));
+    else if(t<=.32)pitch=rollover*smooth(Math.max(0,(t-.15)/.17));
     else {
       const u=(t-.32)/.68;
-      advance=runningStride*smooth(u);
-      height=.185*sin(PI*u)**2;
-      // Recover heel first, then bring the sole back towards the ground.
-      pitch=u<.3?34+15*smooth(u/.3):49-58*smooth((u-.3)/.7);
+      // Let the shank trail before the foot swings through. Use toe-down
+      // rotation for heel recovery instead of lifting the entire sole high.
+      const arc=sin(PI*u)**2;
+      advance=runningStride*smooth(u)-.16*arc;
+      pitch=u<.22?rollover+(70-rollover)*smooth(u/.22):70-79*smooth((u-.22)/.78);
+      // A late clearance bump keeps the advancing ankle reachable at the
+      // flight crest. Both lifts and their slopes vanish at heel contact.
+      const terminal=Math.max(0,(u-.71)/.29);
+      height=.070*arc+.040*sin(PI*terminal)**2;
     }
     const rotation=xRot(pitch);
     const tip=pitch<0?-.052:.16;
@@ -401,7 +407,7 @@ const motionPose=(()=>{
       head=xRot(lean*.45);
     }
     if(running){
-      hip=[-.018*sin(cycle+.55),.767-.042*cos(2*cycle-1.88),-.016];
+      hip=[-.018*sin(cycle+.55),.800-.022*cos(2*cycle-1.88),-.016];
       lean=11;roll=2*sin(cycle+.55);pelvis=6;
       head=xRot(3);
     }else if(gait){
