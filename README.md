@@ -110,6 +110,7 @@ The map describes educational examples, not individual diagnoses or guaranteed c
 - `js/motion-pose.js` defines exercise movements. `js/movement.js` plays them on `assets/movement.bin.gz`. Card previews are in `assets/exercises/`.
 - `scripts/exercise_families.tsv`, `scripts/conditioning_families.tsv` and `scripts/expand_exercises.py` define and generate the expanded catalogue. `scripts/render_previews.py` renders its previews in a local browser. These development tools are optional for serving the static site.
 - `scripts/check_motion_clearance.py` checks sampled anatomy vertices against solid weights and chest-support benches, verifies shared barbell grips and arm lengths, and verifies the decline push-up support position. The optional `--all-weights` flag includes the generated free-weight catalogue.
+- Run `python -B scripts/check_biomechanics.py` for the [three-case pose QA pilot](docs/BIOMECHANICS.md). A successful regression run still reports the named joint gaps.
 - `js/planner-sequences.js` validates and resolves shared definitions and instances; `js/planner-sequence-ui.js` and `css/planner-sequences.css` provide the editor and cards.
 - `scripts/check_workout_sequences.py` tests the real sequence editor, mixed workout analysis, FL3 import/export and responsive UI in Playwright.
 - `scripts/check_design_system.py` verifies shared colors, typography, header geometry, active navigation, contrast, responsive routes and key interactive controls in both themes and languages. Pass `--screenshots <directory>` for visual comparison.

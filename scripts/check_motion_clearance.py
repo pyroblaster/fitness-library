@@ -5,14 +5,14 @@ sample visible geometry, so they complement inspection of the full animation.
 """
 import argparse
 import functools
-import gzip
 import http.server
-import struct
 import threading
 from pathlib import Path
 
 import numpy as np
 from playwright.sync_api import sync_playwright
+
+from motion_clearance import cylinder_hits, load_skin
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,40 +21,7 @@ parser.add_argument("--channel", default="msedge")
 parser.add_argument("--all-weights", action="store_true", help="Include every generated free-weight variant")
 args = parser.parse_args()
 
-raw = gzip.decompress((ROOT / "assets/movement.bin.gz").read_bytes())
-vertex_count = struct.unpack_from("<I", raw)[0]
-vertex_type = np.dtype([
-    ("position", "<i2", 3), ("normal", "i1", 3), ("tissue", "u1"),
-    ("row", "<u2"), ("bone1", "u1"), ("bone2", "u1"), ("weight", "u1"), ("region", "u1")
-])
-vertices = np.frombuffer(raw, dtype=vertex_type, count=vertex_count, offset=4)
-dominant = np.where(vertices["weight"] > 127, vertices["bone2"], vertices["bone1"])
-# Hands and arm skin are excluded from weight intersection tests because
-# gripping and bracing involve contact. Arm joint lengths are checked separately.
-vertices = vertices[np.isin(dominant, [0, 1, 2, 6, 7, 8, 12, 13, 14])][::3 if not args.all_weights else 10]
-rest = np.column_stack([vertices["position"] / 10000, np.ones(len(vertices))])
-blend = (vertices["weight"] / 255)[:, None]
-
-
-def posed_vertices(matrices):
-    a = np.einsum("vij,vj->vi", matrices[vertices["bone1"]], rest)
-    b = np.einsum("vij,vj->vi", matrices[vertices["bone2"]], rest)
-    return (a * (1 - blend) + b * blend)[:, :3]
-
-
-def cylinder_hits(points, prop):
-    start, end, radius = prop[:3]
-    start, end = np.asarray(start), np.asarray(end)
-    axis = end - start
-    length = np.linalg.norm(axis)
-    if length < 1e-6:
-        return 0
-    delta = points - start
-    along = delta @ (axis / length)
-    radial_squared = np.einsum("ij,ij->i", delta, delta) - along ** 2
-    # Allow small contact and mesh-quantization tolerances.
-    return np.count_nonzero((along > .001) & (along < length - .001)
-                            & (radial_squared < max(0, radius - .002) ** 2))
+posed_vertices = load_skin(ROOT / "assets/movement.bin.gz", stride=10 if args.all_weights else 3)
 
 
 def box_hits(points, prop):
