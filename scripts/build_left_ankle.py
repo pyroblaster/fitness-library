@@ -53,6 +53,11 @@ def generate(db):
             action['movement'] = peer(action['movement'])
         if joint:
             assert all(parts[b] for b in p['bones'])
+        # The ankle owns the shared femur. Retain its independently verified hip edges.
+        if key=='femur' and 'left-hip' in db['regions']:
+            for field in [*FIELDS['bone'], 'links']:
+                other[field].extend(ref for ref in graph[peer(key)][field]
+                                    if graph[ref]['region']=='left-hip')
         graph[peer(key)] = other
 
     db['movements'] = [m for m in db['movements'] if m['region']!=REGION]

@@ -97,6 +97,7 @@ const functionalLabels={
  'Abduction':'Abdukcija',
  'Hip landmarks':'Orijentiri kuka',
  'Hip profiles':'Profili kuka',
+ 'Left hip and pelvis':'Lijevi kuk i zdjelica',
  'Right hip and pelvis':'Desni kuk i zdjelica',
  'Right knee':'Desno koljeno',
  'Knee landmarks':'Orijentiri koljena',

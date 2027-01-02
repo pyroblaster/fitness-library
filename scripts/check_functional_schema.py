@@ -278,7 +278,7 @@ if __name__ == '__main__':
     left_mesh = assets['atlas-ankle-left']
     raw = gzip.decompress((ROOT/'assets/atlas-ankle-left.bin.gz').read_bytes())
     assert len(raw)==left_mesh['bytes'] and hashlib.sha256(raw).hexdigest()==left_mesh['sha256']
-    expected_parts = {(k,x['id'],x['source']) for k,p in data['structures'].items() if p['side']=='left'
+    expected_parts = {(k,x['id'],x['source']) for k,p in data['structures'].items() if p['region']=='left-ankle'
                       for x in p['geometry']['parts']}
     assert len(expected_parts)==len(left_mesh['parts'])==54
     assert {(p['id'],p['pairId'],p['source']) for p in left_mesh['parts']}==expected_parts
@@ -543,10 +543,43 @@ if __name__ == '__main__':
     assert len(ids)==42 and not any(m['joint'] in spine for m in data['movements'])
     assert set(spine['interbody']['associated'])=={'anteriorLongitudinal','posteriorLongitudinal'}
     assert not spine['facet']['associated']
+    # Profile counterparts include a joint and a whole ligament without standalone meshes.
+    left_hip = {k for k,p in graph.items() if p['region']=='left-hip'}
+    assert left_hip == {'left-'+p['id'] for p in hip_records}
+    assert not data['regions']['left-hip']['motionSupported']
+    assert data['regions']['left-hip']['manifest'] is None
+    assert not any(m['region']=='left-hip' for m in data['movements'])
+    assert graph['left-hip']['rom'] is None
+    native = set()
+    for right in hip_records:
+        key = right['id']
+        left = graph['left-'+key]
+        assert left['derivedFrom']==left['counterpart']['id']==key
+        assert left['review']=='pending-independent-review' and left['sources']==right['sources']
+        for field in [*FIELDS[right['type']], 'links']:
+            # The knee is still right-only. The ankle supplies the shared left femur.
+            assert left.get(field,[])==['left-'+ref for ref in right.get(field,[]) if ref!='knee'], (key,field)
+        if key in {'hip','iliofemoral'}:
+            assert left['geometry']=={'status':'missing','parts':[]}
+            continue
+        assert left['geometry']['status']=='detailed'
+        expected = []
+        for part in right['geometry']['parts']:
+            r = pairs[part['id']]
+            l = pairs[r['counterpartId']]
+            assert r['side']=='right' and l['side']=='left' and l['counterpartId']==r['id']
+            assert r['type']==l['type']==left['type'] and l['source']==r['source'][:-2]+'.l'
+            assert l['id'] not in native
+            native.add(l['id'])
+            expected.append({'id':l['id']})
+        assert expected and left['geometry']['parts']==expected, key
+    assert len(native)==10
+
     from build_left_ankle import generate
-    assert sum(p['side']=='left' for p in data['structures'].values())==52
+    assert sum(p['region']=='left-ankle' for p in graph.values())==52
+    assert sum(p['side']=='left' for p in graph.values())==63
     assert {p['id'] for p in data['structures'].values() if p['type']=='joint' and p['side']=='left'}=={
-        'left-ankle','left-hindfoot','left-mtp','left-ip'}
+        'left-ankle','left-hindfoot','left-mtp','left-ip','left-hip'}
     by_id = {m['id']: m for m in data['movements']}
     for move in data['movements']:
         if move['region']=='left-ankle':

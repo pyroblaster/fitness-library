@@ -91,7 +91,7 @@ const functionalAtlas=(()=>{
       prose('position');
     }else if(p.type==='bone'){
       prose('landmarks','function');
-      for(const [region,key,title] of [['right-knee','knee','Knee landmarks'],['right-hip','hip','Hip landmarks'],['right-elbow','elbow','Elbow landmarks']]){
+      for(const [region,key,title] of [['right-knee','knee','Knee landmarks'],['right-hip','hip','Hip landmarks'],['left-hip','hip','Hip landmarks'],['right-elbow','elbow','Elbow landmarks']]){
         const record=db.regions[region],detail=record?.landmarks?.[p.id];
         if(detail)field(key,title,safe(local(detail))+'<br>'+citations(db,record.sources));
       }
@@ -337,6 +337,7 @@ const functionalAtlas=(()=>{
   // Keep the profile directory and mount a regional stage only for an available joint.
   const readers={
     'right-knee':{heading:'Right knee',list:'Knee profiles',home:'knee'},
+    'left-hip':{heading:'Left hip and pelvis',list:'Hip profiles',home:'left-hip'},
     'right-hip':{heading:'Right hip and pelvis',list:'Hip profiles',home:'hip'},
     'spine-trunk':{heading:'Spine and trunk',list:'Spine and trunk profiles'},
     'head-neck':{heading:'Head and neck',list:'Head and neck profiles',home:'atlantoAxial'},
@@ -713,6 +714,8 @@ const functionalAtlas=(()=>{
     root.innerHTML=`<section class="fa-region">
       ${regionLinks()}
       <h1>${L(reader.heading)}</h1>
+      ${p.region==='left-hip'?'<p>'+L('Profiles only - no animation')+'</p>':''}
+      ${['left-hip','right-hip'].includes(p.region)?`<a id="fa-peer" href="#groups/functional/${p.counterpart.id}">${sideTitle(db.structures[p.counterpart.id])} · ${local(p.name)}</a>`:''}
       <label>${L(reader.list)}<select id="fa-list">${options}</select></label>
       ${((p===joint&&p.region!=='right-hand')||db.movements.some(m=>m.partnerJoint===p.id||m.joint===p.id))&&db.regions[p.region].motionSupported?`<div class="fa-grid fa-limb" id="fa-${p.id}"></div>`:''}
       <article id="fa-profile"><small>${sideTitle(p)} · ${L(p.type)} · <i lang="la">${safe(p.name.latin)}</i></small>
